@@ -1,8 +1,8 @@
 // The experiment on a table: a ruler as the robot's arm, a pencil as its joint, and a kitchen scale that holds the other end.
 
-import { follow, say, svg, text } from "../drawing/draw.js";
+import { follow, plain, say, svg, text } from "../drawing/draw.js";
 import { area } from "../drawing/force.js";
-import { RULER, plain, shared } from "./torque.js";
+import { RULER, shared } from "./torque.js";
 
 const [ZERO, MARK, GROUND] = [168, 16, 470]; // x of the ruler's 0, units for 1 cm on it, and y of the table
 const PLATE = GROUND - 84; // y on which things stand on the scale

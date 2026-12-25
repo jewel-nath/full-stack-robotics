@@ -1,7 +1,6 @@
 // How much a motor has to hold, beside what it can: a tube for one motor, and bars for several.
 
-import { follow, say, svg, text } from "../drawing/draw.js";
-import { plain } from "./torque.js";
+import { follow, plain, say, svg, text } from "../drawing/draw.js";
 
 /** A tube that fills up with what is asked of the motor. The blue mark is what the motor holds all day; above it the tube turns red. */
 export function gauge({ x, bottom, high, most }) {

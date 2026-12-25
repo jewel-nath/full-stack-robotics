@@ -1,7 +1,7 @@
 // The two units of torque side by side, like the two scales of a thermometer: N·m above, kg·cm below.
 
-import { follow, say, svg, text } from "../drawing/draw.js";
-import { PER_NEWTON_METRE, plain } from "./torque.js";
+import { follow, plain, say, svg, text } from "../drawing/draw.js";
+import { PER_NEWTON_METRE } from "./torque.js";
 
 export const MARKED = 2; // N·m, written on the motor
 const [LEFT, WIDE, MOST, Y] = [86, 628, 3, 430]; // 3 N·m over the whole width

@@ -1,10 +1,10 @@
 // A lever that turns freely, with a weight on both sides, for the question "where must the weight at the back be?".
 
 import { CM } from "../drawing/arm.js";
-import { follow, svg } from "../drawing/draw.js";
+import { follow, plain, svg } from "../drawing/draw.js";
 import { area, distance } from "../drawing/force.js";
 import { weight } from "./lever.js";
-import { torque, plain } from "./torque.js";
+import { torque } from "./torque.js";
 
 export const FRONT = { mass: 0.2, far: 30 };
 export const BACK = { mass: 0.3 };

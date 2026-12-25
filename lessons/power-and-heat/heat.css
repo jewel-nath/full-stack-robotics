@@ -1,0 +1,75 @@
+/* The pictures of this lesson. Power as an area, waves and the thermometer are in ../drawing/drawing.css. */
+
+/* what belongs to one screen only */
+.power-picture:not(.has-tiles) .in-tiles, .power-picture.has-tiles .in-cells, .power-picture:not(.has-lamp) .in-lamp, .power-picture:not(.has-motor) .in-motor, .power-picture:not(.has-coil) .in-coil,
+.hold-picture:not(.has-chart) .in-chart, .hold-picture.has-chart .in-glass, .faults-picture:not(.has-plug) .in-plug, .faults-picture.has-plug .in-stuck { display: none; }
+
+.table-top { fill: var(--ink); }
+.picture .side { font-weight: 700; }
+
+/* things that take a current */
+.motor-window { fill: #22303f; }
+.winding { fill: none; stroke: color-mix(in srgb, #ff4a2e calc(var(--heat, 0) * 100%), #e0935c); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.bulb-glass { fill: #fff6d8; stroke: var(--ink); stroke-width: 4; }
+.bulb-wire { fill: none; stroke: #8a6a12; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.bulb-base { fill: var(--metal); }
+.bulb-ridges { fill: none; stroke: #8d99a5; stroke-width: 4; }
+
+/* squares of 1 W */
+.tile-ghosts rect { fill: none; stroke: #bccbda; stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+.cut { fill: none; stroke: var(--ink); stroke-width: 3; }
+.tile-word { transition: opacity 0.2s; }
+
+/* the temperature in time */
+.chart path { fill: none; }
+.chart-axes { stroke: var(--ink); stroke-width: 4; }
+.limit-line { stroke: var(--danger); stroke-width: 4; stroke-dasharray: 12 9; }
+.chart-line { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.chart-dot { fill: #fff; stroke: var(--ink); stroke-width: 6; }
+.hot :is(.chart-line, .chart-dot) { stroke: var(--danger); }
+.picture .chart-word { font-size: 24px; }
+
+/* a resistor and its limit */
+.limit-square { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+.hot .limit-square { fill: #f6cdd2; stroke: var(--danger); }
+.limit-frame { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 12 9; }
+.picture .limit-name { font-size: 32px; font-weight: 600; }
+.lying .resistor-body, .block rect { fill: color-mix(in srgb, #8a3b22 calc(var(--heat, 0) * 55%), #ead2a8); transition: fill 0.8s; }
+.block rect { fill: #f7f4ec; stroke: #c9c1ae; stroke-width: 3; }
+.picture .block-word { fill: #5d5747; font-size: 40px; font-weight: 700; }
+.burnt .lying :is(.resistor-body, rect) { fill: #3b342c; }
+.smoke circle { fill: #8d97a3; opacity: 0; }
+.burnt .smoke circle { opacity: 0.5; animation: drift 2.8s ease-out infinite; }
+.burnt .smoke circle:nth-child(2) { animation-delay: 0.7s; }
+.burnt .smoke circle:nth-child(3) { animation-delay: 1.4s; }
+@keyframes drift { 0% { opacity: 0; transform: translateY(40px); } 25% { opacity: 0.55; } 100% { opacity: 0; transform: translateY(-34px); } }
+
+/* two resistors on one battery */
+.pair-picture.asking .flow { opacity: 0; }
+.pair-picture.asking .power-area { opacity: 0; }
+.picture .ohms { font-weight: 700; }
+
+/* the stuck wheel and the loose plug */
+.stone { fill: #8b8478; stroke: #6d675d; stroke-width: 4; stroke-linejoin: round; }
+.pack { fill: #2b3847; }
+.pack-band { fill: #41566b; }
+.picture .pack-word { fill: #fff; font-size: 34px; font-weight: 700; }
+.plug-half { fill: color-mix(in srgb, #7a4a1c calc(var(--heat, 0) * 70%), #f2b91f); transition: fill 1.2s; }
+.faults-picture.hot { --heat: 1; }
+.plug-lines { fill: none; stroke: rgb(0 0 0 / 0.2); stroke-width: 5; stroke-linecap: round; }
+.plug-pin { fill: #d9b65a; }
+
+/* on the table */
+.bench .away { display: none; }
+.bench-meter { transition: opacity 0.4s; }
+.bench[data-step="1"] .bench-meter { opacity: 0.25; }
+.picture .bench .watts { fill: currentColor; font-size: 40px; }
+.picture .felt { font-size: 30px; font-weight: 700; }
+
+@media (max-width: 940px) {
+  .picture .chart-word { font-size: 31px; }
+  .picture .limit-name { font-size: 42px; }
+  .picture .block-word { font-size: 44px; }
+  .picture .kit text { font-size: 31px; }
+  .picture .felt { font-size: 36px; }
+}

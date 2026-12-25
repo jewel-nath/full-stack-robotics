@@ -2,6 +2,7 @@
 // down again, and the colour shows it all the way. What else is there depends on the screen: see SCENES.
 
 import { Fade, Flow, pace, pressable, say, svg, text, tint } from "../drawing/draw.js";
+import { glass, ladder } from "../drawing/ladder.js";
 import { led, meter, place, probe } from "../drawing/parts.js";
 import { ROBOT_WHEEL, robot } from "../drawing/robot.js";
 import { switchSign, zigzag } from "../drawing/symbols.js";
@@ -66,7 +67,7 @@ export class Loop {
     this.ohms = text(0, 0, "", { class: "ohms" });
     this.night = night();
     this.graph = graph();
-    this.battery = battery();
+    this.battery = ladder({ x: LEFT, foot: FOOT, step: STEP, count: CELLS, each: CELL });
     this.far = far(words);
     this.meter = meter("VΩmA");
     this.meter.dial("V");
@@ -81,7 +82,7 @@ export class Loop {
     this.node = svg("svg", { class: "circuit", viewBox: "0 0 800 700", role: "group" },
       this.upright.node, this.across.node,
       only("night", this.night.node), only("graph", this.graph.node),
-      body("upright", RIGHT - 52, 212, 104, 286), body("across", ACROSS[0], TOP - 30, ACROSS[1] - ACROSS[0], 60),
+      glass(RIGHT - 52, 212, 104, 286, "upright"), glass(ACROSS[0], TOP - 30, ACROSS[1] - ACROSS[0], 60, "across"),
       this.wires, only("probing", this.patch, this.marks, svg("circle", { class: "found-ring", cx: RIGHT, cy: (CUT[0] + CUT[1]) / 2, r: 40 })),
       this.inner, this.battery.node, only("far", this.far.wires), this.flow.node,
       only("lever", place(this.lever, LEVER[0], TOP)), only("led", place(this.lamp.node, RIGHT, LAMP[0])), only("far", this.far.node),
@@ -254,41 +255,6 @@ export class Loop {
 }
 
 // ---- the pieces ----
-
-/** The body of a resistor that lets one see what is inside. */
-function body(name, x, y, wide, high) {
-  const upright = high > wide;
-  const [long, thick] = upright ? [high, wide] : [wide, high];
-  const [end, slim] = [long * 0.24, thick * 0.07];
-  const slab = (from, to, less) => {
-    const [along, across] = [to - from, thick - 2 * less];
-    const place = upright ? { x: x + less, y: y + from, width: across, height: along } : { x: x + from, y: y + less, width: along, height: across };
-    return svg("rect", { ...place, rx: less ? 0 : end * 0.42 });
-  };
-  return svg("g", { class: `body ${name}` }, slab(end / 2, long - end / 2, slim), slab(0, end, 0), slab(long - end, long, 0));
-}
-
-/** The four cells, one on the other. Each goes from the colour of its lower step to that of its upper one. */
-function battery() {
-  const cells = Array.from({ length: CELLS }, (_, n) => {
-    const foot = FOOT - n * STEP;
-    const fade = new Fade([0, foot], [0, foot - STEP]);
-    fade.set(n / CELLS, (n + 1) / CELLS);
-    return svg("g", { class: "lift" }, fade.node,
-      svg("rect", { x: LEFT - 13, y: foot - STEP, width: 26, height: 16, rx: 3, fill: tint((n + 1) / CELLS) }),
-      svg("rect", { x: LEFT - 30, y: foot - STEP + 10, width: 60, height: STEP - 10, rx: 9, fill: fade.paint }),
-      text(LEFT - 17, foot - STEP + 37, "+"), text(LEFT - 17, foot - 12, "−"));
-  });
-  const rungs = Array.from({ length: CELLS + 1 }, (_, n) =>
-    text(LEFT - 44, FOOT - n * STEP + (n ? 14 : 4), `${n * CELL} V`, { class: "rung", "text-anchor": "end", style: `fill:${tint(n / CELLS, true)}` }));
-  return {
-    node: svg("g", { class: "battery" }, cells, rungs),
-    show: (count, all) => {
-      cells.forEach((one, n) => one.classList.toggle("away", n >= count));
-      rungs.forEach((one, n) => one.classList.toggle("away", n > count || (!all && n > 0 && n < count)));
-    },
-  };
-}
 
 /** A ring round the wire and a box that says what passes there. */
 function tag(which) {

@@ -4,14 +4,6 @@
 .circuit:not(.has-led) :is(.in-led, .body.across), .circuit.has-led .body.upright, .circuit.has-far .body, .circuit.no-resistor .body, .circuit:not(.has-lever) .in-lever, .circuit:not(.has-night) .in-night,
 .circuit:not(.has-graph) .in-graph, .circuit:not(.has-probing) .in-probing, .circuit:not(.has-far) .in-far, .circuit:not(.has-tag) .tag, .circuit:not(.has-count) .second { display: none; }
 
-.lift { transition: opacity 0.35s, transform 0.35s; }
-.lift.away { opacity: 0; transform: translateY(-34px); }
-.picture .lift text { fill: #fff; font-size: 24px; font-weight: 700; }
-.rung { transition: opacity 0.3s; }
-.rung.away { opacity: 0; }
-
-.body rect { fill: #f3e4c8; }
-.inner { fill: none; stroke-width: 11; stroke-linejoin: round; stroke-linecap: round; }
 .has-led .inner { stroke-width: 8; }
 .ohms { font-variant-numeric: tabular-nums; }
 
@@ -65,8 +57,6 @@
 .picture .gets { font-size: 38px; font-weight: 700; }
 
 @media (max-width: 940px) {
-  .picture .rung { font-size: 31px; }
-  .picture .lift text { font-size: 26px; }
   .picture .tag-value { font-size: 46px; }
   .picture .tag-note { font-size: 26px; }
   .picture .graph-word { font-size: 30px; }

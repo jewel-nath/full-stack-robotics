@@ -1,11 +1,11 @@
 // The robot's arm: how much its shoulder has to hold, near and stretched out, and which motor can do that.
 
 import { CM, SHOULDER, arm, parcel } from "../drawing/arm.js";
-import { follow, svg } from "../drawing/draw.js";
+import { follow, plain, svg } from "../drawing/draw.js";
 import { area, arrow, distance } from "../drawing/force.js";
 import { gauge, motors } from "./gauge.js";
 import { pair } from "./lever.js";
-import { ARM, ARM_MASS, BOX, POSES, RESERVE, SERVOS, choose, plain, reach } from "./torque.js";
+import { ARM, ARM_MASS, BOX, POSES, RESERVE, SERVOS, choose, reach } from "./torque.js";
 
 const HIGH = 400; // units for 1 kg in the areas
 const SCENES = { // where the shoulder is, and what else the screen shows

@@ -28,6 +28,12 @@ export function wheel(radius) {
   return { node: svg("g", { class: "wheel" }, turning), turn: (angle) => turning.setAttribute("transform", `rotate(${((angle * 180) / Math.PI) % 360})`) };
 }
 
+/** What holds a wheel still: a curved shoe that lies on it, from above. It is seen inside something of the class "held". */
+export function shoe(radius) {
+  const neck = (radius + 28) * Math.sin((5 * Math.PI) / 180);
+  return svg("path", { class: "shoe", d: `M${around(radius, -23)}A${radius} ${radius} 0 0 1 ${around(radius, 23)}L${around(radius + 20, 21)}L${around(radius + 28, 5)}V${-radius - 52}H${-neck}L${around(radius + 28, -5)}L${around(radius + 20, -21)}Z` });
+}
+
 /** The robot from the side, facing right. It stands on y = 0 and is about 180 units long. */
 export function robot() {
   const wheels = [-54, 50].map((x) => {

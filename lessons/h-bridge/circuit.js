@@ -9,8 +9,8 @@
 export const BATTERY = 6; // V, four AA cells
 export const MOTOR_OHMS = 4; // computed: 6 V ÷ 1.5 A, the current with the wheel blocked
 export const SHORT_OHMS = 0.8; // 0.15 Ω in each of the four cells, the low end of what Energizer gives, and 0.1 Ω assumed in each switch
-const FREE_CURRENT = 0.16; // A at 6 V without load. Like the 1.5 A, measured by Adafruit on its TT motor, product 3777
-const FREE_SPEED = 250; // rpm of the wheel, from the same measurement
+export const FREE_CURRENT = 0.16; // A at 6 V without load. Like the 1.5 A, measured by Adafruit on its TT motor, product 3777
+export const FREE_SPEED = 250; // rpm of the wheel, from the same measurement
 const SETTLING = 0.35; // s, assumed: how fast the wheel follows
 const VOLTS_PER_RPM = (BATTERY - FREE_CURRENT * MOTOR_OHMS) / FREE_SPEED;
 const INERTIA = (SETTLING * VOLTS_PER_RPM) / MOTOR_OHMS; // A·s per rpm

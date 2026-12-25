@@ -2,11 +2,11 @@
 // as high as the weight.
 
 import { CM } from "../drawing/arm.js";
-import { follow, say, svg, text } from "../drawing/draw.js";
+import { follow, plain, say, svg, text } from "../drawing/draw.js";
 import { area, arrow, distance, turning } from "../drawing/force.js";
 import { place } from "../drawing/parts.js";
 import { gauge } from "./gauge.js";
-import { SERVOS, plain, torque } from "./torque.js";
+import { SERVOS, torque } from "./torque.js";
 
 const X = 214; // of the joint
 const LONG = 53 * CM; // of the lever

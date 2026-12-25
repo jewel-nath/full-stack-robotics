@@ -20,7 +20,8 @@ export const COURSES = {
      {
       "n": 2,
       "bn": "Power আর তাপ",
-      "en": "Power and heat"
+      "en": "Power and heat",
+      "folder": "power-and-heat"
      },
      {
       "n": 3,

@@ -3,7 +3,8 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { ARM, ARM_MASS, BOX, PER_NEWTON_METRE, POSES, SERVOS, choose, plain, reach, shared, torque } from "./torque.js";
+import { plain } from "../drawing/draw.js";
+import { ARM, ARM_MASS, BOX, PER_NEWTON_METRE, POSES, SERVOS, choose, reach, shared, torque } from "./torque.js";
 
 const near = (value, goal, off = 0.005) => assert.ok(Math.abs(value - goal) <= Math.abs(goal) * off, `${value} is not near ${goal}`);
 

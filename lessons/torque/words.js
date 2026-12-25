@@ -75,6 +75,7 @@ export const WORDS = {
           "এই হাতের লাগে 12.9 kg·cm। বসিয়ে দেখো: [usual:STS3215], [strong:STS3250], [large:STS3095]।",
           "Rated torque লাগার চেয়ে অন্তত দেড় গুণ হলে ভালো। হাত ছোট করলে, বা মাথার ভার কমালেও কাজ হয়।",
         ],
+        aside: ["Stall-এর জোরটা সারাদিন পারে না কেন?", '<a href="../power-and-heat/index.html?bn">তাপের জন্য</a>। টান দ্বিগুণ হলে motor-এর তাপ হয় চার গুণ, আর সেটা বেরিয়ে যাওয়ার সময় পায় না।'],
       },
     ],
     practice: [
@@ -251,6 +252,7 @@ export const WORDS = {
           "This arm needs 12.9 kg·cm. Try a motor: [usual:STS3215], [strong:STS3250], [large:STS3095].",
           "The rated torque should be at least one and a half times what is needed. A shorter arm helps too, and less weight at its end.",
         ],
+        aside: ["Why can it not give its stall torque all day?", '<a href="../power-and-heat/index.html?en">Because of the heat</a>. Twice the pull makes four times the heat in the motor, and that has no time to get out.'],
       },
     ],
     practice: [

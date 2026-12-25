@@ -16,9 +16,6 @@
 .flipped .battery { transform: rotate(180deg); }
 .motor circle { fill: #fff; stroke: var(--ink); stroke-width: 5; }
 .picture .motor text { font-size: 38px; font-weight: 700; }
-.shoe { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
-.held .shoe { opacity: 1; }
-.shoe path { fill: var(--danger); stroke: var(--danger); stroke-width: 4; stroke-linejoin: round; }
 [data-state="short"] .amps { fill: var(--danger); }
 
 .table-top { fill: var(--ink); }

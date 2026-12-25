@@ -5,15 +5,14 @@ import { wheel } from "./robot.js";
 
 export const place = (node, x, y, turn = 0) => svg("g", { transform: `translate(${x} ${y})${turn ? ` rotate(${turn})` : ""}` }, node);
 
-/** A half-size breadboard, 480 × 318. `at("J8")` and `at("+8")` give the middle of a hole. */
+/** A half-size breadboard, 480 × 318. `at("J8")` and `at("+8")` give the middle of a hole. P and N are the + and − rail of the lower pair. */
 export function breadboard() {
-  const rows = { "+": 24, "-": 39, J: 76, I: 91, H: 106, G: 121, F: 136, E: 181, D: 196, C: 211, B: 226, A: 241 };
-  const lower = [278, 293]; // the second pair of rails
+  const rows = { "+": 24, "-": 39, J: 76, I: 91, H: 106, G: 121, F: 136, E: 181, D: 196, C: 211, B: 226, A: 241, P: 278, N: 293 };
   const column = (n) => 22 + (n - 1) * 15;
   const rail = (n) => (n - 1) % 6 !== 0; // five holes, a gap, five holes
   const hole = (n, y) => `M${column(n) - 2.6} ${y - 2.6}h5.2v5.2h-5.2z`;
   const all = Array.from({ length: 30 }, (_, n) => n + 1);
-  const holes = [...Object.entries(rows).flatMap(([row, y]) => all.filter((n) => row.length && (/[A-J]/.test(row) || rail(n))).map((n) => hole(n, y))), ...lower.flatMap((y) => all.filter(rail).map((n) => hole(n, y)))].join("");
+  const holes = Object.entries(rows).flatMap(([row, y]) => all.filter((n) => /[A-J]/.test(row) || rail(n)).map((n) => hole(n, y))).join("");
   const line = (y) => `M22 ${y}H457`;
   const sign = (x, y, one, name) => text(x, y, one, { class: `rail-sign ${name}` });
   return {

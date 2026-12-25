@@ -21,6 +21,12 @@ export function say(node, words) {
   if (node.textContent !== words) node.textContent = words;
 }
 
+/** Puts words at a place. `anchor` says which end of them stands there. */
+export function put(node, x, y, words, anchor = "middle") {
+  for (const [name, value] of Object.entries({ x, y, "text-anchor": anchor })) node.setAttribute(name, value);
+  say(node, words);
+}
+
 /** Makes a part of a picture work by a press, by Enter and by Space. Give it a transparent .hit shape to press on. */
 export function pressable(node, press) {
   node.setAttribute("tabindex", "0");
@@ -106,3 +112,6 @@ export const pace = (amps) => 165 * Math.abs(amps) ** 0.6;
 
 /** 1.5, 0.16 or 2.25: as few digits as the number needs, at most two after the point. */
 export const short = (number) => String(Math.round(number * 100) / 100);
+
+/** The same with as many digits as one can use: 12.9, 4.1, 0.42 and 0.036. */
+export const plain = (number) => String(Number(number.toPrecision(number >= 10 ? 3 : 2)));

@@ -2,7 +2,7 @@
 
 import { Flow, pace, pressable, say, short, svg, text } from "../drawing/draw.js";
 import { place } from "../drawing/parts.js";
-import { ROBOT_WHEEL, SLOW, robot, wheel } from "../drawing/robot.js";
+import { ROBOT_WHEEL, SLOW, robot, shoe, wheel } from "../drawing/robot.js";
 import { batterySign } from "../drawing/symbols.js";
 import { PAIRS } from "./circuit.js";
 
@@ -58,7 +58,7 @@ export class Diagram {
         svg("rect", { class: "table-top", x: -700, y: FLOOR, width: TABLE.edge + 700, height: 18, rx: 4 }),
         svg("path", { class: "table-mark", d: `M${TABLE.mark} ${FLOOR - 4}V${FLOOR - 74}` })),
       this.rider, svg("g", { transform: middle }, this.wheel.node), loop, legs, this.short, this.flow.node,
-      svg("g", { class: "motor", transform: middle }, svg("circle", { r: 35 }), text(0, 12, "M")), svg("g", { class: "shoe", transform: `${middle} rotate(45)` }, shoe(101)),
+      svg("g", { class: "motor", transform: middle }, svg("circle", { r: 35 }), text(0, 12, "M")), svg("g", { transform: `${middle} rotate(45)` }, shoe(101)),
       this.battery, this.switches, this.high, this.low, this.amps);
   }
 
@@ -164,11 +164,4 @@ function lever(n) {
     text(x + side * 62, (from + to) / 2 + 10, `S${n + 1}`),
     svg("path", { class: "lever", d: `M${x} ${hinge}V${tip}`, style: `transform-origin:${x}px ${hinge}px;--open:${angle}deg` }),
     svg("circle", { class: "contact", cx: x, cy: from, r: 9 }), svg("circle", { class: "contact", cx: x, cy: to, r: 9 }));
-}
-
-/** What holds the wheel: a curved shoe that lies on it. */
-function shoe(radius) {
-  const at = (r, degrees) => `${r * Math.sin((degrees * Math.PI) / 180)} ${-r * Math.cos((degrees * Math.PI) / 180)}`;
-  const neck = (radius + 28) * Math.sin((5 * Math.PI) / 180);
-  return svg("path", { d: `M${at(radius, -23)}A${radius} ${radius} 0 0 1 ${at(radius, 23)}L${at(radius + 20, 21)}L${at(radius + 28, 5)}V${-radius - 52}H${-neck}L${at(radius + 28, -5)}L${at(radius + 20, -21)}Z` });
 }

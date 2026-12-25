@@ -10,6 +10,7 @@ const words = {
     title: "Robotics শেখা", other: "English", first: "এখান থেকে শুরু", next: "এরপর এটা", open: "শুরু করো", done: "শেষ করেছো",
     what: {
       "voltage-current-resistance": "একটা LED পুড়ে যায়, আরেকটা বাঁচে। কেন, সেটা ছবি নেড়ে বোঝো। শেষে নিজের meter দিয়ে মিলিয়ে দেখো।",
+      "power-and-heat": "নড়ছে না, তবু robot-এর motor গরম। তাপটা কোথা থেকে আসে দেখো, তারপর নিজের motor-এ মেপে নাও।",
       "h-bridge": "চারটা switch দিয়ে একটা robot-কে সামনে নাও, পেছনে নাও, আর থামাও। শেষে আসল breadboard-এ বানিয়ে মাপো।",
       torque: "হাত বাড়ালেই robot-এর motor হাঁপায় কেন? হিসাবটা চোখে দেখো, তারপর নিজের robot-এর motor বেছে নাও।",
     },
@@ -19,6 +20,7 @@ const words = {
     title: "Learn robotics", other: "বাংলা", first: "Start here", next: "This one next", open: "Begin", done: "You have finished it",
     what: {
       "voltage-current-resistance": "One LED burns out, another one lives. Find out why by moving the picture. Then check it with a meter of your own.",
+      "power-and-heat": "A robot's motor stands still and yet gets hot. See where the heat comes from, then measure it on a motor of your own.",
       "h-bridge": "Drive a robot forward and back and stop it with four switches. Then build it on a real breadboard and measure.",
       torque: "Why does a robot's motor strain as soon as the arm stretches? See the sum before your eyes, then choose the motor for a robot of your own.",
     },

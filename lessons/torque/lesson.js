@@ -1,11 +1,12 @@
 // Lesson 2 of mechanics: why a motor strains when the arm stretches, what torque is, and which motor an arm needs.
 
+import { plain } from "../drawing/draw.js";
 import { play } from "../player/player.js";
 import { Balance, side } from "./balance.js";
 import { Lever } from "./lever.js";
 import { Reach } from "./reach.js";
 import { Table } from "./table.js";
-import { PER_NEWTON_METRE, RESERVE, choose, plain, shared, torque } from "./torque.js";
+import { PER_NEWTON_METRE, RESERVE, choose, shared, torque } from "./torque.js";
 import { MARKED, Units } from "./units.js";
 import { WORDS } from "./words.js";
 

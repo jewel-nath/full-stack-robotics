@@ -43,6 +43,3 @@ export function choose(load, far, arm) {
 
 /** What the scale shows, in the unit of the weight, when it carries one end of the ruler and the weight stands at a mark. */
 export const shared = (weight, mark) => (weight * mark) / RULER;
-
-/** A number with as many digits as one can use: 12.9, 4.1 and 0.42. */
-export const plain = (value) => String(Number(value.toPrecision(value >= 100 ? 3 : value >= 10 ? 3 : 2)));
