@@ -1,7 +1,9 @@
 // The circuit as a flat picture, with the robot that it drives below it. The colour of a wire is its voltage.
 
 import { Flow, pace, pressable, say, short, svg, text } from "../drawing/draw.js";
+import { place } from "../drawing/parts.js";
 import { ROBOT_WHEEL, SLOW, robot, wheel } from "../drawing/robot.js";
+import { batterySign } from "../drawing/symbols.js";
 import { PAIRS } from "./circuit.js";
 
 const [CELLS, LEFT, CENTRE, RIGHT] = [120, 320, 500, 680]; // x
@@ -150,10 +152,7 @@ export class Diagram {
 // ---- the symbols ----
 
 function battery() {
-  const plate = (y, half, name) => svg("path", { class: `plate ${name}`, d: `M${CELLS - half} ${y}H${CELLS + half}` });
-  return svg("g", { class: "battery", role: "button" }, svg("rect", { class: "hit", x: 44, y: 140, width: 152, height: 230, rx: 12 }),
-    plate(205, 44, "long"), plate(231, 22, "thick"), svg("path", { class: "between", d: `M${CELLS} 239V271` }), plate(279, 44, "long"), plate(305, 22, "thick"),
-    text(180, 200, "+"), text(180, 328, "−"));
+  return svg("g", { class: "battery", role: "button" }, svg("rect", { class: "hit", x: 44, y: 140, width: 152, height: 230, rx: 12 }), place(batterySign(), CELLS, MIDDLE));
 }
 
 function lever(n) {

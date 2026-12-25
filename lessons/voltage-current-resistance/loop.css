@@ -1,0 +1,104 @@
+/* The loop of this lesson, and what is on the table. Wires, signs and parts are in ../drawing/drawing.css. */
+
+/* what belongs to one screen only */
+.circuit:not(.has-led) :is(.in-led, .body.across), .circuit.has-led .body.upright, .circuit.has-far .body, .circuit.no-resistor .body, .circuit:not(.has-lever) .in-lever, .circuit:not(.has-night) .in-night,
+.circuit:not(.has-graph) .in-graph, .circuit:not(.has-probing) .in-probing, .circuit:not(.has-far) .in-far, .circuit:not(.has-tag) .tag, .circuit:not(.has-count) .second { display: none; }
+
+.lift { transition: opacity 0.35s, transform 0.35s; }
+.lift.away { opacity: 0; transform: translateY(-34px); }
+.picture .lift text { fill: #fff; font-size: 24px; font-weight: 700; }
+.rung { transition: opacity 0.3s; }
+.rung.away { opacity: 0; }
+
+.body rect { fill: #f3e4c8; }
+.inner { fill: none; stroke-width: 11; stroke-linejoin: round; stroke-linecap: round; }
+.has-led .inner { stroke-width: 8; }
+.ohms { font-variant-numeric: tabular-nums; }
+
+/* a ring on the wire, and its box */
+.tag-ring { fill: none; stroke: var(--ink); stroke-width: 5; }
+.tag-ring.blink { animation: blink 0.28s ease-out; }
+@keyframes blink { from { stroke: var(--lit); stroke-width: 11; } }
+.tag-stem { fill: none; stroke: var(--ink); stroke-width: 5; }
+.tag-box { fill: #fff; stroke: var(--ink); stroke-width: 5; }
+.picture .tag-value { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .tag-note { font-size: 23px; }
+.tag.over .tag-value { fill: var(--danger); }
+
+/* the robot at night */
+.night-sky { fill: #2a3c54; }
+.night-road { fill: #1d2b3e; }
+.night-marks { stroke: #71839a; stroke-width: 5; stroke-linecap: round; }
+.moon { fill: #f4ead0; }
+.night .tyre { fill: #0f1a27; }
+.head-lamp { fill: #8c9aab; }
+.head-lamp.on { fill: #ffe9a6; }
+.beam { opacity: 0; transition: opacity 0.1s; }
+.led.over .led-glow { r: 190px; opacity: 1; }
+
+/* the current against the voltage */
+.graph path { fill: none; stroke-linecap: round; }
+.graph-grid { stroke: #c9d5e2; stroke-width: 2; }
+.graph-axes { stroke: var(--ink); stroke-width: 4; }
+.graph-line { stroke: var(--ink); stroke-width: 6; }
+.graph-guide { stroke: var(--quiet); stroke-width: 2.5; stroke-dasharray: 2 8; }
+.graph-dot { fill: #fff; stroke: var(--ink); stroke-width: 6; }
+.picture .graph-word { font-size: 23px; }
+
+/* looking for the break */
+.point-face { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+.point.on .point-face { fill: var(--lit); }
+.picture .point text { font-size: 25px; font-weight: 700; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.has-probing:not(.mended) .flow { opacity: 0; }
+.found:not(.mended) .patch { display: none; }
+.found-ring { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 9 10; stroke-linecap: round; opacity: 0; }
+.found .found-ring { opacity: 1; }
+
+/* the servo at the end of the long wire */
+.thin { fill: none; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.has-far .flow circle { r: 3px; }
+.servo-body, .servo-ear { fill: #33475b; }
+.servo-hub { fill: #22303f; }
+.horn { fill: #fff; stroke: #22303f; stroke-width: 3; }
+.picture .servo-name { fill: #fff; font-size: 24px; }
+.picture .gets { font-size: 38px; font-weight: 700; }
+
+@media (max-width: 940px) {
+  .picture .rung { font-size: 31px; }
+  .picture .lift text { font-size: 26px; }
+  .picture .tag-value { font-size: 46px; }
+  .picture .tag-note { font-size: 26px; }
+  .picture .graph-word { font-size: 30px; }
+  .graph-word.extra { display: none; }
+  .picture .point text { font-size: 30px; }
+  .picture .ohms { font-size: 36px; }
+  .picture .servo-name { font-size: 30px; }
+}
+
+/* ---- on the table ---- */
+
+.bench .away, .diagram .away { display: none; }
+.board-large, .holder-place, .on-board, .large-resistor, .with-diagram, .kit { transition: opacity 0.4s; }
+.board-large { transform: translate(300px, 40px) scale(1.3); transition: transform 0.6s, opacity 0.4s; }
+.bench:is([data-step="0"], [data-step="1"]) .board-large { transform: translate(300px, 56px); }
+.bench[data-step="1"] :is(.board-large, .holder-place) { opacity: 0.25; }
+.bench:is([data-step="2"], [data-step="3"]) .far { display: none; } /* the far end of the board is outside the picture */
+.bench:is([data-step="0"], [data-step="1"]) :is(.on-board, .with-diagram), .bench:is([data-step="2"], [data-step="3"]) .large-resistor, .bench:not([data-step="0"]) :is(.kit, .ring-word) { opacity: 0; visibility: hidden; }
+.ring-word path { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.picture .ring-word text { font-size: 25px; font-weight: 700; }
+.diagram .wire { --wire: 9px; }
+.diagram .plate { stroke-width: 10; }
+.diagram .plate.thick { stroke-width: 24; }
+.diagram .between { stroke-width: 7; }
+.picture .diagram .battery-sign text { font-size: 46px; }
+.resistor-sign { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.dial-sign circle { fill: #fff; stroke: var(--ink); stroke-width: 6; }
+.picture .dial-sign text { font-size: 24px; font-weight: 700; }
+
+@media (max-width: 940px) {
+  .picture .kit text { font-size: 31px; }
+  .picture .ring-word text { font-size: 29px; }
+  .picture .dial-sign text { font-size: 28px; }
+  .picture .diagram .battery-sign text { font-size: 50px; }
+}

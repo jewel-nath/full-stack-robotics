@@ -13,12 +13,15 @@ const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
 /** Opens a lesson in a frame whose clock only the check moves. */
 async function open(lesson, tongue, [width, height]) {
-  const frame = Object.assign(document.createElement("iframe"), { width, height });
-  document.body.append(frame);
-  await new Promise((done) => {
-    frame.onload = done;
-    frame.src = `${lesson}/index.html?${tongue}`;
-  });
+  let frame;
+  for (let n = 0; n < 4 && !frame?.contentDocument?.querySelector("main"); n++) { // a small server may turn one of many requests away
+    frame?.remove();
+    frame = Object.assign(document.createElement("iframe"), { width, height, src: `${lesson}/index.html?${tongue}` });
+    await new Promise((done) => {
+      frame.onload = done;
+      document.body.append(frame);
+    });
+  }
   const [win, doc, errors, due] = [frame.contentWindow, frame.contentDocument, [], []];
   win.addEventListener("error", (event) => errors.push(event.message));
   win.addEventListener("unhandledrejection", (event) => errors.push(String(event.reason)));
@@ -117,7 +120,9 @@ async function visit(lesson, tongue, size) {
   const page = await open(lesson, tongue, size);
   const { doc, run, errors } = page;
   const thorough = size === SIZES.at(-1); // the buttons are worked at one size only
-  for (const { dataset: { go } } of doc.querySelectorAll(".parts span button")) {
+  const all = doc.querySelectorAll(".parts span button");
+  if (!all.length) report.push(`${lesson} ${tongue} ${page.size}: did not open`);
+  for (const { dataset: { go } } of all) {
     doc.querySelector(`.parts span [data-go="${go}"]`).click();
     for (let i = 0; i < 100 && !doc.querySelector(".layer.shown"); i++) await wait(50); // 3D is loaded when it is needed
     run(3);

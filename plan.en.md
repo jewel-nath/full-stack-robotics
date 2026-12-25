@@ -1,6 +1,6 @@
 # Full Stack Robotics: the plan
 
-**State:** draft 5, 2026-12-25. The list of the basics, the 16 tasks of PCB design, the order of the steps, the three parts of a lesson and the look are decided. The first lesson is made: the H-bridge. [বাংলা](plan.bn.md)
+**State:** draft 5, 2026-12-25. The list of the basics, the 16 tasks of PCB design, the order of the steps, the three parts of a lesson and the look are decided. Two lessons are made: voltage, current, resistance, and the H-bridge. [বাংলা](plan.bn.md)
 
 **For whom:** somebody who can program, writes code fast with Claude Code, Codex or Antigravity, and now wants to build a robot from the first idea to the end.
 
@@ -498,7 +498,8 @@ OrbiBot V1 drove on ROS 2, so parts of steps 3, 7 and 8 should go faster for you
 - The two basics come before everything else, side by side. Linux, Git, C++ and mathematics follow.
 - Each lesson has three parts: Learn, Practice, Build. A clear picture on the left, the text on the right. 3D only where it is needed to teach.
 - All lessons look like "Coloured wires": the colour is the voltage, one idea on each screen.
-- The lesson after the H-bridge is number 1 of electronics: voltage, current, resistance.
+- The name is `robotics-lessons`, for the folder and for the GitHub repository.
+- The lesson after the H-bridge is number 1 of electronics: voltage, current, resistance. It is made.
 - The Robotics Wiki's research is used in the lessons. So we look there before we make each one.
 
 **Open:**

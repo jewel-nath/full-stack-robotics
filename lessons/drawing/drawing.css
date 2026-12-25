@@ -23,6 +23,36 @@
 .robot-eye { fill: #fff; }
 .robot-pupil { fill: var(--ink); }
 
+/* ---- circuits: the colour of a wire is its voltage ---- */
+
+.wire, .casing, .lever, .plate, .between { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wire { stroke: var(--loose); stroke-width: var(--wire); transition: stroke 0.15s; }
+.casing { stroke: var(--stage); stroke-width: calc(var(--wire) + 10px); transition: stroke 0.4s; }
+.plate { stroke: var(--ink); stroke-width: 6; }
+.plate.thick { stroke-width: 14; stroke-linecap: butt; }
+.between { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 1 9; }
+.lever { stroke: var(--ink); stroke-width: 12; transform: rotate(var(--open)); transition: transform 0.16s ease-in; }
+.switch[aria-checked="true"] .lever { transform: none; }
+.contact { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+.picture .volts { font-weight: 700; }
+.picture .amps { font-size: 42px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.floor, .marks { fill: none; stroke-linecap: round; }
+.floor { stroke: var(--ink); stroke-width: 4; }
+.marks { stroke: var(--ink); stroke-width: 3; opacity: 0.4; }
+
+/* ---- on a table: wires in their real colours, and the diagram beside them ---- */
+
+:is(.cable, .loose) path { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.cable path { stroke-dasharray: 1.02 1; stroke-dashoffset: 1.02; opacity: 0; transition: stroke-dashoffset 0.7s ease-in-out, opacity 0.1s; }
+.cable.in path { stroke-dashoffset: 0; opacity: 1; }
+.red { --own: #db2f2f; }
+.black { --own: #1f2933; }
+.green { --own: #2c9a6b; }
+.violet { --own: #7d5bd0; }
+.bench .flow circle { r: 4.5px; stroke: #14202c; stroke-width: 2.5px; }
+.mini { inset: auto auto 3% 3%; width: 33%; height: 34%; pointer-events: none; }
+.mini.away { opacity: 0; visibility: hidden; }
+
 /* ---- real parts, flat ---- */
 
 .holder { fill: #2b3847; }
@@ -45,10 +75,30 @@
 .meter-screen { fill: #e4eedd; }
 .picture .digits { fill: #1c2b1d; font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .dial { fill: #f2f5f8; }
-.dial-hand { stroke: var(--danger); stroke-width: 9; stroke-linecap: round; }
-.picture .meter-mark { fill: #fff; font-size: 20px; }
-.picture .meter-mark.small { font-size: 19px; }
+.dial-hand { stroke: var(--danger); stroke-width: 9; stroke-linecap: round; transform-origin: 94px 158px; transition: transform 0.5s; }
+.picture .digits.unit { font-size: 21px; font-weight: 600; }
+.picture .meter-mark { fill: #fff; font-size: 18px; }
 .socket { fill: #14202c; stroke: #fff; stroke-width: 2; }
+.probe-tip { fill: #aeb8c2; }
+.probe-grip { fill: var(--own); }
+.resistor-body { fill: #ead2a8; }
+.resistor-lead { fill: none; stroke: var(--metal); stroke-linecap: round; }
+
+/* an LED: --shine goes from 0 to 1 */
+.led { --shine: 0; }
+.led-glow { opacity: calc(var(--shine) * 0.8); }
+.led-leg { fill: none; stroke: var(--metal); stroke-width: 7; stroke-linecap: round; }
+.led-dome { fill: color-mix(in srgb, var(--lit) calc(18% + var(--shine) * 82%), #fff); stroke: #d8a62a; stroke-width: 2.5; transition: fill 0.12s; }
+.led-rim { fill: #e8c465; }
+.led-post { fill: #9aa7b4; }
+.led-chip { fill: color-mix(in srgb, #fff calc(var(--shine) * 100%), #8a6a1c); }
+.led.burnt .led-dome { fill: #5b5247; stroke: #3b342c; }
+.led.burnt :is(.led-rim, .led-chip) { fill: #3b342c; }
+.led-smoke circle { fill: #8d97a3; opacity: 0; }
+.led.burnt .led-smoke circle { animation: smoke 2.4s ease-out both; }
+.led.burnt .led-smoke circle:nth-child(2) { animation-delay: 0.15s; }
+.led.burnt .led-smoke circle:nth-child(3) { animation-delay: 0.35s; }
+@keyframes smoke { 0% { opacity: 0; transform: translateY(46px); } 18% { opacity: 0.55; } 100% { opacity: 0; transform: translateY(-46px); } }
 
 /* ---- taken apart, in 3D ---- */
 
@@ -62,13 +112,19 @@
 .picture .name.picked text { font-weight: 800; }
 .hint { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; font-size: 16px; line-height: 1.4; text-align: center; color: var(--quiet); pointer-events: none; }
 
+@media (min-width: 941px) { /* on the table the corner at the top belongs to the breadboard */
+  .picture[data-view="bench"] > .rest { top: auto; bottom: 14px; }
+}
 @media (max-width: 940px) {
+  .picture[data-view="bench"] > .rest { top: auto; right: 2px; bottom: 4px; }
+  .picture .amps { font-size: 54px; }
   .picture text { font-size: 38px; }
   .picture .cell-volts { font-size: 33px; }
   .picture :is(.meter-mark, .rail-sign) { font-size: 27px; }
   .picture .meter-mark.small { display: none; }
-  .picture .meter-mark.wanted { display: inline; font-size: 36px; }
-  .picture .digits { font-size: 50px; }
+  .picture .meter-mark.wanted { display: inline; font-size: 34px; text-anchor: end; transform: translateX(34px); }
+  .picture .digits { font-size: 48px; }
+  .picture .digits.unit { font-size: 26px; }
   .picture .name text { font-size: 16px; }
   .hint { bottom: 6px; font-size: 14px; }
 }

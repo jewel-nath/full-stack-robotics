@@ -32,7 +32,7 @@ export class Bench {
     const [board, holder, motor, dmm] = [breadboard(), cells(), gearMotor(), meter()];
     Object.assign(this, { motor, meter: dmm });
     const put = ([x, y], [dx, dy]) => [x + dx, y + dy];
-    this.spots = { "motor 1": put(MOTOR, motor.ends[0]), "motor 2": put(MOTOR, motor.ends[1]), "battery +": put(CELLS, holder.plus), "battery −": put(CELLS, holder.minus), "meter 10A": put(METER, dmm.ten), "meter COM": put(METER, dmm.common) };
+    this.spots = { "motor 1": put(MOTOR, motor.ends[0]), "motor 2": put(MOTOR, motor.ends[1]), "battery +": put(CELLS, holder.plus), "battery −": put(CELLS, holder.minus), "meter 10A": put(METER, dmm.sockets["10A"]), "meter COM": put(METER, dmm.sockets.COM) };
     this.at = (name) => this.spots[name] ?? put(BOARD, board.at(name));
     this.cables = WIRES.map((wire) => ({ ...wire, ...this.cable(wire) }));
     this.flow = new Flow();
@@ -110,7 +110,7 @@ export class Bench {
     this.flow.move((state === "brake" ? Math.sign(circuit.current) : 1) * pace(amps) * seconds);
     this.motor.turn(circuit.angle * SLOW);
     const measured = this.step === MEASURE;
-    this.meter.show(measured ? amps.toFixed(2) : "");
-    this.meter.dial(measured ? 1 : 0);
+    this.meter.show(measured ? amps.toFixed(2) : "", "A");
+    this.meter.dial(measured ? "10A" : "OFF");
   }
 }

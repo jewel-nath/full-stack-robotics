@@ -14,7 +14,8 @@ export const COURSES = {
      {
       "n": 1,
       "bn": "Voltage, current, resistance",
-      "en": "Voltage, current, resistance"
+      "en": "Voltage, current, resistance",
+      "folder": "voltage-current-resistance"
      },
      {
       "n": 2,

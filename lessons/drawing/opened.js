@@ -5,7 +5,7 @@ import {
   BoxGeometry, CylinderGeometry, DepthTexture, DoubleSide, ExtrudeGeometry, GLSL3, Group, Mesh, NearestFilter, OrthographicCamera, Path, PlaneGeometry,
   Raycaster, Scene, ShaderMaterial, Shape, Vector2, Vector3, WebGLRenderer, WebGLRenderTarget,
 } from "../vendor/three/three.module.js";
-import { svg, text } from "./draw.js";
+import { RAMP, svg, text } from "./draw.js";
 
 export const COLOURS = { ink: "#142031", stage: "#e9f0f7", warm: "#e2560b", cool: "#1d62c4", copper: "#cf8250", iron: "#8493a3", steel: "#d3dbe4", dark: "#4b5b6d", plastic: "#ffffff", yellow: "#ffc42e" };
 export const TURN = Math.PI / 180;
@@ -30,18 +30,23 @@ export const box = (x, y, z, wide, high, deep) => new BoxGeometry(wide, high, de
 const SKIN = {
   glslVersion: GLSL3,
   side: DoubleSide,
-  vertexShader: `out vec3 facing;
-    void main() { facing = normalMatrix * normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  vertexShader: `in float along;
+    out vec3 facing;
+    out float way;
+    void main() { facing = normalMatrix * normal; way = along; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
   fragmentShader: `precision highp float;
     in vec3 facing;
-    uniform vec3 base, stage;
-    uniform float mark, pale;
+    in float way;
+    uniform vec3 base, stage, ramp[4];
+    uniform float mark, pale, ramped;
     layout(location = 0) out vec4 colour;
     layout(location = 1) out vec4 info;
     void main() {
       vec3 n = normalize(gl_FrontFacing ? facing : -facing);
       float light = clamp(dot(n, normalize(vec3(-0.35, 0.8, 0.5))) * 0.62 + 0.42, 0.0, 1.0);
-      colour = vec4(mix(base * mix(0.66, 1.0, light), stage, pale), 1.0);
+      float at = clamp(way, 0.0, 1.0) * 2.999;
+      vec3 own = ramped > 0.5 ? mix(ramp[int(at)], ramp[int(at) + 1], fract(at)) : base; // the colour of a voltage, as in the flat pictures
+      colour = vec4(mix(own * mix(0.66, 1.0, light), stage, pale), 1.0);
       info = vec4(n * 0.5 + 0.5, mark);
     }`,
 };
@@ -75,7 +80,8 @@ const LINES = {
       result = vec4(mix(texture(colours, at).rgb, ink, edge) * alpha, alpha);
     }`,
 };
-const rgb = (hex) => new Vector3(...[1, 3, 5].map((n) => parseInt(hex.slice(n, n + 2), 16) / 255));
+const rgb = (colour) => new Vector3(...[1, 3, 5].map((n) => parseInt((COLOURS[colour] ?? colour).slice(n, n + 2), 16) / 255));
+const ramp = RAMP.map((one) => new Vector3(...one.map((part) => part / 255)));
 
 export class Opened {
   yaw = 0; // how far the learner has turned it, in degrees
@@ -83,7 +89,7 @@ export class Opened {
   opened = 0; // 0 is closed, 1 is taken apart
   picked = null; // the piece that is meant, by name
   parts = []; // in the order in which they stand; the last one leaves first
-  anchors = {}; // where the name of a piece points: [group, x, y, z]
+  anchors = {}; // where the name of a piece points: [group, x, y, z], and [px to the right, px down] from there to the name if it is not right above or below
   marks = 0;
 
   /**
@@ -107,7 +113,7 @@ export class Opened {
     this.scene = new Scene();
     this.lines = new ShaderMaterial({ ...LINES, uniforms: {
       colours: { value: this.target.textures[0] }, infos: { value: this.target.textures[1] }, depths: { value: this.target.depthTexture },
-      pixel: { value: new Vector2() }, ink: { value: rgb(COLOURS.ink) }, wide: { value: 2 },
+      pixel: { value: new Vector2() }, ink: { value: rgb("ink") }, wide: { value: 2 },
     } });
     this.sheet = new Scene();
     this.sheet.add(Object.assign(new Mesh(new PlaneGeometry(2, 2), this.lines), { frustumCulled: false }));
@@ -116,10 +122,17 @@ export class Opened {
 
   // ---- building ----
 
-  /** One solid, in a colour of COLOURS, belonging to a named piece. */
+  /**
+   * One solid, belonging to a named piece. Its colour is one of COLOURS or a hex number, or "voltage": then the geometry has an attribute
+   * `along` from 0 (0 V) to 1 (full voltage).
+   */
   mesh(geometry, colour, piece) {
     this.marks += 1;
-    const uniforms = { base: { value: rgb(COLOURS[colour]) }, stage: { value: rgb(COLOURS.stage) }, mark: { value: (this.marks % 120) / 127 + 0.02 }, pale: { value: 0 } };
+    const ramped = colour === "voltage";
+    const uniforms = {
+      base: { value: rgb(ramped ? "ink" : colour) }, stage: { value: rgb("stage") }, mark: { value: (this.marks % 120) / 127 + 0.02 }, pale: { value: 0 },
+      ramp: { value: ramp }, ramped: { value: Number(ramped) },
+    };
     return Object.assign(new Mesh(geometry, new ShaderMaterial({ ...SKIN, uniforms })), { piece });
   }
 
@@ -132,7 +145,7 @@ export class Opened {
   }
 
   paint(mesh, colour) {
-    mesh.material.uniforms.base.value.copy(rgb(COLOURS[colour]));
+    mesh.material.uniforms.base.value.copy(rgb(colour));
   }
 
   // ---- showing ----
@@ -215,13 +228,17 @@ export class Opened {
 
   /** The names stand upright beside the pieces, always in the same size. */
   label() {
-    for (const [name, [part, x, y, z]] of Object.entries(this.anchors)) {
-      const at = new Vector3(part.position.x + x, y, z).project(this.camera);
-      const to = y < 0 ? this.space * 1.5 : -this.space;
+    const small = Math.min(1, this.height / 560);
+    for (const [name, [part, x, y, z, aside]] of Object.entries(this.anchors)) {
+      const at = new Vector3(part.position.x + x, part.position.y + y, z).project(this.camera);
+      const [right, down] = aside ? aside.map((one) => one * small) : [0, y < 0 ? this.space * 1.5 : -this.space];
       const one = this.names[name];
       one.setAttribute("transform", `translate(${(((at.x + 1) / 2) * this.width).toFixed(1)} ${(((1 - at.y) / 2) * this.height).toFixed(1)})`);
-      one.querySelector("path").setAttribute("d", `M0 0V${to}`);
-      one.querySelector("text").setAttribute("y", to + (y < 0 ? 22 : -9));
+      one.querySelector("path").setAttribute("d", `M0 0L${right} ${down}`);
+      const words = one.querySelector("text");
+      words.setAttribute("text-anchor", right > 0 ? "start" : right < 0 ? "end" : "middle");
+      words.setAttribute("x", right + Math.sign(right) * 7);
+      words.setAttribute("y", right ? down + 7 : down + (down > 0 ? 22 : -9));
       one.style.opacity = this.opened > 0.8 ? (this.picked && this.picked !== name ? 0.35 : 1) : 0;
       one.classList.toggle("picked", this.picked === name);
     }

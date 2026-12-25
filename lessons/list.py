@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 
-READY = {("electronics", 19): "h-bridge"}  # course and number in the plan: the lesson's folder
+READY = {("electronics", 1): "voltage-current-resistance", ("electronics", 19): "h-bridge"}  # course and number in the plan: the lesson's folder
 
 HERE = Path(__file__).parent
 PLANS = {

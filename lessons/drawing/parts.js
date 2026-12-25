@@ -3,7 +3,7 @@
 import { say, svg, text } from "./draw.js";
 import { wheel } from "./robot.js";
 
-export const place = (node, x, y) => svg("g", { transform: `translate(${x} ${y})` }, node);
+export const place = (node, x, y, turn = 0) => svg("g", { transform: `translate(${x} ${y})${turn ? ` rotate(${turn})` : ""}` }, node);
 
 /** A half-size breadboard, 480 × 318. `at("J8")` and `at("+8")` give the middle of a hole. */
 export function breadboard() {
@@ -23,7 +23,7 @@ export function breadboard() {
       svg("path", { class: "board-edge", d: "M0 57H480M0 260H480" }),
       svg("path", { class: "rail-warm", d: line(13) + line(268) }), svg("path", { class: "rail-cool", d: line(50) + line(305) }),
       svg("path", { class: "holes", d: holes }),
-      sign(11, 29, "+", "warm"), sign(11, 46, "−", "cool"), sign(469, 29, "+", "warm"), sign(469, 46, "−", "cool")),
+      sign(11, 29, "+", "warm"), sign(11, 46, "−", "cool"), sign(469, 29, "+", "warm far"), sign(469, 46, "−", "cool far")),
     at: (name) => [column(Number(name.slice(1))), rows[name[0]]],
   };
 }
@@ -54,23 +54,87 @@ export function gearMotor() {
   };
 }
 
-/** A small multimeter, 188 × 322. `show("0.16")` writes on its screen, `dial(quarters)` turns the knob. */
-export function meter() {
+const RINGS = ["#1f2933", "#8a4b22", "#cf2e2e", "#ef7d1a", "#f2c21b", "#2c9a6b", "#2c63c4", "#7d5bd0", "#8d9aa7", "#ffffff"]; // 0 to 9
+export const GOLD = "#c9a13b"; // 5 % more or less
+
+/** What the first three rings of a resistor say: two digits, and how many zeros follow. */
+export function digits(ohms) {
+  const zeros = Math.floor(Math.log10(ohms) + 1e-9) - 1;
+  const both = Math.round(ohms / 10 ** zeros);
+  return [Math.floor(both / 10), both % 10, zeros];
+}
+export const rings = (ohms) => [...digits(ohms).map((one) => RINGS[one]), GOLD];
+
+/** A resistor lying on y = 0, its body `long` units long, with a wire at each end. `spots` are the middles of its four rings. */
+export function resistor(ohms, long, lead) {
+  const [high, slim, bulb] = [long * 0.36, long * 0.29, long * 0.23];
+  const spots = [0.115, 0.36, 0.54, 0.885].map((part) => lead + long * part);
+  const ring = (colour, n) => {
+    const tall = n % 3 ? slim : high; // the first and the last sit on the thick ends
+    return svg("rect", { fill: colour, x: spots[n] - long * 0.034, y: -tall / 2, width: long * 0.068, height: tall });
+  };
+  const end = (x) => svg("rect", { class: "resistor-body", x, y: -high / 2, width: bulb, height: high, rx: high * 0.32 });
+  return {
+    node: svg("g", { class: "resistor" },
+      svg("path", { class: "resistor-lead", d: `M0 0H${2 * lead + long}`, "stroke-width": Math.max(3, long * 0.035) }),
+      svg("rect", { class: "resistor-body", x: lead + bulb / 2, y: -slim / 2, width: long - bulb, height: slim }), end(lead), end(lead + long - bulb),
+      rings(ohms).map(ring)),
+    spots,
+    ends: [[0, 0], [2 * lead + long, 0]],
+  };
+}
+
+let leds = 0;
+
+/** An LED that looks to the right, 108 units long, joined at (0, 0) and (0, 44). `shine(0 to 1)` lights it, `burn(true)` ends it. */
+export function led() {
+  const id = `glow-${(leds += 1)}`;
+  const light = svg("radialGradient", { id }, [[0.2, 0.95], [0.55, 0.4], [1, 0]].map(([offset, opacity]) => svg("stop", { offset, "stop-color": "#ffc42e", "stop-opacity": opacity })));
+  const glow = svg("circle", { class: "led-glow", cx: 66, cy: 22, r: 120, fill: `url(#${id})` });
+  const smoke = svg("g", { class: "led-smoke" }, [[58, -30, 9], [70, -46, 13], [60, -68, 17]].map(([cx, cy, r]) => svg("circle", { cx, cy, r })));
+  const node = svg("g", { class: "led" }, light, glow,
+    svg("path", { class: "led-leg", d: "M0 0H46M0 44H46" }),
+    svg("path", { class: "led-dome", d: "M26 -20H66A42 42 0 0 1 66 64H26Z" }),
+    svg("rect", { class: "led-rim", x: 18, y: -27, width: 13, height: 98, rx: 4 }),
+    svg("path", { class: "led-post", d: "M31 0H52L60 13V31L52 44H31M31 0V8H46L52 17V27L46 36H31V44" }),
+    svg("circle", { class: "led-chip", cx: 60, cy: 22, r: 7 }), smoke);
+  return {
+    node,
+    way: "h52v44h-52", // of the current, from its upper leg to its lower one
+    shine: (part) => node.style.setProperty("--shine", Math.min(1, part).toFixed(3)),
+    burn: (on) => node.classList.toggle("burnt", on),
+  };
+}
+
+/** The pen at the end of a meter's lead. It points up at (0, 0), and its cable leaves at `tail`. */
+export function probe(colour) {
+  return {
+    node: svg("g", { class: `probe ${colour}` }, svg("path", { class: "probe-tip", d: "M0 0L-3.5 22H3.5Z" }), svg("path", { class: "probe-grip", d: "M-6 22H6L11 40V122Q11 130 3 130H-3Q-11 130 -11 122V40Z" })),
+    tail: [0, 128],
+  };
+}
+
+const DIAL = { OFF: 0, "10A": 60, mA: 120, Ω: 240, V: 300 }; // where the knob points, in degrees
+
+/** A small multimeter, 188 × 322. `show("0.16", "A")` writes on its screen, `dial("10A")` turns the knob. `wanted` names the socket to be found. */
+export function meter(wanted = "10A") {
   const mark = (x, y, words, name = "") => text(x, y, words, { class: `meter-mark ${name}` });
-  const digits = text(158, 60, "", { class: "digits", "text-anchor": "end" });
+  const round = (name) => mark(94 + 62 * Math.sin((DIAL[name] * Math.PI) / 180), 165 - 55 * Math.cos((DIAL[name] * Math.PI) / 180), name);
+  const [number, unit] = [text(125, 60, "", { class: "digits", "text-anchor": "end" }), text(164, 60, "", { class: "digits unit", "text-anchor": "end" })];
   const hand = svg("path", { class: "dial-hand", d: "M94 158V128" });
-  const sockets = [40, 94, 148];
+  const sockets = [["10A", 40], ["COM", 94], ["VΩmA", 148]];
   return {
     node: svg("g", { class: "meter" },
       svg("rect", { class: "meter-body", width: 188, height: 322, rx: 20 }),
-      svg("rect", { class: "meter-screen", x: 20, y: 16, width: 148, height: 58, rx: 7 }), digits,
-      svg("circle", { class: "dial", cx: 94, cy: 158, r: 38 }), hand,
-      mark(94, 110, "OFF"), mark(32, 165, "V"), mark(160, 165, "10A"), mark(94, 220, "Ω"),
-      sockets.map((x, n) => [svg("circle", { class: "socket", cx: x, cy: 292, r: 13 }), mark(x, 268, ["10A", "COM", "V"][n], n ? "small" : "small wanted")])),
-    show: (words) => say(digits, words),
-    dial: (quarters) => hand.setAttribute("transform", `rotate(${quarters * 90} 94 158)`),
-    ten: [sockets[0], 292],
-    common: [sockets[1], 292],
+      svg("rect", { class: "meter-screen", x: 20, y: 16, width: 148, height: 58, rx: 7 }), number, unit,
+      svg("circle", { class: "dial", cx: 94, cy: 158, r: 38 }), hand, Object.keys(DIAL).map(round),
+      sockets.map(([name, x]) => [svg("circle", { class: "socket", cx: x, cy: 292, r: 13 }), mark(x, 268, name, name === wanted ? "small wanted" : "small")])),
+    show: (value, of = "") => {
+      say(number, value);
+      say(unit, value && of);
+    },
+    dial: (name) => (hand.style.transform = `rotate(${DIAL[name]}deg)`),
+    sockets: Object.fromEntries(sockets.map(([name, x]) => [name, [x, 292]])),
   };
 }
 

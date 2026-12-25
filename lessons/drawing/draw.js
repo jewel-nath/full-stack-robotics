@@ -30,12 +30,40 @@ export function pressable(node, press) {
   return node;
 }
 
+export const RAMP = [[29, 98, 196], [106, 86, 184], [184, 73, 127], [226, 86, 11]]; // --cool, violet, rose, --warm
+
+/** The colour of a voltage: 0 is 0 V and 1 the battery's full voltage. White beads and words can be read on every step between. */
+export function tint(part, words = false) {
+  const at = Math.max(0, Math.min(1, part)) * (RAMP.length - 1);
+  const [low, high] = [RAMP[Math.floor(at)], RAMP[Math.ceil(at)]];
+  const colour = low.map((one, n) => one + (high[n] - one) * (at % 1));
+  return `rgb(${(words ? colour.map((one) => one * (1 - 0.14 * Math.max(0, part - 0.5) * 2)) : colour).map(Math.round).join(" ")})`;
+}
+
+/** A line whose colour changes on the way, because voltage is lost there. Use `paint` as its stroke. */
+export class Fade {
+  static made = 0;
+
+  constructor([x1, y1], [x2, y2]) {
+    const id = `fade-${(Fade.made += 1)}`;
+    this.stops = Array.from({ length: 7 }, (_, n) => svg("stop", { offset: n / 6 }));
+    this.node = svg("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1, y1, x2, y2 }, this.stops);
+    this.paint = `url(#${id})`;
+  }
+
+  /** From one voltage to another, both as parts of the full one. */
+  set(from, to) {
+    this.stops.forEach((one, n) => one.setAttribute("stop-color", tint(from + ((to - from) * n) / 6)));
+  }
+}
+
 /** White beads that run along a line: whatever flows, such as current. */
 export class Flow {
   static GAP = 36; // units between two beads
   static STEP = 3; // the way is measured once, a point every 3 units
   node = svg("g", { class: "flow" });
   gone = 0;
+  hole = null; // [from, to] along the way: where the way is open, no bead is seen
 
   /** The way they take, as the d of a path, or null for none. */
   along(way) {
@@ -50,6 +78,11 @@ export class Flow {
     this.node.append(...Array.from({ length: count }, () => svg("circle", { r: 5 })));
   }
 
+  /** How many beads have passed the place that is so many units along the way. */
+  passed(units) {
+    return Math.floor((this.gone - units) / (this.long / this.node.children.length));
+  }
+
   /** Moves them on by so many units; a negative number turns them round. */
   move(units) {
     if (!this.way) return;
@@ -60,6 +93,7 @@ export class Flow {
       const place = Math.min(this.points.length - 1.001, along / Flow.STEP);
       const [a, b, part] = [this.points[Math.floor(place)], this.points[Math.floor(place) + 1], place % 1];
       bead.setAttribute("transform", `translate(${a.x + (b.x - a.x) * part} ${a.y + (b.y - a.y) * part})`);
+      bead.style.opacity = this.hole && along > this.hole[0] && along < this.hole[1] ? 0 : "";
     });
   }
 }

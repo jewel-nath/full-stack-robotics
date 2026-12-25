@@ -159,20 +159,21 @@ class Page {
     this.refresh();
   }
 
-  /** One screen. What it has is in its words: title, lines, formula, sliders, after, ticks, ask, options, unit, replies, warning, sources. */
+  /** One screen. What it has is in its words: title, lines, formula, sliders, after, ticks, ask, options, unit, replies, warning, aside, sources. */
   html(own) {
     const live = (words) => words
-      .replace(/\[(\w+):([^\]]+)\]/g, '<button type="button" class="do" data-do="$1" aria-pressed="false">$2</button>')
+      .replace(/\[(\w+):([^\]]+)\]([।.,:;?!]?)/g, '<span class="whole"><button type="button" class="do" data-do="$1" aria-pressed="false">$2</button>$3</span>') // a full stop stays with its word
       .replace(/\{(\w+)\}/g, '<output data-show="$1"></output>');
     const lines = (all = []) => all.map((one) => `<p>${live(one)}</p>`).join("");
     const list = (kind, all, one) => (all ? `<ul class="${kind}">${all.map((words, n) => `<li>${one(words, n)}</li>`).join("")}</ul>` : "");
+    const fold = (head, inside) => `<details class="fold"><summary>${head}</summary>${inside}</details>`; // for whoever wants to know more
     const sliders = Object.entries(own.sliders ?? {}).map(([name, label]) => {
       const { unit, from, to, step } = this.lesson.constructor.SLIDERS[name];
       return `<label>${label} <b><span data-show="${name}"></span> ${unit}</b><input type="range" data-set="${name}" min="${from}" max="${to}" step="${step}" aria-label="${label}"></label>`;
     });
     return [
       `<h2>${own.title ?? own.ask}</h2>`,
-      own.how ? `<p>${own.how}</p>` : "",
+      own.how ? `<p>${live(own.how)}</p>` : "",
       lines(own.lines),
       own.formula ? `<p class="formula">${live(own.formula)}</p>` : "",
       sliders.length ? `<div class="sliders">${sliders.join("")}</div>` : "",
@@ -183,7 +184,8 @@ class Page {
       own.unit ? `<form class="field" novalidate><input inputmode="decimal" autocomplete="off" aria-label="${own.ask}"> <span>${own.unit}</span> <button>${this.words.check}</button></form>` : "",
       own.replies ? '<p class="reply" role="status"></p>' : "",
       own.warning ? `<p class="warning">${own.warning}</p>` : "",
-      own.sources ? `<details class="sources"><summary>${this.words.sources}</summary><ul>${own.sources.map((one) => `<li>${one}</li>`).join("")}</ul></details>` : "",
+      own.aside ? fold(own.aside[0], `<p>${own.aside[1]}</p>`) : "",
+      own.sources ? fold(this.words.sources, `<ul>${own.sources.map((one) => `<li>${one}</li>`).join("")}</ul>`) : "",
     ].join("");
   }
 
@@ -259,7 +261,10 @@ class Page {
       one.className = mine ? verdict : "";
     }
     for (const one of all(".reply")) {
-      if (one.textContent !== text) one.textContent = text;
+      if (one.textContent !== text) {
+        one.textContent = text;
+        if (text) one.scrollIntoView({ block: "nearest" }); // on a phone it may stand under the buttons
+      }
       one.className = `reply ${verdict}`;
     }
   }

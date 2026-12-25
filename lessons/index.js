@@ -7,13 +7,19 @@ import { tongue, translate } from "./player/language.js";
 
 const words = {
   bn: {
-    title: "Robotics শেখা", other: "English", now: "প্রথম তৈরি lesson", open: "শুরু করো", done: "শেষ করেছো",
-    what: "চারটা switch দিয়ে একটা robot-কে সামনে নাও, পেছনে নাও, আর থামাও। শেষে আসল breadboard-এ বানিয়ে মাপো।",
+    title: "Robotics শেখা", other: "English", first: "এখান থেকে শুরু", next: "এরপর এটা", open: "শুরু করো", done: "শেষ করেছো",
+    what: {
+      "voltage-current-resistance": "একটা LED পুড়ে যায়, আরেকটা বাঁচে। কেন, সেটা ছবি নেড়ে বোঝো। শেষে নিজের meter দিয়ে মিলিয়ে দেখো।",
+      "h-bridge": "চারটা switch দিয়ে একটা robot-কে সামনে নাও, পেছনে নাও, আর থামাও। শেষে আসল breadboard-এ বানিয়ে মাপো।",
+    },
     count: "{n}টা lesson, {ready}টা তৈরি",
   },
   en: {
-    title: "Learn robotics", other: "বাংলা", now: "The first lesson that is ready", open: "Begin", done: "You have finished it",
-    what: "Drive a robot forward and back and stop it with four switches. Then build it on a real breadboard and measure.",
+    title: "Learn robotics", other: "বাংলা", first: "Start here", next: "This one next", open: "Begin", done: "You have finished it",
+    what: {
+      "voltage-current-resistance": "One LED burns out, another one lives. Find out why by moving the picture. Then check it with a meter of your own.",
+      "h-bridge": "Drive a robot forward and back and stop it with four switches. Then build it on a real breadboard and measure.",
+    },
     count: "{n} lessons, {ready} ready",
   },
 }[tongue];
@@ -21,21 +27,23 @@ const words = {
 const $ = (one) => document.querySelector(one);
 const all = (course) => course.groups.flatMap((group) => group.lessons);
 const link = (folder) => `${folder}/index.html?${tongue}`;
-const [first] = Object.values(COURSES).flatMap(all).filter((one) => one.folder);
+const finished = (one) => localStorage.getItem(`done:${one.folder}`);
+const ready = Object.values(COURSES).flatMap(all).filter((one) => one.folder);
+const next = ready.find((one) => !finished(one)) ?? ready[0]; // the first that has not been finished yet
 
 document.title = words.title;
 $("h1").textContent = words.title;
 translate($(".other"), words.other);
-$(".now").textContent = words.now;
-$("h2").textContent = first[tongue];
-$(".what").textContent = words.what;
-Object.assign($(".go"), { textContent: words.open, href: link(first.folder) });
+$(".now").textContent = next === ready[0] ? words.first : words.next;
+$("h2").textContent = next[tongue];
+$(".what").textContent = words.what[next.folder];
+Object.assign($(".go"), { textContent: words.open, href: link(next.folder) });
 $(".courses").innerHTML = Object.values(COURSES).map((course) => {
   const lessons = all(course);
   return `<section class="course"><h2>${course.name[tongue]}</h2><p class="count">${words.count.replace("{n}", lessons.length).replace("{ready}", lessons.filter((one) => one.folder).length)}</p>${course.groups.map((group) =>
     `<h3>${group[tongue]}</h3><ol start="${group.lessons[0].n}">${group.lessons.map((one) => {
-      const done = one.folder && localStorage.getItem(`done:${one.folder}`);
-      return `<li>${one.folder ? `<a href="${link(one.folder)}">${one[tongue]}</a>${done ? ` <span class="done">${words.done}</span>` : ""}` : one[tongue]}</li>`;
+      const mark = one.folder && finished(one) ? ` <span class="done">${words.done}</span>` : "";
+      return `<li>${one.folder ? `<a href="${link(one.folder)}">${one[tongue]}</a>${mark}` : one[tongue]}</li>`;
     }).join("")}</ol>`).join("")}</section>`;
 }).join("");
 

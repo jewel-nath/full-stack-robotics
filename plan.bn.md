@@ -1,6 +1,6 @@
 # Full Stack Robotics: plan
 
-**অবস্থা:** খসড়া 5, 2026-12-25। Basics-এর তালিকা, PCB-র 16টা কাজ, ধাপের ক্রম, lesson-এর তিনটা ভাগ আর চেহারা ঠিক হয়েছে। প্রথম lesson তৈরি: H-bridge। [English](plan.en.md)
+**অবস্থা:** খসড়া 5, 2026-12-25। Basics-এর তালিকা, PCB-র 16টা কাজ, ধাপের ক্রম, lesson-এর তিনটা ভাগ আর চেহারা ঠিক হয়েছে। দুটো lesson তৈরি: Voltage, current, resistance আর H-bridge। [English](plan.en.md)
 
 **কার জন্য:** যে programming জানে, Claude Code, Codex বা Antigravity দিয়ে দ্রুত code লেখে, আর এখন একটা robot শুরু থেকে শেষ পর্যন্ত নিজে বানাতে চায়।
 
@@ -498,7 +498,8 @@ OrbiBot V1 ROS 2-তে চলেছে, তাই ধাপ 3, 7 আর 8-এ�
 - সবার আগে দুই basics, পাশাপাশি। Linux, Git, C++ আর গণিত তার পরে।
 - প্রতিটা lesson-এ তিনটা ভাগ: শেখো, Practice, বানাও। বাঁয়ে পরিষ্কার ছবি, ডানে লেখা। 3D শুধু যেখানে শেখাতে লাগে।
 - সব lesson-এর চেহারা "রঙিন তার": রঙেই voltage, এক screen-এ একটা কথা।
-- H-bridge-এর পরের lesson electronics-এর 1 নম্বর: Voltage, current, resistance।
+- নাম `robotics-lessons`, folder আর GitHub repo দুটোরই।
+- H-bridge-এর পরের lesson electronics-এর 1 নম্বর: Voltage, current, resistance। তৈরি হয়েছে।
 - Robotics Wiki-র research lesson-এ কাজে লাগবে। তাই প্রতিটা lesson বানানোর আগে ওখানে দেখা হয়।
 
 **বাকি:**

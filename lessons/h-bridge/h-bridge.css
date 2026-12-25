@@ -1,11 +1,9 @@
-/* The circuit of this lesson, and what is on the table. */
+/* The circuit of this lesson, and what is on the table. Wires, signs and parts are in ../drawing/drawing.css. */
 
-.wire, .casing, .short, .lever, .floor, .marks, .plate, .between { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.wire { stroke: var(--loose); stroke-width: var(--wire); transition: stroke 0.15s; }
+.short { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .wire[data-volts="plus"] { stroke: var(--warm); }
 .wire[data-volts="minus"] { stroke: var(--cool); }
 .wire[data-volts="short"] { stroke: var(--danger); }
-.casing { stroke: var(--stage); stroke-width: calc(var(--wire) + 10px); transition: stroke 0.4s; }
 .short { stroke: var(--danger); stroke-width: calc(var(--wire) + 5px); animation: glow 0.5s infinite alternate; }
 @keyframes glow { to { stroke-width: calc(var(--wire) + 13px); } }
 
@@ -16,30 +14,19 @@
 
 .battery { transition: transform 0.5s; transform-origin: 120px 255px; }
 .flipped .battery { transform: rotate(180deg); }
-.plate { stroke: var(--ink); stroke-width: 6; }
-.plate.thick { stroke-width: 14; stroke-linecap: butt; }
-.between { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 1 9; }
-.lever { stroke: var(--ink); stroke-width: 12; transform: rotate(var(--open)); transition: transform 0.16s ease-in; }
-.switch[aria-checked="true"] .lever { transform: none; }
-.contact { fill: #fff; stroke: var(--ink); stroke-width: 4; }
 .motor circle { fill: #fff; stroke: var(--ink); stroke-width: 5; }
 .picture .motor text { font-size: 38px; font-weight: 700; }
 .shoe { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
 .held .shoe { opacity: 1; }
 .shoe path { fill: var(--danger); stroke: var(--danger); stroke-width: 4; stroke-linejoin: round; }
-.picture .volts { font-weight: 700; }
-.picture .amps { font-size: 42px; font-weight: 700; font-variant-numeric: tabular-nums; }
 [data-state="short"] .amps { fill: var(--danger); }
 
-.floor { stroke: var(--ink); stroke-width: 4; }
-.marks { stroke: var(--ink); stroke-width: 3; opacity: 0.4; }
 .table-top { fill: var(--ink); }
 .table-leg { stroke: var(--ink); stroke-width: 14; }
 .table-mark { stroke: var(--danger); stroke-width: 5; stroke-dasharray: 9 7; }
 
 /* ---- on the table ---- */
 
-.bench .flow circle { r: 4.5px; stroke: #14202c; stroke-width: 2.5px; }
 .slider { transition: transform 0.6s; }
 .slider-body { fill: #8d9aa7; }
 .slider-slot { fill: #26313d; }
@@ -52,30 +39,15 @@
 [data-step="0"] .slider-1 { transform: translate(-6px, 250px); }
 [data-step="0"] .slider-2 { transform: translate(-112px, 250px); }
 
-:is(.cable, .loose) path { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
-.cable path { stroke-dasharray: 1.02 1; stroke-dashoffset: 1.02; opacity: 0; transition: stroke-dashoffset 0.7s ease-in-out, opacity 0.1s; }
-.cable.in path { stroke-dashoffset: 0; opacity: 1; }
-.red { --own: #db2f2f; }
-.black { --own: #1f2933; }
-.green { --own: #2c9a6b; }
-.violet { --own: #7d5bd0; }
 .bench:not([data-step="3"]) .measured, .bench[data-step="3"] .direct { display: none; }
 .with-meter, .kit { transition: opacity 0.4s; }
 .bench:not([data-step="0"], [data-step="3"]) .with-meter, .bench:not([data-step="0"]) .kit { opacity: 0; visibility: hidden; }
-.bench .dial-hand { transition: transform 0.5s; }
 
 /* the diagram beside the real parts, always in the same state */
-.mini { inset: auto auto 3% 3%; width: 33%; height: 34%; pointer-events: none; }
-.mini.away { opacity: 0; visibility: hidden; }
 .mini :is(.robot, .ground, .table, .amps, .volts, .flow), .mini .robot + text { display: none; }
 .picture .mini text { font-size: 50px; font-weight: 700; }
 
-@media (min-width: 941px) { /* on the table the corner at the top belongs to the breadboard */
-  .picture[data-view="bench"] > .rest { top: auto; bottom: 14px; }
-}
 @media (max-width: 940px) {
-  .picture .amps { font-size: 54px; }
   .picture .kit text { font-size: 33px; }
   .picture .slider-name { font-size: 36px; }
-  .picture[data-view="bench"] > .rest { top: auto; right: 2px; bottom: 4px; }
 }

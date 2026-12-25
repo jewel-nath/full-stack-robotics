@@ -16,23 +16,24 @@ Interactive lessons in Bangla and English. The look was chosen by Jewel on 2026-
 
 | Colour | Means | Electronics | Mechanics | Robot software |
 |---|---|---|---|---|
-| Orange, `--warm` | one of two opposites | plus, high voltage, 1 | the load, what pulls | what is wanted |
+| Orange, `--warm` | one of two opposites | the battery's full voltage, plus, 1 | the load, what pulls | what is wanted |
 | Blue, `--cool` | the other one | 0 V, 0 | what holds against it | what is measured |
+| Violet and rose, `tint()` in [draw.js](drawing/draw.js) | between the two | a voltage in between, such as after a resistor | | |
 | White beads | something that flows | current | | messages |
 | Yellow, `--lit` | can be pressed and is on | | | |
 | Red, `--danger` | danger, and nothing else | a short, too much current | it breaks, it falls | it crashes |
 | Grey, `--loose` | joined to nothing | a loose wire | | |
 | Green, `--good` | the answer is right | | | |
 
-The columns for mechanics and software are a proposal until the first lesson there is made.
+The columns for mechanics and software are a proposal until the first lesson there is made. A real part keeps its real colours, such as the rings of a resistor or the red lead of a meter.
 
 ## Where things are
 
 | Folder | Holds |
 |---|---|
 | [player/](player/player.js) | the page of a lesson: the three parts, buttons, sliders, answers, both languages, the keyboard. Its head says what a lesson has to do |
-| [drawing/](drawing/draw.js) | what pictures are made of: words, beads, [the robot and its wheel](drawing/robot.js), [real parts](drawing/parts.js) such as breadboard, cells, gear motor and meter, and [things taken apart in 3D](drawing/opened.js) |
-| [h-bridge/](h-bridge/lesson.js) | the first lesson, and the example for the next ones |
+| [drawing/](drawing/draw.js) | what pictures are made of: words, beads, the colour of a voltage, [the robot and its wheel](drawing/robot.js), [real parts](drawing/parts.js) such as breadboard, cells, resistor, LED, gear motor and meter, [the signs of a circuit diagram](drawing/symbols.js), and [things taken apart in 3D](drawing/opened.js) |
+| [h-bridge/](h-bridge/lesson.js), [voltage-current-resistance/](voltage-current-resistance/lesson.js) | the finished lessons, and the examples for the next ones |
 | [list.py](list.py) | writes `list.js` from the two plans, so that a title is written in one place only |
 | [vendor/three/](vendor/three/LICENSE) | three.js 0.188.0, MIT. Loaded only when a screen needs 3D |
 
@@ -51,13 +52,13 @@ The columns for mechanics and software are a proposal until the first lesson the
 
    Do not write it again: link the word itself to its page on [the wiki's website](https://jewel-nath.github.io/robotics-wiki/), as the H-bridge does with "driver chip". Single parts such as a resistor, a capacitor or a transistor have no page there (2026-12-25): take those facts from makers' data sheets.
 2. **A folder** with `index.html` (copy h-bridge's), `words.js`, `lesson.js`, its pictures and a small CSS file.
-3. **The words first,** in both languages. `[name:words]` can be pressed, `{name}` is a number that the picture gives back. A screen may have a title, lines, a formula, sliders, a question, options, a number to write, steps to tick, a warning, and sources.
+3. **The words first,** in both languages. `[name:words]` can be pressed, `{name}` is a number that the picture gives back. A screen may have a title, lines, a formula, sliders, a question, options, a number to write, steps to tick, a warning, a question that only some will ask (`aside`), and sources.
 4. **The numbers in a file of their own** without any drawing, such as [circuit.js](h-bridge/circuit.js), with a test beside it. Each number says whether it is measured, computed, a maker's figure or assumed, and the last screen tells the learner the same.
 5. **The pictures** from `drawing/`. A part that a second lesson could use goes there.
-6. **A line in `READY`** of `list.py`, then `python lessons/list.py`.
+6. **A line in `READY`** of `list.py`, then `python lessons/list.py`, and a sentence on what the lesson does in `what` of `index.js`.
 
 ## Before a lesson is called finished
 
 - `node --test "lessons/**/*.test.js"` passes: the numbers, and any wiring that people are asked to build.
-- <http://localhost:8771/check.html> finds no fault. It opens every screen at seven sizes in both languages and works every button, in about ten seconds. When Windows has "Animation effects" off, browsers ask for less motion; the pictures move all the same, and a button holds them still.
+- `node lessons/check.mjs` finds no fault. It opens every screen at seven sizes in both languages and works every button, in about ten seconds for each lesson, in a Chrome without a window. <http://localhost:8771/check.html> does the same where one can watch it; keep its tab in front, because a browser stops the clock of a hidden one. When Windows has "Animation effects" off, browsers ask for less motion; the pictures move all the same, and a button holds them still.
 - Somebody has gone through it on a real phone.
