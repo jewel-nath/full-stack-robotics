@@ -82,7 +82,7 @@ async function work({ win, doc, run }) {
   const faults = [];
   const all = (what) => [...doc.querySelectorAll(what)];
   const click = (one) => one.dispatchEvent(new win.MouseEvent("click", { bubbles: true, cancelable: true }));
-  const state = () => doc.querySelector(".picture").innerHTML + all(".text button").map((one) => one.ariaPressed).join();
+  const state = () => [...all(".text .do").map((one) => one.ariaPressed), ...all(".text output").map((one) => one.textContent)].join(); // not the picture: it moves by itself
   for (const one of all(".text .do")) {
     const [before, on] = [state(), one.ariaPressed === "true"];
     click(one);

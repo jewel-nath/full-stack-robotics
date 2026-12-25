@@ -4,7 +4,6 @@
 .power-picture:not(.has-tiles) .in-tiles, .power-picture.has-tiles .in-cells, .power-picture:not(.has-lamp) .in-lamp, .power-picture:not(.has-motor) .in-motor, .power-picture:not(.has-coil) .in-coil,
 .hold-picture:not(.has-chart) .in-chart, .hold-picture.has-chart .in-glass, .faults-picture:not(.has-plug) .in-plug, .faults-picture.has-plug .in-stuck { display: none; }
 
-.table-top { fill: var(--ink); }
 .picture .side { font-weight: 700; }
 
 /* things that take a current */
@@ -21,13 +20,8 @@
 .tile-word { transition: opacity 0.2s; }
 
 /* the temperature in time */
-.chart path { fill: none; }
-.chart-axes { stroke: var(--ink); stroke-width: 4; }
 .limit-line { stroke: var(--danger); stroke-width: 4; stroke-dasharray: 12 9; }
-.chart-line { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
-.chart-dot { fill: #fff; stroke: var(--ink); stroke-width: 6; }
 .hot :is(.chart-line, .chart-dot) { stroke: var(--danger); }
-.picture .chart-word { font-size: 24px; }
 
 /* a resistor and its limit */
 .limit-square { fill: #fff; stroke: var(--ink); stroke-width: 4; }
@@ -67,7 +61,6 @@
 .picture .felt { font-size: 30px; font-weight: 700; }
 
 @media (max-width: 940px) {
-  .picture .chart-word { font-size: 31px; }
   .picture .limit-name { font-size: 42px; }
   .picture .block-word { font-size: 44px; }
   .picture .kit text { font-size: 31px; }

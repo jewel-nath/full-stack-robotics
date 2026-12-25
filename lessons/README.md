@@ -27,6 +27,8 @@ Interactive lessons in Bangla and English. The look was chosen by Jewel on 2026-
 
 The column for robot software is a proposal until the first lesson there is made. A real part keeps its real colours, such as the rings of a resistor or the red lead of a meter.
 
+**Voltage is a height** where a circuit is explained: the battery is a ladder, and a turning motor holds a cell of its own against it, its back-EMF (`ladder()` and `tower()` in [ladder.js](drawing/ladder.js)).
+
 **Torque is an area:** a rectangle as wide as the distance to the side and as high as the weight, orange for what pulls and blue for what holds (`area()` in [force.js](drawing/force.js)).
 
 **Power is an area too:** as high as the voltage and as wide as the current, in the colours of the voltage (`powerArea()` in [heat.js](drawing/heat.js)). **Heat is waves:** in ink as long as a part can bear it, in red when it cannot.
@@ -36,8 +38,8 @@ The column for robot software is a proposal until the first lesson there is made
 | Folder | Holds |
 |---|---|
 | [player/](player/player.js) | the page of a lesson: the three parts, buttons, sliders, answers, both languages, the keyboard. Its head says what a lesson has to do |
-| [drawing/](drawing/draw.js) | what pictures are made of: words, beads, the colour of a voltage, [the robot and its wheel](drawing/robot.js), [the robot arm](drawing/arm.js), [arrows, areas and distances](drawing/force.js), [real parts](drawing/parts.js) such as breadboard, cells, resistor, LED, gear motor and meter, [the signs of a circuit diagram](drawing/symbols.js), [the battery as a ladder of voltage](drawing/ladder.js), [power and heat](drawing/heat.js), and [things taken apart in 3D](drawing/opened.js) |
-| [h-bridge/](h-bridge/lesson.js), [voltage-current-resistance/](voltage-current-resistance/lesson.js), [torque/](torque/lesson.js), [power-and-heat/](power-and-heat/lesson.js) | the finished lessons, and the examples for the next ones |
+| [drawing/](drawing/draw.js) | what pictures are made of: words, beads, the colour of a voltage, [the robot and its wheel](drawing/robot.js), [the robot arm](drawing/arm.js), [arrows, areas and distances](drawing/force.js), [real parts](drawing/parts.js) such as breadboard, cells, resistor, LED, gear motor, meter and kitchen scale, [the signs of a circuit diagram](drawing/symbols.js), [the battery as a ladder of voltage](drawing/ladder.js), [power and heat](drawing/heat.js), and [things taken apart in 3D](drawing/opened.js) |
+| [h-bridge/](h-bridge/lesson.js), [voltage-current-resistance/](voltage-current-resistance/lesson.js), [torque/](torque/lesson.js), [power-and-heat/](power-and-heat/lesson.js), [dc-motor/](dc-motor/lesson.js) | the finished lessons, and the examples for the next ones |
 | [list.py](list.py) | writes `list.js` from the two plans, so that a title is written in one place only |
 | [vendor/three/](vendor/three/LICENSE) | three.js 0.188.0, MIT. Loaded only when a screen needs 3D |
 

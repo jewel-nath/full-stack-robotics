@@ -54,7 +54,7 @@ export const WORDS = {
           "চাকা ঘুরলে 1 W-এর প্রায় পুরোটা যায় চলায়। এবার [block:চাকা আটকে দাও]। {blocked}",
           "হাত সোজা ধরে রাখা motor-ও এমন। সে ঘোরে না, তাই যত power নেয়, সবটাই তাপ।",
         ],
-        aside: ["আটকালে current বাড়ে কেন?", "ঘুরন্ত motor নিজেও একটা উল্টো voltage বানায়, সেটা battery-র ঠেলাকে প্রায় আটকে রাখে। থামলে সেটা আর থাকে না। তখন current আটকায় শুধু তারের 4 Ω।"],
+        aside: ["আটকালে current বাড়ে কেন?", "ঘুরন্ত motor নিজেও একটা উল্টো voltage বানায়, সেটা battery-র ঠেলাকে প্রায় আটকে রাখে। থামলে সেটা আর থাকে না। তখন current আটকায় শুধু তারের 4 Ω। <a href=\"../dc-motor/index.html?bn#learn-2\">ছবিতে দেখো</a>।"],
       },
       {
         name: "দ্বিগুণ current",
@@ -248,7 +248,7 @@ export const WORDS = {
           "While the wheel turns, nearly all of the 1 W goes into motion. Now [block:block the wheel]. {blocked}",
           "A motor that holds an arm out is just like that. It does not turn, so all the power it takes becomes heat.",
         ],
-        aside: ["Why does the current grow when it is blocked?", "A turning motor makes a voltage of its own, which holds off nearly all of the battery's push. When it stops, that is gone. Then only the 4 Ω of the wire hold the current back."],
+        aside: ["Why does the current grow when it is blocked?", "A turning motor makes a voltage of its own, which holds off nearly all of the battery's push. When it stops, that is gone. Then only the 4 Ω of the wire hold the current back. <a href=\"../dc-motor/index.html?en#learn-2\">See it in a picture</a>."],
       },
       {
         name: "Twice the current",

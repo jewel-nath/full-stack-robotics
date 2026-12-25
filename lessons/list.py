@@ -8,6 +8,7 @@ from pathlib import Path
 
 READY = {  # course and number in the plan: the lesson's folder
     ("electronics", 1): "voltage-current-resistance", ("electronics", 2): "power-and-heat", ("electronics", 19): "h-bridge",
+    ("electronics", 20): "dc-motor",
     ("mechanics", 2): "torque",
 }
 

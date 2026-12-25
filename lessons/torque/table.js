@@ -1,11 +1,12 @@
 // The experiment on a table: a ruler as the robot's arm, a pencil as its joint, and a kitchen scale that holds the other end.
 
-import { follow, plain, say, svg, text } from "../drawing/draw.js";
+import { follow, plain, svg, text } from "../drawing/draw.js";
 import { area } from "../drawing/force.js";
+import { books, kitchenScale, place } from "../drawing/parts.js";
 import { RULER, shared } from "./torque.js";
 
 const [ZERO, MARK, GROUND] = [168, 16, 470]; // x of the ruler's 0, units for 1 cm on it, and y of the table
-const PLATE = GROUND - 84; // y on which things stand on the scale
+const PLATE = GROUND - kitchenScale.HIGH; // y on which things stand on the scale
 const SCALE = ZERO + RULER * MARK; // x of its middle
 const rect = (name, x, y, width, height, rx = 0) => svg("rect", { class: name, x, y, width, height, rx });
 
@@ -30,21 +31,15 @@ export class Table {
     this.state = state;
     const { kit } = words;
     this.jar = jar();
-    this.reading = text(SCALE, PLATE + 55, "", { class: "reading" });
+    this.scale = kitchenScale();
     this.ruler = svg("g", {}, ruler());
     this.marks = [0, 10, 15, 30].map((n) => text(ZERO + n * MARK, PLATE - 58, String(n), { class: "mark-word" }));
-    this.scale = svg("g", {}, rect("scale-plate", SCALE - 96, PLATE, 192, 13, 6), svg("path", { class: "scale-body", d: `M${SCALE - 78} ${PLATE + 13}h156l14 ${GROUND - PLATE - 13}h-184z` }),
-      rect("scale-screen", SCALE - 54, PLATE + 26, 108, 40, 7), this.reading);
-    this.books = svg("g", {}, [["#2f7f86", 156, 30, 0], ["#7d5bd0", 140, 26, 8], ["#c9793b", 150, 28, 3]].map(([colour, wide, high, aside], n, all) => {
-      const below = all.slice(0, n).reduce((sum, one) => sum + one[2], 0);
-      return svg("g", {}, svg("rect", { x: ZERO - wide / 2 + aside, y: GROUND - below - high, width: wide, height: high, rx: 4, fill: colour }), rect("pages", ZERO + wide / 2 + aside - 12, GROUND - below - high + 4, 12, high - 8));
-    }));
 
     this.areas = [area("load"), area("hold")];
     const only = (part, ...nodes) => svg("g", { class: `in-${part}` }, nodes);
     this.names = svg("g", { class: "in-kit kit" }, text(SCALE, GROUND + 58, kit.scale), text(ZERO, GROUND + 58, kit.books), text(ZERO + 240, 172, kit.ruler), text(ZERO + 240, 262, kit.pencils), text(400, GROUND + 58, kit.thing));
     this.node = svg("svg", { class: "table-picture", viewBox: "0 0 800 700", role: "group" },
-      (this.all = svg("g", {}, rect("table-top", -900, GROUND, 2600, 18), this.books, this.scale, only("lever", pencil(ZERO, PLATE - 9), pencil(SCALE, PLATE - 9)), only("kit", lying(214, 292), lying(420, 292)),
+      (this.all = svg("g", {}, rect("table-top", -900, GROUND, 2600, 18), place(books(), ZERO, GROUND), place(this.scale.node, SCALE, PLATE), only("lever", pencil(ZERO, PLATE - 9), pencil(SCALE, PLATE - 9)), only("kit", lying(214, 292), lying(420, 292)),
         only("parts", this.ruler), only("lever", this.marks), this.jar, only("lever", this.areas.map((one) => one.node)), this.names)));
   }
 
@@ -62,7 +57,7 @@ export class Table {
     const [x, y] = step === 0 ? [400, GROUND] : step === 1 ? [SCALE, PLATE] : [ZERO + now.mark * MARK, PLATE - 36];
     this.jar.setAttribute("transform", `translate(${x} ${y})`);
     now.reading = follow(now.reading, step === 0 ? 0 : step === 1 ? weight : shared(weight, mark), seconds * 7);
-    say(this.reading, step === 0 ? "" : `${Math.round(now.reading)} g`);
+    this.scale.show(step === 0 ? "" : `${Math.round(now.reading)} g`);
     if (step !== 2) return;
     const [top, pulls, holds] = [GROUND + 44, 80, (80 * now.mark) / RULER]; // as high as the weight, and as what the scale shows
     this.areas[0].set(ZERO, top, now.mark * MARK, pulls, `${plain(weight)} g × ${mark} cm`, 300);

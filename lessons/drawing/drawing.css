@@ -69,6 +69,14 @@
 .thermometer.over .warmth { fill: var(--danger); }
 .picture :is(.thermometer.over, .hot) .degrees { fill: var(--danger); }
 
+/* ---- a line against two axes ---- */
+
+.chart path { fill: none; }
+.chart-axes { stroke: var(--ink); stroke-width: 4; }
+.chart-line { stroke: var(--ink); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.chart-dot { fill: #fff; stroke: var(--ink); stroke-width: 6; }
+.picture .chart-word { font-size: 24px; }
+
 /* ---- circuits: the colour of a wire is its voltage ---- */
 
 .wire, .casing, .lever, .plate, .between { fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -108,6 +116,12 @@
 
 /* ---- real parts, flat ---- */
 
+.table-top { fill: var(--ink); }
+.pages { fill: #f4efe2; }
+.scale-plate { fill: #aeb9c5; }
+.scale-body { fill: #f6f8fa; stroke: #aeb9c5; stroke-width: 3; }
+.scale-screen { fill: #dfe9d8; stroke: #9aa694; stroke-width: 2; }
+.picture .reading { font-size: 29px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .holder { fill: #2b3847; }
 .cell-body { fill: #e8edf2; }
 .cell-band { fill: var(--warm); }
@@ -175,7 +189,8 @@
   .picture .area-words { font-size: 38px; }
   .picture .watts { font-size: 52px; }
   .picture .degrees { font-size: 46px; }
-  .picture .rung { font-size: 31px; }
+  .picture .rung, .picture .chart-word { font-size: 31px; }
+  .picture .reading { font-size: 34px; }
   .picture .lift text { font-size: 26px; }
   .picture .cell-volts { font-size: 33px; }
   .picture :is(.meter-mark, .rail-sign) { font-size: 27px; }

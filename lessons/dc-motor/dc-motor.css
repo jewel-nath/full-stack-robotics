@@ -1,0 +1,77 @@
+/* The pictures of this lesson. Wires, bars, axes and real parts are in ../drawing/drawing.css. */
+
+/* what belongs to one screen only */
+.loop-picture:not(.has-meter) .in-meter, .loop-picture:not(.has-wheel):not(.has-meter) .in-rolling, .loop-picture:not(.has-spool) .in-spool, .loop-picture.has-meter .battery,
+.loop-picture:not(.has-6) .in-full-6, .loop-picture:not(.has-12) .in-full-12, .line-picture:not(.has-loads) .in-loads, .line-picture:not(.has-area) .in-area, .line-picture:not(.has-shop) .in-shop, .line-picture:not(.has-mine) .in-mine { display: none; }
+
+.ink { --own: var(--ink); }
+.picture .small-word { font-weight: 600; }
+.string { fill: none; stroke: #6d5630; stroke-width: 6; }
+
+/* the robot on a slope */
+.earth { fill: #cfdce8; }
+.bar, .bar-back { fill: none; stroke-width: 34; }
+.bar { stroke: var(--ink); }
+.bar-back { stroke: #d3dfea; }
+.level { fill: none; stroke: var(--quiet); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+
+/* the motor with its two voltages, and what it turns */
+.motor-case { fill: var(--metal); }
+.motor-inside { fill: #fff; }
+.dial-face { fill: #fff; stroke: var(--ink); stroke-width: 6; }
+.picture .dial-value { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.grip { fill: transparent; cursor: grab; touch-action: none; }
+.grip:active { cursor: grabbing; }
+.spool-side { fill: #f4e3c4; stroke: #c9ab74; stroke-width: 4; }
+.spool-line { fill: none; stroke: #6d5630; stroke-width: 6; }
+.spool-hole { fill: #c9ab74; }
+.spool-mark { fill: var(--ink); }
+.string-twist { fill: none; stroke: #f4e3c4; stroke-width: 6; stroke-dasharray: 3 15; }
+.eye { fill: none; stroke: var(--ink); stroke-width: 4; }
+.block rect { fill: #33475b; }
+.picture .block-word { fill: #fff; font-size: 27px; font-weight: 700; }
+.block.away { display: none; }
+
+/* the current of a start */
+.robot-lamp { fill: #8fa0b2; }
+.robot-lamp.on { fill: var(--lit); }
+.picture .ask-mark { font-size: 120px; font-weight: 700; fill: #b4c2d0; }
+.picture .chart-name { font-size: 27px; font-weight: 700; }
+
+/* the line of a motor */
+.other { fill: none; stroke: #a9b9c9; stroke-width: 5; }
+.current-line, .current-pale { fill: none; stroke: var(--ink); stroke-width: 15; stroke-linecap: round; }
+.current-pale { opacity: 0.16; }
+.current-beads { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 0 26; }
+.guide { fill: none; stroke: var(--quiet); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+.work { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+.letter-face { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+.picture .letter { font-size: 30px; font-weight: 700; }
+.shop-motor { transition: opacity 0.25s; }
+.shop-motor.pale { opacity: 0.25; }
+.chosen .letter-face { fill: var(--lit); }
+.task-ring { fill: none; stroke: var(--warm); stroke-width: 8; }
+.gap { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 3 9; stroke-linecap: round; }
+.stay { fill: #c9ead9; }
+.brace { fill: none; stroke: var(--ink); stroke-width: 4; }
+
+/* on the table */
+.bench .away { display: none; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.stick { fill: #ecd3a0; stroke: #c5a566; stroke-width: 2.5; }
+.flag { fill: #fff; stroke: var(--ink); stroke-width: 3; }
+.tape-strip { fill: rgb(255 255 255 / 0.8); stroke: #b9c3cd; stroke-width: 2; }
+.tape-roll { fill: none; stroke: #9db4c9; stroke-width: 20; }
+.phone-body { fill: #22303f; }
+.phone-screen { fill: #eef4f9; }
+.picture .film-word { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 940px) {
+  .picture .small-word { font-size: 31px; }
+  .picture .chart-name { font-size: 36px; }
+  .picture .block-word { font-size: 33px; }
+  .picture .dial-value { font-size: 44px; }
+  .picture .letter { font-size: 34px; }
+  .picture .kit text { font-size: 31px; }
+  .picture .film-word { font-size: 29px; }
+}

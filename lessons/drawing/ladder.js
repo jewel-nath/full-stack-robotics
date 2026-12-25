@@ -1,6 +1,6 @@
 // Voltage as height: a battery is a ladder that lifts the voltage step by step, and something in the loop takes it down again.
 
-import { Fade, svg, text, tint } from "./draw.js";
+import { Fade, say, svg, text, tint } from "./draw.js";
 
 /**
  * A battery of cells that stand on each other, with its foot at (x, foot). Each lifts the voltage by `each` volts and `step` units, and goes
@@ -23,6 +23,34 @@ export function ladder({ x, foot, step, count: most, each }) {
     show: (count, all) => {
       cells.forEach((one, n) => one.classList.toggle("away", n >= count));
       rungs.forEach((one, n) => one.classList.toggle("away", n > count || (!all && n > 0 && n < count)));
+    },
+  };
+}
+
+/**
+ * One source whose voltage changes, like a cell that grows. Its foot stands at (x, foot), a volt is `volt` units high, and `full` volts are
+ * orange. `show(volts)` sets it. Below 0 its poles have changed places.
+ */
+export function tower({ x, foot, volt, full }) {
+  const fade = new Fade([0, foot], [0, foot - full * volt]);
+  const [nub, body, high, low] = [svg("rect", { x: x - 13, width: 26, height: 16, rx: 3 }), svg("rect", { x: x - 30, width: 60, rx: 9, fill: fade.paint }), text(x - 17, 0, "+"), text(x - 17, foot - 12, "−")];
+  const node = svg("g", { class: "lift" }, fade.node, nub, body, high, low);
+  return {
+    node,
+    show(volts) {
+      const [tall, part] = [Math.abs(volts) * volt, Math.abs(volts) / full];
+      const top = foot - tall;
+      const turned = volts < 0;
+      fade.set(turned ? part : 0, turned ? part - 1 : 1);
+      nub.setAttribute("y", top);
+      nub.setAttribute("fill", tint(turned ? 0 : part));
+      body.setAttribute("y", top + 10);
+      body.setAttribute("height", Math.max(0, tall - 10));
+      high.setAttribute("y", top + 37);
+      say(high, turned ? "−" : "+");
+      say(low, turned ? "+" : "−");
+      node.style.opacity = Math.min(1, tall / 26);
+      for (const one of [high, low]) one.style.opacity = Math.max(0, Math.min(1, (tall - 62) / 14)); // the signs need room
     },
   };
 }

@@ -3,7 +3,7 @@
 
 import { Fade, Flow, follow, plain, put, say, svg, text, tint } from "../drawing/draw.js";
 import { powerArea, waves } from "../drawing/heat.js";
-import { glass, ladder } from "../drawing/ladder.js";
+import { glass, ladder, tower } from "../drawing/ladder.js";
 import { gearMotor, place } from "../drawing/parts.js";
 import { SLOW, shoe } from "../drawing/robot.js";
 import { zigzag } from "../drawing/symbols.js";
@@ -39,7 +39,7 @@ export class Power {
   constructor(words, state) {
     Object.assign(this, { words, state });
     this.battery = ladder({ x: LEFT, foot: FOOT, step: (BATTERY * VOLT) / CELL.count, ...CELL });
-    this.tower = tower();
+    this.tower = source();
     this.wires = [0, 1].map(() => svg("path", { class: "wire" }));
     this.area = powerArea({ x: SIDE, foot: FOOT, volt: VOLT, amp: AMP, full: BATTERY });
     this.tiles = tiles();
@@ -151,21 +151,15 @@ export class Power {
   }
 }
 
-/** A source whose voltage can be set: like one cell that grows. */
-function tower() {
-  const fade = new Fade([0, FOOT], [0, FOOT - BATTERY * VOLT]);
-  fade.set(0, 1);
-  const [nub, body, plus, volts] = [svg("rect", { x: LEFT - 13, width: 26, height: 16, rx: 3 }), svg("rect", { x: LEFT - 30, width: 60, rx: 9, fill: fade.paint }), text(LEFT - 17, 0, "+"), text(LEFT - 44, 0, "", { class: "rung", "text-anchor": "end" })];
+/** A source whose voltage can be set, with its volts beside it. */
+function source() {
+  const one = tower({ x: LEFT, foot: FOOT, volt: VOLT, full: BATTERY });
+  const volts = text(LEFT - 44, 0, "", { class: "rung", "text-anchor": "end" });
   return {
-    node: svg("g", {}, svg("g", { class: "lift" }, fade.node, nub, body, plus, text(LEFT - 17, FOOT - 12, "−")), volts, text(LEFT - 44, FOOT + 4, "0 V", { class: "rung", "text-anchor": "end", style: `fill:${tint(0, true)}` })),
+    node: svg("g", {}, one.node, volts, text(LEFT - 44, FOOT + 4, "0 V", { class: "rung", "text-anchor": "end", style: `fill:${tint(0, true)}` })),
     show(now) {
-      const top = FOOT - now * VOLT;
-      nub.setAttribute("y", top);
-      nub.setAttribute("fill", tint(now / BATTERY));
-      body.setAttribute("y", top + 10);
-      body.setAttribute("height", FOOT - top - 10);
-      plus.setAttribute("y", top + 37);
-      volts.setAttribute("y", top + 14);
+      one.show(now);
+      volts.setAttribute("y", FOOT - now * VOLT + 14);
       volts.style.fill = tint(now / BATTERY, true);
       say(volts, `${Math.round(now)} V`);
     },

@@ -4,7 +4,7 @@
 
 **Programmer থেকে full stack robotics engineer, বানাতে বানাতে।** বারোটা ধাপ: electronics, mechanical আর PCB-র পুরো basics, আর একটা motor থেকে একটা product পর্যন্ত ছয়টা জিনিস বানানো। সাথে বাংলা আর English-এ interactive lesson।
 
-**State, 2026-12-25:** the topics, the order of the steps, the three parts of a lesson (Learn, Practice, Build) and the look are decided. Four of 107 lessons are made: voltage, current, resistance; power and heat; the H-bridge; and torque. · **অবস্থা:** বিষয়ের তালিকা, ধাপের ক্রম, lesson-এর তিন ভাগ (শেখো, Practice, বানাও) আর চেহারা ঠিক হয়েছে। 107টা lesson-এর চারটা তৈরি: Voltage, current, resistance; Power আর তাপ; H-bridge; আর Torque।
+**State, 2026-12-25:** the topics, the order of the steps, the three parts of a lesson (Learn, Practice, Build) and the look are decided. Five of 107 lessons are made: voltage, current, resistance; power and heat; the H-bridge; the DC motor; and torque. · **অবস্থা:** বিষয়ের তালিকা, ধাপের ক্রম, lesson-এর তিন ভাগ (শেখো, Practice, বানাও) আর চেহারা ঠিক হয়েছে। 107টা lesson-এর পাঁচটা তৈরি: Voltage, current, resistance; Power আর তাপ; H-bridge; DC motor; আর Torque।
 
 | Open | For |
 |---|---|

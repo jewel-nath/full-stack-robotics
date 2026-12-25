@@ -136,7 +136,8 @@ export const COURSES = {
      {
       "n": 20,
       "bn": "DC motor",
-      "en": "DC motor"
+      "en": "DC motor",
+      "folder": "dc-motor"
      },
      {
       "n": 21,

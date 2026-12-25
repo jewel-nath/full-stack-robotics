@@ -12,7 +12,7 @@ export const SHORT_OHMS = 0.8; // 0.15 Ω in each of the four cells, the low end
 export const FREE_CURRENT = 0.16; // A at 6 V without load. Like the 1.5 A, measured by Adafruit on its TT motor, product 3777
 export const FREE_SPEED = 250; // rpm of the wheel, from the same measurement
 const SETTLING = 0.35; // s, assumed: how fast the wheel follows
-const VOLTS_PER_RPM = (BATTERY - FREE_CURRENT * MOTOR_OHMS) / FREE_SPEED;
+export const VOLTS_PER_RPM = (BATTERY - FREE_CURRENT * MOTOR_OHMS) / FREE_SPEED; // what the motor makes itself when it turns, computed
 const INERTIA = (SETTLING * VOLTS_PER_RPM) / MOTOR_OHMS; // A·s per rpm
 
 /** S1 to S4 in each state that has a name. */
@@ -23,6 +23,7 @@ export class Circuit {
   bridge = true; // false: the motor hangs on the battery without switches
   flipped = false; // the battery
   held = false; // the wheel
+  load = 0; // A that the motor needs for its load, on top of its own friction
   live = true; // false while the battery is not connected
   volts = BATTERY;
   ohms = MOTOR_OHMS;
@@ -44,6 +45,11 @@ export class Circuit {
   /** The current that the picture shows, in A. */
   get amps() {
     return this.state === "short" ? this.volts / SHORT_OHMS : Math.abs(this.current);
+  }
+
+  /** The voltage that the turning motor makes itself, in V. */
+  get own() {
+    return VOLTS_PER_RPM * Math.abs(this.speed);
   }
 
   /** The current with the wheel blocked, in A. */
@@ -82,7 +88,7 @@ export class Circuit {
       if (this.held) this.speed = 0;
       else {
         const pushed = this.speed * INERTIA + this.current * dt;
-        const drag = FREE_CURRENT * dt;
+        const drag = (FREE_CURRENT + this.load) * dt;
         this.speed = (Math.abs(pushed) <= drag ? 0 : pushed - Math.sign(pushed) * drag) / INERTIA;
       }
       this.angle += (this.speed / 60) * 2 * Math.PI * dt;

@@ -73,6 +73,7 @@ export class Flow {
   node = svg("g", { class: "flow" });
   gone = 0;
   hole = null; // [from, to] along the way: where the way is open, no bead is seen
+  bend = (x, y) => [x, y]; // where a bead of the way really is, for a way whose shape changes all the time
 
   /** The way they take, as the d of a path, or null for none. */
   along(way) {
@@ -101,7 +102,8 @@ export class Flow {
       const along = ((((n / beads.length) * this.long + this.gone) % this.long) + this.long) % this.long;
       const place = Math.min(this.points.length - 1.001, along / Flow.STEP);
       const [a, b, part] = [this.points[Math.floor(place)], this.points[Math.floor(place) + 1], place % 1];
-      bead.setAttribute("transform", `translate(${a.x + (b.x - a.x) * part} ${a.y + (b.y - a.y) * part})`);
+      const [x, y] = this.bend(a.x + (b.x - a.x) * part, a.y + (b.y - a.y) * part);
+      bead.setAttribute("transform", `translate(${x} ${y})`);
       bead.style.opacity = this.hole && along > this.hole[0] && along < this.hole[1] ? 0 : "";
     });
   }

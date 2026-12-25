@@ -5,7 +5,6 @@
 .lever-picture:not(.has-gauge) .in-gauge { display: none; }
 
 .wall { fill: var(--ink); }
-.table-top { fill: var(--ink); }
 .ticks-on-lever { fill: none; stroke: #bfe3e0; stroke-width: 3; }
 .picture .marks-on-lever text { fill: var(--quiet); font-size: 22px; }
 .steep .marks-on-lever { display: none; }
@@ -57,11 +56,6 @@
 .lead-point { fill: var(--ink); }
 .pencil-end { fill: #e58a9a; }
 .pencil-wood { fill: #f1d6ac; }
-.pages { fill: #f4efe2; }
-.scale-plate { fill: #aeb9c5; }
-.scale-body { fill: #f6f8fa; stroke: #aeb9c5; stroke-width: 3; }
-.scale-screen { fill: #dfe9d8; stroke: #9aa694; stroke-width: 2; }
-.picture .reading { font-size: 29px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .jar { fill: #ffffffd9; stroke: #8fa1b3; stroke-width: 3; }
 .jar-inside { fill: var(--warm); }
 .jar-lid { fill: #33475b; }
@@ -77,6 +71,5 @@
   .picture .need-words { font-size: 33px; }
   .picture .legend text { font-size: 27px; }
   .picture .kit text { font-size: 31px; }
-  .picture .reading { font-size: 34px; }
   .picture .mark-word { font-size: 27px; }
 }

@@ -24,10 +24,10 @@ const PARTS = ["learn", "practice", "build"];
 const number = (typed) => parseFloat(typed.trim().replace(/[০-৯]/g, (one) => "০১২৩৪৫৬৭৮৯".indexOf(one)).replace(",", "."));
 const fill = (words, values) => words.replace(/\{(\w+)\}/g, (_, name) => values[name]);
 
-/** Keeps on one line what belongs together: "12 V", "0.5 × 40", "+ rail" and an English word with its Bangla ending, "robot-এর". */
+/** Keeps on one line what belongs together: "12 V", "0.5 × 40", "+ rail", "back-EMF" and an English word with its Bangla ending, "robot-এর". */
 function together(words) {
   if (typeof words === "string") {
-    return words.replace(/([\w%Ω])-(?=[\u0980-\u09ff])/g, "$1-\u2060").replace(/([\d}]) (?=(V|A|Ω|N|m|g|kg|cm|mm|mA|rpm)(?![\w]))/g, "$1\u00a0").replace(/(\d) ([×÷=]) (?=\d)/g, "$1\u00a0$2\u00a0").replace(/([+−]) (?=rail)/g, "$1\u00a0");
+    return words.replace(/([\w%Ω])-(?=[\u0980-\u09ff]|EMF)/g, "$1-\u2060").replace(/([\d}]) (?=(V|A|Ω|N|m|g|kg|cm|mm|mA|rpm)(?![\w]))/g, "$1\u00a0").replace(/(\d) ([×÷=]) (?=\d)/g, "$1\u00a0$2\u00a0").replace(/([+−]) (?=rail)/g, "$1\u00a0");
   }
   if (Array.isArray(words)) return words.map(together);
   return words && typeof words === "object" ? Object.fromEntries(Object.entries(words).map(([name, one]) => [name, together(one)])) : words;

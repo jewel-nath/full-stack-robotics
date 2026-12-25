@@ -137,6 +137,27 @@ export function meter(wanted = "10A") {
   };
 }
 
+/** A kitchen scale, 192 wide and HIGH units high. Its plate lies on y = 0 round x = 0. `show("60 g")` writes on its screen. */
+export function kitchenScale() {
+  const reading = text(0, 55, "", { class: "reading" });
+  return {
+    node: svg("g", {}, svg("rect", { class: "scale-plate", x: -96, y: 0, width: 192, height: 13, rx: 6 }), svg("path", { class: "scale-body", d: "M-78 13h156l14 71h-184z" }),
+      svg("rect", { class: "scale-screen", x: -54, y: 26, width: 108, height: 40, rx: 7 }), reading),
+    show: (words) => say(reading, words),
+  };
+}
+kitchenScale.HIGH = 84;
+
+/** Books that lie on each other and stand on y = 0 round x = 0. Three of them are as high as the kitchen scale. */
+export function books(count = 3) {
+  const all = [["#2f7f86", 156, 30, 0], ["#7d5bd0", 140, 26, 8], ["#c9793b", 150, 28, 3]]; // the colour, how wide and high, and how far to the right
+  let top = 0;
+  return svg("g", {}, all.slice(0, count).map(([colour, wide, high, aside]) => {
+    top -= high;
+    return svg("g", {}, svg("rect", { x: aside - wide / 2, y: top, width: wide, height: high, rx: 4, fill: colour }), svg("rect", { class: "pages", x: aside + wide / 2 - 12, y: top + 4, width: 12, height: high - 8 }));
+  }));
+}
+
 /** A wire of cubic curves that can be followed both ways: [x, y], then [x1, y1, x2, y2, x, y] for each curve. */
 export function cable(start, ...curves) {
   const points = [start, ...curves.map((one) => one.slice(4))];
