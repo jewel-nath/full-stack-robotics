@@ -1,0 +1,74 @@
+/* The drawings that all lessons share: words, beads, the wheel and the robot, real parts, and things taken apart in 3D. */
+
+:root { --wire: 15px; --dark: #223044; --metal: #b9c3cd; }
+
+.picture svg { overflow: visible; }
+.picture text { fill: currentColor; font: 600 27px/1 var(--font); }
+.picture .warm { fill: #c44706; }
+.picture .cool { fill: var(--cool); }
+.hit { fill: transparent; }
+.picture [tabindex] { cursor: pointer; outline: none; }
+.picture [tabindex]:focus-visible .hit { stroke: #1463ff; stroke-width: 4; }
+.flow circle { fill: #fff; }
+
+/* ---- the wheel and the robot ---- */
+
+.tyre { fill: var(--dark); }
+.rim { fill: var(--lit); }
+.wheel-hole { fill: var(--dark); stroke: var(--dark); stroke-linejoin: round; }
+.wheel-mark, .hub { fill: #fff; }
+.robot-body { fill: #2f7f86; }
+.robot-band { fill: none; stroke: #bfe3e0; stroke-width: 5; }
+.robot-top { fill: var(--dark); }
+.robot-eye { fill: #fff; }
+.robot-pupil { fill: var(--ink); }
+
+/* ---- real parts, flat ---- */
+
+.holder { fill: #2b3847; }
+.cell-body { fill: #e8edf2; }
+.cell-band { fill: var(--warm); }
+.cell-tip, .copper, .steel { fill: var(--metal); }
+.picture .cell-volts { fill: #2b3847; font-size: 21px; }
+.gearbox { fill: var(--lit); }
+.strap { fill: rgb(255 255 255 / 0.75); }
+.plastic { fill: #fff; }
+.board-body { fill: #fff; stroke: #c3ced9; stroke-width: 2; }
+.board-gap { fill: #e3e9ef; }
+.board-edge { stroke: #e3e9ef; stroke-width: 2; }
+.holes { fill: #aab6c2; }
+.rail-warm, .rail-cool { stroke-width: 3; }
+.rail-warm { stroke: var(--warm); }
+.rail-cool { stroke: var(--cool); }
+.picture .rail-sign { font-size: 21px; font-weight: 700; }
+.meter-body { fill: #33475b; }
+.meter-screen { fill: #e4eedd; }
+.picture .digits { fill: #1c2b1d; font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dial { fill: #f2f5f8; }
+.dial-hand { stroke: var(--danger); stroke-width: 9; stroke-linecap: round; }
+.picture .meter-mark { fill: #fff; font-size: 20px; }
+.picture .meter-mark.small { font-size: 19px; }
+.socket { fill: #14202c; stroke: #fff; stroke-width: 2; }
+
+/* ---- taken apart, in 3D ---- */
+
+.opened canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.opened canvas:active { cursor: grabbing; }
+.names { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.name { transition: opacity 0.25s; }
+.name path { stroke: currentColor; stroke-width: 1.5; }
+.name circle { fill: currentColor; }
+.picture .name text { font-size: 20px; }
+.picture .name.picked text { font-weight: 800; }
+.hint { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; font-size: 16px; line-height: 1.4; text-align: center; color: var(--quiet); pointer-events: none; }
+
+@media (max-width: 940px) {
+  .picture text { font-size: 38px; }
+  .picture .cell-volts { font-size: 33px; }
+  .picture :is(.meter-mark, .rail-sign) { font-size: 27px; }
+  .picture .meter-mark.small { display: none; }
+  .picture .meter-mark.wanted { display: inline; font-size: 36px; }
+  .picture .digits { font-size: 50px; }
+  .picture .name text { font-size: 16px; }
+  .hint { bottom: 6px; font-size: 14px; }
+}

@@ -1,0 +1,7 @@
+# Python's leftovers
+__pycache__/
+
+# Secrets and settings of one PC
+.env
+.env.*
+.claude/settings.local.json

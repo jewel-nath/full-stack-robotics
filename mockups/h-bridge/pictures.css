@@ -1,0 +1,166 @@
+/* What the pictures need in every design. Colours are variables that each design sets. */
+
+.picture { position: relative; overflow: hidden; background: var(--stage); color: var(--ink); }
+.picture > * { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+.picture[data-view="circuit"] > .circuit:not(.mini), .picture[data-view="inside"] > .inside, .picture[data-view="bench"] > .bench { opacity: 1; visibility: visible; }
+.picture text { fill: currentColor; font: 600 27px/1 var(--font); }
+.hit { fill: transparent; }
+.picture [tabindex] { cursor: pointer; outline: none; }
+.picture [tabindex]:focus-visible .hit { stroke: var(--focus, #1463ff); stroke-width: 4; }
+
+/* ---- the circuit ---- */
+
+.wire, .casing, .route, .hot, .lever, .floor, .marks, .plate, .between, .motor-arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.wire { stroke: var(--loose); stroke-width: var(--wire); transition: stroke 0.15s; }
+.wire[data-volts="plus"] { stroke: var(--plus); }
+.wire[data-volts="minus"] { stroke: var(--minus); }
+.wire[data-volts="hot"] { stroke: var(--hot); }
+.casing { display: none; stroke: var(--stage); stroke-width: calc(var(--wire) + 10px); }
+.route { display: none; }
+.hot { stroke: var(--hot); stroke-width: calc(var(--wire) + 5px); animation: glow 0.5s infinite alternate; }
+@keyframes glow { to { stroke-width: calc(var(--wire) + 13px); } }
+
+.circuit:not(.mini), .bench { overflow: visible; }
+.circuit.bridge .loop, .circuit:not(.bridge) :is(.legs, .switch), .circuit:not(.on-table) .table, .circuit.on-table .ground { display: none; }
+.circuit.bridge .battery { pointer-events: none; }
+.legs path { stroke-dasharray: 1.02 1; animation: draw 0.7s ease-out; }
+@keyframes draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+
+.battery { transition: transform 0.5s; transform-origin: 120px 255px; }
+.flipped .battery { transform: rotate(180deg); }
+.plate { stroke: var(--ink); stroke-width: 6; }
+.plate.thick { stroke-width: 14; stroke-linecap: butt; }
+.between { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 1 9; }
+.lever { stroke: var(--lever, var(--ink)); stroke-width: var(--lever-wide, 9px); transform: rotate(var(--open)); transition: transform 0.16s ease-in; }
+.switch[aria-checked="true"] .lever { transform: none; }
+.contact { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+
+.bead circle { fill: var(--bead); stroke: var(--bead-line); stroke-width: var(--bead-wide, 0); }
+.arrow path { fill: var(--current); }
+.dash path { fill: none; stroke: var(--bead); stroke-width: 5; stroke-dasharray: 11 19; stroke-linecap: round; }
+
+.tyre { fill: var(--tyre); }
+.rim { fill: var(--rim); }
+.wheel-hole { fill: var(--tyre); stroke: var(--tyre); stroke-linejoin: round; }
+.wheel-mark, .hub { fill: var(--hub); }
+.motor-face { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.picture .motor-name { font-size: 38px; font-weight: 700; }
+.motor-arrow { stroke: var(--current, var(--ink)); stroke-width: 5; }
+.block { opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+.held .block { opacity: 1; }
+.block path { fill: var(--hot); stroke: var(--hot); stroke-width: 4; stroke-linejoin: round; }
+
+.robot-body { fill: var(--robot); }
+.robot-band { fill: none; stroke: var(--robot-band); stroke-width: 5; }
+.robot-top { fill: var(--robot-top, var(--robot)); }
+.robot-eye { fill: var(--robot-eye, #fff); }
+.robot-pupil { fill: var(--robot-pupil, var(--ink)); }
+.floor { stroke: var(--ink); stroke-width: 4; }
+.marks { stroke: var(--ink); stroke-width: 3; opacity: 0.4; }
+.table-top { fill: var(--table-top, var(--ink)); }
+.table-leg { stroke: var(--table-top, var(--ink)); stroke-width: 14; }
+.table-mark { stroke: var(--hot); stroke-width: 5; stroke-dasharray: 9 7; }
+
+.picture .volts { font-weight: 700; }
+.picture .amps { font-size: 42px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .says { font-weight: 600; }
+[data-state="short"] .amps { fill: var(--hot); }
+
+/* ---- real parts, flat ---- */
+
+.holder { fill: var(--holder, #2b3847); }
+.cell-body { fill: var(--cell, #e8edf2); }
+.cell-band { fill: var(--plus); }
+.cell-tip, .copper { fill: var(--metal, #b9c3cd); }
+.picture .cell-volts { font-size: 21px; fill: #2b3847; }
+.steel { fill: var(--metal, #b9c3cd); }
+.gearbox { fill: var(--rim); }
+.strap { fill: var(--strap, rgb(255 255 255 / 0.75)); }
+.plastic { fill: #fff; }
+.board-body { fill: #fff; stroke: var(--edge, #c3ced9); stroke-width: 2; }
+.board-gap { fill: var(--groove, #e3e9ef); }
+.board-edge { stroke: var(--groove, #e3e9ef); stroke-width: 2; }
+.holes { fill: var(--holes, #aab6c2); }
+.rail-plus, .rail-minus { stroke-width: 3; }
+.rail-plus { stroke: var(--plus); }
+.rail-minus { stroke: var(--minus); }
+.picture .rail-sign { font-size: 21px; font-weight: 700; }
+.picture .rail-sign.plus { fill: var(--plus); }
+.picture .rail-sign.minus { fill: var(--minus); }
+
+.slider-body { fill: #8d9aa7; }
+.slider-slot { fill: #26313d; }
+.slider-nub { fill: #fff; transform: translateX(-10px); transition: transform 0.15s; }
+.slider.right .slider-nub { transform: translateX(10px); }
+.slider { transition: transform 0.6s; }
+.picture .slider-name { font-size: 22px; fill: var(--quiet); }
+.slider:not(.right) .first, .slider.right .second { fill: var(--ink); font-weight: 800; }
+[data-step="0"] .slider { pointer-events: none; }
+[data-step="0"] .slider-name { opacity: 0; }
+[data-step="0"] .slider:not(.second-one) { transform: translate(-6px, 250px); }
+[data-step="0"] .slider.second-one { transform: translate(-112px, 250px); }
+
+.cable path { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1.02 1; stroke-dashoffset: 1.02; opacity: 0; transition: stroke-dashoffset 0.7s ease-in-out, opacity 0.1s; }
+.cable.in path { stroke-dashoffset: 0; opacity: 1; }
+.bench .bead circle { r: 4.5px; stroke: #14202c; stroke-width: 2.5px; }
+.spare path { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+:is(.cable, .spare).red { --own: var(--cable-red, #db2f2f); }
+:is(.cable, .spare).black { --own: var(--cable-black, #1f2933); }
+:is(.cable, .spare).green { --own: var(--cable-green, #2c9a6b); }
+.cable.violet { --own: var(--cable-violet, #7d5bd0); }
+.bench:not([data-step="3"]) .measured, .bench[data-step="3"] .direct { display: none; }
+
+.meter, .kit { transition: opacity 0.4s; }
+.bench:not([data-step="0"], [data-step="3"]) .meter, .bench:not([data-step="0"]) .kit { opacity: 0; visibility: hidden; }
+.meter-body { fill: var(--meter, #33475b); }
+.meter-screen { fill: #e4eedd; }
+.picture .digits { fill: #1c2b1d; font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dial { fill: #f2f5f8; }
+.dial-hand { stroke: var(--hot); stroke-width: 9; stroke-linecap: round; transition: transform 0.5s; }
+.picture .meter-mark { fill: #fff; font-size: 20px; }
+.picture .meter-mark.small { font-size: 19px; }
+.socket { fill: #14202c; stroke: #fff; stroke-width: 2; }
+
+/* the clean diagram beside the real parts, in step */
+.picture > .mini { inset: auto auto 3% 3%; width: 33%; height: 34%; pointer-events: none; }
+.picture[data-view="bench"]:has(.bench:is([data-step="1"], [data-step="2"])) > .mini { opacity: 1; visibility: visible; }
+.mini :is(.says, .tag, .robot, .ground, .table, .amps, .volts, .flow) { display: none; }
+.picture .mini .switch-name { font-size: 50px; font-weight: 700; }
+.picture .mini .pole { font-size: 46px; }
+
+/* ---- the motor in 3D ---- */
+
+.inside canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.inside canvas:active { cursor: grabbing; }
+.names { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.name { transition: opacity 0.25s; }
+.name path { stroke: currentColor; stroke-width: 1.5; }
+.name circle { fill: currentColor; }
+.picture .name text { font-size: 20px; }
+.picture .name.picked text { font-weight: 800; }
+.turn { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; text-align: center; font-size: 16px; color: var(--quiet); pointer-events: none; }
+.no-depth { display: grid; place-content: center; }
+
+@media (max-width: 940px) {
+  .picture text { font-size: 38px; }
+  .picture .amps { font-size: 54px; }
+  .picture .kit text { font-size: 33px; }
+  .picture .slider-name { font-size: 36px; }
+  .picture .cell-volts { font-size: 33px; }
+  .picture :is(.meter-mark, .rail-sign) { font-size: 27px; }
+  .picture .meter-mark.small { display: none; }
+  .picture .meter-mark.wanted { display: inline; font-size: 36px; }
+  .picture .digits { font-size: 50px; }
+  .picture .name text { font-size: 16px; }
+  .turn { bottom: 6px; font-size: 14px; }
+  .picture > .rest { inset: 4px 4px auto auto; width: 38px; height: 38px; }
+  .picture[data-view="bench"] > .rest { inset: auto 2px 4px auto; }
+}
+
+/* holds the picture still, for whoever wants that */
+.picture > .rest { inset: 14px 14px auto auto; display: grid; place-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--quiet); cursor: pointer; opacity: 1; visibility: visible; }
+.picture[data-view="bench"] > .rest { inset: auto 14px 14px auto; }
+.rest:hover { color: var(--ink); }
+.rest svg { width: 26px; height: 26px; fill: currentColor; }
+.rest .go, .rest.on .wait { display: none; }
+.rest.on .go { display: inline; }

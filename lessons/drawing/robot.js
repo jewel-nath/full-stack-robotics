@@ -1,0 +1,46 @@
+// The robot of all lessons, and its wheel. Real wheels turn too fast for the eye, so both turn at a fifth of their speed.
+
+import { svg } from "./draw.js";
+
+export const SLOW = 0.2;
+export const ROBOT_WHEEL = 30; // units: the radius of the robot's wheels
+
+const around = (radius, degrees) => [radius * Math.sin((degrees * Math.PI) / 180), -radius * Math.cos((degrees * Math.PI) / 180)].map((n) => n.toFixed(2)).join(" ");
+
+/** The yellow wheel of a robot kit, seen from the side. `turn(radians)` rolls it. */
+export function wheel(radius) {
+  const hole = (n) => {
+    const [at, inner, outer] = [n * 72, radius * 0.29, radius * 0.57];
+    return svg("path", {
+      class: "wheel-hole",
+      "stroke-width": radius * 0.07,
+      d: `M${around(inner, at - 17)}L${around(outer, at - 21)}A${outer} ${outer} 0 0 1 ${around(outer, at + 21)}L${around(inner, at + 17)}Z`,
+    });
+  };
+  const tread = (n) => svg("rect", { class: "tyre", x: -radius * 0.085, y: -radius * 1.045, width: radius * 0.17, height: radius * 0.14, transform: `rotate(${n * 18})` });
+  const turning = svg("g", {},
+    Array.from({ length: 20 }, (_, n) => tread(n)),
+    svg("circle", { class: "tyre", r: radius * 0.97 }),
+    svg("circle", { class: "rim", r: radius * 0.7 }),
+    Array.from({ length: 5 }, (_, n) => hole(n)),
+    svg("circle", { class: "wheel-mark", cy: -radius * 0.835, r: radius * 0.06 }),
+    svg("circle", { class: "hub", r: radius * 0.16 }));
+  return { node: svg("g", { class: "wheel" }, turning), turn: (angle) => turning.setAttribute("transform", `rotate(${((angle * 180) / Math.PI) % 360})`) };
+}
+
+/** The robot from the side, facing right. It stands on y = 0 and is about 180 units long. */
+export function robot() {
+  const wheels = [-54, 50].map((x) => {
+    const one = wheel(ROBOT_WHEEL);
+    one.node.setAttribute("transform", `translate(${x} ${-ROBOT_WHEEL})`);
+    return one;
+  });
+  const node = svg("g", { class: "robot" },
+    svg("path", { class: "robot-body", d: "M-84 -54V-92Q-84 -106 -70 -106H12Q22 -106 28 -98L36 -88H76Q92 -88 92 -72V-54Q92 -44 82 -44H-74Q-84 -44 -84 -54Z" }),
+    svg("path", { class: "robot-band", d: "M-84 -70H92" }),
+    svg("rect", { class: "robot-top", x: -62, y: -120, width: 52, height: 15, rx: 4 }),
+    svg("circle", { class: "robot-eye", cx: 66, cy: -66, r: 11 }),
+    svg("circle", { class: "robot-pupil", cx: 70, cy: -66, r: 5 }),
+    wheels.map((one) => one.node));
+  return { node, turn: (angle) => wheels.forEach((one) => one.turn(angle)) };
+}
