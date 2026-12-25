@@ -500,6 +500,7 @@ OrbiBot V1 drove on ROS 2, so parts of steps 3, 7 and 8 should go faster for you
 - All lessons look like "Coloured wires": the colour is the voltage, one idea on each screen.
 - The name is `robotics-lessons`, for the folder and for the GitHub repository.
 - The lesson after the H-bridge is number 1 of electronics: voltage, current, resistance. It is made.
+- The website will be on GitHub Pages, from the day the repository is public.
 - The Robotics Wiki's research is used in the lessons. So we look there before we make each one.
 
 **Open:**
@@ -511,5 +512,5 @@ OrbiBot V1 drove on ROS 2, so parts of steps 3, 7 and 8 should go faster for you
 | In which order after that? | first those without a good ready-made one ("–") |
 | Which door to a job? | robotics software, with integration and test beside it |
 | How does it go with the wiki? | the wiki is the place for facts: parts, prices, courses, guides. This is the place to learn. A lesson links to the wiki for facts and does not write them again |
-| Where will the website live? | the first lesson runs as static pages with SVG and three.js and needed nothing else. So GitHub Pages is enough |
+| A domain of its own for the website? | before its links are given to many people. When a repository is renamed or moves, old links to its GitHub Pages stop working |
 | When public, under which licence? | when the first few lessons are good. Apache-2.0, as the wiki. Before that section 9 has to go, out of git's history too |

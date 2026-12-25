@@ -500,6 +500,7 @@ OrbiBot V1 ROS 2-তে চলেছে, তাই ধাপ 3, 7 আর 8-এ�
 - সব lesson-এর চেহারা "রঙিন তার": রঙেই voltage, এক screen-এ একটা কথা।
 - নাম `robotics-lessons`, folder আর GitHub repo দুটোরই।
 - H-bridge-এর পরের lesson electronics-এর 1 নম্বর: Voltage, current, resistance। তৈরি হয়েছে।
+- Website থাকবে GitHub Pages-এ, repo public করার দিন থেকে।
 - Robotics Wiki-র research lesson-এ কাজে লাগবে। তাই প্রতিটা lesson বানানোর আগে ওখানে দেখা হয়।
 
 **বাকি:**
@@ -511,5 +512,5 @@ OrbiBot V1 ROS 2-তে চলেছে, তাই ধাপ 3, 7 আর 8-এ�
 | তারপর কোন ক্রমে? | যেগুলোর তৈরি ভালো visualization নেই ("–"), সেগুলো আগে |
 | চাকরির কোন দরজা? | Robotics software, পাশে integration আর test |
 | Wiki-র সাথে সম্পর্ক? | Wiki তথ্যের জায়গা: part, দাম, course, guide। এটা শেখার জায়গা। Lesson তথ্যের জন্য wiki-তে link দেবে, আবার লিখবে না |
-| Website কোথায় থাকবে? | প্রথম lesson static page, SVG আর three.js দিয়ে চলছে, আলাদা কিছু লাগেনি। তাই GitHub Pages-এই চলবে |
+| Website-এর নিজের domain? | Link অনেককে দেওয়ার আগে। Repo-র নাম বদলালে বা অন্য জায়গায় সরালে GitHub Pages-এর পুরোনো link আর চলে না |
 | Public কবে, কোন licence? | প্রথম কয়েকটা lesson ভালো লাগলে। Wiki-র মতো Apache-2.0। তার আগে 9 নম্বর অংশ সরাতে হবে, git-এর পুরোনো history থেকেও |
