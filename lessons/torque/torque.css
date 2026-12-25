@@ -1,0 +1,82 @@
+/* The levers, the arm and the experiment of this lesson. Arrows, areas and the arm itself are in ../drawing/drawing.css. */
+
+/* what belongs to one screen only */
+.reach-picture:not(.has-gauge) .in-gauge, .reach-picture:not(.has-areas) .in-areas, .reach-picture:not(.has-way) .in-way, .reach-picture:not(.has-shop) .in-shop, .reach-picture:not(.has-own) .in-own,
+.lever-picture:not(.has-gauge) .in-gauge { display: none; }
+
+.wall { fill: var(--ink); }
+.table-top { fill: var(--ink); }
+.ticks-on-lever { fill: none; stroke: #bfe3e0; stroke-width: 3; }
+.picture .marks-on-lever text { fill: var(--quiet); font-size: 22px; }
+.steep .marks-on-lever { display: none; }
+.weight { stroke-linejoin: round; stroke-width: 4; }
+.weight.load { fill: var(--warm); stroke: var(--warm); }
+.weight.hold { fill: var(--cool); stroke: var(--cool); }
+.string, .eye { fill: none; stroke: var(--ink); stroke-width: 4; }
+.picture .weight-words { font-weight: 700; }
+.middle circle { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+.middle path { fill: var(--ink); }
+
+/* the tube of one motor */
+.gauge-back { fill: #fff; }
+.gauge-tube { fill: none; stroke: var(--ink); stroke-width: 5; }
+.gauge-load { fill: var(--warm); }
+.gauge-over { fill: var(--danger); }
+.gauge-mark { fill: none; stroke: var(--cool); stroke-width: 7; stroke-linecap: round; }
+.picture .gauge-value { font-size: 36px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .gauge-value.over { fill: var(--danger); }
+.gauge .cool { font-weight: 700; }
+
+/* the bars of several motors */
+.motor-stall { fill: #b9cdf0; }
+.motor-rated { fill: var(--cool); }
+.motor-cut { fill: none; stroke: var(--stage); stroke-width: 6; }
+.picture .motor-number { fill: #fff; font-size: 22px; font-weight: 700; }
+.picture .motor-most { font-size: 24px; }
+.picture .motor-share { font-weight: 700; }
+.picture .motor-share.over { fill: var(--danger); }
+.motor-row { transition: opacity 0.25s; }
+.motor-row.pale { opacity: 0.36; }
+.need-line { fill: none; stroke: var(--warm); stroke-width: 7; stroke-linecap: round; }
+.picture .need-words { font-size: 30px; font-weight: 700; }
+.picture .legend text { font-size: 22px; }
+
+/* the two units */
+.scale-back { fill: #fff; stroke: var(--ink); stroke-width: 5; }
+.scale-lines { fill: none; stroke: var(--ink); stroke-width: 3; }
+.hold-line { fill: none; stroke: var(--cool); stroke-width: 7; stroke-linecap: round; }
+.picture .on-motor { fill: #fff; font-size: 32px; font-weight: 700; }
+.guess { fill: var(--warm); }
+.guess, .guess-words { transition: opacity 0.2s; }
+.picture .guess-words { fill: #c44706; font-size: 34px; font-weight: 700; }
+
+/* the experiment */
+.ruler { fill: #f3d47a; }
+.ruler-marks { fill: none; stroke: #6b5311; stroke-width: 2; }
+.pencil { fill: #e8b321; stroke: #8a6a12; stroke-width: 2; }
+.lead-point { fill: var(--ink); }
+.pencil-end { fill: #e58a9a; }
+.pencil-wood { fill: #f1d6ac; }
+.pages { fill: #f4efe2; }
+.scale-plate { fill: #aeb9c5; }
+.scale-body { fill: #f6f8fa; stroke: #aeb9c5; stroke-width: 3; }
+.scale-screen { fill: #dfe9d8; stroke: #9aa694; stroke-width: 2; }
+.picture .reading { font-size: 29px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.jar { fill: #ffffffd9; stroke: #8fa1b3; stroke-width: 3; }
+.jar-inside { fill: var(--warm); }
+.jar-lid { fill: #33475b; }
+.picture .mark-word { font-size: 22px; font-weight: 700; }
+.table-picture:not([data-step="2"]) .in-lever, .table-picture:not([data-step="0"]) .in-kit { display: none; }
+.table-picture[data-step="1"] .in-parts { display: none; }
+
+@media (max-width: 940px) {
+  .picture .marks-on-lever text { font-size: 26px; }
+  .picture .gauge-value { font-size: 44px; }
+  .picture .motor-number, .picture .motor-most { font-size: 27px; }
+  .picture :is(.motor-name, .motor-share) { font-size: 30px; }
+  .picture .need-words { font-size: 33px; }
+  .picture .legend text { font-size: 27px; }
+  .picture .kit text { font-size: 31px; }
+  .picture .reading { font-size: 34px; }
+  .picture .mark-word { font-size: 27px; }
+}

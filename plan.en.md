@@ -1,6 +1,6 @@
 # Full Stack Robotics: the plan
 
-**State:** draft 5, 2026-12-25. The list of the basics, the 16 tasks of PCB design, the order of the steps, the three parts of a lesson and the look are decided. Two lessons are made: voltage, current, resistance, and the H-bridge. [বাংলা](plan.bn.md)
+**State:** draft 5, 2026-12-25. The list of the basics, the 16 tasks of PCB design, the order of the steps, the three parts of a lesson and the look are decided. Three lessons are made: voltage, current, resistance; the H-bridge; and torque. [বাংলা](plan.bn.md)
 
 **For whom:** somebody who can program, writes code fast with Claude Code, Codex or Antigravity, and now wants to build a robot from the first idea to the end.
 
@@ -499,7 +499,7 @@ OrbiBot V1 drove on ROS 2, so parts of steps 3, 7 and 8 should go faster for you
 - Each lesson has three parts: Learn, Practice, Build. A clear picture on the left, the text on the right. 3D only where it is needed to teach.
 - All lessons look like "Coloured wires": the colour is the voltage, one idea on each screen.
 - The name is `robotics-lessons`, for the folder and for the GitHub repository.
-- The lesson after the H-bridge is number 1 of electronics: voltage, current, resistance. It is made.
+- After the H-bridge comes number 1 of electronics (voltage, current, resistance), then number 2 of mechanics (torque). Both are made.
 - The website will be on GitHub Pages, from the day the repository is public.
 - The Robotics Wiki's research is used in the lessons. So we look there before we make each one.
 
@@ -508,7 +508,7 @@ OrbiBot V1 drove on ROS 2, so parts of steps 3, 7 and 8 should go faster for you
 | Question | Proposal |
 |---|---|
 | How many hours a week? | computed with 12 |
-| Which lesson after voltage and current? | **Torque** from mechanics: it shows whether the meaning of the colours holds there too |
+| Which lesson after torque? | number 2 of electronics, **Power and heat:** why a motor gets hot when it holds too much is the question at which torque stops |
 | In which order after that? | first those without a good ready-made one ("–") |
 | Which door to a job? | robotics software, with integration and test beside it |
 | How does it go with the wiki? | the wiki is the place for facts: parts, prices, courses, guides. This is the place to learn. A lesson links to the wiki for facts and does not write them again |

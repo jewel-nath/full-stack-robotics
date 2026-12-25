@@ -25,15 +25,17 @@ Interactive lessons in Bangla and English. The look was chosen by Jewel on 2026-
 | Grey, `--loose` | joined to nothing | a loose wire | | |
 | Green, `--good` | the answer is right | | | |
 
-The columns for mechanics and software are a proposal until the first lesson there is made. A real part keeps its real colours, such as the rings of a resistor or the red lead of a meter.
+The column for robot software is a proposal until the first lesson there is made. A real part keeps its real colours, such as the rings of a resistor or the red lead of a meter.
+
+**Torque is an area:** a rectangle as wide as the distance to the side and as high as the weight, orange for what pulls and blue for what holds (`area()` in [force.js](drawing/force.js)).
 
 ## Where things are
 
 | Folder | Holds |
 |---|---|
 | [player/](player/player.js) | the page of a lesson: the three parts, buttons, sliders, answers, both languages, the keyboard. Its head says what a lesson has to do |
-| [drawing/](drawing/draw.js) | what pictures are made of: words, beads, the colour of a voltage, [the robot and its wheel](drawing/robot.js), [real parts](drawing/parts.js) such as breadboard, cells, resistor, LED, gear motor and meter, [the signs of a circuit diagram](drawing/symbols.js), and [things taken apart in 3D](drawing/opened.js) |
-| [h-bridge/](h-bridge/lesson.js), [voltage-current-resistance/](voltage-current-resistance/lesson.js) | the finished lessons, and the examples for the next ones |
+| [drawing/](drawing/draw.js) | what pictures are made of: words, beads, the colour of a voltage, [the robot and its wheel](drawing/robot.js), [the robot arm](drawing/arm.js), [arrows, areas and distances](drawing/force.js), [real parts](drawing/parts.js) such as breadboard, cells, resistor, LED, gear motor and meter, [the signs of a circuit diagram](drawing/symbols.js), and [things taken apart in 3D](drawing/opened.js) |
+| [h-bridge/](h-bridge/lesson.js), [voltage-current-resistance/](voltage-current-resistance/lesson.js), [torque/](torque/lesson.js) | the finished lessons, and the examples for the next ones |
 | [list.py](list.py) | writes `list.js` from the two plans, so that a title is written in one place only |
 | [vendor/three/](vendor/three/LICENSE) | three.js 0.188.0, MIT. Loaded only when a screen needs 3D |
 

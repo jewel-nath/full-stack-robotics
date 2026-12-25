@@ -23,6 +23,28 @@
 .robot-eye { fill: #fff; }
 .robot-pupil { fill: var(--ink); }
 
+/* ---- what pulls is orange, what holds is blue: arrows, and torque as an area ---- */
+
+.load { --own: var(--warm); --pale: #f8cdb3; }
+.hold { --own: var(--cool); --pale: #c3d6f5; }
+.arrow-line { fill: none; stroke: var(--own); stroke-width: 9; }
+.arrow-tip { fill: var(--own); }
+.area rect { fill: var(--pale); stroke: var(--own); stroke-width: 3; }
+.picture .area-words { font-size: 32px; font-weight: 700; }
+.distance path { fill: none; stroke: var(--ink); stroke-width: 3; }
+.picture .distance-words { font-weight: 700; }
+.plumb { fill: none; stroke: var(--quiet); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; }
+
+/* ---- the arm of a robot ---- */
+
+.arm-part { fill: #2f7f86; }
+.arm-band { fill: none; stroke: #bfe3e0; stroke-width: 5; stroke-linecap: round; }
+.arm-motor { fill: #33475b; }
+.finger { fill: #22303f; }
+.joint { fill: color-mix(in srgb, var(--danger) calc(var(--heat, 0) * 100%), var(--lit)); } /* --heat goes from 0 to 1 */
+.parcel-box { fill: var(--warm); }
+.parcel-tape { fill: none; stroke: #ffd9c2; stroke-width: 6; }
+
 /* ---- circuits: the colour of a wire is its voltage ---- */
 
 .wire, .casing, .lever, .plate, .between { fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -119,6 +141,7 @@
   .picture[data-view="bench"] > .rest { top: auto; right: 2px; bottom: 4px; }
   .picture .amps { font-size: 54px; }
   .picture text { font-size: 38px; }
+  .picture .area-words { font-size: 38px; }
   .picture .cell-volts { font-size: 33px; }
   .picture :is(.meter-mark, .rail-sign) { font-size: 27px; }
   .picture .meter-mark.small { display: none; }

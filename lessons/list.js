@@ -195,7 +195,8 @@ export const COURSES = {
      {
       "n": 2,
       "bn": "Torque",
-      "en": "Torque"
+      "en": "Torque",
+      "folder": "torque"
      },
      {
       "n": 3,

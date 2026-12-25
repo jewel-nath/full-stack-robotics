@@ -84,10 +84,10 @@ async function work({ win, doc, run }) {
   const click = (one) => one.dispatchEvent(new win.MouseEvent("click", { bubbles: true, cancelable: true }));
   const state = () => doc.querySelector(".picture").innerHTML + all(".text button").map((one) => one.ariaPressed).join();
   for (const one of all(".text .do")) {
-    const before = state();
+    const [before, on] = [state(), one.ariaPressed === "true"];
     click(one);
     run(2);
-    if (state() === before) faults.push(`"${one.textContent}" does nothing`);
+    if (state() === before && !on) faults.push(`"${one.textContent}" does nothing`); // one that was on already may leave things as they are
     click(one);
     run(1);
   }

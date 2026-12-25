@@ -13,6 +13,9 @@ export function svg(name, attributes = {}, ...inside) {
 /** Words in a picture, centred on x. */
 export const text = (x, y, words, attributes = {}) => svg("text", { x, y, "text-anchor": "middle", ...attributes }, words);
 
+/** A value on its way to another: the nearer it is, the slower it goes. `share` is how much of the way it takes now, such as seconds × 6. */
+export const follow = (now, goal, share) => now + (goal - now) * Math.min(1, share);
+
 /** Changes the words of a node, and touches the page only when they differ. */
 export function say(node, words) {
   if (node.textContent !== words) node.textContent = words;
