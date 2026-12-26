@@ -2,25 +2,25 @@
 
 প্রথম তার থেকে নিজের robot পর্যন্ত ষোলোটা ধাপ, 147টা lesson। তার তেরোটা তৈরি: **[এখানে খোলো](https://robotics.jewelnath.dev/)**। [This page in English](course.en.md)
 
-**কার জন্য:** যে একটা robot শুরু থেকে শেষ পর্যন্ত নিজে বানাতে চায়। যেমন একজন programmer, যে electronics আর mechanical-এর কিছুই জানে না, আর গণিত-physics অনেকদিন করেনি। Lesson-গুলো তাকে ধরেই লেখা।
+**কার জন্য:** যে একটা robot শুরু থেকে শেষ পর্যন্ত নিজে বানাতে চায়। যেমন একজন programmer, যে electronics আর mechanical-এর কিছুই জানে না, আর math-physics অনেকদিন করেনি। Lesson-গুলো তাকে ধরেই লেখা।
 
 **লক্ষ্য:** একটা robot project-এর পুরোটা নিজে বোঝা, idea আর concept থেকে planning, component selection, mechanical আর electrical design, software আর test হয়ে শেষ robot পর্যন্ত। নিজের design নিজে review করতে পারা, আর মেপে যাচাই করতে পারা।
 
 **শেষে হাতে থাকবে:** নিজের বানানো project, আর সেগুলোর যেকোনো প্রশ্নের উত্তর। একই পথ ধরে সবার জন্য interactive lesson তৈরি হচ্ছে, বাংলা আর English-এ।
 
-[ষোলোটা ধাপ](#3-ষোলোটা-ধাপ-এক-নজরে) · [Electronics](#ধাপ-1-electronics-basics) · [Mechanical](#ধাপ-2-mechanical-basics) · [গণিত আর physics](#ধাপ-3-গণিত-আর-physics) · [PCB](#ধাপ-7-pcb-design) · [Lesson](#5-প্রতিটা-lesson-যেমন-হবে) · [AI-এর নিয়ম](#6-ai-দিয়ে-শেখার-নিয়ম) · [Tools](#7-কোন-tool) · [দেখাও](#8-দেখাও-আর-উত্তর-দাও)
+[ষোলোটা ধাপ](#3-ষোলোটা-ধাপ-এক-নজরে) · [Electronics](#ধাপ-1-electronics-basics) · [Mechanical](#ধাপ-2-mechanical-basics) · [Math আর physics](#ধাপ-3-math-আর-physics) · [PCB](#ধাপ-7-pcb-design) · [Lesson](#5-প্রতিটা-lesson-যেমন-হবে) · [AI-এর নিয়ম](#6-ai-দিয়ে-শেখার-নিয়ম) · [Tools](#7-কোন-tool) · [দেখাও](#8-দেখাও-আর-উত্তর-দাও)
 
 ## 1. তিনটা মূল কথা
 
 1. **নিজে বুঝে, নিজের হাতে।** এই motor-এ হবে কি না, part-টা ভাঙবে কি না, board গরম হচ্ছে কেন, এসবের উত্তর তোমার কাছে থাকবে। প্রতিটা কাজ free tool-এ নিজে করা যায়, দামি AI লাগে না।
-2. **Basics আগে, পুরোটা।** Electronics, mechanical, গণিত আর physics-এর প্রতিটা বিষয় আগে চোখে দেখা, তারপর নিজে হিসাব, তারপর হাতে মাপা। গণিতে দুর্বল হলেও চলবে: ছবি আগে, সূত্র পরে।
+2. **Basics আগে, পুরোটা।** Electronics, mechanical, math আর physics-এর প্রতিটা বিষয় আগে চোখে দেখা, তারপর নিজে হিসাব, তারপর হাতে মাপা। Math-এ দুর্বল হলেও চলবে: ছবি আগে, formula পরে।
 3. **প্রতিটা ধাপের শেষে কিছু একটা বানাও।** প্রথম বড় জিনিস একটা joint। তার ভেতরেই motor, gear, bearing, driver, encoder আর PID সব আছে। একটা joint পুরো বুঝলে arm মানে ছয়টা joint, আর mobile robot মানে দুটো।
 
 ## 2. কোন জিনিস কতটা গভীরে
 
 | স্তর | মানে | কীভাবে বুঝবে হয়েছে |
 |---|---|---|
-| **A: নিজে পারি** | নিজে হিসাব করি, বোঝাই, debug করি | 10 মিনিটে whiteboard-এ আরেকজনকে বোঝাতে পারো |
+| **A: নিজে পারি** | নিজে হিসাব করি, বোঝাই, debug করি | 10 minute-এ whiteboard-এ আরেকজনকে বোঝাতে পারো |
 | **B: যাচাই পারি** | অন্য কেউ বা কোনো tool বানায়। আমি সংখ্যায় spec দিই, ভুল ধরি, মেপে দেখি | ইচ্ছা করে ভুল রাখা একটা design থেকে ভুলটা খুঁজে পাও |
 | **C: চিনি** | কী জিনিস, কখন লাগে, কোথায় খুঁজবো জানি | দরকার হলে এক দিনে শুরু করতে পারো |
 
@@ -32,12 +32,12 @@
 |---|---|---|---|
 | **ভিত্তি** | | | |
 | [1. Electronics basics](#ধাপ-1-electronics-basics) | voltage থেকে motor, battery আর protection: 28টা lesson | breadboard-এর circuit, যার মাপ তোমার হিসাবের সাথে মেলে | 90 |
-| [2. Mechanical basics](#ধাপ-2-mechanical-basics) | force থেকে strength, gear, CAD আর বানানো: 27টা lesson | নিজের আঁকা, print করা একটা হাত, যেটা ভার নেয় | 100 |
-| [3. গণিত আর physics](#ধাপ-3-গণিত-আর-physics) | একক, সূত্র, graph, sin আর cos, বদলের হার, matrix, সম্ভাবনা: একদম শুরু থেকে, ছবি দিয়ে | নিজের মাপা একটা graph, যেটা পরের মাপ আগেই বলে দেয় | 40 |
+| [2. Mechanical basics](#ধাপ-2-mechanical-basics) | force থেকে strength, gear, CAD আর বানানো: 27টা lesson | নিজের আঁকা, print করা একটা হাত, যেটা load নেয় | 100 |
+| [3. Math আর physics](#ধাপ-3-math-আর-physics) | unit, formula, graph, sin আর cos, rate of change, matrix, probability: একদম শুরু থেকে, ছবি দিয়ে | নিজের মাপা একটা graph, যেটা পরের মাপ আগেই বলে দেয় | 40 |
 | [4. Programming](#ধাপ-4-programming) | Python, C++, Linux, Git, memory আর bit | একটা program, যেটা motor-এর মাপ পড়ে graph আঁকে | 30 |
 | **একটা joint, তারপর পুরো robot-এর plan** | | | |
 | [5. Microcontroller আর sensor](#ধাপ-5-microcontroller-আর-sensor) | timer, interrupt, encoder, IMU, distance sensor, calibration, RTOS | ESP32 যেটা motor ঘোরায় আর বিপদে নিজে থামায় | 60 |
-| [6. Motor control](#ধাপ-6-motor-control) | PID, cascaded loop, FOC | **One Joint:** একটা motor আর একটা হাত, ঠিক কোণে গিয়ে থামে | 70 |
+| [6. Motor control](#ধাপ-6-motor-control) | PID, cascaded loop, FOC | **One Joint:** একটা motor আর একটা হাত, ঠিক angle-এ গিয়ে থামে | 70 |
 | [7. PCB design](#ধাপ-7-pcb-design) | requirement থেকে bring-up: 16টা কাজ | ছোট একটা board, তারপর **Joint Board** | 100 |
 | [8. System design: idea থেকে plan](#ধাপ-8-system-design-idea-থেকে-plan) | idea, concept, requirement, block diagram, budget, component selection | Mobile Robot-এর পুরো plan, parts list সহ | 20 |
 | **পুরো robot** | | | |
@@ -47,13 +47,13 @@
 | [12. AI আর robot learning](#ধাপ-12-ai-আর-robot-learning) | PyTorch, imitation learning, VLA, RL | **Robot That Learns:** একই arm, এবার দেখিয়ে শেখানো | 150 |
 | **ওড়া, হাঁটা আর নিজের product** | | | |
 | [13. Drone](#ধাপ-13-drone) | thrust, attitude, motor mixing, rate loop | ছোট একটা drone, যেটা ঘরে এক জায়গায় ভাসে | 50 |
-| [14. Walking robot](#ধাপ-14-walking-robot) | পায়ের IK, gait, ভারসাম্য, simulation-এ হাঁটা শেখানো | চার পায়ের একটা robot, যেটা হাঁটে আর পড়ে না | 60 |
+| [14. Walking robot](#ধাপ-14-walking-robot) | পায়ের IK, gait, balance, simulation-এ হাঁটা শেখানো | চার পায়ের একটা robot, যেটা হাঁটে আর পড়ে না | 60 |
 | [15. Integration, test আর safety](#ধাপ-15-integration-test-আর-safety) | architecture, FMEA, test, safety | নিজের robot-এর test report | 60 |
 | [16. Product](#ধাপ-16-product) | খরচ, manufacturing, OTA | **Product:** নিজের product-এর প্রথম version | 110 |
 
 **মোট প্রায় 1330 ঘণ্টা:** সপ্তাহে 12 ঘণ্টা দিলে 26 মাস, 20 ঘণ্টা দিলে 15 মাস। Drone আর walking robot চাইলে বাদ দেওয়া যায়, তাতে 110 ঘণ্টা কমে। ঘণ্টাগুলো অনুমান, মাপা না। Basics শেষে নিজের আসল সময় দিয়ে বাকিটা ঠিক করবে।
 
-**ধাপ 1, 2 আর 3 পাশাপাশি চলবে।** গণিত আলাদা করে আগে শেষ করতে হবে না: electronics বা mechanical-এর যে lesson-এ যেটা লাগে, সেখান থেকে ধাপ 3-এর ওই lesson-এ যাবে, তারপর ফিরে আসবে।
+**ধাপ 1, 2 আর 3 পাশাপাশি চলবে।** Math আলাদা করে আগে শেষ করতে হবে না: electronics বা mechanical-এর যে lesson-এ যেটা লাগে, সেখান থেকে ধাপ 3-এর ওই lesson-এ যাবে, তারপর ফিরে আসবে।
 
 **ক্রমটা যাচাই করা:** একটা [তালিকায়](../lessons/needs.js) লেখা আছে প্রতিটা lesson-এর আগে কী জানতে হয়, আর একটা test দেখে কোনো lesson-এ যেন পরে শেখানো কিছু না লাগে। [কেন এই ক্রম](evidence.md#the-order-of-the-lessons) (English)।
 
@@ -63,9 +63,9 @@
 |---|---|---|
 | Idea | কার কোন কাজটা হবে? | ধাপ 8 |
 | Concept | কেমন robot হলে কাজটা হয়? | ধাপ 8 |
-| Planning | কত ভার, কত দ্রুত, কত টাকা? | ধাপ 8 |
+| Planning | কত ভারী, কত দ্রুত, কত টাকা? | ধাপ 8 |
 | Component selection | কোন motor, battery আর sensor? | ধাপ 8, হিসাব ধাপ 1, 2 আর 5-এ |
-| Mechanical design | শরীর ভারটা নেবে তো? | ধাপ 2 |
+| Mechanical design | শরীর load-টা নেবে তো? | ধাপ 2 |
 | Electrical design | power আর signal ঠিক পৌঁছায় তো? | ধাপ 1 আর 7 |
 | Software | কী দেখবে, আর কী করবে? | ধাপ 4, 5, 6, আর 9 থেকে 14 |
 | Test | মাপলে সংখ্যাগুলো মেলে তো? | ধাপ 15 |
@@ -91,7 +91,7 @@ step 5        step 10, 11, 12                 step 10, 11, 12        step 6, 11 
 | | **বিদ্যুৎ কীভাবে চলে** | | | |
 | 1 | Voltage, current, resistance | voltage বাড়ালে charge জোরে চলে, resistance বাড়ালে আটকায়; পাশে V = I·R বদলায় | A | [Ohm's law, বাংলা](https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_bn.html) |
 | 2 | Multimeter | probe কোথায় বসে; volt, ohm আর ampere মাপা, আর কোন ভুলে fuse উড়ে যায় | A | – |
-| 3 | Power আর তাপ | current দ্বিগুণ হলে তাপ 4 গুণ; resistor কখন পুড়বে | A | [Circuit kit, বাংলা](https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_bn.html) |
+| 3 | Power আর heat | current দ্বিগুণ হলে heat 4 গুণ; resistor কখন পুড়বে | A | [Circuit kit, বাংলা](https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_bn.html) |
 | 4 | Series আর parallel | current কোথায় ভাগ হয়, voltage কোথায় ভাগ হয় | A | ঐ kit-এই |
 | 5 | KCL আর KVL | এক বিন্দুতে যত ঢোকে তত বের হয়; voltage-কে উচ্চতা ধরে loop ঘুরে একই জায়গায় ফেরা | A | [Virtual lab, বাংলা](https://phet.colorado.edu/sims/html/circuit-construction-kit-dc-virtual-lab/latest/circuit-construction-kit-dc-virtual-lab_bn.html) |
 | 6 | Voltage divider | 5 V থেকে 3.3 V বানানো; load লাগালে কেন নেমে যায় | A | [Falstad](https://www.falstad.com/circuit/e-voltdivide.html) |
@@ -108,20 +108,20 @@ step 5        step 10, 11, 12                 step 10, 11, 12        step 6, 11 
 | 15 | Op-amp | motor-এর current মাপতে কয়েক mV-কে বড় করা | B | [Falstad](https://www.falstad.com/circuit/e-amp-noninvert.html) |
 | | **Digital আর কথা বলা** | | | |
 | 16 | Logic level আর pull-up | 3.3 V আর 5 V-এর part মেলালে কী হয়; খোলা pin কেন নিজে নিজে বদলায় | A | – |
-| 17 | PWM | duty বদলালে গড় voltage বদলায়, motor-এর গতিও | A | [Falstad](https://www.falstad.com/circuit/e-555pulsemod.html) |
+| 17 | PWM | duty বদলালে average voltage বদলায়, motor-এর speed-ও | A | [Falstad](https://www.falstad.com/circuit/e-555pulsemod.html) |
 | 18 | ADC | bit আর sample rate কমালে signal ভেঙে যায়; aliasing | A | – |
 | 19 | UART, I2C, SPI | প্রতিটা bit তারে কেমন দেখায় | A | [Wokwi](https://docs.wokwi.com/guides/logic-analyzer) |
 | 20 | CAN ◆ | দুই তারের তফাতটাই signal, তাই noise কেটে যায়; একসাথে বললে কার message আগে যায় | A | [Bus কত দ্রুত](https://robotics-wiki.jewelnath.dev/wiki/concepts/how-fast-a-bus-is.html) |
 | | **Motor আর power** | | | |
 | 21 | H-bridge | চারটা switch দিয়ে সামনে, পেছনে আর brake; ভুল দুটো একসাথে চালু হলে short | A | – |
-| 22 | DC motor | ভার বাড়লে speed কমে আর current বাড়ে; আটকে গেলে stall current | A | – |
+| 22 | DC motor | load বাড়লে speed কমে আর current বাড়ে; আটকে গেলে stall current | A | – |
 | 23 | Stepper, servo, BLDC | ভেতরের coil আর magnet কীভাবে ঘোরায়; কোন কাজে কোনটা | B | [Wokwi](https://docs.wokwi.com/parts/wokwi-stepper-motor) |
-| 24 | LDO আর buck converter | একটা বাড়তি voltage তাপ করে ফেলে, আরেকটা switch করে নামায় | B | – |
-| 25 | Battery ◆ | কতক্ষণ চলে, কত current দেয়, ভার পড়লে voltage কত নামে; BMS আর charging | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/battery-run-time-and-peak-current.html) |
+| 24 | LDO আর buck converter | একটা বাড়তি voltage heat করে ফেলে, আরেকটা switch করে নামায় | B | – |
+| 25 | Battery ◆ | কতক্ষণ চলে, কত current দেয়, load পড়লে voltage কত নামে; BMS আর charging | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/battery-run-time-and-peak-current.html) |
 | 26 | Fuse, তার আর protection ◆ | তার পোড়ার আগে fuse কাটে; উল্টো battery, spike আর inrush থেকে বাঁচানো | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/wire-voltage-drop-and-fuse.html) |
 | 27 | Noise আর decoupling | chip-এর পাশের capacitor সরালে 3.3 V কেমন কেঁপে ওঠে | A | – |
 | | **Part বাছার আগে** | | | |
-| 28 | Datasheet পড়া | কোনটা সীমা, কোনটা সাধারণ মান, আর graph থেকে নিজের সংখ্যাটা বের করা | A | – |
+| 28 | Datasheet পড়া | কোনটা limit, কোনটা typical, আর graph থেকে নিজের সংখ্যাটা বের করা | A | – |
 
 **হাতে করো,** প্রতি ভাগে একটা:
 1. Battery, resistor, LED আর multimeter দিয়ে lesson 1 থেকে 6 মেপে হিসাবের সাথে মেলাও।
@@ -129,11 +129,11 @@ step 5        step 10, 11, 12                 step 10, 11, 12        step 6, 11 
 3. MOSFET দিয়ে ছোট motor চালাও আর থামাও, flyback diode সহ। Diode ছাড়া spike শুধু simulation-এ দেখো।
 4. তৈরি example code দিয়ে দুটো board-কে I2C-তে কথা বলাও, logic analyzer-এ প্রতিটা bit পড়ো।
 5. একটা gear motor-এর voltage, current আর speed মেপে তার torque আর speed-এর রেখা আঁকো।
-6. Solder করো, তার crimp করো, আর একটা motor driver-এর datasheet থেকে পাঁচটা সীমা খুঁজে বের করো।
+6. Solder করো, তার crimp করো, আর একটা motor driver-এর datasheet থেকে পাঁচটা limit খুঁজে বের করো।
 
 **পাস**
 - একটা অচেনা ছোট circuit দেখে কোথায় কত volt আর কত ampere, হিসাব করে 10%-এর মধ্যে বলতে পারো।
-- কেউ একটা তার খুলে দিলে পাঁচ মিনিটে খুঁজে পাও।
+- কেউ একটা তার খুলে দিলে পাঁচ minute-এ খুঁজে পাও।
 - Motor চালু আর বন্ধ হলেও microcontroller reset হয় না, আর কেন হয় না সেটা বোঝাতে পারো।
 
 ### ধাপ 2: Mechanical basics
@@ -142,90 +142,90 @@ step 5        step 10, 11, 12                 step 10, 11, 12        step 6, 11 
 
 | # | Lesson | চোখে যা দেখবে আর নাড়াবে | স্তর | আজই দেখো |
 |---|---|---|---|---|
-| | **বল আর ভারসাম্য** | | | |
+| | **Force আর balance** | | | |
 | 1 | Force আর vector | দুই দিকের টান যোগ হয়ে কোন দিকে যায়; kg আর N-এর তফাত | A | [Vector, বাংলা](https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_bn.html) |
 | 2 | Torque ◆ | হাত লম্বা হলে motor-এর কষ্ট কীভাবে বাড়ে | A | [দাঁড়িপাল্লা, বাংলা](https://phet.colorado.edu/sims/html/balancing-act/latest/balancing-act_bn.html) |
-| 3 | Free-body diagram | robot-কে আলাদা করে প্রতিটা বলের তীর আঁকা; যোগফল শূন্য হলে স্থির | A | [Bicycle](https://ciechanow.ski/bicycle/) |
+| 3 | Free-body diagram | robot-কে আলাদা করে প্রতিটা force-এর তীর আঁকা; যোগফল শূন্য হলে স্থির | A | [Bicycle](https://ciechanow.ski/bicycle/) |
 | 4 | Centre of mass ◆ | battery ওপরে বা কিনারায় সরালে robot কখন উল্টায় | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/tipping-and-braking.html) |
 | 5 | Friction | চাকা কখন পিছলায়; gripper কত চাপলে জিনিস পড়ে না | A | [Friction, বাংলা](https://phet.colorado.edu/sims/html/friction/latest/friction_bn.html) |
-| | **গতি আর শক্তি** | | | |
-| 6 | গতি আর F = m·a | একই brake-এ ভারী robot কত দূর গিয়ে থামে | A | [বল আর গতি, বাংলা](https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_bn.html) |
-| 7 | Moment of inertia | একই ভার দ্বিগুণ দূরে রাখলে ঘোরানো 4 গুণ কঠিন | A | – |
+| | **Motion আর energy** | | | |
+| 6 | Motion আর F = m·a | একই brake-এ ভারী robot কত দূর গিয়ে থামে | A | [বল আর গতি, বাংলা](https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_bn.html) |
+| 7 | Moment of inertia | একই weight দ্বিগুণ দূরে রাখলে ঘোরানো 4 গুণ কঠিন | A | – |
 | 8 | Energy আর power ◆ | ঢাল বেয়ে উঠতে motor-এর কত watt লাগে | A | [Skate park, বাংলা](https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_bn.html) |
-| 9 | তাপ আর heat sink ◆ | motor-এর তাপ কোন পথে বের হয়, কত মিনিটে সীমায় পৌঁছায় | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/motor-heat.html) |
+| 9 | Heat আর heat sink ◆ | motor-এর heat কোন পথে বের হয়, কত minute-এ limit-এ পৌঁছায় | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/motor-heat.html) |
 | 10 | Spring আর vibration | কোন তালে হাত সবচেয়ে বেশি কাঁপে (resonance); damping বাড়ালে কী হয় | A | [Spring, বাংলা](https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_bn.html) |
 | | **বাঁকবে না ভাঙবে** | | | |
 | 11 | Stress আর strain | টানলে কতটা লম্বা হয়, আর কোথায় গিয়ে আর ফেরে না (yield) | A | [DoITPoMS](https://www.doitpoms.ac.uk/tlplib/mechanical_testing_metals/index.php) |
 | 12 | Bending | উচ্চতা দ্বিগুণ করলে 8 গুণ শক্ত; ফাঁপা tube কেন ভালো | A | [Beam](https://www.doitpoms.ac.uk/tlplib/beam_bending/HTML5/beam_only3.html) |
 | 13 | Torsion, shear, buckling | shaft মোচড়ায়, bolt কাটে, সরু খুঁটি হঠাৎ বেঁকে যায় | B | [DoITPoMS](https://www.doitpoms.ac.uk/tlplib/beam_bending/index.php) |
-| 14 | Stress concentration আর fatigue | ধারালো কোণে চাপ জমে, গোল করলে কমে; হাজারবার নড়লে অল্প চাপেও ভাঙে | B | [DoITPoMS](https://www.doitpoms.ac.uk/tlplib/photoelasticity/index.php) |
+| 14 | Stress concentration আর fatigue | ধারালো কোনায় stress জমে, গোল করলে কমে; হাজারবার নড়লে অল্প load-এও ভাঙে | B | [DoITPoMS](https://www.doitpoms.ac.uk/tlplib/photoelasticity/index.php) |
 | 15 | Safety factor | ধাক্কা, খারাপ print, ভুল হিসাব: কত গুণ জায়গা রাখবে | A | – |
 | 16 | Material বাছা | একই হাত aluminium, steel, PLA, nylon আর carbon fibre-এ: ওজন, বাঁক আর দাম পাশাপাশি | A | [DoITPoMS](https://www.doitpoms.ac.uk/tlplib/mechanical_properties/index.php) |
 | | **Machine-এর part** | | | |
 | 17 | Gear ◆ | speed দিয়ে torque কেনা; backlash | A | [Gears](https://ciechanow.ski/gears/) |
 | 18 | Gearbox-এর ধরন | planetary, worm, harmonic, cycloidal: ভেতরটা ঘুরতে দেখা | B | – |
 | 19 | Belt, chain, lead screw | ঘোরা থেকে সোজা চলা; এক পাকে কত mm | B | – |
-| 20 | Shaft আর bearing | ভার কে নেয়; দুটো bearing দূরে সরালে কী লাভ | A | – |
+| 20 | Shaft আর bearing | load কে নেয়; দুটো bearing দূরে সরালে কী লাভ | A | – |
 | 21 | Screw আর insert | টাইট করা bolt spring-এর মতো টেনে ধরে; কেন ঢিলা হয়; plastic-এ brass insert | A | – |
-| 22 | Linkage আর gripper | চারটা কাঠি দিয়ে গতি বদলানো; degree of freedom গোনা | B | – |
+| 22 | Linkage আর gripper | চারটা কাঠি দিয়ে motion বদলানো; degree of freedom গোনা | B | – |
 | | **Design আর বানানো** | | | |
 | 23 | CAD | একটা সংখ্যা বদলাও, পুরো part বদলায়: sketch, constraint, assembly, drawing | A | [FreeCAD-এর প্রথম part](https://www.youtube.com/watch?v=KmtqNaGPiiQ) |
 | 24 | Fit, tolerance আর GD&T | 10 mm-এর hole-এ 10 mm-এর shaft কেন ঢোকে না; পাঁচটা part-এর ছোট ভুল জমে কত হয় | A | – |
-| 25 | 3D print-এর জন্য design | layer-এর দিক ঘোরালে শক্তি কেমন বদলায়; overhang, দেয়াল | A | – |
+| 25 | 3D print-এর জন্য design | layer-এর দিক ঘোরালে strength কেমন বদলায়; overhang, দেয়াল | A | – |
 | 26 | CNC, laser, sheet metal, injection moulding | কোন আকার কোনটায় হয় (DFM); কত পিসে কোনটা সস্তা | B | – |
 | 27 | FEA | রঙের ছবি পড়া; mesh বদলালে উত্তর বদলায়; হাতের হিসাবের সাথে মেলানো | B | [DoITPoMS](https://www.doitpoms.ac.uk/tlplib/fem/index.php) |
 
 **হাতে করো,** প্রতি ভাগে একটা:
-1. রান্নাঘরের scale আর একটা কাঠি দিয়ে torque মাপো: একই ভার, তিনটা দূরত্ব।
-2. একটা ruler-এর মাথা টেনে ছাড়ো, ফোনের slow motion-এ সেকেন্ডে কয়বার কাঁপে গোনো।
-3. একই ruler চওড়া করে আর খাড়া করে ভার ঝোলাও, কতটা নামে মেপে হিসাবের সাথে মেলাও।
+1. রান্নাঘরের scale আর একটা কাঠি দিয়ে torque মাপো: একই load, তিনটা distance।
+2. একটা ruler-এর মাথা টেনে ছাড়ো, ফোনের slow motion-এ second-এ কয়বার কাঁপে গোনো।
+3. একই ruler চওড়া করে আর খাড়া করে load ঝোলাও, কতটা নামে মেপে হিসাবের সাথে মেলাও।
 4. নষ্ট printer বা খেলনা খুলে gear, belt, bearing আর shaft চিনে বের করো।
 5. একটা motor holder আঁকো, কাগজে 1:1 ছেপে মেলাও, তারপর print করো।
 
 **পাস**
-- তোমার print করা হাত মাপা ভার নেয়, আর মাথা যতটা নামে সেটা তোমার হিসাবের 30%-এর মধ্যে।
+- তোমার print করা হাত মাপা load নেয়, আর মাথা যতটা নামে সেটা তোমার হিসাবের 30%-এর মধ্যে।
 - Drawing-এ একটা সংখ্যা বদলালে কিছু ভাঙে না।
-- একটা অচেনা machine দেখে বলতে পারো কোন part কোন ভার নেয়, আর আগে কোনটা ভাঙবে।
+- একটা অচেনা machine দেখে বলতে পারো কোন part কোন load নেয়, আর আগে কোনটা ভাঙবে।
 
 **দুই basics-এর পাশে রাখো:** [MIT 2.72](https://ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/) (bearing, gear, spring) · [The Efficient Engineer](https://efficientengineer.com/) (statics, strength) · wiki-র [Mechanics](https://github.com/jewel-nath/robotics-wiki/blob/main/wiki/education/mechanics.md) আর [Electronics](https://github.com/jewel-nath/robotics-wiki/blob/main/wiki/education/electronics.md)
 
-### ধাপ 3: গণিত আর physics
+### ধাপ 3: Math আর physics
 
-**গণিতে দুর্বল হলে এই ধাপটা তোমার জন্যই।** প্রতিটা lesson শুরু হয় এমন একটা জিনিস দিয়ে, যেটা দেখা যায় আর নাড়ানো যায়। তারপর তার ছবি, সবশেষে সূত্র। যার মনে আছে, সে practice-এর প্রশ্নগুলো পারলেই পরেরটায় চলে যাবে।
+**Math-এ দুর্বল হলে এই ধাপটা তোমার জন্যই।** প্রতিটা lesson শুরু হয় এমন একটা জিনিস দিয়ে, যেটা দেখা যায় আর নাড়ানো যায়। তারপর তার ছবি, সবশেষে formula। যার মনে আছে, সে practice-এর প্রশ্নগুলো পারলেই পরেরটায় চলে যাবে।
 
-**Physics-এর বাকিটা ধাপ 1 আর 2-তেই আছে:** বিদ্যুৎ, বল, গতি, শক্তি আর তাপ।
+**Physics-এর বাকিটা ধাপ 1 আর 2-তেই আছে:** electricity, force, motion, energy আর heat।
 
 | # | Lesson | যা দেখবে আর নাড়াবে | স্তর | আজই দেখো |
 |---|---|---|---|---|
-| | **সংখ্যা আর সূত্র** | | | |
-| 1 | একক: mA, kΩ আর mm | একটা scale ধরে 1000 গুণ ছোট আর বড় হও; 500 mA আর 0.5 A একই জায়গায় পড়ে | A | – |
-| 2 | অনুপাত: একটা বাড়লে অন্যটা কী করে | দ্বিগুণ, অর্ধেক, চার গুণ: তিন রকম সম্পর্ক পাশাপাশি | A | – |
-| 3 | সূত্র ঘোরানো | পথ = speed × সময় থেকে speed বা সময় বের করা, দাঁড়িপাল্লার ছবিতে | A | – |
+| | **সংখ্যা আর formula** | | | |
+| 1 | Unit: mA, kΩ আর mm | একটা scale ধরে 1000 গুণ ছোট আর বড় হও; 500 mA আর 0.5 A একই জায়গায় পড়ে | A | – |
+| 2 | Proportion: একটা বাড়লে অন্যটা কী করে | দ্বিগুণ, অর্ধেক, চার গুণ: তিন রকম সম্পর্ক পাশাপাশি | A | – |
+| 3 | Formula ঘোরানো | distance = speed × time থেকে speed বা time বের করা, দাঁড়িপাল্লার ছবিতে | A | – |
 | 4 | Graph পড়া | একটা রেখা কী বলে: কত উঁচু, কত খাড়া, নিচে কতটা জায়গা | A | – |
-| | **কোণ আর জায়গা** | | | |
-| 5 | কোণ, sin আর cos | একটা হাত ঘোরাও; তার ছায়া দুটোই sin আর cos | A | [ত্রিকোণমিতি, বাংলা](https://phet.colorado.edu/sims/html/trig-tour/latest/trig-tour_bn.html) |
+| | **Angle আর জায়গা** | | | |
+| 5 | Angle, sin আর cos | একটা হাত ঘোরাও; তার ছায়া দুটোই sin আর cos | A | [ত্রিকোণমিতি, বাংলা](https://phet.colorado.edu/sims/html/trig-tour/latest/trig-tour_bn.html) |
 | 6 | জায়গা আর frame | একই বল robot দেখে সামনে, তুমি দেখো বাঁয়ে | A | – |
 | 7 | Matrix: ঘোরানো আর সরানো | চারটা সংখ্যা বদলাও, ছবিটা ঘোরে, লম্বা হয়, উল্টে যায় | A | – |
-| | **গতি আর বদল** | | | |
-| 8 | বদলের হার: speed আর acceleration | দূরত্বের রেখা যত খাড়া, speed তত বেশি (derivative) | A | [derivative, বাংলা](https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_bn.html) |
-| 9 | জমা করা: speed থেকে দূরত্ব | speed-এর রেখার নিচের জায়গাটাই দূরত্ব (integral) | A | – |
+| | **Motion আর বদল** | | | |
+| 8 | Rate of change: speed আর acceleration | distance-এর রেখা যত খাড়া, speed তত বেশি (derivative) | A | [derivative, বাংলা](https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_bn.html) |
+| 9 | জমা করা: speed থেকে distance | speed-এর রেখার নিচের জায়গাটাই distance (integral) | A | – |
 | 10 | যা আস্তে আস্তে থামে | চা ঠান্ডা হয় আর capacitor ভরে একই রেখায় (exponential) | A | – |
-| 11 | ঢেউ আর frequency | কয়েকটা ঢেউ যোগ করে একটা আঁকাবাঁকা signal বানাও, আবার ভাঙো | A | – |
-| | **চুম্বক, শব্দ আর আলো** | | | |
-| 12 | চুম্বক আর current: motor ঘোরে কেন | তারে current দিলে চুম্বক তাকে ঠেলে; তার ঘোরালে উল্টোটা হয়, voltage | A | – |
-| 13 | শব্দ আর আলো দিয়ে দূরত্ব | echo ফিরতে কত সময় লাগে; বাদুড়, ultrasonic আর lidar-এর একই হিসাব | A | – |
-| | **অনিশ্চয়তা** | | | |
-| 14 | গড় আর ছড়ানো | একই জিনিস 100 বার মাপো, দেখো সংখ্যাগুলো কোথায় জমে | A | – |
-| 15 | সম্ভাবনা: নতুন মাপে ধারণা বদলানো | robot কোন দরজার সামনে? একেকটা মাপে ধারণাটা সরে | A | – |
+| 11 | Wave আর frequency | কয়েকটা wave যোগ করে একটা আঁকাবাঁকা signal বানাও, আবার ভাঙো | A | – |
+| | **Magnet, sound আর light** | | | |
+| 12 | Magnet আর current: motor ঘোরে কেন | তারে current দিলে magnet তাকে ঠেলে; তার ঘোরালে উল্টোটা হয়, voltage | A | – |
+| 13 | Sound আর light দিয়ে distance | echo ফিরতে কত সময় লাগে; বাদুড়, ultrasonic আর lidar-এর একই হিসাব | A | – |
+| | **Uncertainty** | | | |
+| 14 | Mean আর spread | একই জিনিস 100 বার মাপো, দেখো সংখ্যাগুলো কোথায় জমে | A | – |
+| 15 | Probability: নতুন মাপে ধারণা বদলানো | robot কোন দরজার সামনে? একেকটা মাপে ধারণাটা সরে | A | – |
 | 16 | অনেক মাপ থেকে একটা রেখা | ছড়ানো বিন্দুর মাঝ দিয়ে সবচেয়ে ভালো রেখাটা (least squares) | A | – |
 
 **হাতে করো:**
-1. গরম চা প্রতি দুই মিনিটে মাপো, রেখা আঁকো, আর 20 মিনিট পরে কত হবে আগে বলে তারপর মেপে দেখো।
+1. গরম চা প্রতি দুই minute-এ মাপো, রেখা আঁকো, আর 20 minute পরে কত হবে আগে বলে তারপর মেপে দেখো।
 2. একটা জিনিস পড়তে দেখো ফোনের slow motion-এ, পাশে scale রেখে। কতক্ষণে কতটা নামলো, তা থেকে speed আর acceleration বের করো।
 
 **পাস**
-- একটা সূত্র থেকে যেটা চাই সেটা বের করতে পারো, একক সহ।
-- একটা speed-এর graph দেখে দূরত্ব আর acceleration বলতে পারো।
+- একটা formula থেকে যেটা চাই সেটা বের করতে পারো, unit সহ।
+- একটা speed-এর graph দেখে distance আর acceleration বলতে পারো।
 - একটা sensor-এর 20টা মাপ দেখে বলতে পারো সংখ্যাটা কতটা বিশ্বাস করা যায়।
 
 ### ধাপ 4: Programming
@@ -261,17 +261,17 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 | Bootloader | program কীভাবে chip-এ ঢোকে, update হয় | B |
 
 **Interactive lesson**
-- Microcontroller-এর ভেতর · Timer থেকে PWM · Interrupt · Encoder · IMU: কোণ, drift আর কাঁপুনি · Distance sensor: ultrasonic থেকে lidar · Sensor calibration: শূন্য আর scale · RTOS-এর সময় ভাগ · State machine আর watchdog
+- Microcontroller-এর ভেতর · Timer থেকে PWM · Interrupt · Encoder · IMU: angle, drift আর noise · Distance sensor: ultrasonic থেকে lidar · Sensor calibration: zero আর scale · RTOS-এর সময় ভাগ · State machine আর watchdog
 
 **পাস**
-- ESP32 encoder পড়ে, motor দুই দিকে ঘোরায়, command বন্ধ হলে আধা সেকেন্ডে নিজে থামায়।
-- IMU-র কোণ হাতের মাপের সাথে 3°-এর মধ্যে মেলে।
+- ESP32 encoder পড়ে, motor দুই দিকে ঘোরায়, command বন্ধ হলে আধা second-এ নিজে থামায়।
+- IMU-র angle হাতের মাপের সাথে 3°-এর মধ্যে মেলে।
 
 **পাশে রাখো:** [Miro Samek-এর video course](https://www.state-machine.com/video-course) (interrupt: lesson 16 থেকে 20, RTOS: 22 থেকে 28)
 
 ### ধাপ 6: Motor control
 
-**বানাবে: One Joint।** Gear motor, encoder, driver, ESP32 আর তোমার print করা 150 mm হাত। হাতের মাথায় 200 g ঝুলবে। হাতটা 40 g ধরলে সবচেয়ে কঠিন অবস্থায় লাগে 0.32 N·m (3.3 kg·cm), তাই অন্তত 5 kg·cm rated একটা motor চাই (হিসাব করা, মাপা না)। শুরুর আগে এক পাতায় লেখো, সব সংখ্যায়: কত ভার, কত দূর, কত দ্রুত, কত নিখুঁত, কত টাকা।
+**বানাবে: One Joint।** Gear motor, encoder, driver, ESP32 আর তোমার print করা 150 mm হাত। হাতের মাথায় 200 g ঝুলবে। হাতটা 40 g ধরলে সবচেয়ে কঠিন অবস্থায় লাগে 0.32 N·m (3.3 kg·cm), তাই অন্তত 5 kg·cm rated একটা motor চাই (হিসাব করা, মাপা না)। শুরুর আগে এক পাতায় লেখো, সব সংখ্যায়: কত load, কত দূর, কত দ্রুত, কত নিখুঁত, কত টাকা।
 
 | বিষয় | কী শিখবে | স্তর |
 |---|---|---|
@@ -283,9 +283,9 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 
 **পাস**
 - 10 বার 90° ঘোরে, প্রতিবার 2°-এর মধ্যে থামে।
-- Encoder-এর তার খুললে বা command বন্ধ হলে আধা সেকেন্ডে motor নিজে বন্ধ হয়।
+- Encoder-এর তার খুললে বা command বন্ধ হলে আধা second-এ motor নিজে বন্ধ হয়।
 - হিসাবের torque আর current-এর পাশে মাপা মান লেখা আছে, তফাতের কারণসহ।
-- 10 মিনিট ধরে রাখার পর motor-এর তাপমাত্রা তোমার হিসাবের কাছাকাছি।
+- 10 minute ধরে রাখার পর motor-এর temperature তোমার হিসাবের কাছাকাছি।
 
 **পাশে রাখো:** [SimpleFOC](https://docs.simplefoc.com/) · wiki-র [Motion](https://github.com/jewel-nath/robotics-wiki/blob/main/wiki/education/motion.md)
 
@@ -297,19 +297,19 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 |---|---|---|---|
 | | **ভাবা** | | |
 | 1 | Requirement | board কী করবে: কত volt, কত ampere, কত বড়, কী connector, কত টাকা | প্রতিটা চাওয়া মেপে দেখা যায় |
-| 2 | Block diagram আর power tree | কে কাকে power দেয়, কে কত current নেয় | power budget আর তাপের হিসাব আছে |
+| 2 | Block diagram আর power tree | কে কাকে power দেয়, কে কত current নেয় | power budget আর heat-এর হিসাব আছে |
 | 3 | Pin map | কোন signal কোন pin-এ, datasheet দেখে | প্রতিটা pin কাজটা পারে, আর দুবার ব্যবহার হয়নি |
 | 4 | Part বাছা | datasheet, দাম, stock, package | প্রতিটা part আজ কেনা যায় |
-| 5 | হিসাব আর simulation | divider, inductor, sense resistor; গরমে আর fault-এ কী হয় | প্রতিটা part তার সীমার যথেষ্ট নিচে |
+| 5 | হিসাব আর simulation | divider, inductor, sense resistor; গরমে আর fault-এ কী হয় | প্রতিটা part তার limit-এর যথেষ্ট নিচে |
 | | **Schematic** | | |
 | 6 | Schematic আঁকা | symbol, net, label; maker-এর reference circuit মিলিয়ে | অচেনা একজন পড়ে বোঝে |
 | 7 | ERC আর review | যে আঁকেনি সে দেখবে | 0 error, আর প্রতিটা warning-এর কারণ লেখা |
 | 8 | Footprint | প্রতিটা part-এর পা datasheet-এর মাপে | কাগজে 1:1 ছেপে আসল part বসে |
 | | **Layout** | | |
-| 9 | আকার আর নিয়ম | outline, hole, layer stack, factory-র সীমা | factory-র সীমা KiCad-এ বসানো আছে |
+| 9 | আকার আর নিয়ম | outline, hole, layer stack, factory-র limit | factory-র limit KiCad-এ বসানো আছে |
 | 10 | Placement | connector কিনারায়, capacitor chip-এর গায়ে, power-এর loop ছোট, antenna-র নিচে ফাঁকা | দুই পিঠ দেখে তুমি হ্যাঁ বলেছো |
 | 11 | Routing | আগে বেশি current আর নাজুক signal, তারপর বাকি | কোনো net খোলা নেই |
-| 12 | Ground plane আর তাপ | নিচে অটুট ground; গরম part-এর নিচে thermal via | কোনো signal কাটা ground-এর ওপর দিয়ে যায় না |
+| 12 | Ground plane আর heat | নিচে অটুট ground; গরম part-এর নিচে thermal via | কোনো signal কাটা ground-এর ওপর দিয়ে যায় না |
 | 13 | DRC, লেখা আর review | silkscreen, pin 1, test point; আরেকজন দেখবে | 0 error, আর schematic-এর সাথে মেলে |
 | | **বানানো** | | |
 | 14 | Factory file আর order | Gerber, drill, BOM, CPL; viewer-এ দেখা; quote | আরেকজন file দেখে একই board বানাতে পারতো |
@@ -317,7 +317,7 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 | 16 | ভুলের তালিকা আর revision 2 | কী ভুল হলো, কেন, পরেরবার কে ধরবে | প্রতিটা ভুলের জন্য একটা নতুন check |
 
 **Interactive lesson**
-- Board-এর ভেতর: layer, via আর pad খুলে দেখা · Symbol থেকে footprint থেকে তার · Placement: part টেনে বসিয়ে loop ছোট করো · Return path: current নিচের ground-এ কোন পথে ফেরে · Trace কত চওড়া: current আর তাপ · Thermal via · Buck converter-এর hot loop · Review: schematic আর layout-এ লুকানো ভুল খোঁজো · Bring-up: নষ্ট board-এ fault খোঁজো
+- Board-এর ভেতর: layer, via আর pad খুলে দেখা · Symbol থেকে footprint থেকে তার · Placement: part টেনে বসিয়ে loop ছোট করো · Return path: current নিচের ground-এ কোন পথে ফেরে · Trace কত চওড়া: current আর heat · Thermal via · Buck converter-এর hot loop · Review: schematic আর layout-এ লুকানো ভুল খোঁজো · Bring-up: নষ্ট board-এ fault খোঁজো
 
 **পাস**
 - ছোট board প্রথম power-এ ঠিক voltage দেয়, আর motor চালায়।
@@ -335,15 +335,15 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 | বিষয় | কী শিখবে | স্তর |
 |---|---|---|
 | Idea | কার কোন কাজটা হবে, এক বাক্যে; আগে থেকে কী আছে, আর সেটা কেন যথেষ্ট না | A |
-| Concept | কয়েকটা নকশা পাশাপাশি রেখে সংখ্যা দিয়ে একটা বাছা | A |
+| Concept | কয়েকটা design পাশাপাশি রেখে সংখ্যা দিয়ে একটা বাছা | A |
 | Requirement | প্রতিটা ইচ্ছার একটা সংখ্যা, একটা unit আর মাপার উপায়; প্রথম version-এ কী থাকবে না | A |
 | Architecture | block diagram, কোন computer কী করে, বিপদে কীভাবে থামে | A |
-| Budget | ওজন, power আর টাকা | A |
+| Budget | weight, power আর টাকা | A |
 | Component selection | motor, battery, driver, sensor: নিজের হিসাব, datasheet, দাম আর stock মিলিয়ে | A |
 | Review | নিজের আর অন্যের plan-এ ভুল খোঁজা | A |
 
 **Interactive lesson**
-- Idea থেকে requirement: ইচ্ছাকে সংখ্যা বানাও · Concept: তিনটা নকশা থেকে একটা বাছো · Block diagram: robot-কে ভাগ করে দেখো · Budget: ওজন, power আর টাকা · Component selection: datasheet পড়ে motor আর battery বাছো · Review: একটা plan-এ লুকানো ভুল খোঁজো
+- Idea থেকে requirement: ইচ্ছাকে সংখ্যা বানাও · Concept: তিনটা design থেকে একটা বাছো · Block diagram: robot-কে ভাগ করে দেখো · Budget: weight, power আর টাকা · Component selection: datasheet পড়ে motor আর battery বাছো · Review: একটা plan-এ লুকানো ভুল খোঁজো
 
 **পাস**
 - আরেকজন তোমার requirement পড়ে কাজটা ঠিক ঠিক ফিরে বলতে পেরেছে।
@@ -358,7 +358,7 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 | Software | modern C++, Docker, unit test, integration test, CI | A |
 | ROS 2 | node, topic, service, action, QoS, tf2, launch, bag, RViz | A |
 | | URDF, ros2_control, micro-ROS | B |
-| Simulation | MuJoCo, Gazebo: ওজন, friction, time step | B |
+| Simulation | MuJoCo, Gazebo: weight, friction, time step | B |
 
 **Interactive lesson**
 - Node আর topic · QoS: message কোথায় হারায় · Frame আর quaternion ◆ · Simulation-এর ভেতর: time step আর contact
@@ -414,7 +414,7 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 - FK ◆ · Jacobian · IK আর singularity ◆ · Trajectory · Gravity compensation · Impedance control · RRT · Camera কী দেখে ◆ · Hand-eye calibration · Stiffness আর error budget
 
 **পাস**
-- তোমার IK-এর কোণ FK-তে বসালে 1 mm-এর মধ্যে ফেরত আসে।
+- তোমার IK-এর angle FK-তে বসালে 1 mm-এর মধ্যে ফেরত আসে।
 - আসল arm-এর মাথা কত mm ভুল করে মেপেছো, আর ভুলটা কোথা থেকে আসে বলতে পারো।
 - 20 বারে অন্তত 16 বার তোলে।
 - Power চলে গেলে arm কারও ওপর পড়ে না।
@@ -454,17 +454,17 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 
 | বিষয় | কী শিখবে | স্তর |
 |---|---|---|
-| Flight dynamics | thrust, ওজন, বাতাসের বাধা, torque-এর ভারসাম্য | A |
+| Flight dynamics | thrust, weight, drag, torque-এর balance | A |
 | Motor আর propeller | আকার, pitch, rpm, battery-র সাথে মেলানো | B |
-| Attitude | accelerometer আর gyro মিলিয়ে একটা কোণ | A |
+| Attitude | accelerometer আর gyro মিলিয়ে একটা angle | A |
 | Control | motor mixing, rate loop, angle loop, উচ্চতা ধরে রাখা | A |
 | নিরাপদে নামা | signal হারালে, battery কমলে | A |
 
 **Interactive lesson**
-- Propeller আর thrust · চারটা motor: ওঠা, ঘোরা আর কাত হওয়া · Attitude: দুটো sensor থেকে একটা কোণ · Rate loop আর angle loop · Battery আর ওড়ার সময়
+- Propeller আর thrust · চারটা motor: ওঠা, ঘোরা আর কাত হওয়া · Attitude: দুটো sensor থেকে একটা angle · Rate loop আর angle loop · Battery আর ওড়ার সময়
 
 **পাস**
-- ঘরে 30 সেকেন্ড ভাসে, আধা মিটারের বেশি সরে না।
+- ঘরে 30 second ভাসে, আধা metre-এর বেশি সরে না।
 - Signal বন্ধ করলে নিজে আস্তে নামে।
 
 ### ধাপ 14: Walking robot
@@ -475,11 +475,11 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 |---|---|---|
 | একটা পা | দুই বা তিনটা joint, IK, পা কতদূর পৌঁছায় | A |
 | Gait | কোন পা মাটিতে, কোনটা হাওয়ায়; crawl আর trot | A |
-| ভারসাম্য | centre of mass, পায়ের ঘের, IMU দেখে শোধরানো | A |
+| Balance | centre of mass, পায়ের ঘের, IMU দেখে শোধরানো | A |
 | হাঁটা শেখানো | simulation-এ RL, domain randomization, তারপর আসল robot-এ | B |
 
 **Interactive lesson**
-- এক পায়ের IK · Gait: কোন পা কখন · ভারসাম্য: পায়ের ঘেরের ভেতরে থাকা · Simulation-এ হাঁটা শেখানো
+- এক পায়ের IK · Gait: কোন পা কখন · Balance: পায়ের ঘেরের ভেতরে থাকা · Simulation-এ হাঁটা শেখানো
 
 **পাস**
 - 2 m সোজা হাঁটে, পড়ে না।
@@ -523,7 +523,7 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 
 ### যে project-গুলো বানাতে পারবে: PlayKit আর EduBot
 
-এগুলো আলাদা project, নিজের নিজের repo-তে। Open source হলে link এখানে বসবে। এখনো কোনোটাই বানানো হয়নি: PlayKit আর EduBot Micro, Arm, Reach-এর নকশা চলছে, Drone আর Dog এখনো ভাবনায়।
+এগুলো আলাদা project, নিজের নিজের repo-তে। Open source হলে link এখানে বসবে। এখনো কোনোটাই বানানো হয়নি: PlayKit আর EduBot Micro, Arm, Reach-এর design চলছে, Drone আর Dog এখনো ভাবনায়।
 
 | Project | কী | ধাপের পরে |
 |---|---|---|
@@ -551,8 +551,8 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 - **চেহারা:** বাঁয়ে পরিষ্কার ছবি যেটা নড়ে, ডানে সহজে পড়ার মতো অল্প লেখা। এক screen-এ একটা কথা।
 - **রঙের মানে সব lesson-এ এক:** কমলা থেকে নীল মানে voltage, সাদা ফোঁটা মানে যা বয়ে চলে, হলুদ মানে চালু আছে, লাল মানে শুধুই বিপদ ([পুরো তালিকা](look.md#the-colours), English)।
 - **Flat নাকি 3D:** circuit, হিসাব আর graph flat ছবিতে। আসল যন্ত্রও flat, আর শুধু যেখানে লাগে। 3D শুধু যেখানে ওটা ছাড়া বোঝা কঠিন, যেমন motor খুলে একটা একটা part দেখানো।
-- **মোট 147টা ছোট lesson,** প্রতিটা একটা প্রশ্নের উত্তর দেয়। 80টা basics নিয়ে: electronics 28, mechanical 27, গণিত আর physics 16, PCB 9।
-- **লেখা হয় তার জন্য, যে কিছুই জানে না:** আগে কোথায় আছি আর কেন লাগে, তারপর প্রতিটা নতুন শব্দের সহজ মানে, তারপর এক এক করে কেন হয়। গণিত লাগলে সেখানেই ধাপ 3-এর lesson-এর link।
+- **মোট 147টা ছোট lesson,** প্রতিটা একটা প্রশ্নের উত্তর দেয়। 80টা basics নিয়ে: electronics 28, mechanical 27, math আর physics 16, PCB 9।
+- **লেখা হয় তার জন্য, যে কিছুই জানে না:** আগে কোথায় আছি আর কেন লাগে, তারপর প্রতিটা নতুন শব্দের সহজ মানে, তারপর এক এক করে কেন হয়। Math লাগলে সেখানেই ধাপ 3-এর lesson-এর link।
 - **ভাষা:** বাংলা লেখায় technical শব্দ English-এই থাকে, প্রথমবার এলে এক লাইনে মানে বলা হয়।
 - **যেগুলোর lesson বানাবো না:** Git, install করা, KiCad-এর কোন বোতাম কোথায়। সেগুলোর জন্য wiki-র [যাচাই করা course-এর তালিকা](https://github.com/jewel-nath/robotics-wiki/blob/main/wiki/education/courses/README.md) থেকে সবচেয়ে ভালোটা দেখিয়ে দেবো।
 
@@ -568,7 +568,7 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 **তাই নিয়ম:**
 
 1. **প্রথমবার নিজে।** A স্তরের প্রতিটা হিসাব, প্রথম PID loop, প্রথম wiring আর প্রথম ছোট PCB AI ছাড়া।
-2. **Debug-এ আগে 30 মিনিট নিজে।** মাপো, কারণটা অনুমান করে লেখো, তারপর AI-কে দেখাও।
+2. **Debug-এ আগে 30 minute নিজে।** মাপো, কারণটা অনুমান করে লেখো, তারপর AI-কে দেখাও।
 3. **শেখার সময় AI শিক্ষক।** বলো: "উত্তর দিও না। একটা hint দাও, তারপর আমাকে প্রশ্ন করো।"
 4. **AI-এর কাজ নেওয়ার আগে তিনটা সংখ্যা পাশাপাশি:** নিজের হাতের হিসাব, AI-এর ফল, আসল মাপ।
 5. **যে বানিয়েছে সে পরীক্ষা করে না।** আরেকজন মানুষ, বা নতুন করে শুরু করা আরেকটা AI।
@@ -594,7 +594,7 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 
 ## 8. দেখাও, আর উত্তর দাও
 
-**প্রতিটা বানানো জিনিসের শেষে** এক পাতা আর এক মিনিটের video: সমস্যা, সংখ্যা, কোন সিদ্ধান্ত কেন, কী ভেঙেছিল, মাপা ফল।
+**প্রতিটা বানানো জিনিসের শেষে** এক পাতা আর এক minute-এর video: সমস্যা, সংখ্যা, কোন সিদ্ধান্ত কেন, কী ভেঙেছিল, মাপা ফল।
 
 **দশটা প্রশ্ন, যেগুলো A স্তরে পারতে হবে** (আমাদের বাছাই):
 

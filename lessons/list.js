@@ -37,7 +37,7 @@ export const STEPS = [
      },
      {
       "n": 3,
-      "bn": "Power আর তাপ",
+      "bn": "Power আর heat",
       "en": "Power and heat",
       "folder": "power-and-heat"
      },
@@ -215,7 +215,7 @@ export const STEPS = [
   "bn": {
    "name": "Mechanical basics",
    "learn": "force থেকে strength, gear, CAD আর বানানো: 27টা lesson",
-   "build": "নিজের আঁকা, print করা একটা হাত, যেটা ভার নেয়"
+   "build": "নিজের আঁকা, print করা একটা হাত, যেটা load নেয়"
   },
   "en": {
    "name": "Mechanical basics",
@@ -224,7 +224,7 @@ export const STEPS = [
   },
   "groups": [
    {
-    "bn": "বল আর ভারসাম্য",
+    "bn": "Force আর balance",
     "en": "Forces and balance",
     "lessons": [
      {
@@ -256,12 +256,12 @@ export const STEPS = [
     ]
    },
    {
-    "bn": "গতি আর শক্তি",
+    "bn": "Motion আর energy",
     "en": "Motion and energy",
     "lessons": [
      {
       "n": 6,
-      "bn": "গতি আর F = m·a",
+      "bn": "Motion আর F = m·a",
       "en": "Motion and F = m·a"
      },
      {
@@ -276,7 +276,7 @@ export const STEPS = [
      },
      {
       "n": 9,
-      "bn": "তাপ আর heat sink",
+      "bn": "Heat আর heat sink",
       "en": "Heat and heat sink"
      },
      {
@@ -395,12 +395,12 @@ export const STEPS = [
  {
   "n": 3,
   "short": {
-   "bn": "গণিত",
+   "bn": "Math",
    "en": "Mathematics"
   },
   "bn": {
-   "name": "গণিত আর physics",
-   "learn": "একক, সূত্র, graph, sin আর cos, বদলের হার, matrix, সম্ভাবনা: একদম শুরু থেকে, ছবি দিয়ে",
+   "name": "Math আর physics",
+   "learn": "unit, formula, graph, sin আর cos, rate of change, matrix, probability: একদম শুরু থেকে, ছবি দিয়ে",
    "build": "নিজের মাপা একটা graph, যেটা পরের মাপ আগেই বলে দেয়"
   },
   "en": {
@@ -410,24 +410,24 @@ export const STEPS = [
   },
   "groups": [
    {
-    "bn": "সংখ্যা আর সূত্র",
+    "bn": "সংখ্যা আর formula",
     "en": "Numbers and formulas",
     "lessons": [
      {
       "n": 1,
-      "bn": "একক: mA, kΩ আর mm",
+      "bn": "Unit: mA, kΩ আর mm",
       "en": "Units: mA, kΩ and mm",
       "folder": "units"
      },
      {
       "n": 2,
-      "bn": "অনুপাত: একটা বাড়লে অন্যটা কী করে",
+      "bn": "Proportion: একটা বাড়লে অন্যটা কী করে",
       "en": "Proportion: one grows, what does the other do",
       "folder": "proportion"
      },
      {
       "n": 3,
-      "bn": "সূত্র ঘোরানো",
+      "bn": "Formula ঘোরানো",
       "en": "Turning a formula round",
       "folder": "turning-a-formula"
      },
@@ -440,12 +440,12 @@ export const STEPS = [
     ]
    },
    {
-    "bn": "কোণ আর জায়গা",
+    "bn": "Angle আর জায়গা",
     "en": "Angles and places",
     "lessons": [
      {
       "n": 5,
-      "bn": "কোণ, sin আর cos",
+      "bn": "Angle, sin আর cos",
       "en": "Angle, sine and cosine"
      },
      {
@@ -461,17 +461,17 @@ export const STEPS = [
     ]
    },
    {
-    "bn": "গতি আর বদল",
+    "bn": "Motion আর বদল",
     "en": "Motion and change",
     "lessons": [
      {
       "n": 8,
-      "bn": "বদলের হার: speed আর acceleration",
+      "bn": "Rate of change: speed আর acceleration",
       "en": "Rate of change: speed and acceleration"
      },
      {
       "n": 9,
-      "bn": "জমা করা: speed থেকে দূরত্ব",
+      "bn": "জমা করা: speed থেকে distance",
       "en": "Adding up: from speed to distance"
      },
      {
@@ -481,39 +481,39 @@ export const STEPS = [
      },
      {
       "n": 11,
-      "bn": "ঢেউ আর frequency",
+      "bn": "Wave আর frequency",
       "en": "Waves and frequency"
      }
     ]
    },
    {
-    "bn": "চুম্বক, শব্দ আর আলো",
+    "bn": "Magnet, sound আর light",
     "en": "Magnet, sound and light",
     "lessons": [
      {
       "n": 12,
-      "bn": "চুম্বক আর current: motor ঘোরে কেন",
+      "bn": "Magnet আর current: motor ঘোরে কেন",
       "en": "Magnet and current: why a motor turns"
      },
      {
       "n": 13,
-      "bn": "শব্দ আর আলো দিয়ে দূরত্ব",
+      "bn": "Sound আর light দিয়ে distance",
       "en": "Distance from sound and light"
      }
     ]
    },
    {
-    "bn": "অনিশ্চয়তা",
+    "bn": "Uncertainty",
     "en": "Uncertainty",
     "lessons": [
      {
       "n": 14,
-      "bn": "গড় আর ছড়ানো",
+      "bn": "Mean আর spread",
       "en": "Mean and spread"
      },
      {
       "n": 15,
-      "bn": "সম্ভাবনা: নতুন মাপে ধারণা বদলানো",
+      "bn": "Probability: নতুন মাপে ধারণা বদলানো",
       "en": "Probability: a new measurement changes a belief"
      },
      {
@@ -661,7 +661,7 @@ export const STEPS = [
      },
      {
       "n": 5,
-      "bn": "IMU: কোণ, drift আর কাঁপুনি",
+      "bn": "IMU: angle, drift আর noise",
       "en": "IMU: angle, drift and noise"
      },
      {
@@ -671,7 +671,7 @@ export const STEPS = [
      },
      {
       "n": 7,
-      "bn": "Sensor calibration: শূন্য আর scale",
+      "bn": "Sensor calibration: zero আর scale",
       "en": "Sensor calibration: zero and scale"
      },
      {
@@ -759,7 +759,7 @@ export const STEPS = [
   "bn": {
    "name": "Motor control",
    "learn": "PID, cascaded loop, FOC",
-   "build": "One Joint: একটা motor আর একটা হাত, ঠিক কোণে গিয়ে থামে"
+   "build": "One Joint: একটা motor আর একটা হাত, ঠিক angle-এ গিয়ে থামে"
   },
   "en": {
    "name": "Motor control",
@@ -865,7 +865,7 @@ export const STEPS = [
      },
      {
       "n": 5,
-      "bn": "Trace কত চওড়া: current আর তাপ",
+      "bn": "Trace কত চওড়া: current আর heat",
       "en": "How wide a trace: current and heat"
      },
      {
@@ -915,7 +915,7 @@ export const STEPS = [
    {
     "bn": [
      "Layout",
-     "আকার আর নিয়ম, Placement, Routing, Ground plane আর তাপ, DRC, লেখা আর review"
+     "আকার আর নিয়ম, Placement, Routing, Ground plane আর heat, DRC, লেখা আর review"
     ],
     "en": [
      "Layout",
@@ -962,7 +962,7 @@ export const STEPS = [
      },
      {
       "n": 2,
-      "bn": "Concept: তিনটা নকশা থেকে একটা বাছো",
+      "bn": "Concept: তিনটা design থেকে একটা বাছো",
       "en": "Concept: choose one of three designs"
      },
      {
@@ -972,7 +972,7 @@ export const STEPS = [
      },
      {
       "n": 4,
-      "bn": "Budget: ওজন, power আর টাকা",
+      "bn": "Budget: weight, power আর টাকা",
       "en": "Budget: weight, power and money"
      },
      {
@@ -1002,7 +1002,7 @@ export const STEPS = [
    {
     "bn": [
      "Concept",
-     "কয়েকটা নকশা পাশাপাশি রেখে সংখ্যা দিয়ে একটা বাছা"
+     "কয়েকটা design পাশাপাশি রেখে সংখ্যা দিয়ে একটা বাছা"
     ],
     "en": [
      "Concept",
@@ -1032,7 +1032,7 @@ export const STEPS = [
    {
     "bn": [
      "Budget",
-     "ওজন, power আর টাকা"
+     "weight, power আর টাকা"
     ],
     "en": [
      "Budget",
@@ -1129,7 +1129,7 @@ export const STEPS = [
    {
     "bn": [
      "Simulation",
-     "MuJoCo, Gazebo: ওজন, friction, time step"
+     "MuJoCo, Gazebo: weight, friction, time step"
     ],
     "en": [
      "Simulation",
@@ -1557,7 +1557,7 @@ export const STEPS = [
      },
      {
       "n": 3,
-      "bn": "Attitude: দুটো sensor থেকে একটা কোণ",
+      "bn": "Attitude: দুটো sensor থেকে একটা angle",
       "en": "Attitude: one angle out of two sensors"
      },
      {
@@ -1577,7 +1577,7 @@ export const STEPS = [
    {
     "bn": [
      "Flight dynamics",
-     "thrust, ওজন, বাতাসের বাধা, torque-এর ভারসাম্য"
+     "thrust, weight, drag, torque-এর balance"
     ],
     "en": [
      "Flight dynamics",
@@ -1597,7 +1597,7 @@ export const STEPS = [
    {
     "bn": [
      "Attitude",
-     "accelerometer আর gyro মিলিয়ে একটা কোণ"
+     "accelerometer আর gyro মিলিয়ে একটা angle"
     ],
     "en": [
      "Attitude",
@@ -1634,7 +1634,7 @@ export const STEPS = [
   },
   "bn": {
    "name": "Walking robot",
-   "learn": "পায়ের IK, gait, ভারসাম্য, simulation-এ হাঁটা শেখানো",
+   "learn": "পায়ের IK, gait, balance, simulation-এ হাঁটা শেখানো",
    "build": "চার পায়ের একটা robot, যেটা হাঁটে আর পড়ে না"
   },
   "en": {
@@ -1659,7 +1659,7 @@ export const STEPS = [
      },
      {
       "n": 3,
-      "bn": "ভারসাম্য: পায়ের ঘেরের ভেতরে থাকা",
+      "bn": "Balance: পায়ের ঘেরের ভেতরে থাকা",
       "en": "Balance: staying between the feet"
      },
      {
@@ -1693,7 +1693,7 @@ export const STEPS = [
    },
    {
     "bn": [
-     "ভারসাম্য",
+     "Balance",
      "centre of mass, পায়ের ঘের, IMU দেখে শোধরানো"
     ],
     "en": [
@@ -1908,7 +1908,7 @@ export const WAY = [
  {
   "bn": [
    "Planning",
-   "কত ভার, কত দ্রুত, কত টাকা?"
+   "কত ভারী, কত দ্রুত, কত টাকা?"
   ],
   "en": [
    "Planning",
@@ -1928,7 +1928,7 @@ export const WAY = [
  {
   "bn": [
    "Mechanical design",
-   "শরীর ভারটা নেবে তো?"
+   "শরীর load-টা নেবে তো?"
   ],
   "en": [
    "Mechanical design",

@@ -1,25 +1,25 @@
-name: Not understood, or wrong · বুঝিনি, বা ভুল পেয়েছি
-description: Which screen, and what. In Bangla or English. · কোন screen, আর কী। বাংলা বা English, যেটা সহজ।
-title: "Not clear · বোঝা যায়নি: "
+name: Not understood, or wrong
+description: Which screen, and what. Write in Bangla or in English.
+title: "Not clear: "
 body:
   - type: input
     id: screen
     attributes:
-      label: Link of the screen · Screen-এর link
-      description: Each screen has its own. Copy it from the address bar. · প্রতিটা screen-এর নিজের link আছে। Browser-এর address bar থেকে copy করো।
+      label: Link of the screen
+      description: Each screen has its own. Copy it from the address bar.
       placeholder: https://robotics.jewelnath.dev/voltage-current-resistance/?bn#learn-4
     validations:
       required: true
   - type: textarea
     id: what
     attributes:
-      label: What did you not understand, or what is wrong? · কী বুঝলে না, বা কী ভুল?
-      description: One sentence is enough. · এক লাইনই যথেষ্ট।
+      label: What did you not understand, or what is wrong?
+      description: One sentence is enough.
     validations:
       required: true
   - type: input
     id: who
     attributes:
-      label: What do you know of it already? · বিষয়টার কী কী আগে থেকে জানো?
-      description: Only if you like. · চাইলে লিখো, না লিখলেও চলবে।
+      label: What do you know of it already?
+      description: Only if you like.
       placeholder: programmer, no electronics since school

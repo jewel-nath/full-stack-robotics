@@ -2,9 +2,7 @@
 
 **From programmer to full stack robotics engineer, by building.** A free course in Bangla and English, with interactive lessons: one idea on each screen, in pictures that you can move.
 
-**Programmer থেকে full stack robotics engineer, বানাতে বানাতে।** বাংলা আর English-এ একটা free course, সাথে interactive lesson: প্রতিটা screen-এ একটা কথা, আর ছবি নেড়ে শেখা।
-
-**Open the lessons · Lesson-গুলো খোলো: [robotics.jewelnath.dev](https://robotics.jewelnath.dev/)**
+**Open the lessons: [robotics.jewelnath.dev](https://robotics.jewelnath.dev/)**
 
 [![A screen of the first lesson: on the left a circuit with four batteries, a resistor and a shining LED, on the right the words that explain it](docs/lesson.jpg)](https://robotics.jewelnath.dev/voltage-current-resistance/)
 
@@ -19,16 +17,14 @@ You learn to understand the whole of a robot project yourself: idea, concept, pl
 | Whole robots | ROS 2 and simulation · mobile robot and navigation · robot arm · AI and robot learning |
 | Flying, walking and a product of your own | drone · walking robot · integration, test and safety · product |
 
-What you learn in each step, how deep, and what you build: **[the whole course in English](docs/course.en.md)** · **[পুরো course বাংলায়](docs/course.bn.md)**
+What you learn in each step, how deep, and what you build: **the whole course in [English](docs/course.en.md) and in [Bangla](docs/course.bn.md)**
 
 **Thirteen lessons are ready:** voltage, current, resistance · multimeter · power and heat · series and parallel · KCL and KVL · voltage divider · H-bridge · DC motor · torque · units · proportion · turning a formula round · reading a graph. They are new: so far only test readers have read them, and those were AI agents. No person has, and nobody has done a Build part by hand.
 
 ## Take part
 
-- **Is something hard to understand, or wrong?** [Write it here](https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml), with the link of the screen. One sentence is enough. This helps most of all.
+- **Is something hard to understand, or wrong?** [Write it here](https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml) in Bangla or in English, with the link of the screen. One sentence is enough. This helps most of all.
 - **Do you want to mend something, or make a lesson?** [CONTRIBUTING.md](CONTRIBUTING.md) says how, with an AI agent of your own or without one.
-
-**যোগ দাও:** কোথাও বুঝতে না পারলে বা ভুল পেলে [এখানে লেখো](https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml), বাংলাতেই, screen-টার link সহ। এক লাইনই যথেষ্ট, আর এটাই সবচেয়ে বড় সাহায্য। নিজে কিছু ঠিক করতে বা lesson বানাতে চাইলে [CONTRIBUTING.md](CONTRIBUTING.md) দেখো।
 
 ## In this repository
 

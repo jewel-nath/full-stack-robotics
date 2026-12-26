@@ -18,7 +18,7 @@ export function translate(link, words) {
 }
 
 /**
- * Keeps on one line what belongs together: "12 V", "4.7 kΩ", "500 000", "0.5 × 40", "V = I × R", "4 = 6 ÷ v", "+ rail", "back-EMF" and an English word with its Bangla ending, "robot-এর". And it
+ * Keeps on one line what belongs together: "12 V", "4.7 kΩ", "500 000", "0.5 × 40", "V = I × R", "4 = 6 ÷ v", "+ rail", "back-EMF" and an English word with its Bangla ending, as in "robot-er". And it
  * keeps a "।" a little away from a number or a unit before it, or "20 mA।" would look like 20 mAI. After I itself nothing helps: put a word between.
  */
 export function together(words) {

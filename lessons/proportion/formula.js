@@ -66,7 +66,7 @@ export class Origin {
 export class Reading {
   static AT = { y: 196, from: 178, metre: 130 };
   static LINES = [418, 506]; // y of the names, and of the numbers
-  static PLACES = { way: 234, equals: 256, speed: 351, two: 456, brake: 575, result: 660 }; // x: `way` is where its name ends
+  static PLACES = { way: 234, equals: 256, speed: 351, two: 456, brake: 575, result: 660 }; // x: `way` is where its name ends, one word above the other
   time = -1.1;
 
   constructor(words, state) {
@@ -83,7 +83,7 @@ export class Reading {
     const { names } = words;
     this.numbers = { speed: word(at.speed, numbered), brake: word(at.brake, numbered), way: word(at.result, numbered, "", "start") };
     this.node = picture("reading-picture", svg("path", { class: "brake-line", d: `M${AT.from} 72V${AT.y + 44}` }), this.hold, this.road.node, this.rider.node, this.first, this.before, Object.values(this.marks),
-      word(at.way, named, names.way, "end"), word(at.equals, named, "="), word(at.speed, named, `${names.speed}²`), word(at.two, named, "÷ 2"), word(at.brake, named, `÷ ${names.brake}`),
+      names.way.split(" ").map((one, n) => word(at.way, named - 46 * (1 - n), one, "end")), word(at.equals, named, "="), word(at.speed, named, `${names.speed}²`), word(at.two, named, "÷ 2"), word(at.brake, named, `÷ ${names.brake}`),
       word(at.equals, numbered, "="), word(at.two, numbered, "÷ 2"), Object.values(this.numbers));
   }
 

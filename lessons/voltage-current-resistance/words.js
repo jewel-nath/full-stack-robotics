@@ -40,7 +40,7 @@ export const WORDS = {
     each: "প্রতি second-এ {n}টা",
     counting: "গুনছি",
     left: "{n} বাকি",
-    names: { battery: "Battery", switch: "Switch", led: "LED", resistor: "Resistor", later: "পরে চিনবো", instead: "এখন LED-র বদলে", gets: "শক্তি পায়", gives: "শক্তি ছাড়ে", before: "আগে", after: "পরে" },
+    names: { battery: "Battery", switch: "Switch", led: "LED", resistor: "Resistor", later: "পরে চিনবো", instead: "এখন LED-র বদলে", gets: "energy পায়", gives: "energy ছাড়ে", before: "আগে", after: "পরে" },
     sizes: {
       volts: { head: "চেনা কিছু voltage", rows: [["একটা AA battery", "1.5 V"], ["Phone charger", "5 V"], ["বড় robot-এর battery", "12 V"], ["দেয়ালের socket", "230 V"]], danger: "230 V ছুঁলে মানুষ মারা যেতে পারে" },
       amps: { head: "চেনা কিছু current", rows: [["LED-র সীমা", "20 mA"], ["ছোট একটা motor", "160 mA"], ["Phone charge হওয়া", "2 A"]] },
@@ -96,16 +96,16 @@ export const WORDS = {
         remember: "যত উঁচু থেকে নামে, ঠেলা তত জোরে, মানে voltage তত বেশি।",
       },
       {
-        name: "শক্তি",
+        name: "Energy",
         title: "উঁচু মানে আসলে কী?",
         lines: [
-          "আসল তার তো শুয়েই থাকে, আর battery শুইয়ে রাখলেও একই জোরে ঠেলে। তাহলে উঁচু মানে কী? <b>শক্তি</b> বেশি থাকা।",
-          "শক্তি মানে কিছু করার ক্ষমতা। উঁচু tank-এর পানি জোরে ঠেলে, আর নামতে নামতে একটা চাকা ঘোরাতে পারে। নিচের পানি পারে না। [water:পানিতে দেখো]।",
-          "Battery প্রতিটা charge-কে তেমনি শক্তি দেয়। পথে charge সেটা ছাড়ে, আলো, তাপ বা নড়াচড়া হয়ে, আর battery-তে ফিরে আবার পায়।",
+          "আসল তার তো শুয়েই থাকে, আর battery শুইয়ে রাখলেও একই জোরে ঠেলে। তাহলে উঁচু মানে কী? <b>Energy</b> বেশি থাকা।",
+          "Energy, বাংলায় শক্তি, মানে কিছু করার ক্ষমতা। উঁচু tank-এর পানি জোরে ঠেলে, আর নামতে নামতে একটা চাকা ঘোরাতে পারে। নিচের পানি পারে না। [water:পানিতে দেখো]।",
+          "Battery প্রতিটা charge-কে তেমনি energy দেয়। পথে charge সেটা ছাড়ে, আলো, heat বা নড়াচড়া হয়ে, আর battery-তে ফিরে আবার পায়।",
           "কে কত উঁচুতে, ছবিতে সেটা বলে রং: কমলা উঁচু, নীল নিচু।",
         ],
-        remember: "voltage হলো battery প্রতিটা charge-কে কতটা শক্তি দেয়। যত বেশি, ঠেলা তত জোরে।",
-        aside: ["Battery এই শক্তি পায় কোথায়?", "ওর ভেতরের রাসায়নিক বিক্রিয়া থেকে। Charge ফুরায় না, সে শুধু ঘোরে। বিক্রিয়ার মালমশলা ফুরালে battery শেষ। Rechargeable battery-তে charger বিক্রিয়াটা উল্টো চালায়।"],
+        remember: "voltage হলো battery প্রতিটা charge-কে কতটা energy দেয়। যত বেশি, ঠেলা তত জোরে।",
+        aside: ["Battery এই energy পায় কোথায়?", "ওর ভেতরের রাসায়নিক বিক্রিয়া থেকে। Charge ফুরায় না, সে শুধু ঘোরে। বিক্রিয়ার মালমশলা ফুরালে battery শেষ। Rechargeable battery-তে charger বিক্রিয়াটা উল্টো চালায়।"],
       },
       {
         name: "Volt",
@@ -116,7 +116,7 @@ export const WORDS = {
           "তারের রং বলে সেখানে কত: <b class=\"warm\">কমলা 6 V</b>, <b class=\"cool\">নীল 0 V</b>, মাঝের রং মাঝামাঝি।",
           "এবার [open:switch খোলো]। ফোঁটা থামে, কিন্তু battery-র দুই মাথার তফাত সেই {volts} V-ই থাকে, বন্ধ কলের পেছনে যেমন পানির ঠেলা।",
         ],
-        remember: "voltage সব সময় দুই জায়গার মাঝে: charge-এর শক্তি এক জায়গায় অন্যটার চেয়ে কত বেশি। কিছু না চললেও সেটা থাকে।",
+        remember: "voltage সব সময় দুই জায়গার মাঝে: charge-এর energy এক জায়গায় অন্যটার চেয়ে কত বেশি। কিছু না চললেও সেটা থাকে।",
       },
       {
         name: "Current",
@@ -147,9 +147,9 @@ export const WORDS = {
         name: "Voltage কমে",
         title: "Resistor পার হতে voltage কমে",
         lines: [
-          "Battery charge-কে {volts} V উঁচুতে তোলে। Resistor-এ প্রতিটা হোঁচটে সে একটু শক্তি ছাড়ে, মানে একটু নামে, সিঁড়ির ধাপের মতো। ছবিতে দেখো: resistor-এর ওপরে {volts} V, নিচে 0 V। তারে হোঁচট প্রায় নেই, তাই রং একই থাকে।",
+          "Battery charge-কে {volts} V উঁচুতে তোলে। Resistor-এ প্রতিটা হোঁচটে সে একটু energy ছাড়ে, মানে একটু নামে, সিঁড়ির ধাপের মতো। ছবিতে দেখো: resistor-এর ওপরে {volts} V, নিচে 0 V। তারে হোঁচট প্রায় নেই, তাই রং একই থাকে।",
           "গোল পথ শেষ হয় battery-র নিচু মাথায়, তাই যতটা ওঠে, ততটাই নামে। [two:দুটো battery] দিয়ে দেখো, তারপর [four:চারটা]।",
-          "হোঁচটে তাপও হয়, হাত ঘষলে যেমন, তাই resistor একটু গরম হয়। LED-র ভেতরেও তাই: current যত বেশি, তাপ তত বেশি, আর সেই তাপেই সে পুড়েছিল।",
+          "হোঁচটে heat-ও হয়, হাত ঘষলে যেমন, তাই resistor একটু গরম হয়। LED-র ভেতরেও তাই: current যত বেশি, heat তত বেশি, আর সেই heat-এই সে পুড়েছিল।",
           "এবার [open:switch খোলো], এখানে সেটা নিচের তারে। কিছু চলে না, তাই হোঁচট নেই, কেউ নামেও না: switch পর্যন্ত সবাই {volts} V উঁচুতেই দাঁড়িয়ে থাকে, বন্ধ কলের পেছনের পানির মতো।",
         ],
         remember: "resistor-এ voltage কমে, তবে শুধু current চললে।",
@@ -187,7 +187,7 @@ export const WORDS = {
         sum: [["[findI:I = V ÷ R]", "15 ÷ 3 = 5", "কত current যাবে"], ["[findV:V = I × R]", "5 × 3 = 15", "কত volt কমবে"], ["[findR:R = V ÷ I]", "15 ÷ 5 = 3", "কোন resistor লাগবে"]],
         after: ["6 V, 300 Ω আর 0.02 A প্রতিটায় একই। Current সব সময় A-তে বসে, mA-তে না।"],
         remember: "যেকোনো দুটো জানা থাকলে তৃতীয়টা বের করা যায়।",
-        aside: ["এভাবে ঘোরানো যায় কেন?", "একটা পাল্লা দিয়ে ধাপে ধাপে দেখানো আছে <a href=\"../turning-a-formula/?bn\">“সূত্র ঘোরানো” lesson-এ</a>।"],
+        aside: ["এভাবে ঘোরানো যায় কেন?", "একটা পাল্লা দিয়ে ধাপে ধাপে দেখানো আছে <a href=\"../turning-a-formula/?bn\">“Formula ঘোরানো” lesson-এ</a>।"],
       },
       {
         name: "LED-র ভাগ",
@@ -208,7 +208,7 @@ export const WORDS = {
           "আছে শুধু LED আর battery-র ভেতরের সেই অল্প হোঁচট, মিলে মাত্র 13 Ω, resistance-এর ছকে যেমন ছিল। পুরো 4 V ওখানেই নামে। তাই Ohm's law-এ V এবার 4, R 13:",
         ],
         sum: [["6 V − 2 V = 4 V", "LED-র লাফের পরে বাকি"], ["4 V ÷ 13 Ω = 0.31 A", "310 mA, LED-র সীমার 15 গুণ"]],
-        after: ["[burn:Switch চাপো], এবার ঘটনাটা ধীরে দেখাচ্ছি। LED-র যে ছোট্ট টুকরোটা আলো দেয়, এত current-এর তাপে সেটা পুড়ে যায়। পথও সেখানে কাটে, তাই শেষে 0 mA।"],
+        after: ["[burn:Switch চাপো], এবার ঘটনাটা ধীরে দেখাচ্ছি। LED-র যে ছোট্ট টুকরোটা আলো দেয়, এত current-এর heat-এ সেটা পুড়ে যায়। পথও সেখানে কাটে, তাই শেষে 0 mA।"],
         remember: "LED নিজে current প্রায় আটকায় না, সেটা তোমার কাজ।",
       },
       {
@@ -234,13 +234,13 @@ export const WORDS = {
         replies: [
           "না, দুই জায়গাতেই 20 mA। গোল পথটা charge-এ ঠাসা, তাই এক জায়গায় কম গেলে সবখানেই কম যায়। Resistor পুরো পথের current কমায়।",
           "না, দুই জায়গাতেই 20 mA। পরে বেশি হলে বাড়তি charge আসতো কোথা থেকে? মাঝপথে কেউ charge বানায় না।",
-          "ঠিক। যত ঢোকে, তত বের হয়। কমে শুধু voltage: তারের রং বদলেছে, ফোঁটার গতি বদলায়নি। তাই resistor LED-র আগে বসুক বা পরে, LED একই current পায়।",
+          "ঠিক। যত ঢোকে, তত বের হয়। কমে শুধু voltage: তারের রং বদলেছে, ফোঁটার speed বদলায়নি। তাই resistor LED-র আগে বসুক বা পরে, LED একই current পায়।",
         ],
       },
       {
         name: "কত ohm",
         ask: "Battery 6 V, চাই 40 mA current। Resistor কত Ω?",
-        how: "জানা আছে voltage আর current, বের করতে হবে resistance। তাই R = V ÷ I লাগবে। সূত্রে current বসে A-তে, mA-তে না।",
+        how: "জানা আছে voltage আর current, বের করতে হবে resistance। তাই R = V ÷ I লাগবে। Formula-তে current বসে A-তে, mA-তে না।",
         unit: "Ω",
         replies: {
           right: "ঠিক। 40 mA মানে 0.04 A, আর 6 ÷ 0.04 = 150 Ω।",
@@ -253,7 +253,7 @@ export const WORDS = {
           none: "না। 0 Ω মানে কোনো বাধাই নেই, + আর − সোজা জোড়া। এর নাম short circuit: তার আর battery গরম হয়ে পুড়তে পারে।",
           empty: "একটা সংখ্যা লেখো।",
         },
-        aside: ["আটকে গেলে: অন্য সংখ্যা দিয়ে পুরো হিসাবটা", "ধরো battery 5 V, আর current চাই 10 mA।", "1. mA থেকে A: 10 ÷ 1000 = 0.01 A।", "2. সূত্রে বসাও: R = 5 ÷ 0.01।", "3. দশমিক সরাতে দুটোকেই 100 দিয়ে গুণ করো: 500 ÷ 1 = 500 Ω।"],
+        aside: ["আটকে গেলে: অন্য সংখ্যা দিয়ে পুরো হিসাবটা", "ধরো battery 5 V, আর current চাই 10 mA।", "1. mA থেকে A: 10 ÷ 1000 = 0.01 A।", "2. Formula-তে বসাও: R = 5 ÷ 0.01।", "3. Decimal সরাতে দুটোকেই 100 দিয়ে গুণ করো: 500 ÷ 1 = 500 Ω।"],
       },
       {
         name: "কাটা তার",
@@ -274,7 +274,7 @@ export const WORDS = {
         name: "লম্বা তার",
         ask: "লম্বা তারে কত V কমে যায়?",
         how: [
-          "Robot arm-এর শেষ <b>servo</b>-টা দুর্বল। Servo হলো এমন motor, যে বলে দেওয়া কোণে গিয়ে থামে। পুরো জোর পেতে এর 6 V চাই।",
+          "Robot arm-এর শেষ <b>servo</b>-টা দুর্বল। Servo হলো এমন motor, যে বলে দেওয়া angle-এ গিয়ে থামে। পুরো জোর পেতে এর 6 V চাই।",
           `ওর তার লম্বা আর চিকন, তাই তারের resistance এবার ধরতে হবে: আসা-যাওয়া মিলিয়ে 0.5 Ω। Motor তো শুধু resistor না: কত current নেবে, সে নিজেই ঠিক করে, কিছু তোলার সময় 2 A। কেন, সেটা <a href="../dc-motor/?bn">“DC motor” lesson-এ</a>।`,
           "এই current তার দিয়েও যায়, আর সেখানে হোঁচটে হোঁচটে কিছু volt কমে। হিসাব করো শুধু তারটার: জানা I আর R, চাই V, তাই V = I × R।",
         ],
@@ -416,7 +416,7 @@ export const WORDS = {
           empty: "একটা সংখ্যা লেখো।",
         },
         remember: "Ω battery ছাড়া, V দুই পাশে, mA পথ কেটে মাঝখানে।",
-        aside: ["Fuse বদলাবো কীভাবে?", "Probe সরিয়ে meter-এর পেছনের স্ক্রু খোলো। ছোট কাচের নলটা fuse, ভেতরে চিকন তার। একই লেখার নতুন একটা বসাও, যেমন 0.2A 250V: 0.2 A-এ গলে, 250 V পর্যন্ত চলে।"],
+        aside: ["Fuse বদলাবো কীভাবে?", "Probe সরিয়ে meter-এর পেছনের screw খোলো। ছোট কাচের নলটা fuse, ভেতরে চিকন তার। একই লেখার নতুন একটা বসাও, যেমন 0.2A 250V: 0.2 A-এ গলে, 250 V পর্যন্ত চলে।"],
       },
       {
         name: "LED জ্বালাও",
@@ -435,11 +435,11 @@ export const WORDS = {
           `LED-র সীমা 20 mA, ওর 2 V, আর উল্টো দিকে 6 V পর্যন্ত ক্ষতি না হওয়া: <a href="${VISHAY}">Vishay-এর TLUR5400</a>। 330 Ω-এ 12 mA আর 1000 Ω-এ 4 mA তাই হিসাব করা। Resistor ছাড়া 13 Ω আর 310 mA-ও হিসাব করা: LED-র ভেতরে 12 Ω, একই data sheet-এর graph থেকে, আর নতুন battery প্রতিটায় 0.15 থেকে 0.3 Ω (<a href="${INNER}">Energizer</a>)। লম্বা পা +: <a href="${POLES}">Adafruit</a>।`,
           `Motor-এর 160 mA: <a href="${MOTOR}">Adafruit</a>-এর মাপা, একটা হলুদ motor-এ, 6 V-এ, খালি ঘুরলে।`,
           "একটা ফোঁটা মানে 0.01 ampere-second charge, আর LED কতক্ষণে পোড়ে: ছবির জন্য ধরে নেওয়া। 620 কোটি কোটি electron: সেখান থেকে হিসাব করা।",
-          `ছোট তারের 0.02 Ω: হিসাব করা, 12 cm লম্বা 26 AWG তার, <a href="${WIRE}">wiki-র সূত্রে</a>। Resistor-এর 10, 220, 330 আর 10 লাখ Ω: <a href="${KIT}">SparkFun-এর kit-এ</a> আছে।`,
+          `ছোট তারের 0.02 Ω: হিসাব করা, 12 cm লম্বা 26 AWG তার, <a href="${WIRE}">wiki-র formula-তে</a>। Resistor-এর 10, 220, 330 আর 10 লাখ Ω: <a href="${KIT}">SparkFun-এর kit-এ</a> আছে।`,
           `Resistor-এর ভেতরটা: <a href="${PATENT}">Sprague-এর একটা patent</a>, প্রলেপ আর দাগ: <a href="${RESISTORS}">Vishay</a>। কত Ω-এ কয় প্যাঁচ: হিসাব করা, একই film ধরে।`,
           `Current-এর I, আর Ampère: <a href="${LETTER}">Wikipedia</a>। Ohm আর 1827: <a href="${OHM}">Wikipedia</a>।`,
-          `Servo-র 2 A: SG90-এর জন্য <a href="${TOWERPRO}">TowerPro</a> বলে 0.5 থেকে 2 A। তারের 0.5 Ω: হিসাব করা, 1.2 m লম্বা 28 AWG তার, একই সূত্রে।`,
-          `কোন গর্ত কার সাথে জোড়া: <a href="${BOARD}">BusBoard BB400-এর নকশা</a>। কোনো কোনো rail মাঝখানে কাটা: <a href="${RAILS}">Core Electronics</a>।`,
+          `Servo-র 2 A: SG90-এর জন্য <a href="${TOWERPRO}">TowerPro</a> বলে 0.5 থেকে 2 A। তারের 0.5 Ω: হিসাব করা, 1.2 m লম্বা 28 AWG তার, একই formula-তে।`,
+          `কোন গর্ত কার সাথে জোড়া: <a href="${BOARD}">BusBoard BB400-এর drawing</a>। কোনো কোনো rail মাঝখানে কাটা: <a href="${RAILS}">Core Electronics</a>।`,
           `Meter-এর গর্ত, ঘর আর fuse, আর 60 V-এর ওপরে সাবধান হওয়া: <a href="${VELLEMAN}">Velleman DVM830-এর manual</a>। 2k ঘরে হাজারে দেখানো: <a href="${KILO}">Adafruit</a>। Meter নিয়ে আরও: <a href="${METER}">wiki</a>।`,
         ],
       },

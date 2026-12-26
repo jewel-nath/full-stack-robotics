@@ -1,8 +1,6 @@
 # Contributing
 
-Anybody can take part: a learner who did not understand something, somebody who finds a mistake, somebody who makes a lesson. Write in Bangla or in English, whichever is easier. No question is too simple: if one screen left you behind, it is the screen that has to change.
-
-**বাংলায় লিখলেও চলবে, আর code জানতে হবে না।** কোনো screen বুঝতে না পারলে তার link-টা copy করো, তারপর [এখানে লেখো](https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml) কী বুঝলে না। এটাই সবচেয়ে বড় সাহায্য, কারণ যে বিষয়টা জানে না, শুধু সে-ই বলতে পারে লেখাটা পরিষ্কার কিনা।
+Anybody can take part: a learner who did not understand something, somebody who finds a mistake, somebody who makes a lesson. Write in Bangla or in English, whichever is easier, and you need not know how to program. No question is too simple: if one screen left you behind, it is the screen that has to change.
 
 ## What helps most
 
