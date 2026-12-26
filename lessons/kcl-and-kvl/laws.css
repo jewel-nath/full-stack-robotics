@@ -1,0 +1,129 @@
+/* The pictures of this lesson. Wires, parts and signs are in ../drawing/drawing.css, the middle wire in ../drawing/middle.css, the meter in ../drawing/multimeter.css. */
+
+:is(.leak, .bench) .away:not(.lift, .rung) { display: none; }
+.headlight { stroke: var(--metal); stroke-width: 7; } /* the light of "Series and parallel" */
+.crack { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+
+/* a robot in its metal frame, which is at 0 V */
+.frame-edge, .frame-metal, .frame-volts { fill: none; }
+.frame-edge { stroke: var(--metal-dark); stroke-width: 39; }
+.frame-metal { stroke: var(--metal); stroke-width: 34; }
+.frame-volts { stroke: var(--cool); stroke-width: 13; }
+.screw circle { fill: var(--paper); stroke: var(--metal-dark); stroke-width: 5; }
+.screw path { stroke: var(--metal-dark); stroke-width: 5; stroke-linecap: round; }
+.bare { fill: none; stroke: var(--metal-dark); stroke-width: 17; stroke-linejoin: round; }
+.spot-edge { fill: none; stroke: var(--danger); stroke-width: 5; }
+.tape { opacity: 0; }
+.mended .tape { opacity: 1; }
+.tape-band rect { fill: var(--paper); }
+.tape-turn { fill: none; stroke: var(--line); stroke-width: 2.5; }
+@media (min-width: 941px) { /* the corner at the top belongs to the frame */
+  .picture[data-view="leak"] > .rest { top: auto; right: 60px; bottom: 62px; }
+}
+@media (max-width: 940px) {
+  .picture .leak .amps { font-size: 42px; }
+}
+@media (max-width: 480px) {
+  .picture[data-view="leak"] > .rest { top: auto; right: 10%; bottom: 7%; }
+  .text .formula { font-size: 23px; } /* so that it stays one line, with and without the hand */
+}
+
+/* a junction from close by, packed with charge like a tube with marbles, and the whole circuit beside it */
+.crowd .away { display: none; }
+.tube { fill: none; stroke-width: 88; stroke-linecap: round; stroke-linejoin: round; }
+.picture .push-words { font-weight: 700; }
+.marbles circle { fill: var(--paper); }
+.picture .crowd .amps { paint-order: stroke; stroke: var(--stage); stroke-width: 10px; stroke-linejoin: round; }
+.whole-stage { fill: var(--paper); stroke: var(--line); stroke-width: 6; }
+.whole { --wire: 26px; }
+.whole-ring { fill: none; stroke: var(--ink); stroke-width: 13; }
+
+/* a crooked circuit whose nodes light up */
+.node-edge, .node-glow, .node-hit { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.node-edge, .node-glow { opacity: 0; }
+.node-edge { stroke: var(--lit-dark); stroke-width: 43; }
+.node-glow { stroke: var(--lit); stroke-width: 38; }
+.node.on :is(.node-edge, .node-glow) { opacity: 1; }
+.node-hit { stroke: transparent; stroke-width: 58; pointer-events: stroke; }
+
+/* six cells in their holder */
+:is(.stairs, .rounds) .away { display: none; }
+.holder-body :is(rect) { fill: var(--metal); }
+.picture .holder-cell text { font-size: 40px; font-weight: 700; }
+
+/* once round a robot with the meter */
+.rounds .spot-face { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.rounds .plug-half { transition: transform 0.25s; }
+.bad-plug .plug-half { transform: translateX(9px); }
+.round-cells text { display: none; } /* its cells are too low for their signs */
+.picture .round-pole { font-size: 34px; font-weight: 700; }
+.round-clamp rect { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.round-clamp circle { fill: var(--paper); stroke: var(--metal-dark); stroke-width: 2.5; }
+
+@media (max-width: 940px) {
+  .picture .round-name { font-size: 32px; }
+}
+.formula [data-show="sign"] { display: inline-block; } /* or the browser takes ≠ for a part of the Bangla word before it, and its line slips to the right */
+/* what explains the fault waits until somebody has found it, as the sentence to keep does */
+.guessing > p:has(+ p [data-do="mend"]), .guessing > p:has([data-do="mend"]) { visibility: hidden; }
+@media (max-width: 940px) { /* there it would leave a page of nothing to scroll through */
+  .guessing > p:has(+ p [data-do="mend"]), .guessing > p:has([data-do="mend"]) { display: none; }
+}
+
+/* its plug from close by, cut open. Metal and wires have the colour of their height */
+.joint .away { display: none; }
+.joint-room { fill: color-mix(in srgb, var(--thing) 14%, var(--stage)); }
+.joint-wall { fill: var(--thing); }
+.joint-metal { fill: var(--own); }
+.joint-wire, .joint-spring { fill: none; stroke: var(--own); stroke-linecap: round; }
+.joint-wire { stroke-width: 32; }
+.joint-spring { stroke-width: 18; }
+.joint .flow circle { r: 7px; }
+.picture .joint-name { font-weight: 700; }
+.picture .joint-volts { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* the circuit by height, and its calculation line by line */
+.pair .away:not(.lift, .rung) { display: none; }
+.pair-edge, .pair-frame { fill: none; }
+.pair-edge { stroke: var(--lit-dark); stroke-width: 13; }
+.pair-frame { stroke: var(--lit); stroke-width: 8; }
+.pair .framed .middle-span { display: none; }
+.picture .pair-sum { font-size: 31px; font-weight: 700; }
+.pair .node-glow.on { opacity: 1; }
+.picture .found text { paint-order: stroke; stroke: var(--lit); stroke-width: 18px; stroke-linejoin: round; }
+
+@media (max-width: 940px) {
+  .picture .pair-sum { font-size: 33px; }
+}
+
+/* on the table */
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench:not(.gathering) .kit, .gathering .built, .bench:not(.gathering) .far, .gathering .hole-name { display: none; } /* the far end of the board is outside the picture */
+.one-out .cell:first-of-type { opacity: 0.12; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.picture .what-for { fill: var(--quiet); font-size: 22px; }
+.bench-node { stroke-width: 27; }
+.bench-node.on { opacity: 0.85; }
+.diagram { --wire: 7px; }
+.diagram .resistor-sign { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.diagram-led { fill: var(--paper); stroke: var(--lit-dark); stroke-width: 2.5; }
+.diagram-led.lit { fill: var(--lit); }
+.dial-sign circle { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.picture .diagram text { font-size: 21px; }
+.picture .diagram .battery-sign text { font-size: 46px; }
+.picture .dial-sign text { font-size: 19px; font-weight: 700; }
+
+@media (max-width: 940px) {
+  .picture .kit text { font-size: 29px; }
+  .picture .kit .what-for { font-size: 26px; }
+  .picture .gathering .rail-sign { font-size: 32px; }
+  .gathering .meter-mark { font-size: 28.5px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+  .picture .diagram text { font-size: 27px; }
+  .picture .diagram .what-for { font-size: 24px; }
+  .picture .diagram .battery-sign text { font-size: 54px; }
+  .picture .dial-sign text { font-size: 26px; }
+}

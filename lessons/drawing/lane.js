@@ -2,7 +2,7 @@
 // a speed, a brake or a clock, is up to the picture that uses it.
 
 import { put, say, svg, text } from "./draw.js";
-import { ROBOT_WHEEL, robot } from "./robot.js";
+import { ROBOT_WHEEL, fromAbove, robot } from "./robot.js";
 
 const NOSE = 92; // units from the middle of a robot to its front, at size 1
 const ROOF = 120; // and from the floor up to its roof
@@ -46,6 +46,31 @@ export function rider({ y, from, metre, size = 0.6, pale = false }) {
       body.setAttribute("transform", `translate(${middle.toFixed(1)} ${y}) scale(${size})`);
       one.turn((way * metre) / (ROBOT_WHEEL * size));
       put(words, middle, y - ROOF * size - 14 - higher, middle > 60 ? said : ""); // not while it comes in from the side
+    },
+  };
+}
+
+/**
+ * The same floor from above, standing on end at the side of a sheet: its start is at y = `foot`, and `most` metres go up from there. So it is the scale
+ * of that sheet. `to(way)` drives its robot, `y(way)` tells how high a place is, and `right` is the x of its edge towards the sheet.
+ * `lie(share, dx, dy)` lays it down to the right, all of it with 1, and moves it by dx and dy. Its numbers stay upright.
+ */
+export function upright({ x, wide = 88, foot, metre, most, size = 1 }) {
+  const own = fromAbove();
+  const y = (way) => foot - way * metre;
+  const all = Array.from({ length: most + 1 }, (_, n) => n);
+  const numbers = all.map((n) => text(x - 12, y(n) + 9, n === most ? `${n} m` : String(n), { class: "chart-word", "text-anchor": "end" }));
+  const node = svg("g", { class: "upright" }, svg("rect", { class: "upright-floor", x, y: y(most) - 12, width: wide, height: most * metre + 12 + 78 * size, rx: 3 }), svg("path", { class: "upright-marks", d: all.map((n) => `M${x} ${y(n)}h${wide}`).join("") }), numbers, own);
+  return {
+    node, y,
+    right: x + wide,
+    to: (way) => own.setAttribute("transform", `translate(${x + wide / 2} ${y(way).toFixed(1)}) scale(${size})`),
+    lie(share, dx, dy) {
+      node.setAttribute("transform", `translate(${dx} ${dy}) rotate(${90 * share} ${x + wide / 2} ${foot})`);
+      numbers.forEach((one, n) => {
+        one.setAttribute("transform", `rotate(${-90 * share} ${x - 12} ${y(n)})`);
+        one.setAttribute("text-anchor", share > 0.5 ? "middle" : "end");
+      });
     },
   };
 }

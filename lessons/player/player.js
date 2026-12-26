@@ -184,7 +184,8 @@ class Page {
   html(own) {
     const live = (words) => words
       .replace(/\[(\w+):([^\]]+)\]((?:-[\u0980-\u09ff]+)?[।.,:;?!]?)/g, '<span class="whole"><button type="button" class="do" data-do="$1" aria-pressed="false">$2</button>$3</span>') // a full stop stays with its word, and so does a Bangla ending
-      .replace(/\{(\w+)\}/g, '<output data-show="$1"></output>');
+      .replace(/\{(\w+)\}/g, '<output data-show="$1"></output>')
+      .replace(/≠/g, '<span class="alone">≠</span>');
     const lines = (all = []) => all.map((one) => `<p>${live(one)}</p>`).join("");
     const rows = (all) => all.map((row) => `<tr>${row.map((one) => `<td>${live(one)}</td>`).join("")}</tr>`).join("");
     const list = (kind, all, one) => (all ? `<ul class="${kind}">${all.map((words, n) => `<li>${one(words, n)}</li>`).join("")}</ul>` : "");

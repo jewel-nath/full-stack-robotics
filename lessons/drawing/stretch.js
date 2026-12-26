@@ -20,9 +20,10 @@ export function bends([x1, y1], [x2, y2], ohms, size = 1) {
 
 /** The outline of a body that stands upright from y = 0 to y = `long`, round x = 0: thick at both ends, slim between. */
 function outline(long, size) {
-  const [wide, slim, r] = [WIDE * size, SLIM * size, ROUND * size];
+  const [wide, slim] = [WIDE * size, SLIM * size];
   const [top, foot] = [EDGE * size, long - EDGE * size];
-  const cap = Math.min(CAP * size, (foot - top) * 0.3);
+  const cap = Math.max(0, Math.min(CAP * size, (foot - top) * 0.3));
+  const r = Math.min(ROUND * size, cap / 2); // a short one has small corners
   const side = (way) => { // one side of it, from above for the right one and from below for the left
     const [from, to, step] = way > 0 ? [top, foot, 1] : [foot, top, -1];
     const [x, inner] = [way * wide, way * slim];

@@ -111,7 +111,7 @@ export const WORDS = {
         lines: [
           "চাকার জায়গায় এবার একটা <b>spool</b>, ঘুড়ির নাটাইয়ের মতো: সুতা গুটিয়ে ভার তোলে। ভার যত বেশি, সে তত ধীর।",
           "ঝোলাও [g0:কিছু না], [g100:100 g], [g200:200 g], [g300:300 g], [g400:400 g]। প্রতিবার ছকে একটা লাইন, আর <b>graph-এ</b> একটা বিন্দু।",
-          "Graph-এর দুই দিকে দুটো মাপকাঠি। নিচেরটায় ভার: যত ডানে, তত ভারী। বাঁয়েরটায় speed: যত ওপরে, তত দ্রুত।",
+          `<a href="../reading-a-graph/?bn#learn-3">Graph</a>-এর দুই দিকে দুটো মাপকাঠি। নিচেরটায় ভার: যত ডানে, তত ভারী। বাঁয়েরটায় speed: যত ওপরে, তত দ্রুত।`,
           "একটা বিন্দু মানে একটা পরীক্ষা। সোজা নিচে তাকালে দেখবে কত ভার, সোজা বাঁয়ে তাকালে কত speed।",
           "প্রতি 100 g-এ speed কমে একই পরিমাণ, 62 বা 63 rpm। তাই বিন্দুগুলো এক সোজা রেখায় পড়ে।",
         ],
@@ -420,7 +420,7 @@ export const WORDS = {
         lines: [
           "Now a <b>spool</b> in place of the wheel, like a kite's reel: it winds up a string and lifts a load. More load, less speed.",
           "Hang on [g0:nothing], [g100:100 g], [g200:200 g], [g300:300 g], [g400:400 g]. Each try is a line in the table, and a dot in the <b>graph</b>.",
-          "A graph has a scale along two of its sides. The one below is the load: further right is heavier. The one on the left is the speed: higher up is faster.",
+          `A <a href="../reading-a-graph/?en#learn-3">graph</a> has a scale along two of its sides. The one below is the load: further right is heavier. The one on the left is the speed: higher up is faster.`,
           "One dot is one try. Look straight down from it to see the load, and straight to the left to see the speed.",
           "Each 100 g takes away the same amount of speed, 62 or 63 rpm. So the dots lie on one straight line.",
         ],

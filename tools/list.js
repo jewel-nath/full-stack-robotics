@@ -5,9 +5,9 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const READY = { // step and number on the course's page: the lesson's folder
-  "1.1": "voltage-current-resistance", "1.2": "multimeter", "1.3": "power-and-heat", "1.4": "series-and-parallel", "1.21": "h-bridge", "1.22": "dc-motor",
+  "1.1": "voltage-current-resistance", "1.2": "multimeter", "1.3": "power-and-heat", "1.4": "series-and-parallel", "1.5": "kcl-and-kvl", "1.6": "voltage-divider", "1.21": "h-bridge", "1.22": "dc-motor",
   "2.2": "torque",
-  "3.1": "units", "3.2": "proportion", "3.3": "turning-a-formula",
+  "3.1": "units", "3.2": "proportion", "3.3": "turning-a-formula", "3.4": "reading-a-graph",
 };
 const SHORT = { 1: { bn: "Electronics", en: "Electronics" }, 2: { bn: "Mechanical", en: "Mechanics" }, 3: { bn: "গণিত", en: "Mathematics" } }; // a step's name at the top of its lessons
 

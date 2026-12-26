@@ -1,0 +1,15 @@
+/* The wire in the middle of two resistors, drawn by middle.js. Wires, resistors, rings and the hand are in drawing.css. */
+
+.middle .away:not(.lift, .rung) { display: none; }
+.middle-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.middle-span { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.picture .middle-volts { font-size: 38px; font-weight: 700; }
+.picture .middle-ohms { font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .middle-name { font-weight: 700; }
+.picture .middle-height { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 940px) {
+  .picture .middle-volts, .picture .middle-height { font-size: 48px; }
+  .picture .middle .amps { font-size: 46px; }
+  .picture .middle-name { font-size: 29px; }
+}

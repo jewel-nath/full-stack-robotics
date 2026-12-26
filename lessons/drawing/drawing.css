@@ -150,6 +150,44 @@
 .chart-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 6; }
 .picture .chart-word { font-size: 24px; }
 
+/* ---- squared paper on which a pencil draws while the time runs, and the thing at its side: a floor from above, or a bottle ---- */
+
+.sheet-paper { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.sheet-squares { fill: none; stroke: var(--metal); stroke-width: 1.5; }
+.sheet .chart-axes { fill: none; }
+.picture .sheet-name { font-size: 26px; font-weight: 700; }
+.drawn { fill: none; stroke: var(--robot); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.drawn.faint { opacity: 0.3; }
+.drawn.supposed { stroke: var(--loose); stroke-dasharray: 2 14; } /* what would be, not what is */
+.level-with { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+.pencil-wood { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.pencil-tip { fill: var(--ink); }
+.sheet-plate rect { fill: var(--thing); }
+.picture .sheet-plate text { fill: var(--paper); font-size: 25px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.upright-floor { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.upright-marks { fill: none; stroke: var(--sand-dark); stroke-width: 2.5; }
+.above-wheel { fill: var(--lit); stroke: var(--thing-dark); stroke-width: 4; }
+.below-line { fill: var(--robot-pale); }
+.below-cuts { fill: none; stroke: var(--robot); stroke-width: 2.5; }
+.below-corner { fill: color-mix(in srgb, var(--robot) 36%, var(--stage)); stroke: var(--robot); stroke-width: 2.5; stroke-linejoin: round; }
+.below-strip { fill: color-mix(in srgb, var(--robot) 62%, var(--stage)); }
+.below-gap { fill: var(--paper); }
+.bottle-inside { fill: var(--paper); }
+.bottle-water { fill: var(--thing-pale); }
+.bottle-top { fill: none; stroke: var(--thing); stroke-width: 5; stroke-linecap: round; }
+.bottle-glass { fill: none; stroke: var(--line); stroke-width: 4; stroke-linejoin: round; }
+.bottle-tape { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 1.5; }
+.bottle-marks { fill: none; stroke: var(--ink); stroke-width: 4; }
+.pull-grip { fill: transparent; cursor: grab; }
+.pull-grip:active { cursor: grabbing; }
+.pull-ring { fill: none; stroke: var(--lit); stroke-width: 9; pointer-events: none; }
+.pull-edge { stroke: var(--ink); stroke-width: 15; }
+@media (max-width: 940px) {
+  .picture .sheet-name { font-size: 31px; }
+  .picture .sheet-plate text { font-size: 29px; }
+  .picture :is(.sheet, .upright) .chart-word { font-size: 28px; }
+}
+
 /* ---- what is written into a picture: a ring round a wire with its box, and small tables ---- */
 
 .tag-ring, .tag-stem { fill: none; stroke: var(--ink); stroke-width: 5; }
@@ -229,6 +267,8 @@
 .house-floor { transition: opacity 0.2s; }
 .house-floor.away { opacity: 0; }
 .no-tap .with-tap, .no-count .with-count { display: none; }
+.glass-pipe { fill: none; stroke: var(--thing); stroke-width: 5; stroke-linecap: round; } /* a glass tube that shows how high the water stands */
+.levels .away:not(.house-floor) { display: none; }
 .wood { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
 .mill-inside { fill: var(--stage); stroke: var(--sand-dark); stroke-width: 2.5; }
 .rope { fill: none; stroke: var(--ink); stroke-width: 4; }
@@ -252,6 +292,9 @@
 .mini.away { opacity: 0; visibility: hidden; }
 
 /* ---- real parts, flat ---- */
+
+.clip .clip-jaws { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; opacity: 1; }
+.clip-sleeve { fill: var(--own); }
 
 .table-top { fill: var(--ink); }
 .pages { fill: color-mix(in srgb, var(--sand) 35%, var(--paper)); stroke: var(--sand-dark); stroke-width: 2.5; }

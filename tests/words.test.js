@@ -25,3 +25,18 @@ for (const lesson of lessons) test(`${lesson}: Bangla and English have the same 
   const { WORDS } = await import(new URL(`${lesson}/words.js`, HOME));
   compare(WORDS.bn, WORDS.en, lesson);
 });
+
+/** The names of the numbers that stand in braces in these words. */
+const names = (words) => [...JSON.stringify(words).matchAll(/\{(\w+)\}/g)].map(([, name]) => name);
+
+for (const lesson of lessons) test(`${lesson}: a reply is only words`, async () => { // the page shows it as it stands, and fills in numbers, framed words and links only elsewhere
+  const { WORDS } = await import(new URL(`${lesson}/words.js`, HOME));
+  for (const { learn, practice, build } of Object.values(WORDS)) {
+    const screens = [...learn, ...practice, ...build];
+    const filled = new Set(names(screens.map(({ replies, ...rest }) => rest)));
+    for (const { title, replies = {} } of screens) for (const reply of Object.values(replies)) {
+      assert.doesNotMatch(reply, /[[\]<>]/, title);
+      assert.deepEqual(names(reply).filter((name) => filled.has(name)), [], title);
+    }
+  }
+});

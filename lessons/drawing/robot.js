@@ -34,6 +34,12 @@ export function shoe(radius) {
   return svg("path", { class: "shoe", d: `M${around(radius, -23)}A${radius} ${radius} 0 0 1 ${around(radius, 23)}L${around(radius + 20, 21)}L${around(radius + 28, 5)}V${-radius - 52}H${-neck}L${around(radius + 28, -5)}L${around(radius + 20, -21)}Z` });
 }
 
+/** The same robot from above, driving upwards. Its nose is at (0, 0), and it is 66 units long. */
+export const fromAbove = () => svg("g", { class: "robot-above" },
+  [-36, 24].flatMap((x) => [9, 40].map((y) => svg("rect", { class: "above-wheel", x, y, width: 12, height: 19, rx: 4 }))),
+  svg("rect", { class: "robot-body", x: -26, y: 0, width: 52, height: 66, rx: 12 }), svg("path", { class: "robot-band", d: "M-26 25H26" }), svg("rect", { class: "robot-top", x: -14, y: 35, width: 28, height: 21, rx: 4 }),
+  [-12, 12].map((x) => [svg("circle", { class: "robot-eye", cx: x, cy: 10, r: 7 }), svg("circle", { class: "robot-pupil", cx: x, cy: 7.5, r: 3 })]));
+
 /** The robot from the side, facing right. It stands on y = 0 and is about 180 units long. */
 export function robot() {
   const wheels = [-54, 50].map((x) => {

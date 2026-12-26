@@ -50,12 +50,14 @@ export const STEPS = [
      {
       "n": 5,
       "bn": "KCL আর KVL",
-      "en": "KCL and KVL"
+      "en": "KCL and KVL",
+      "folder": "kcl-and-kvl"
      },
      {
       "n": 6,
       "bn": "Voltage divider",
-      "en": "Voltage divider"
+      "en": "Voltage divider",
+      "folder": "voltage-divider"
      },
      {
       "n": 7,
@@ -432,7 +434,8 @@ export const STEPS = [
      {
       "n": 4,
       "bn": "Graph পড়া",
-      "en": "Reading a graph"
+      "en": "Reading a graph",
+      "folder": "reading-a-graph"
      }
     ]
    },

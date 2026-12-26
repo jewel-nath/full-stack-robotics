@@ -29,7 +29,7 @@ export const WORDS = {
         title: "একটা আলো নষ্ট হলে অন্যটা কি জ্বলবে?",
         lines: [
           "দুটো robot, দুটো করে আলো, একই battery। সামনের ঢাকনা খোলা।",
-          "Robot 1-এ তার এক আলো হয়ে আরেক আলোয় গেছে। Robot 2-এ তার মাঝখানে দুই ভাগ হয়ে দুই আলোয় গেছে। Robot 1-এর আলো একটু কম, কেন সেটা দুই পাতা পরে।",
+          "Robot 1-এ তার এক আলো হয়ে আরেক আলোয় গেছে। Robot 2-এ তার মাঝখানে দুই ভাগ হয়ে দুই আলোয় গেছে। Robot 1-এর আলো একটু কম, কেন সেটা দুই screen পরে।",
           "Robot-এর আলো আর motor সব চলে এক battery-তে। কীভাবে জুড়লে একটা নষ্ট হলেও বাকিরা চলে, সেটাই এখানে শিখবে।",
           "এবার দুটোরই ডান পাশের আলো নষ্ট হবে। আগে নিজে ভেবে বলো।",
         ],
@@ -50,7 +50,7 @@ export const WORDS = {
         lines: [
           "আলোর জায়গায় এবার দুটো resistor, ওদের হিসাব সহজ। জোড়া robot 1-এর মতোই: battery-র + থেকে প্রথমটা, তারপর দ্বিতীয়টা, তারপর − এ ফেরা। পথ কোথাও ভাগ হয়নি।",
           "এভাবে একটার পর একটা জোড়ার নাম <b>series</b>, TV series-এর পর্ব যেমন একটার পর একটা আসে। স্কুলের বইয়ে এর নাম শ্রেণি বর্তনী।",
-          "যে ফোঁটা প্রথমটা পার হয়, সে-ই দ্বিতীয়টাও পার হয়। মাঝপথে কেউ হারায় না, নতুন কেউ আসেও না। তাই তিনটা গোল দাগেই current সমান (কেন 10 mA, আর দ্বিতীয়টা কেন লম্বা, সেটা পরের দুই পাতায়)। এক পাইপে পরপর দুটো সরু জায়গা থাকলে যেমন: [water:পানিতে দেখো]।",
+          "যে ফোঁটা প্রথমটা পার হয়, সে-ই দ্বিতীয়টাও পার হয়। মাঝপথে কেউ হারায় না, নতুন কেউ আসেও না। তাই তিনটা গোল দাগেই current সমান (কেন 10 mA, আর দ্বিতীয়টা কেন লম্বা, পরের দুই screen-এ)। এক পাইপে পরপর দুটো সরু জায়গা থাকলে যেমন: [water:পানিতে দেখো]।",
           "[out:দ্বিতীয়টা খুলে নাও]। পথ সেখানে কাটা, তাই সব ফোঁটা দাঁড়িয়ে গেল, প্রথমটাতেও। Current নেই, তাই volt-ও কমে না: কাটা পর্যন্ত তার কমলা। পুরোনো মরিচবাতির সারি এমনই: একটা bulb খুললে পুরো সারি অন্ধকার।",
         ],
         remember: "series মানে পথ একটাই, তাই current সব জায়গায় সমান।",
@@ -295,7 +295,7 @@ export const WORDS = {
         replies: {
           right: "মিলে গেছে। (0.1 V এদিক-ওদিক হলেও চলে।) Volt ভাগ হয়েছে, কিন্তু হারায়নি: যতটা ওঠে, ততটাই নামে।",
           one: "এটা মনে হয় শুধু একটার। অন্যটাও মাপো, তারপর দুটো যোগ করো।",
-          off: "না, আসার কথা battery-র {mineVolts} V-এর কাছাকাছি। Probe শক্ত করে ধরে আবার মাপো, আর যোগটা মেলাও।",
+          off: "না, আসার কথা তোমার battery-র volt-এর কাছাকাছি। Probe শক্ত করে ধরে আবার মাপো, আর যোগটা মেলাও।",
           empty: "একটা সংখ্যা লেখো।",
         },
         remember: "series-এ সবার current এক, volt ভাগ হয়। parallel-এ সবার volt এক, current যোগ হয়।",
@@ -589,7 +589,7 @@ export const WORDS = {
         replies: {
           right: "It fits. (Up to 0.1 V off is fine too.) The volts were shared, but none got lost: as far as it goes up, it comes down.",
           one: "That looks like only one of them. Measure the other one too, and then add the two.",
-          off: "No, it should be close to the {mineVolts} V of the battery. Press the probes on firmly, measure again, and check your adding.",
+          off: "No, it should be close to the volts of your battery. Press the probes on firmly, measure again, and check your adding.",
           empty: "Write a number.",
         },
         remember: "series: one current, shared volts. Parallel: the same volts for all, and the currents add up.",

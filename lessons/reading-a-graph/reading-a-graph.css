@@ -1,0 +1,93 @@
+/* The pictures of this lesson. The sheet with its pencil, the floor from above, the squares below a line and the bottle are in ../drawing/drawing.css. */
+
+/* trips from the side */
+.mound { fill: var(--thing-pale); }
+.guess-picture .mound { stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.chosen-name { fill: var(--lit); }
+.number-ring { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.number-ring.on { fill: var(--lit); }
+.picture .ring-number { font-size: 31px; font-weight: 700; }
+
+/* driving */
+.drawn.to-follow { stroke-width: 24; opacity: 0.22; }
+.pull-arrows { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.picture .pull-words { font-size: 30px; font-weight: 700; }
+.picture .drive-says { font-size: 31px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.same-time { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+:is(.pair-picture .sheet-name, .pour-picture .level-with ~ .chart-word) { paint-order: stroke; stroke: var(--stage); stroke-width: 14px; stroke-linejoin: round; }
+
+/* reading */
+.read-way { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-dasharray: 9 7; }
+.lit-piece { fill: none; stroke: var(--lit); stroke-width: 22; stroke-linecap: round; }
+.step-face { fill: var(--robot-pale); stroke: var(--robot); stroke-width: 3; stroke-linejoin: round; }
+.picture .step-word { font-size: 28px; font-weight: 700; }
+.picture .speed-word { font-size: 34px; font-weight: 700; }
+.picture .ask-word { fill: var(--quiet); font-size: 64px; font-weight: 700; }
+.picture .supposed-word { fill: var(--quiet); font-size: 28px; font-weight: 600; }
+
+/* the way below the speed */
+.under-picture .bare :is(.below-line, .below-strip, .below-cuts, .below-corner, .below-gap, text) { opacity: 0 !important; }
+.flag-pole { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.flag-cloth { fill: var(--ink); }
+.picture .flag-says { font-weight: 700; }
+
+/* the battery */
+.not-in-strip { fill: var(--stage); opacity: 0.8; }
+.strip-edge { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-dasharray: 9 7; }
+.lost-line { fill: none; stroke: var(--ink); stroke-width: 3.5; }
+.least-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 9 7; }
+.picture .least-words { font-size: 25px; font-weight: 700; }
+.ahead-picture .volts { paint-order: stroke; stroke: var(--paper); stroke-width: 9px; stroke-linejoin: round; } /* a line behind them does not cross them */
+.ruler-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.ruler-marks { fill: none; stroke: var(--ink); stroke-width: 2; }
+.ruler-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.supposed-dot { stroke: var(--loose); }
+.picture .battery-name { font-size: 29px; font-weight: 700; }
+.chosen-graph { fill: none; stroke: var(--lit); stroke-width: 9; }
+
+/* the experiment. Water is pale slate, as in the bottle of "Units", and so is its line, for it is a thing like the marble */
+.drawn.water-line { stroke: var(--thing); }
+.water-stream { fill: none; stroke: color-mix(in srgb, var(--thing) 42%, var(--stage)); stroke-width: 9; stroke-linecap: round; }
+.tap-metal { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; stroke-linejoin: round; }
+.tap-knob { fill: var(--thing); }
+.bucket-side { fill: none; stroke: var(--thing); stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+.bucket-water { fill: var(--thing-pale); }
+.bucket-whole { fill: var(--thing); stroke: var(--thing); stroke-width: 6; stroke-linejoin: round; }
+.bucket-handle { fill: none; stroke: var(--thing); stroke-width: 6; }
+.table-top { fill: var(--thing-pale); }
+.hand-squares { fill: none; stroke: var(--metal); stroke-width: 1; }
+.hand-axes { fill: none; stroke: var(--thing); stroke-width: 4; stroke-linecap: round; }
+.hand-zero { fill: var(--thing); }
+.picture :is(.hand-word, .written-word) { font-size: 25px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.narrow-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 9 7; }
+.picture .narrow-word { font-size: 24px; }
+.fifty-line { fill: none; stroke: var(--ink); stroke-width: 6; }
+.picture .fifty-word { font-size: 28px; font-weight: 700; }
+.picture .ruler-cm { font-size: 24px; }
+.beat { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.on .beat, .beat.on { fill: var(--lit); }
+.picture .beat-word { font-size: 30px; font-weight: 700; }
+.picture .knocks-name { font-size: 29px; font-weight: 700; }
+.picture .cue-when { font-size: 25px; }
+.picture .cue-what { font-size: 34px; font-weight: 700; }
+.next-spot { fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: next-spot 0.8s ease-in-out infinite alternate; }
+@keyframes next-spot { to { stroke-width: 8; } }
+.tape-ring { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.tape-hole { fill: var(--stage); stroke: var(--sand-dark); stroke-width: 2.5; }
+.pen-body { fill: var(--thing); }
+.phone { fill: var(--thing); }
+.phone-screen { fill: var(--stage); }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture :is(.kit-job, .narrow-word, .least-words, .ruler-cm, .hand-word, .written-word) { font-size: 27px; }
+  .picture .supposed-word { font-size: 31px; }
+  .picture .cue-when { font-size: 28px; }
+  .picture .cue-what { font-size: 37px; }
+  .picture .kit-name { font-size: 30px; }
+  .picture .drive-says { font-size: 36px; }
+  .picture .step-word { font-size: 32px; }
+  .picture .battery-name { font-size: 33px; }
+  .under-picture .driven-words { translate: 0 8px; } /* larger letters would touch the floor */
+}

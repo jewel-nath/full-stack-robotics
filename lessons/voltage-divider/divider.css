@@ -1,0 +1,116 @@
+/* The pictures of this lesson. Wires, parts and signs are in ../drawing/drawing.css, the two resistors and their middle wire in ../drawing/middle.css. */
+
+:is(.divider, .feel, .face, .bench) .away:not(.lift, .rung) { display: none; }
+.text .letters { font-weight: 600; white-space: nowrap; }
+.text .letters sub { font-size: 0.7em; line-height: 0; }
+
+/* a chip, a sensor and a small board */
+.leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.chip-body, .sonar-board { fill: var(--thing); }
+.chip-mark { fill: var(--thing-dark); }
+.chip-plate { fill: var(--thing-dark); }
+.picture .chip-name { fill: var(--paper); font-size: 30px; font-weight: 700; }
+.picture .chip-reads { fill: var(--paper); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-feels="noticed"] .chip-plate { fill: var(--lit); }
+.picture [data-feels="noticed"] .chip-reads { fill: var(--ink); }
+[data-feels="over"] .chip-plate { fill: var(--danger); }
+[data-feels="over"] .used { fill: var(--danger); stroke: var(--danger); }
+.eye-rim { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.eye-inside { fill: var(--thing-dark); }
+.eye-middle { fill: var(--metal); }
+.charger-body { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.charger-pins { fill: none; stroke: var(--metal-dark); stroke-width: 7; stroke-linecap: round; }
+.picture .source-name { font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 10px; stroke-linejoin: round; }
+
+/* heights that matter */
+.limit-line { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-dasharray: 12 9; }
+.most > .limit-line { stroke: var(--danger); }
+.picture .limit-says { font-weight: 700; }
+.picture .most > .limit-says { fill: var(--danger); }
+.divider :is(.middle-name, .middle-height, .letter-sign) { paint-order: stroke; stroke: var(--stage); stroke-width: 10px; stroke-linejoin: round; } /* a line behind them does not cross them */
+.steps-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.goal-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+.picture .goal-words { font-size: 34px; font-weight: 700; }
+.same .goal-line { stroke-width: 5; stroke-dasharray: none; }
+
+/* letters in the place of numbers */
+.picture .letter-sign { font-size: 40px; font-weight: 700; }
+.picture .letter-small { font-size: 26px; }
+.in-letters :is(.rung:has(+ .rung), .middle-volts, .middle-span) { opacity: 0; } /* the 0 V below stay */
+
+/* what hangs there */
+.picture .divider .amps { font-size: 35px; } /* two of them stand beside each other */
+.own-load .middle-load { display: none; }
+.wire.plain { stroke: var(--loose); }
+.picture .cells-words { font-size: 25px; }
+.picture .side-volts { font-size: 34px; font-weight: 700; }
+.slot-box { fill: none; stroke: var(--loose); stroke-width: 4; stroke-dasharray: 10 9; }
+.picture .slot-sign { font-size: 44px; font-weight: 700; }
+.antenna { fill: none; stroke: var(--metal); stroke-width: 5; stroke-linejoin: round; }
+.board-lamp { fill: var(--thing-dark); }
+.board-chip { fill: var(--thing-dark); }
+.runs > .board-lamp { fill: var(--lit); }
+.wifi { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.picture .board-name { fill: var(--paper); font-size: 24px; }
+.converter { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.picture .converter-name { font-size: 26px; font-weight: 700; }
+.picture .converter-volts { font-size: 38px; font-weight: 700; }
+
+
+/* the robot of the first screen */
+.sound { fill: none; stroke: var(--ink); stroke-width: 5; }
+.tyre-front { fill: var(--thing); stroke: var(--loose); stroke-width: 2.5; }
+.neck { fill: var(--thing); }
+.chest { fill: var(--stage); }
+.picture .pin-word { font-weight: 700; }
+.picture .chip-limit { fill: var(--paper); font-size: 25px; }
+
+/* a knob, opened and closed, and a finger that slides */
+.ring-edge { fill: none; stroke: var(--sand-dark); stroke-width: 53; stroke-linecap: round; }
+.ring-body { fill: none; stroke: var(--sand); stroke-width: 48; stroke-linecap: round; }
+.ring-way { fill: none; stroke-width: 10; stroke-linecap: round; }
+.finger-arm { fill: none; stroke: var(--metal-dark); stroke-width: 11; stroke-linecap: round; }
+.finger-tip { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 4; }
+.knob-cap { fill: var(--thing); }
+.knob-mark { fill: none; stroke: var(--paper); stroke-width: 7; stroke-linecap: round; }
+.knob-can { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.knob-neck { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.knob-legs { fill: none; stroke: var(--metal-dark); stroke-width: 6; stroke-linecap: round; }
+.slide-finger { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; stroke-linejoin: round; }
+
+/* light, and the room where the robot stands */
+.rays { fill: none; stroke: var(--lit-dark); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.4s; }
+.room-wall { stroke: var(--line); stroke-width: 2.5; }
+.room-floor { fill: none; stroke: var(--line); stroke-width: 4; }
+.lamp-sun circle { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2.5; }
+.lamp-sun path { fill: none; stroke: var(--lit-dark); stroke-width: 5; stroke-linecap: round; }
+.moon { fill: var(--paper); }
+.beam { fill: color-mix(in srgb, var(--lit) 75%, transparent); }
+.night .robot-eye { fill: var(--lit); }
+.feel :is(.middle-name, .middle-height) { paint-order: stroke; stroke: var(--stage); stroke-width: 10px; stroke-linejoin: round; }
+
+/* on the table */
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench:not(.gathering) .kit { display: none; }
+.bench:not(.gathering) .far, .gathering .hole-name { display: none; } /* the far end of the board is outside the picture */
+.one-out .slot + .cell { opacity: 0.12; } /* the uppermost of the four */
+.free-pin { fill: none; stroke: var(--metal-dark); stroke-width: 5; stroke-linecap: round; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.picture .kit text { font-size: 25px; font-weight: 700; }
+.picture .kit .what-for { fill: var(--quiet); font-size: 21px; font-weight: 600; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+
+@media (max-width: 940px) {
+  .picture .cells-words { font-size: 29px; }
+  .picture .goal-words { font-size: 40px; }
+  .picture :is(.board-name, .converter-name) { font-size: 27px; }
+  .picture .chip-limit { font-size: 28px; }
+  .picture .kit text { font-size: 28px; }
+  .picture .gathering .cells text { font-size: 30px; }
+  .picture .kit .what-for { font-size: 26.5px; }
+  .picture .gathering .rail-sign { font-size: 37px; }
+  .gathering .meter-mark { font-size: 30.5px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+}

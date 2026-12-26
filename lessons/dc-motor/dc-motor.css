@@ -25,7 +25,8 @@
 .far-coil :is(.pole, .arrow, .wire) { display: none; } /* too small there for letters */
 .dial-face { fill: var(--paper); stroke: var(--ink); stroke-width: 6; }
 .picture .dial-value { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.grip { fill: transparent; cursor: grab; touch-action: none; }
+.grip { fill: transparent; cursor: grab; }
+.loop-picture.has-meter { touch-action: pinch-zoom; } /* so that the wheel keeps the finger. It works only on the whole picture, not on a shape in it */
 .grip:active { cursor: grabbing; }
 .spool-side { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 4; }
 .spool-line { fill: none; stroke: var(--ink); stroke-width: 6; }

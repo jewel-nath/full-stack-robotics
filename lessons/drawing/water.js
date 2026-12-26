@@ -15,7 +15,7 @@ const [WALL, WATER, SLOPE] = [19, 13, 22]; // half as wide as a pipe is outside 
 const OUTLET = 25; // how far the tank's outlet is above the roof
 
 /** The outline of the narrow stretch: `wide` and `slim` are half of what it measures across, x its middle, and it is narrow from the one y to the other. */
-function neck(wide, slim, x = RIGHT, [from, to] = NECK) {
+export function neck(wide, slim, x = RIGHT, [from, to] = NECK) {
   const side = (way) => [x + way * wide, x + way * slim];
   const [[left, inLeft], [right, inRight]] = [side(-1), side(1)];
   return `M${left} ${from - SLOPE}C${left} ${from - 8} ${inLeft} ${from - 14} ${inLeft} ${from}V${to}C${inLeft} ${to + 14} ${left} ${to + 8} ${left} ${to + SLOPE}`
@@ -298,7 +298,7 @@ export class Pipes {
 // ---- the pieces ----
 
 /** A house with a window on both sides of the pipe that climbs up its wall. `grow(3)` gives it three floors. */
-function house() {
+export function house() {
   const wide = 170;
   const wall = svg("rect", { class: "house-wall", x: LEFT - wide / 2, width: wide });
   const floors = Array.from({ length: MOST }, (_, n) => {
@@ -320,7 +320,7 @@ function house() {
 }
 
 /** The tank on the roof, cut open so that one sees the water in it. It stands on y = 0. */
-function tank() {
+export function tank() {
   const [wide, high] = [62, 82];
   const water = svg("path", { class: "tank-water" });
   return {
@@ -337,7 +337,7 @@ function tank() {
 }
 
 /** The pump at the foot of the house. `turn(degrees)` turns its wheel. */
-function pump() {
+export function pump() {
   const blade = (n) => svg("path", { class: "pump-blade", d: "M0 -7C9 -12 12 -20 8 -27", transform: `rotate(${n * 72})` });
   const wheel = svg("g", {}, Array.from({ length: 5 }, (_, n) => blade(n)), svg("circle", { class: "pump-case", r: 7 }));
   return {

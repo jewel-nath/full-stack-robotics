@@ -7,16 +7,17 @@ const ROOM = 58; // units: a number below that is nearer than this to the plate 
 
 /**
  * The scales of a graph between `left` and `right`, `top` and `foot`. `across` is the one below, `up` the one on the left, `beside` the one on the right.
- * Each has a `name`, `to`, the value at its end, `marks`, the values that are written there, and `show(value)`, how one is written. The one below may
- * have a second row of numbers, `second: { unit, show }`, and then `unit` stands behind each row.
+ * Each has a `name`, `to`, the value at its end, `marks`, the values that are written there, and `show(value)`, how one is written. `from` is the value at
+ * its beginning, when that is not 0. The one below may have a second row of numbers, `second: { unit, show }`, and then `unit` stands behind each row.
  *
  * x(value), y(value) and z(value) are the places of a value on the three. `plate(value, words)` hangs a plate with words over the place of a value below,
  * and takes it away without words. `guide(value, height)` is a dashed way from the lower scale up to y = `height` and from there to the left, or with
  * `right` to the right.
  */
 export function chart({ left, right, top, foot, across, up, beside }) {
-  const x = (value) => left + (value / across.to) * (right - left);
-  const along = (scale) => (value) => foot - (value / scale.to) * (foot - top);
+  const share = ({ from = 0, to }, value) => (value - from) / (to - from); // how far along its scale a value stands, from 0 to 1
+  const x = (value) => left + share(across, value) * (right - left);
+  const along = (scale) => (value) => foot - share(scale, value) * (foot - top);
   const [y, z] = [along(up), beside && along(beside)];
   const row = ({ show = String }, down) => across.marks.map((value) => text(x(value), foot + down, show(value), { class: "chart-word" }));
   const numbers = row(across, 40);

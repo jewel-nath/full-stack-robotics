@@ -160,6 +160,9 @@ export function probe(colour) {
   };
 }
 
+/** The jaws of a crocodile clip that bite at (x, y), from below, or turned by so many degrees. */
+export const clip = ([x, y], turn = 0) => svg("g", { class: "clip", transform: `translate(${x} ${y}) rotate(${turn})` }, svg("path", { class: "clip-jaws", d: "M-8 26L-4 -3L-1 3L-2 9L-1 15L-2 26ZM8 26L4 -3L1 3L2 9L1 15L2 26Z" }), svg("rect", { class: "clip-sleeve", x: -8, y: 24, width: 16, height: 22, rx: 4 }));
+
 /** The same where it is held: its tip at (x, y), leaning so many degrees. */
 export function held(colour, [x, y], lean = 0, size = 1) {
   const [pen, angle] = [probe(colour), (lean * Math.PI) / 180];
