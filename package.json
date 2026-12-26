@@ -2,7 +2,7 @@
   "name": "full-stack-robotics",
   "private": true,
   "description": "From programmer to full stack robotics engineer, by building: a course with interactive lessons in Bangla and English",
-  "homepage": "https://jewel-nath.github.io/full-stack-robotics/",
+  "homepage": "https://robotics.jewelnath.dev/",
   "repository": "github:jewel-nath/full-stack-robotics",
   "license": "Apache-2.0",
   "type": "module",

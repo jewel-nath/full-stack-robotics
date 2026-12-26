@@ -4,9 +4,9 @@
 
 **Programmer থেকে full stack robotics engineer, বানাতে বানাতে।** বাংলা আর English-এ একটা free course, সাথে interactive lesson: প্রতিটা screen-এ একটা কথা, আর ছবি নেড়ে শেখা।
 
-**Open the lessons · Lesson-গুলো খোলো: [jewel-nath.github.io/full-stack-robotics](https://jewel-nath.github.io/full-stack-robotics/)**
+**Open the lessons · Lesson-গুলো খোলো: [robotics.jewelnath.dev](https://robotics.jewelnath.dev/)**
 
-[![A screen of the first lesson: on the left a circuit with four batteries, a resistor and a shining LED, on the right the words that explain it](docs/lesson.jpg)](https://jewel-nath.github.io/full-stack-robotics/voltage-current-resistance/)
+[![A screen of the first lesson: on the left a circuit with four batteries, a resistor and a shining LED, on the right the words that explain it](docs/lesson.jpg)](https://robotics.jewelnath.dev/voltage-current-resistance/)
 
 ## The course
 

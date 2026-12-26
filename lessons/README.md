@@ -1,6 +1,6 @@
 # The website of the lessons
 
-This folder is what stands at [jewel-nath.github.io/full-stack-robotics](https://jewel-nath.github.io/full-stack-robotics/). Nothing is built: the browser loads these files as they are. `npm start` shows them on your own computer.
+This folder is what stands at [robotics.jewelnath.dev](https://robotics.jewelnath.dev/). Nothing is built: the browser loads these files as they are. `npm start` shows them on your own computer.
 
 | Lesson | |
 |---|---|

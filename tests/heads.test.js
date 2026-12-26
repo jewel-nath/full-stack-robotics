@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { STEPS } from "../lessons/list.js";
 
-const SITE = "https://jewel-nath.github.io/full-stack-robotics/";
+const SITE = "https://robotics.jewelnath.dev/";
 const HOME = new URL("../lessons/", import.meta.url);
 const read = (file) => readFileSync(new URL(file, HOME), "utf8");
 const [, bangla] = /\n {2}bn: \{([\s\S]*?)\n {2}en: \{/.exec(read("index.js")); // the sentences of the first page
