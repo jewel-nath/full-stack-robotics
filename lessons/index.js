@@ -7,6 +7,7 @@ import { path } from "./needs.js";
 import { visited } from "./player/count.js";
 import { together, tongue, translate } from "./player/language.js";
 import { next as nextOf, progress } from "./player/memory.js";
+import { tell } from "./player/tell.js";
 import { COMMON } from "./player/words.js";
 import { picture } from "./projects.js";
 
@@ -126,7 +127,9 @@ $(".index").innerHTML = STEPS.map((step) => `<section id="step-${step.n}">
   ${step.topics.length ? `<div><h4>${words.topics}</h4><dl>${step.topics.map(({ [tongue]: [name, about] }) => `<div><dt>${name}</dt> <dd>${about}</dd></div>`).join("")}</dl></div>` : ""}</section>`).join("");
 
 const HOME = "https://github.com/jewel-nath/full-stack-robotics";
-$("footer").innerHTML = `<a href="${HOME}/issues/new?template=stuck.yml">${words.report}</a> <a href="${HOME}">GitHub</a>`;
+$("footer").innerHTML = `<a href="${HOME}">GitHub</a>`;
+const { button, box } = tell({ ...COMMON[tongue].tell, open: words.report }, () => "First page");
+$("footer").prepend(button, box);
 if (location.hash) $(location.hash)?.scrollIntoView(); // the parts were not there when the page was opened
 
 // The robot drives once along the way of a project, from the idea to the finished robot, and stays there.

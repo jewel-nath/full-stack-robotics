@@ -22,6 +22,7 @@ import { looked, visited } from "./count.js";
 import { together, tongue, translate } from "./language.js";
 import { opened } from "./memory.js";
 import { number } from "./number.js";
+import { tell } from "./tell.js";
 import { COMMON } from "./words.js";
 
 const PARTS = ["learn", "practice", "build"];
@@ -75,6 +76,8 @@ class Page {
     this.nav = document.querySelector(".parts");
     this.nav.innerHTML = PARTS.map((part) => `<div data-part="${part}"><button type="button" data-go="${part}-0">${words.parts[part]}</button>
       <span>${words[part].map((one, i) => `<button type="button" data-go="${part}-${i}" title="${one.name}" aria-label="${words.parts[part]} ${i + 1}: ${one.name}"></button>`).join("")}</span></div>`).join("");
+    this.tell = tell(words.tell, () => `${this.english.title}, ${COMMON.en.parts[this.part]} ${this.index + 1}: ${this.english[this.part][this.index].name}`);
+    document.querySelector(".before").after(this.tell.button, this.tell.box);
     document.querySelector(".before").addEventListener("click", () => this.step(-1));
     document.querySelector(".next").addEventListener("click", () => (this.neighbour(1) ? this.step(1) : location.assign(`../?${tongue}`)));
     translate(document.querySelector(".other"), words.other);
@@ -82,13 +85,13 @@ class Page {
     this.goesOn();
   }
 
-  /** Where the text is longer than the screen, a button says so and leads on. Where three buttons have no room beside each other, it is only an arrow. */
+  /** Where the text is longer than the screen, a button says so and leads on. Where the buttons have no room beside each other, it is only an arrow, and on the smallest phones they move closer. */
   goesOn() {
     const [pane, row, more] = [document.querySelector(".words"), document.querySelector(".steps"), document.querySelector(".more")];
     const look = () => {
       more.hidden = pane.scrollHeight - pane.clientHeight - pane.scrollTop < 6;
-      row.classList.remove("tight");
-      row.classList.toggle("tight", row.scrollWidth > row.clientWidth);
+      row.classList.remove("tight", "tighter");
+      for (const one of ["tight", "tighter"]) if (row.scrollWidth > row.clientWidth) row.classList.add(one);
     };
     more.addEventListener("click", () => pane.scrollBy({ top: pane.clientHeight * 0.6, behavior: "smooth" }));
     pane.addEventListener("scroll", look, { passive: true });
@@ -158,6 +161,7 @@ class Page {
   go(key) {
     if (!key || key === this.key) return;
     this.key = key;
+    this.tell.close();
     const { words, part, own } = this;
     const after = this.neighbour(1);
     const text = document.querySelector(".text");

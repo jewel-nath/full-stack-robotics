@@ -18,6 +18,7 @@ export const COMMON = {
     noDepth: "এই browser 3D দেখাতে পারছে না।",
     wait: "ছবি আসছে…",
     sources: "সংখ্যাগুলো কোথা থেকে",
+    tell: { open: "বুঝিনি?", ask: "এখানে কী বুঝলে না, বা কী ভুল?", send: "পাঠাও", close: "থাক", sent: "পৌঁছে গেছে। ধন্যবাদ!", failed: "পাঠানো গেল না। একটু পরে আবার চেষ্টা করো, নয়তো <a>GitHub-এ লেখো</a>।" },
   },
   en: {
     other: "বাংলা",
@@ -36,5 +37,6 @@ export const COMMON = {
     noDepth: "This browser cannot show 3D.",
     wait: "The picture is coming…",
     sources: "Where the numbers come from",
+    tell: { open: "Not clear?", ask: "What is not clear here, or wrong?", send: "Send", close: "Close", sent: "It has arrived. Thank you!", failed: "It did not get through. Try again in a moment, or <a>write it on GitHub</a>." },
   },
 };

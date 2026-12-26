@@ -23,7 +23,7 @@ What you learn in each step, how deep, and what you build: **the whole course in
 
 ## Take part
 
-- **Is something hard to understand, or wrong?** [Write it here](https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml) in Bangla or in English, with the link of the screen. One sentence is enough. This helps most of all.
+- **Is something hard to understand, or wrong?** Press “Not clear?” below the screen and say so, in Bangla or in English. One sentence is enough, and you need no account. This helps most of all. With an account on GitHub you can also [write it here](https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml).
 - **Do you want to mend something, or make a lesson?** [CONTRIBUTING.md](CONTRIBUTING.md) says how, with an AI agent of your own or without one.
 
 ## In this repository

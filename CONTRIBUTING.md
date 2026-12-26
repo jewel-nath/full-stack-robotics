@@ -4,7 +4,7 @@ Anybody can take part: a learner who did not understand something, somebody who 
 
 ## What helps most
 
-1. **Say what you did not understand.** The lessons are written for somebody who knows nothing of the subject, and only such a reader can tell whether they work. Copy the link of the screen and [write one sentence](https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml).
+1. **Say what you did not understand.** The lessons are written for somebody who knows nothing of the subject, and only such a reader can tell whether they work. Press “Not clear?” below the screen and write one sentence, or [write it on GitHub](https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml) with the link of the screen.
 2. **Do a Build part by hand,** and tell which parts you took, what you measured and where the page did not fit. Nobody has done that yet.
 3. **Read a lesson on your phone,** in Safari or in Firefox. The check runs in Chrome only.
 4. **Mend something:** a sentence, a number with a better source, a picture.

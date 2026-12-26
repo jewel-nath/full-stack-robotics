@@ -68,6 +68,8 @@ function look({ win, doc, width, height }) {
     if (wide && seen(one) && (left < -1 || right > width + 1)) faults.push(`"${one.textContent.trim().slice(0, 24)}" sticks out`);
   }
   for (const one of doc.querySelectorAll(".steps button")) if (seen(one) && one.scrollWidth > one.clientWidth + 1) faults.push(`"${one.textContent}" does not fit into its button`);
+  const row = doc.querySelector(".steps");
+  if (row.scrollWidth > row.clientWidth + 1) faults.push(`the row of buttons is ${row.scrollWidth - row.clientWidth} px too wide`);
   if (/\[object/.test(doc.querySelector(".picture").textContent)) faults.push("a part of the picture is missing");
   const stage = doc.querySelector(".picture").getBoundingClientRect();
   const words = [...doc.querySelectorAll(".layer.shown text")].filter((one) => one.textContent && seen(one) && !one.closest("[aria-hidden]:not(.names)"))
@@ -83,6 +85,19 @@ function look({ win, doc, width, height }) {
       if (across > 2 && down > 2 && !printed) faults.push(`${name} stands on ${its}`);
     }
   });
+  return faults;
+}
+
+/** The box where somebody says what is not clear: it opens inside the window, and closes. */
+function told({ doc, width, height }) {
+  const [button, box] = [doc.querySelector(".stuck"), doc.querySelector(".tell")];
+  button.click();
+  const { left, right, top, bottom } = box.getBoundingClientRect();
+  const faults = [];
+  if (!seen(box)) faults.push("the box for feedback does not open");
+  else if (left < -1 || right > width + 1 || top < 0 || bottom > height) faults.push("the box for feedback leaves the window");
+  box.querySelector("[type=button]").click();
+  if (seen(box)) faults.push("the box for feedback does not close");
   return faults;
 }
 
@@ -144,6 +159,7 @@ async function visit(lesson, tongue, size) {
   }
   const [last, home] = [doc.querySelector(".steps .next"), doc.querySelector(".place")].map((one) => one?.lastChild.textContent); // a picture with a class of the player's, such as next, takes the button's words away
   if (last !== home) report.push(`${lesson} ${tongue} ${page.size}: the last button says "${last}" and not "${home}"`);
+  for (const fault of told(page)) report.push(`${lesson} ${tongue} ${page.size}: ${fault}`);
   for (const error of new Set(errors)) report.push(`${lesson} ${tongue} ${page.size}: ${error}`);
   page.frame.remove();
 }
@@ -170,6 +186,8 @@ async function visitFirst(tongue, size) {
   }
   for (const one of all('a[href^="#"]')) if (!doc.querySelector(one.getAttribute("href"))) faults.push(`${one.getAttribute("href")} leads nowhere`);
   if (size === SIZES.at(-1)) for (const one of all(".go, .index li a")) if (!(await fetch(one.href)).ok) faults.push(`${one.getAttribute("href")} leads nowhere`);
+  doc.defaultView.scrollTo(0, doc.documentElement.scrollHeight);
+  faults.push(...told(page));
   screens += 1;
   for (const fault of new Set([...faults, ...errors])) report.push(`first page ${tongue} ${page.size}: ${fault}`);
   page.frame.remove();
