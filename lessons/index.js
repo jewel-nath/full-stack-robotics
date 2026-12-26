@@ -136,7 +136,7 @@ const places = [...$(".places").children];
 const car = robot();
 const rider = svg("g", {}, car.node);
 $(".road").append(svg("svg", { viewBox: `0 0 ${long} 124` }, svg("path", { class: "floor", d: "M-3000 122H5000" }), rider));
-visited(tongue);
+visited(tongue, "First page");
 let start;
 const beat = (now) => {
   start ??= now + 600;

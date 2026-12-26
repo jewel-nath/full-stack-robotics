@@ -24,8 +24,9 @@ beforeEach(() => {
 
 test("a page and its language are counted, and where somebody came from", () => {
   document.referrer = "https://www.facebook.com/";
-  visited("bn");
+  visited("bn", "Torque");
   assert.deepEqual(names(), ["/torque/", "language/bn"]);
+  assert.deepEqual(sent.map((one) => one.searchParams.get("t")), ["Torque", "Bangla"]);
   assert.equal(sent[0].origin + sent[0].pathname, "https://full-stack-robotics.goatcounter.com/count");
   assert.equal(sent[0].searchParams.get("r"), "https://www.facebook.com/");
   assert.equal(sent[0].searchParams.get("s"), "390,844,3");
@@ -44,9 +45,10 @@ test("both addresses of a page are one, and from page to page nobody came from o
 test("a screen counts when it was open for a while, and leafing through does not", () => {
   looked("torque", "learn-0", KEYS);
   mock.timers.tick(500);
-  looked("torque", "learn-1", KEYS);
+  looked("torque", "learn-1", KEYS, "Push near the hinge");
   mock.timers.tick(5000);
   assert.deepEqual(names(), ["torque/learn-02"]);
+  assert.equal(sent[0].searchParams.get("t"), "Push near the hinge");
   assert.ok(names().every((name) => !name.startsWith("/"))); // GoatCounter's rule for events
 });
 

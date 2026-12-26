@@ -39,6 +39,7 @@ class Page {
 
   constructor(Lesson, words) {
     this.words = together({ ...COMMON[tongue], ...words[tongue] });
+    this.english = words.en; // the names under which it is counted
     this.keys = PARTS.flatMap((part) => this.words[part].map((_, n) => `${part}-${n}`));
     this.frame();
     this.lesson = new Lesson(this);
@@ -47,7 +48,7 @@ class Page {
     document.addEventListener("submit", (event) => this.submit(event));
     document.addEventListener("keydown", (event) => this.type(event));
     addEventListener("hashchange", () => this.go(this.asked));
-    visited(tongue);
+    visited(tongue, words.en.title);
     this.go(this.asked);
     let last = performance.now();
     const beat = (now) => {
@@ -171,7 +172,7 @@ class Page {
     });
     this.nav.querySelectorAll("div").forEach((one) => one.classList.toggle("open", one.dataset.part === part));
     opened(this.folder, key, this.keys);
-    looked(this.folder, key, this.keys);
+    looked(this.folder, key, this.keys, this.english[part][this.index].name);
     this.lesson.open(key);
     this.refresh();
   }
