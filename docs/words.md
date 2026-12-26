@@ -22,6 +22,8 @@ Bangla and English say the same, sentence by sentence. In Bangla the explanation
 
 Each term is explained where it first comes. Whoever knows it from school under its Bangla name may find that name there once, "in Bangla …", and from then on only the term. [tests/english.test.js](../tests/english.test.js) holds the list and finds what slips through. Bangla speaks to the reader as a friend does, with "tumi".
 
+**What one presses has one English name, the same in both languages:** Learn, Practice, Build, Start, Continue, Back, Next, Check, Feedback, Send, Close. People say these words in English in Bangla too, and whoever changes the language finds the same button. They stand once, at the top of [words.js](../lessons/player/words.js).
+
 Everything around the course is in English: README, docs, code, comments and commits.
 
 ## An example: voltage

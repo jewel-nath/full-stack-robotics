@@ -1,15 +1,17 @@
 // The words that every lesson shares.
 
+// What one presses has one English name, the same in both languages. What speaks to the reader is in the reader's own language.
+const NAMES = { parts: { learn: "Learn", practice: "Practice", build: "Build" }, next: "Next", before: "Back", check: "Check" };
+export const ENTER = { first: "Start", again: "Continue" }; // on the first page
+const BOX = { open: "Feedback", send: "Send", close: "Close" };
+
 export const COMMON = {
   bn: {
+    ...NAMES,
     other: "English",
     place: "{course}, {count}টার মধ্যে {n} নম্বর lesson",
-    parts: { learn: "শেখো", practice: "Practice", build: "বানাও" },
-    begin: { practice: "এবার practice", build: "এবার বানাও" },
-    next: "পরের",
-    before: "আগের",
+    begin: { practice: "এবার Practice", build: "এবার Build" },
     all: "সব lesson",
-    check: "মেলাও",
     play: "ছবি চালাও",
     pause: "ছবি থামাও",
     more: "নিচে আরও আছে",
@@ -18,17 +20,14 @@ export const COMMON = {
     noDepth: "এই browser 3D দেখাতে পারছে না।",
     wait: "ছবি আসছে…",
     sources: "সংখ্যাগুলো কোথা থেকে",
-    tell: { open: "বুঝিনি?", ask: "এখানে কী বুঝলে না, বা কী ভুল?", send: "পাঠাও", close: "থাক", sent: "পৌঁছে গেছে। ধন্যবাদ!", failed: "পাঠানো গেল না। একটু পরে আবার চেষ্টা করো, নয়তো <a>GitHub-এ লেখো</a>।" },
+    tell: { ...BOX, ask: "কী বুঝলে না, বা কী ঠিক করা দরকার?", sent: "পৌঁছে গেছে। ধন্যবাদ!", failed: "পাঠানো গেল না। একটু পরে আবার চেষ্টা করো, নয়তো <a>GitHub-এ লেখো</a>।" },
   },
   en: {
+    ...NAMES,
     other: "বাংলা",
     place: "{course}, lesson {n} of {count}",
-    parts: { learn: "Learn", practice: "Practice", build: "Build" },
     begin: { practice: "Now practise", build: "Now build it" },
-    next: "Next",
-    before: "Back",
     all: "All lessons",
-    check: "Check",
     play: "Let the picture move",
     pause: "Hold the picture still",
     more: "More below",
@@ -37,6 +36,6 @@ export const COMMON = {
     noDepth: "This browser cannot show 3D.",
     wait: "The picture is coming…",
     sources: "Where the numbers come from",
-    tell: { open: "Not clear?", ask: "What is not clear here, or wrong?", send: "Send", close: "Close", sent: "It has arrived. Thank you!", failed: "It did not get through. Try again in a moment, or <a>write it on GitHub</a>." },
+    tell: { ...BOX, ask: "What is not clear, or needs fixing?", sent: "It has arrived. Thank you!", failed: "It did not get through. Try again in a moment, or <a>write it on GitHub</a>." },
   },
 };

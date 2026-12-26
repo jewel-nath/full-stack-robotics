@@ -102,7 +102,7 @@
 
 /* ---- the end: where to write, and where the code is ---- */
 
-.home footer { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 30px; margin-top: 60px; padding: 11px var(--edge) 10px; background: var(--stage); font-size: 18px; }
+.home footer { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 30px; margin-top: 60px; padding: 11px var(--edge) 10px; background: var(--stage); font-size: 18px; }
 .home footer > a { color: inherit; text-underline-offset: 5px; }
 .home .stuck { color: inherit; }
 .home .tell { right: auto; left: var(--edge); width: min(500px, 100% - 2 * var(--edge)); }

@@ -8,13 +8,13 @@ import { visited } from "./player/count.js";
 import { together, tongue, translate } from "./player/language.js";
 import { next as nextOf, progress } from "./player/memory.js";
 import { tell } from "./player/tell.js";
-import { COMMON } from "./player/words.js";
+import { COMMON, ENTER } from "./player/words.js";
 import { picture } from "./projects.js";
 
 const { PARTS, PROJECTS, STEPS, WAY } = together({ ...list });
 const words = together({
   bn: {
-    path: "প্রথম তার থেকে নিজের robot পর্যন্ত, ছবি নেড়ে শেখা", other: "English", first: "এখান থেকে শুরু", next: "এরপর এটা", stopped: "এখানে থেমেছিলে: {place}", open: "শুরু করো", goOn: "চালিয়ে যাও", done: "শেষ করেছো", begun: "{place} পর্যন্ত",
+    path: "প্রথম তার থেকে নিজের robot পর্যন্ত, ছবি নেড়ে শেখা", other: "English", first: "এখান থেকে শুরু", next: "এরপর এটা", stopped: "এখানে থেমেছিলে: {place}", done: "শেষ করেছো", begun: "{place} পর্যন্ত",
     sofar: "{ready}টা তৈরি lesson-এর {done}টা শেষ করেছো।", all: "যে {ready}টা lesson তৈরি, সব কটা শেষ করেছো!",
     what: {
       "voltage-current-resistance": "একটা LED পুড়ে যায়, আরেকটা বাঁচে। কেন, সেটা ছবি নেড়ে বোঝো। শেষে নিজের meter দিয়ে মিলিয়ে দেখো।",
@@ -37,10 +37,9 @@ const words = together({
     projects: "এগুলো নিজে বানাতে পারবে", links: "আগে নিজে চলা, তারপর হাত, তারপর দুটো এক robot-এ, তারপর ওড়া আর হাঁটা। Design-গুলো open source হলে link এখানেই বসবে।", after: "ধাপ {n}-এর পরে",
     inside: "কোন ধাপে কী শিখবে", order: "ধাপ 1, 2 আর 3 পাশাপাশি চলে, বাকিগুলো একটার পর একটা। হলুদ নামগুলো এখনই খোলা যায়।", topics: "সব বিষয়",
     count: "{n}টা lesson", some: "{n}টা lesson, {ready}টা তৈরি",
-    report: "কিছু না বুঝলে বা ভুল পেলে জানাও",
   },
   en: {
-    path: "From the first wire to a robot of your own, in pictures that you can move", other: "বাংলা", first: "Start here", next: "This one next", stopped: "You stopped here: {place}", open: "Begin", goOn: "Go on", done: "You have finished it", begun: "up to {place}",
+    path: "From the first wire to a robot of your own, in pictures that you can move", other: "বাংলা", first: "First lesson", next: "This one next", stopped: "You stopped here: {place}", done: "You have finished it", begun: "up to {place}",
     sofar: "You have finished {done} of the {ready} lessons that are ready.", all: "You have finished all {ready} lessons that are ready!",
     what: {
       "voltage-current-resistance": "One LED burns out, another one lives. Find out why by moving the picture. Then check it with a meter of your own.",
@@ -63,7 +62,6 @@ const words = together({
     projects: "You can build these yourself", links: "First driving itself, then an arm, then both in one robot, then flying and walking. The links come here when the designs are open source.", after: "After step {n}",
     inside: "What you learn in each step", order: "Steps 1, 2 and 3 go side by side, the others one after the other. The yellow names can be opened now.", topics: "All topics",
     count: "{n} lessons", some: "{n} lessons, {ready} ready",
-    report: "Tell us what is unclear or wrong",
   },
 }[tongue]);
 
@@ -86,7 +84,7 @@ translate($(".other"), words.other);
 $(".now").textContent = begun(next) ? fill(words.stopped, { place: place(begun(next)) }) : next === ready[0] ? words.first : words.next;
 $(".lead h3").textContent = next[tongue];
 $(".what").textContent = words.what[next.folder];
-Object.assign($(".go"), { textContent: begun(next) ? words.goOn : words.open, href: link(next) });
+Object.assign($(".go"), { textContent: begun(next) ? ENTER.again : ENTER.first, href: link(next) });
 if (done) $(".sofar").textContent = fill(done < ready.length ? words.sofar : words.all, { done, ready: ready.length });
 $(".goal h2").innerHTML = words.goal.map((half) => `<span>${half}</span>`).join(" ");
 $(".goal p").textContent = words.method;
@@ -128,7 +126,7 @@ $(".index").innerHTML = STEPS.map((step) => `<section id="step-${step.n}">
 
 const HOME = "https://github.com/jewel-nath/full-stack-robotics";
 $("footer").innerHTML = `<a href="${HOME}">GitHub</a>`;
-const { button, box } = tell({ ...COMMON[tongue].tell, open: words.report }, () => "First page");
+const { button, box } = tell(COMMON[tongue].tell, () => "First page");
 $("footer").prepend(button, box);
 if (location.hash) $(location.hash)?.scrollIntoView(); // the parts were not there when the page was opened
 
