@@ -5,7 +5,7 @@
 //
 // `right` names the reply that is right. `aside` is folded: a question that some will ask, and its answer.
 
-const WIKI = "https://jewel-nath.github.io/robotics-wiki/wiki";
+const WIKI = "https://robotics-wiki.jewelnath.dev/wiki";
 const DRIVERS = `${WIKI}/components/motor-drivers/dc-motor-driver.html#which-one`;
 const ADAFRUIT = "https://www.adafruit.com/product/3777";
 const INNER = "https://data.energizer.com/pdfs/batteryir.pdf";

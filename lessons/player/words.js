@@ -16,6 +16,7 @@ export const COMMON = {
     remember: "মনে রাখো:",
     turn: "টেনে ঘুরিয়ে দেখো",
     noDepth: "এই browser 3D দেখাতে পারছে না।",
+    wait: "ছবি আসছে…",
     sources: "সংখ্যাগুলো কোথা থেকে",
   },
   en: {
@@ -33,6 +34,7 @@ export const COMMON = {
     remember: "Remember:",
     turn: "Drag to turn it",
     noDepth: "This browser cannot show 3D.",
+    wait: "The picture is coming…",
     sources: "Where the numbers come from",
   },
 };

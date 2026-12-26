@@ -6,7 +6,7 @@ The [course](course.en.md#3-the-sixteen-steps) names 147 lessons. Take one that 
 
 ## Step by step
 
-1. **Look in the [Robotics Wiki](https://jewel-nath.github.io/robotics-wiki/) first.** What it says is dated and has its sources. Do not write it again: link the word itself to its page there, as the H-bridge does with "driver chip".
+1. **Look in the [Robotics Wiki](https://robotics-wiki.jewelnath.dev/) first.** What it says is dated and has its sources. Do not write it again: link the word itself to its page there, as the H-bridge does with "driver chip".
 
    | The lesson needs | In the wiki |
    |---|---|
@@ -37,7 +37,7 @@ The [course](course.en.md#3-the-sixteen-steps) names 147 lessons. Take one that 
 | Folder | Holds |
 |---|---|
 | `lessons/<name>/` | one lesson: its words, its pictures, its numbers with their test, and its goals |
-| [lessons/player/](../lessons/player/player.js) | the page of a lesson: the three parts, buttons, sliders, answers, both languages, the keyboard. The head of `player.js` says what a lesson has to do. [number.js](../lessons/player/number.js) reads what somebody types: 2,200 and 5,00,000 are thousands, 3,5 is 3.5. [memory.js](../lessons/player/memory.js) keeps in the learner's own browser how far they have come |
+| [lessons/player/](../lessons/player/player.js) | the page of a lesson: the three parts, buttons, sliders, answers, both languages, the keyboard. The head of `player.js` says what a lesson has to do. [number.js](../lessons/player/number.js) reads what somebody types: 2,200 and 5,00,000 are thousands, 3,5 is 3.5. [memory.js](../lessons/player/memory.js) keeps in the learner's own browser how far they have come. [count.js](../lessons/player/count.js) counts how often a screen is opened, without names, and only on the published site |
 | [lessons/drawing/](../lessons/drawing/draw.js) | what pictures are made of |
 | [lessons/index.js](../lessons/index.js), [projects.js](../lessons/projects.js) | the first page. What it says of steps, lessons and projects comes from `list.js`, which is written from the two pages of the course |
 | [lessons/vendor/three/](../lessons/vendor/three/LICENSE) | three.js 0.188.0, MIT. Loaded only when a screen needs 3D |

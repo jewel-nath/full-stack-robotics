@@ -28,7 +28,7 @@ You need [Git](https://git-scm.com), [Node 22 or newer](https://nodejs.org), and
 | `npm run pictures <folder> torque en` | takes a picture of every screen, for whoever looks it over |
 | `npm run list` | writes the index of the first page anew, after a title or the order changed |
 
-This folder is all you need. The facts of a lesson come from the [Robotics Wiki](https://jewel-nath.github.io/robotics-wiki/), a project of its own: read it on the web, or keep a copy beside this folder as `../robotics-wiki`.
+This folder is all you need. The facts of a lesson come from the [Robotics Wiki](https://robotics-wiki.jewelnath.dev/), a project of its own: read it on the web, or keep a copy beside this folder as `../robotics-wiki`.
 
 ## With an AI agent, or without
 

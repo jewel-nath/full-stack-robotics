@@ -106,7 +106,7 @@
 .everybody h2 { margin: 0 0 12px; font-size: 34px; }
 .everybody p { max-width: 46em; margin: 0 0 6px; line-height: 1.65; }
 .everybody .links { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 24px; }
-.links a { color: inherit; text-underline-offset: 5px; }
+.everybody a { color: inherit; text-underline-offset: 5px; }
 
 /* Wire and floor run from one side of the window to the other, however many stand in a row. */
 

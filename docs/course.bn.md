@@ -80,7 +80,7 @@ step 5        step 10, 11, 12                 step 10, 11, 12        step 6, 11 
 
 ## 4. ধাপ ধরে ধরে
 
-**◆** মানে lesson-টার formula-র পরীক্ষিত calculator [Robotics Wiki](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/)-তে আছে। **আজই দেখো** মানে আমাদের lesson তৈরি হওয়ার আগেই যেটা free-তে খুলে দেখা যায়; "–" মানে তৈরি কিছু যাচাই করে পাইনি, তাই ওগুলোর lesson আগে বানাবো।
+**◆** মানে lesson-টার formula-র পরীক্ষিত calculator [Robotics Wiki](https://robotics-wiki.jewelnath.dev/wiki/concepts/)-তে আছে। **আজই দেখো** মানে আমাদের lesson তৈরি হওয়ার আগেই যেটা free-তে খুলে দেখা যায়; "–" মানে তৈরি কিছু যাচাই করে পাইনি, তাই ওগুলোর lesson আগে বানাবো।
 
 ### ধাপ 1: Electronics basics
 
@@ -111,14 +111,14 @@ step 5        step 10, 11, 12                 step 10, 11, 12        step 6, 11 
 | 17 | PWM | duty বদলালে গড় voltage বদলায়, motor-এর গতিও | A | [Falstad](https://www.falstad.com/circuit/e-555pulsemod.html) |
 | 18 | ADC | bit আর sample rate কমালে signal ভেঙে যায়; aliasing | A | – |
 | 19 | UART, I2C, SPI | প্রতিটা bit তারে কেমন দেখায় | A | [Wokwi](https://docs.wokwi.com/guides/logic-analyzer) |
-| 20 | CAN ◆ | দুই তারের তফাতটাই signal, তাই noise কেটে যায়; একসাথে বললে কার message আগে যায় | A | [Bus কত দ্রুত](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/how-fast-a-bus-is.html) |
+| 20 | CAN ◆ | দুই তারের তফাতটাই signal, তাই noise কেটে যায়; একসাথে বললে কার message আগে যায় | A | [Bus কত দ্রুত](https://robotics-wiki.jewelnath.dev/wiki/concepts/how-fast-a-bus-is.html) |
 | | **Motor আর power** | | | |
 | 21 | H-bridge | চারটা switch দিয়ে সামনে, পেছনে আর brake; ভুল দুটো একসাথে চালু হলে short | A | – |
 | 22 | DC motor | ভার বাড়লে speed কমে আর current বাড়ে; আটকে গেলে stall current | A | – |
 | 23 | Stepper, servo, BLDC | ভেতরের coil আর magnet কীভাবে ঘোরায়; কোন কাজে কোনটা | B | [Wokwi](https://docs.wokwi.com/parts/wokwi-stepper-motor) |
 | 24 | LDO আর buck converter | একটা বাড়তি voltage তাপ করে ফেলে, আরেকটা switch করে নামায় | B | – |
-| 25 | Battery ◆ | কতক্ষণ চলে, কত current দেয়, ভার পড়লে voltage কত নামে; BMS আর charging | A | [Calculator](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/battery-run-time-and-peak-current.html) |
-| 26 | Fuse, তার আর protection ◆ | তার পোড়ার আগে fuse কাটে; উল্টো battery, spike আর inrush থেকে বাঁচানো | A | [Calculator](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/wire-voltage-drop-and-fuse.html) |
+| 25 | Battery ◆ | কতক্ষণ চলে, কত current দেয়, ভার পড়লে voltage কত নামে; BMS আর charging | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/battery-run-time-and-peak-current.html) |
+| 26 | Fuse, তার আর protection ◆ | তার পোড়ার আগে fuse কাটে; উল্টো battery, spike আর inrush থেকে বাঁচানো | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/wire-voltage-drop-and-fuse.html) |
 | 27 | Noise আর decoupling | chip-এর পাশের capacitor সরালে 3.3 V কেমন কেঁপে ওঠে | A | – |
 | | **Part বাছার আগে** | | | |
 | 28 | Datasheet পড়া | কোনটা সীমা, কোনটা সাধারণ মান, আর graph থেকে নিজের সংখ্যাটা বের করা | A | – |
@@ -146,13 +146,13 @@ step 5        step 10, 11, 12                 step 10, 11, 12        step 6, 11 
 | 1 | Force আর vector | দুই দিকের টান যোগ হয়ে কোন দিকে যায়; kg আর N-এর তফাত | A | [Vector, বাংলা](https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_bn.html) |
 | 2 | Torque ◆ | হাত লম্বা হলে motor-এর কষ্ট কীভাবে বাড়ে | A | [দাঁড়িপাল্লা, বাংলা](https://phet.colorado.edu/sims/html/balancing-act/latest/balancing-act_bn.html) |
 | 3 | Free-body diagram | robot-কে আলাদা করে প্রতিটা বলের তীর আঁকা; যোগফল শূন্য হলে স্থির | A | [Bicycle](https://ciechanow.ski/bicycle/) |
-| 4 | Centre of mass ◆ | battery ওপরে বা কিনারায় সরালে robot কখন উল্টায় | A | [Calculator](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/tipping-and-braking.html) |
+| 4 | Centre of mass ◆ | battery ওপরে বা কিনারায় সরালে robot কখন উল্টায় | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/tipping-and-braking.html) |
 | 5 | Friction | চাকা কখন পিছলায়; gripper কত চাপলে জিনিস পড়ে না | A | [Friction, বাংলা](https://phet.colorado.edu/sims/html/friction/latest/friction_bn.html) |
 | | **গতি আর শক্তি** | | | |
 | 6 | গতি আর F = m·a | একই brake-এ ভারী robot কত দূর গিয়ে থামে | A | [বল আর গতি, বাংলা](https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_bn.html) |
 | 7 | Moment of inertia | একই ভার দ্বিগুণ দূরে রাখলে ঘোরানো 4 গুণ কঠিন | A | – |
 | 8 | Energy আর power ◆ | ঢাল বেয়ে উঠতে motor-এর কত watt লাগে | A | [Skate park, বাংলা](https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_bn.html) |
-| 9 | তাপ আর heat sink ◆ | motor-এর তাপ কোন পথে বের হয়, কত মিনিটে সীমায় পৌঁছায় | A | [Calculator](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/motor-heat.html) |
+| 9 | তাপ আর heat sink ◆ | motor-এর তাপ কোন পথে বের হয়, কত মিনিটে সীমায় পৌঁছায় | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/motor-heat.html) |
 | 10 | Spring আর vibration | কোন তালে হাত সবচেয়ে বেশি কাঁপে (resonance); damping বাড়ালে কী হয় | A | [Spring, বাংলা](https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_bn.html) |
 | | **বাঁকবে না ভাঙবে** | | | |
 | 11 | Stress আর strain | টানলে কতটা লম্বা হয়, আর কোথায় গিয়ে আর ফেরে না (yield) | A | [DoITPoMS](https://www.doitpoms.ac.uk/tlplib/mechanical_testing_metals/index.php) |

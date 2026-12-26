@@ -6,7 +6,7 @@
 // `right` names the reply that is right. In Practice 3 the lesson itself judges, because the fault is another one each time. `aside` is folded: a
 // question that some will ask, and its answer.
 
-const WIKI = "https://jewel-nath.github.io/robotics-wiki/wiki";
+const WIKI = "https://robotics-wiki.jewelnath.dev/wiki";
 const FAULTS = `${WIKI}/guides/find-a-fault.html`;
 const SHOPPING = `${WIKI}/lab-tools/measuring/multimeter.html`;
 const MANUAL = "https://surplustronics.co.nz/product/TT1005/info-319.pdf?1377833039";

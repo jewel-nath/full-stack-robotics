@@ -4,6 +4,7 @@ import { svg, tint } from "./drawing/draw.js";
 import { ROBOT_WHEEL, robot } from "./drawing/robot.js";
 import * as list from "./list.js";
 import { path } from "./needs.js";
+import { visited } from "./player/count.js";
 import { together, tongue, translate } from "./player/language.js";
 import { next as nextOf, progress } from "./player/memory.js";
 import { COMMON } from "./player/words.js";
@@ -34,7 +35,7 @@ const words = together({
     count: "{n}টা lesson", some: "{n}টা lesson, {ready}টা তৈরি",
     everybody: "এই course সবার", free: "এটা open source: যে কেউ পড়তে পারে, বদলাতে পারে, নতুন lesson যোগ করতে পারে।",
     tell: "কোথাও বুঝতে না পারলে বা ভুল পেলে জানাও। প্রতিটা screen-এর নিজের link আছে, সেটা copy করে সাথে দাও।",
-    stays: "কোনো login নেই। তুমি কতদূর গেছো, সেটা শুধু এই browser মনে রাখে।", report: "GitHub-এ জানাও", source: "সব code আর পুরো course",
+    stays: "কোনো login নেই, আর তুমি কতদূর গেছো, সেটা শুধু এই browser মনে রাখে। কোন screen কতবার খোলা হলো, সেটা আমরা গুনি, কে খুলেছে সেটা না।", counter: "কীভাবে গোনা হয়", report: "GitHub-এ জানাও", source: "সব code আর পুরো course",
   },
   en: {
     path: "From the first wire to a robot of your own, in pictures that you can move", other: "বাংলা", first: "Start here", next: "This one next", stopped: "You stopped here: {place}", open: "Begin", goOn: "Go on", done: "You have finished it", begun: "up to {place}",
@@ -59,7 +60,7 @@ const words = together({
     count: "{n} lessons", some: "{n} lessons, {ready} ready",
     everybody: "This course is everybody's", free: "It is open source: anybody can read it, change it and add lessons to it.",
     tell: "Is something hard to understand, or wrong? Tell us. Each screen has a link of its own: copy it and send it along.",
-    stays: "There is no login. How far you have come is remembered by this browser only.", report: "Tell us on GitHub", source: "All of the code and the course",
+    stays: "There is no login, and only this browser remembers how far you have come. We count how often a screen is opened, and not by whom.", counter: "How it is counted", report: "Tell us on GitHub", source: "All of the code and the course",
   },
 }[tongue]);
 
@@ -123,7 +124,7 @@ $(".index").innerHTML = STEPS.map((step) => `<section id="step-${step.n}">
   ${step.topics.length ? `<div><h4>${words.topics}</h4><dl>${step.topics.map(({ [tongue]: [name, about] }) => `<div><dt>${name}</dt> <dd>${about}</dd></div>`).join("")}</dl></div>` : ""}</section>`).join("");
 
 const HOME = "https://github.com/jewel-nath/full-stack-robotics";
-$(".everybody").innerHTML = `<h2>${words.everybody}</h2><p>${words.free}</p><p>${words.tell}</p><p>${words.stays}</p>
+$(".everybody").innerHTML = `<h2>${words.everybody}</h2><p>${words.free}</p><p>${words.tell}</p><p>${words.stays} <a href="https://www.goatcounter.com/help/privacy">${words.counter}</a></p>
   <p class="links"><a href="${HOME}/issues/new?template=stuck.yml">${words.report}</a> <a href="${HOME}">${words.source}</a></p>`;
 if (location.hash) $(location.hash)?.scrollIntoView(); // the parts were not there when the page was opened
 
@@ -135,6 +136,7 @@ const places = [...$(".places").children];
 const car = robot();
 const rider = svg("g", {}, car.node);
 $(".road").append(svg("svg", { viewBox: `0 0 ${long} 124` }, svg("path", { class: "floor", d: "M-3000 122H5000" }), rider));
+visited(tongue);
 let start;
 const beat = (now) => {
   start ??= now + 600;

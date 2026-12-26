@@ -80,7 +80,7 @@ step 5        step 10, 11, 12                 step 10, 11, 12        step 6, 11 
 
 ## 4. Step by step
 
-**◆** means that the [Robotics Wiki](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/) has a tested calculator for the lesson's formula. **See it today** is something free that you can open before our lesson exists; "–" means that we found and checked nothing ready-made, so we make those lessons first.
+**◆** means that the [Robotics Wiki](https://robotics-wiki.jewelnath.dev/wiki/concepts/) has a tested calculator for the lesson's formula. **See it today** is something free that you can open before our lesson exists; "–" means that we found and checked nothing ready-made, so we make those lessons first.
 
 ### Step 1: Electronics basics
 
@@ -111,14 +111,14 @@ step 5        step 10, 11, 12                 step 10, 11, 12        step 6, 11 
 | 17 | PWM | change the duty, and the mean voltage and the motor's speed change | A | [Falstad](https://www.falstad.com/circuit/e-555pulsemod.html) |
 | 18 | ADC | fewer bits and samples break the signal; aliasing | A | – |
 | 19 | UART, I2C, SPI | what each bit looks like on the wire | A | [Wokwi](https://docs.wokwi.com/guides/logic-analyzer) |
-| 20 | CAN ◆ | the difference of two wires is the signal, so noise cancels out; whose message goes first when two speak at once | A | [How fast a bus is](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/how-fast-a-bus-is.html) |
+| 20 | CAN ◆ | the difference of two wires is the signal, so noise cancels out; whose message goes first when two speak at once | A | [How fast a bus is](https://robotics-wiki.jewelnath.dev/wiki/concepts/how-fast-a-bus-is.html) |
 | | **Motors and power** | | | |
 | 21 | H-bridge | four switches for forward, back and brake; a short when the wrong two are on together | A | – |
 | 22 | DC motor | under load the speed falls and the current rises; blocked, it takes the stall current | A | – |
 | 23 | Stepper, servo, BLDC | how coils and magnets turn it inside; which one for which job | B | [Wokwi](https://docs.wokwi.com/parts/wokwi-stepper-motor) |
 | 24 | LDO and buck converter | one turns the extra voltage into heat, the other switches it down | B | – |
-| 25 | Battery ◆ | how long it lasts, how much current it gives, how far the voltage sinks under load; BMS and charging | A | [Calculator](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/battery-run-time-and-peak-current.html) |
-| 26 | Fuse, wire and protection ◆ | the fuse blows before the wire burns; safe from a battery the wrong way round, spikes and inrush | A | [Calculator](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/wire-voltage-drop-and-fuse.html) |
+| 25 | Battery ◆ | how long it lasts, how much current it gives, how far the voltage sinks under load; BMS and charging | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/battery-run-time-and-peak-current.html) |
+| 26 | Fuse, wire and protection ◆ | the fuse blows before the wire burns; safe from a battery the wrong way round, spikes and inrush | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/wire-voltage-drop-and-fuse.html) |
 | 27 | Noise and decoupling | take away the capacitor beside the chip, and watch 3.3 V shake | A | – |
 | | **Before you choose a part** | | | |
 | 28 | Reading a datasheet | which number is a limit and which a usual value, and how to take your own number from a graph | A | – |
@@ -146,13 +146,13 @@ step 5        step 10, 11, 12                 step 10, 11, 12        step 6, 11 
 | 1 | Force and vectors | where two pulls together lead; how kg and N differ | A | [Vectors, in Bangla](https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_bn.html) |
 | 2 | Torque ◆ | how a longer arm makes the motor's work harder | A | [Balance, in Bangla](https://phet.colorado.edu/sims/html/balancing-act/latest/balancing-act_bn.html) |
 | 3 | Free-body diagram | cut the robot free and draw the arrow of each force; it stands still when they add up to nothing | A | [Bicycle](https://ciechanow.ski/bicycle/) |
-| 4 | Centre of mass ◆ | move the battery up or to the edge, and see when the robot tips | A | [Calculator](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/tipping-and-braking.html) |
+| 4 | Centre of mass ◆ | move the battery up or to the edge, and see when the robot tips | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/tipping-and-braking.html) |
 | 5 | Friction | when a wheel slips; how hard a gripper must press so that nothing falls | A | [Friction, in Bangla](https://phet.colorado.edu/sims/html/friction/latest/friction_bn.html) |
 | | **Motion and energy** | | | |
 | 6 | Motion and F = m·a | how far a heavy robot rolls on under the same brake | A | [Forces and motion, in Bangla](https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_bn.html) |
 | 7 | Moment of inertia | the same weight twice as far out is 4 times harder to turn | A | – |
 | 8 | Energy and power ◆ | how many watts the motor needs to climb a ramp | A | [Skate park, in Bangla](https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_bn.html) |
-| 9 | Heat and heat sink ◆ | which way a motor's heat leaves, and in how many minutes it reaches the limit | A | [Calculator](https://jewel-nath.github.io/robotics-wiki/wiki/concepts/motor-heat.html) |
+| 9 | Heat and heat sink ◆ | which way a motor's heat leaves, and in how many minutes it reaches the limit | A | [Calculator](https://robotics-wiki.jewelnath.dev/wiki/concepts/motor-heat.html) |
 | 10 | Springs and vibration | the beat at which an arm shakes most (resonance); what more damping does | A | [Springs, in Bangla](https://phet.colorado.edu/sims/html/masses-and-springs/latest/masses-and-springs_bn.html) |
 | | **Bend or break** | | | |
 | 11 | Stress and strain | how far it stretches when pulled, and where it no longer comes back (yield) | A | [DoITPoMS](https://www.doitpoms.ac.uk/tlplib/mechanical_testing_metals/index.php) |

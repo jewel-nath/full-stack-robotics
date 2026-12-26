@@ -37,7 +37,7 @@ What decides it: one lesson that many people like, taken apart, and what studies
 6. **One sum by hand, without an AI.** The page checks the result and says what went wrong: multiplied, upside down, or something else.
 7. **Then the real thing:** something to build or to measure, and the measurement compared with the sum.
 8. **It works on a phone** and with a keyboard.
-9. **A formula is tested twice** before it is shown: the [Robotics Wiki](https://jewel-nath.github.io/robotics-wiki/)'s calculators are, so lessons use those where they fit.
+9. **A formula is tested twice** before it is shown: the [Robotics Wiki](https://robotics-wiki.jewelnath.dev/)'s calculators are, so lessons use those where they fit.
 10. **Mathematics goes from a thing to its picture to the formula,** and says each time what stands for what. Whoever can answer the questions of its Practice goes on.
 
 **A topic gets a lesson** when something cannot be seen with the eye, or when changing a number changes the picture. Git, installing programs, or where a button is in KiCad do not: for those the course points to the best one of the wiki's list.
