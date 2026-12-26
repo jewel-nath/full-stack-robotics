@@ -1,7 +1,7 @@
-// Power and heat. Power is an area: as high as the voltage and as wide as the current. Heat is waves that rise, and a thermometer.
-// All of it is ink as long as nothing suffers, and red when something gets too hot.
+// Power and heat. Power is a pale yellow area: as high as the voltage and as wide as the current. Heat is waves that rise, and a thermometer.
+// Lines and waves are ink as long as nothing suffers, and red when something gets too hot.
 
-import { Fade, say, svg, text } from "./draw.js";
+import { say, svg, text } from "./draw.js";
 
 /**
  * Waves that rise from something warm, side by side round (0, 0). The more heat, the more of them: `move(1.5, seconds)` lets one and a half
@@ -48,25 +48,21 @@ export function thermometer({ x, foot, tall, low, high, limit }) {
 }
 
 /**
- * Power as an area that stands on (x, foot), with so many units for a volt and for an ampere, in the colours of the voltage.
+ * Power as an area that stands on (x, foot), with so many units for a volt and for an ampere.
  * `set(volts, amps, hot, seconds)` draws it. `hot` is the part of its height, from below, that is heat: waves run through it.
  */
-export function powerArea({ x, foot, volt, amp, full }) {
+export function powerArea({ x, foot, volt, amp }) {
   const id = `heat-${(areas += 1)}`;
-  const colour = new Fade([0, foot], [0, foot - full * volt]);
-  colour.set(0, 1);
   const lines = svg("pattern", { id, width: 40, height: 36, patternUnits: "userSpaceOnUse" }, svg("path", { class: "heat-line", d: "M20 0q15 9 0 18t0 18" }));
-  const [back, paint, warm, edge] = ["power-back", "power-paint", "power-heat", "power-edge"].map((name) => svg("rect", { class: name, x }));
-  paint.setAttribute("fill", colour.paint);
-  warm.setAttribute("fill", `url(#${id})`);
+  const [box, warm] = [svg("rect", { class: "power", x }), svg("rect", { x, fill: `url(#${id})` })];
   let clock = 0;
   return {
-    node: svg("g", { class: "power-area" }, colour.node, lines, back, paint, warm, edge),
+    node: svg("g", { class: "power-area" }, lines, box, warm),
     set(volts, amps, hot, seconds) {
       clock += seconds;
       lines.setAttribute("patternTransform", `translate(${x} ${(foot - (clock * 26) % 36).toFixed(2)})`);
       const [wide, high] = [amps * amp, volts * volt];
-      for (const [one, tall] of [[back, high], [paint, high], [edge, high], [warm, high * hot]]) {
+      for (const [one, tall] of [[box, high], [warm, high * hot]]) {
         one.setAttribute("width", Math.max(0, wide));
         one.setAttribute("y", foot - tall);
         one.setAttribute("height", Math.max(0, tall));

@@ -10,6 +10,9 @@ export function svg(name, attributes = {}, ...inside) {
   return one;
 }
 
+/** Shapes that together are one thing, with one thin line round all of them. */
+export const lined = (name, ...shapes) => svg("g", { class: name }, svg("g", { class: "outline" }, shapes.map((one) => one.cloneNode())), shapes);
+
 /** Words in a picture, centred on x. */
 export const text = (x, y, words, attributes = {}) => svg("text", { x, y, "text-anchor": "middle", ...attributes }, words);
 
@@ -39,14 +42,13 @@ export function pressable(node, press) {
   return node;
 }
 
-export const RAMP = [[29, 98, 196], [106, 86, 184], [184, 73, 127], [226, 86, 11]]; // --cool, violet, rose, --warm
+export const RAMP = ["--cool", "--violet", "--rose", "--warm"]; // the colours of a voltage, from 0 V up to the battery's full one
 
-/** The colour of a voltage: 0 is 0 V and 1 the battery's full voltage. White beads and words can be read on every step between. */
+/** The colour of a voltage: 0 is 0 V and 1 the battery's full voltage. White beads and words can be read on every step between. For `words` on the stage it is a little darker. */
 export function tint(part, words = false) {
   const at = Math.max(0, Math.min(1, part)) * (RAMP.length - 1);
-  const [low, high] = [RAMP[Math.floor(at)], RAMP[Math.ceil(at)]];
-  const colour = low.map((one, n) => one + (high[n] - one) * (at % 1));
-  return `rgb(${(words ? colour.map((one) => one * (1 - 0.14 * Math.max(0, part - 0.5) * 2)) : colour).map(Math.round).join(" ")})`;
+  const colour = `color-mix(in srgb, var(${RAMP[Math.ceil(at)]}) ${((at % 1) * 100).toFixed(1)}%, var(${RAMP[Math.floor(at)]}))`;
+  return words ? `color-mix(in srgb, ${colour} 88%, var(--ink))` : colour;
 }
 
 /** A line whose colour changes on the way, because voltage is lost there. Use `paint` as its stroke. */
@@ -62,7 +64,7 @@ export class Fade {
 
   /** From one voltage to another, both as parts of the full one. */
   set(from, to) {
-    this.stops.forEach((one, n) => one.setAttribute("stop-color", tint(from + ((to - from) * n) / 6)));
+    this.stops.forEach((one, n) => (one.style.stopColor = tint(from + ((to - from) * n) / 6)));
   }
 }
 
@@ -106,6 +108,28 @@ export class Flow {
       bead.setAttribute("transform", `translate(${x} ${y})`);
       bead.style.opacity = this.hole && along > this.hole[0] && along < this.hole[1] ? 0 : "";
     });
+  }
+}
+
+/** A yellow ring that goes along a way, rests at its end and begins again: follow it with a finger. */
+export class Finger {
+  node = svg("g", { class: "guide-ring" }, svg("circle", { class: "guide-edge", r: 19 }), svg("circle", { r: 19 }));
+  gone = 0;
+
+  /** The way it takes, as the d of a path, or null for none. */
+  along(way) {
+    if (way === this.way) return;
+    Object.assign(this, { way, gone: 0, ruler: way && svg("path", { d: way }) });
+    this.long = way ? this.ruler.getTotalLength() : 0;
+    this.node.classList.toggle("away", !way);
+  }
+
+  /** Moves it on by so many units. At the end it rests as long as `rest` units take. */
+  move(units, rest = 200) {
+    if (!this.way) return;
+    this.gone = (this.gone + units) % (this.long + rest);
+    const { x, y } = this.ruler.getPointAtLength(Math.min(this.long, this.gone));
+    this.node.setAttribute("transform", `translate(${x} ${y})`);
   }
 }
 

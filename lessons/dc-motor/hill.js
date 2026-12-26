@@ -1,12 +1,14 @@
-// A small robot on a floor that can be tilted, and two bars that go opposite ways: its speed, and the current of each of its motors.
+// A small robot on a floor that can be tilted, and what goes on in each of its motors, as bars: first only its speed and its current, which go opposite
+// ways, and later, with numbers, the back-EMF between them, which explains it.
 
-import { Flow, follow, pace, put, svg, text } from "../drawing/draw.js";
+import { Fade, Flow, follow, pace, put, svg, text } from "../drawing/draw.js";
 import { ROBOT_WHEEL, SLOW, robot } from "../drawing/robot.js";
-import { FREE_SPEED } from "../h-bridge/circuit.js";
-import { STALL_CURRENT, climb, inAmps, inRpm, runs } from "./motor.js";
+import { BATTERY, FREE_SPEED } from "../h-bridge/circuit.js";
+import { STALL_CURRENT, climb, inAmps, inRpm, inVolts, own, runs } from "./motor.js";
 
 const [X, Y, SIZE] = [390, 560, 1.7]; // where the robot stands, and how large it is
-const BAR = { left: 190, long: 350 };
+const BAR = { left: 204, long: 350 };
+const ROWS = { false: { speed: 74, current: 146 }, true: { speed: 52, own: 120, current: 188 } }; // y of the bars, without and with the back-EMF
 const LEVEL = 290; // units: how far the dashed level line goes
 
 export class Hill {
@@ -21,13 +23,23 @@ export class Hill {
     this.ground = svg("g", {}, svg("rect", { class: "earth", x: -1600, y: 0, width: 3200, height: 1500 }), svg("path", { class: "floor", d: "M-1600 0H1600" }), svg("g", { transform: `scale(${SIZE})` }, this.marks, this.robot.node));
     this.level = svg("path", { class: "level" });
     this.degrees = text(0, 0, "", { class: "volts", "text-anchor": "start" });
-    this.bars = { speed: bar(words.speed, 74), current: bar(words.current, 146) };
+    this.fade = new Fade([BAR.left, 0], [BAR.left + BAR.long, 0]);
+    this.fade.set(0, 1);
+    this.bars = { speed: bar("speed", words.speed), own: bar("own-volts", words.own), current: bar("current", words.current) };
+    this.bars.own.full.style.stroke = this.fade.paint;
     this.flow = new Flow();
-    this.flow.along(`M${BAR.left} 146H${BAR.left + BAR.long}`);
-    this.node = svg("svg", { class: "hill-picture", viewBox: "0 0 800 700", role: "group" }, this.ground, this.level, this.degrees, this.bars.speed.node, this.bars.current.node, this.flow.node);
+    this.node = svg("svg", { class: "hill-picture", viewBox: "0 0 800 700", role: "group" }, this.fade.node, this.ground, this.level, this.degrees, Object.values(this.bars).map((one) => one.node), this.flow.node);
   }
 
-  open() {
+  /** `explained` adds the back-EMF, and the numbers. */
+  open(key) {
+    this.explained = key !== "learn-0";
+    const rows = ROWS[this.explained];
+    for (const [name, one] of Object.entries(this.bars)) {
+      one.node.style.display = name in rows ? "" : "none";
+      if (name in rows) one.put(rows[name]);
+    }
+    this.flow.along(`M${BAR.left} ${rows.current}H${BAR.left + BAR.long}`);
     this.now.slope = this.state.slope;
     Object.assign(this.now, runs(climb(this.state.slope)));
   }
@@ -47,18 +59,28 @@ export class Hill {
     this.level.setAttribute("d", steep ? `M${X} ${Y}H${X + LEVEL + 60}M${X + LEVEL} ${Y}A${LEVEL} ${LEVEL} 0 0 0 ${(X + LEVEL * Math.cos(lean)).toFixed(1)} ${(Y - LEVEL * Math.sin(lean)).toFixed(1)}` : "");
     put(this.degrees, X + LEVEL + 14, Y + 40, steep ? `${Math.round(now.slope)}°` : "", "start");
 
-    bars.speed.show(now.rpm / FREE_SPEED, `${inRpm(now.rpm)} rpm`);
-    bars.current.show(now.amps / STALL_CURRENT, `${inAmps(now.amps)} A`);
+    const says = (words) => (this.explained ? words : "");
+    bars.speed.show(now.rpm / FREE_SPEED, says(`${inRpm(now.rpm)} rpm`));
+    bars.own.show(own(now.rpm) / BATTERY, says(`${inVolts(own(now.rpm))} V`));
+    bars.current.show(now.amps / STALL_CURRENT, says(`${inAmps(now.amps)} A`));
     this.flow.hole = [(BAR.long * now.amps) / STALL_CURRENT - 4, Infinity]; // no bead outside the bar
     this.flow.move(pace(now.amps) * seconds);
   }
 }
 
 /** A bar with its name before it and its value behind the place where it is full. */
-function bar(name, y) {
-  const [full, value] = [svg("path", { class: "bar" }), text(BAR.left + BAR.long + 26, y + 11, "", { class: "volts", "text-anchor": "start" })];
+function bar(kind, name) {
+  const [back, full] = [svg("path", { class: "bar-back" }), svg("path", { class: `bar ${kind}` })];
+  const [title, value] = [text(BAR.left - 26, 0, name, { "text-anchor": "end" }), text(0, 0, "", { class: "volts" })];
+  let y = 0;
   return {
-    node: svg("g", {}, svg("path", { class: "bar-back", d: `M${BAR.left} ${y}h${BAR.long}` }), full, text(BAR.left - 30, y + 10, name, { "text-anchor": "end" }), value),
+    full,
+    node: svg("g", {}, back, full, title, value),
+    put(at) {
+      y = at;
+      back.setAttribute("d", `M${BAR.left} ${y}h${BAR.long}`);
+      title.setAttribute("y", y + 10);
+    },
     show(part, words) {
       full.setAttribute("d", part > 0.004 ? `M${BAR.left} ${y}h${(BAR.long * Math.min(1, part)).toFixed(1)}` : "");
       put(value, BAR.left + BAR.long + 26, y + 11, words, "start");

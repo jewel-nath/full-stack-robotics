@@ -7,7 +7,6 @@ import {
 } from "../vendor/three/three.module.js";
 import { RAMP, svg, text } from "./draw.js";
 
-export const COLOURS = { ink: "#142031", stage: "#e9f0f7", warm: "#e2560b", cool: "#1d62c4", copper: "#cf8250", iron: "#8493a3", steel: "#d3dbe4", dark: "#4b5b6d", plastic: "#ffffff", yellow: "#ffc42e" };
 export const TURN = Math.PI / 180;
 
 // ---- shapes: drawn in a plane and pulled along x, the axis that things are taken apart along. Sizes in mm ----
@@ -80,8 +79,24 @@ const LINES = {
       result = vec4(mix(texture(colours, at).rgb, ink, edge) * alpha, alpha);
     }`,
 };
-const rgb = (colour) => new Vector3(...[1, 3, 5].map((n) => parseInt((COLOURS[colour] ?? colour).slice(n, n + 2), 16) / 255));
-const ramp = RAMP.map((one) => new Vector3(...one.map((part) => part / 255)));
+const known = new Map();
+/** The numbers of a colour that page.css has under this name, such as "--metal": a shader cannot read names. */
+function numbers(name) {
+  if (!known.has(name)) {
+    const one = document.body.appendChild(Object.assign(document.createElement("i"), { hidden: true }));
+    one.style.color = `var(${name})`;
+    const { color } = getComputedStyle(one); // rgb(20, 32, 49), or color(srgb 0.08 0.13 0.19) for a mixed one
+    one.remove();
+    known.set(name, new Vector3(...color.match(/[\d.]+(?:e-?\d+)?/g).slice(0, 3).map((part) => part / (color.startsWith("rgb") ? 255 : 1))));
+  }
+  return known.get(name);
+}
+const ramp = RAMP.map(numbers);
+/** The numbers of a voltage: 0 is 0 V and 1 the battery's full voltage, as in tint(). */
+function volts(part) {
+  const at = Math.max(0, Math.min(1, part)) * (ramp.length - 1);
+  return ramp[Math.floor(at)].clone().lerp(ramp[Math.ceil(at)], at % 1);
+}
 
 export class Opened {
   yaw = 0; // how far the learner has turned it, in degrees
@@ -113,7 +128,7 @@ export class Opened {
     this.scene = new Scene();
     this.lines = new ShaderMaterial({ ...LINES, uniforms: {
       colours: { value: this.target.textures[0] }, infos: { value: this.target.textures[1] }, depths: { value: this.target.depthTexture },
-      pixel: { value: new Vector2() }, ink: { value: rgb("ink") }, wide: { value: 2 },
+      pixel: { value: new Vector2() }, ink: { value: numbers("--ink") }, wide: { value: 2 },
     } });
     this.sheet = new Scene();
     this.sheet.add(Object.assign(new Mesh(new PlaneGeometry(2, 2), this.lines), { frustumCulled: false }));
@@ -123,14 +138,14 @@ export class Opened {
   // ---- building ----
 
   /**
-   * One solid, belonging to a named piece. Its colour is one of COLOURS or a hex number, or "voltage": then the geometry has an attribute
-   * `along` from 0 (0 V) to 1 (full voltage).
+   * One solid, belonging to a named piece. Its colour is the name of one in page.css, such as "--metal", or "voltage": then the geometry has an
+   * attribute `along` from 0 (0 V) to 1 (full voltage).
    */
   mesh(geometry, colour, piece) {
     this.marks += 1;
     const ramped = colour === "voltage";
     const uniforms = {
-      base: { value: rgb(ramped ? "ink" : colour) }, stage: { value: rgb("stage") }, mark: { value: (this.marks % 120) / 127 + 0.02 }, pale: { value: 0 },
+      base: { value: numbers(ramped ? "--ink" : colour).clone() }, stage: { value: numbers("--stage") }, mark: { value: (this.marks % 120) / 127 + 0.02 }, pale: { value: 0 },
       ramp: { value: ramp }, ramped: { value: Number(ramped) },
     };
     return Object.assign(new Mesh(geometry, new ShaderMaterial({ ...SKIN, uniforms })), { piece });
@@ -144,8 +159,9 @@ export class Opened {
     return group;
   }
 
+  /** Gives a solid another colour: by its name, or as a voltage from 0 to 1. */
   paint(mesh, colour) {
-    mesh.material.uniforms.base.value.copy(rgb(colour));
+    mesh.material.uniforms.base.value.copy(typeof colour === "number" ? volts(colour) : numbers(colour));
   }
 
   // ---- showing ----

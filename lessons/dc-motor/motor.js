@@ -8,6 +8,8 @@ export const STALL_TORQUE = 0.8; // kg·cm at 6 V: a figure on Adafruit's page o
 export const STALL_CURRENT = BATTERY / MOTOR_OHMS; // 1.5 A
 export const SPOOL = 2; // cm: the radius on which the string is wound, chosen so that 100 g ask for a quarter of the stall torque
 export const MOST = 400; // g that stop the spool on 6 V
+export const LOADS = [0, 100, 200, 300, MOST]; // g that one can hang on it
+export const WEAK = 4.5; // V: one of the four cells taken out
 
 /** The torque of a load that hangs on the string, in kg·cm. */
 export const hanging = (grams) => (grams / 1000) * SPOOL;
@@ -30,16 +32,23 @@ export function runs(torque, volts = BATTERY) {
 /** The torque that stops it on so many volts. */
 export const stops = (volts) => ((volts / MOTOR_OHMS - FREE_CURRENT) / (STALL_CURRENT - FREE_CURRENT)) * STALL_TORQUE;
 
+/** Where a magnet pushes charge that moves by [right, down], when its N looks at us: to the side, a quarter turn clockwise. */
+export const pushed = ([right, down]) => [-down, right];
+
 /** The power that comes out, in W: torque times speed. */
 export const power = (torque, rpm) => (torque / PER_NEWTON_METRE) * rpm * (Math.PI / 30);
 
 /** The motor of a question: a larger one, while it turns. Assumed, near to what Pololu's motors of 37 mm take. */
 export const BIGGER = { volts: 12, ohms: 2, back: 7 };
 
+/** The box under the line, in squares of 100 g and a quarter of the full speed: how many across and how many up. Its area is the power. */
+export const squares = (grams) => [grams / 100, (MOST - grams) / 100];
+
 // ---- numbers for the pictures: a hair is added, or 187.5 rpm and 0.495 A would waver between two values ----
 
 export const inRpm = (rpm) => String(Math.round(Math.abs(rpm) + 0.02));
 export const inAmps = (amps) => short(amps + 0.001);
+export const inVolts = (volts) => (Math.abs(volts) < 0.05 ? "0" : (Math.abs(volts) + 0.0005).toFixed(1)); // one digit: 1.3 V and 2.6 V are seen to be twice as much, 1.29 and 2.57 are not
 export const inWatts = (watts) => (watts < 0.005 ? "0" : plain(watts));
 
 // ---- a robot on wheels ----
@@ -55,13 +64,21 @@ export const climb = (degrees) => (ROBOT.mass * uphill(degrees) * ROBOT.wheel) /
 /** How heavy a robot may be, in kg, when each of its motors shall give so much torque on a slope. */
 export const carries = (torque, degrees) => (ROBOT.motors * torque) / ROBOT.wheel / uphill(degrees);
 
+const PULLED_BACK = 0.12; // of its weight, on a slope of 5° with the rubbing of the floor: 8.7 % and 3 %, as the text adds them up
+
+/** The same step by step, as the text does it for 5°: what one wheel pushes with, what both do, and how heavy the robot may be, in kg. */
+export function drives(torque) {
+  const push = torque / ROBOT.wheel;
+  return { push, both: ROBOT.motors * push, mass: (ROBOT.motors * push) / PULLED_BACK };
+}
+
 // ---- any motor, from the two ends of its line: `free` rpm without a load, and the `stall` torque in kg·cm that stops it ----
 
 /** Its speed under a load. */
 export const speed = ({ free, stall }, torque) => Math.max(0, free * (1 - torque / stall));
 
 /** Three gear motors of Pololu for 12 V: 3041, 4752 and 4754. The stall torques are the maker's, computed and not measured. */
-export const SHOP = { A: { free: 330, stall: 1.3 }, B: { free: 330, stall: 14 }, C: { free: 150, stall: 27 } };
+export const SHOP = { X: { free: 330, stall: 1.3 }, Y: { free: 330, stall: 14 }, Z: { free: 150, stall: 27 } };
 export const WANTED = { torque: 3, rpm: 200 }; // of each wheel, assumed
 
 export const YELLOW = { free: FREE_SPEED, stall: STALL_TORQUE };

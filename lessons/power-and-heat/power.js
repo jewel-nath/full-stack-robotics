@@ -16,6 +16,7 @@ const SIDE = 172; // x where the area begins
 const CELL = { count: 4, each: BATTERY / 4 };
 const TILE = { volts: 2, amps: 0.5 }; // 1 W
 const PACE = 480; // units a second that the beads run at 1 A
+const NEARLY = 0.012; // A: so close to its full speed the motor counts as there
 const MOTOR = { x: 773.5, y: 236, size: 0.75, wheel: [298, 106] }; // it hangs with its two ends on top
 const COIL = 664; // x of a resistor
 const BODY = [COIL - 50, 300, 100, 262]; // its x, y, width and height
@@ -26,9 +27,11 @@ const THINGS = { // where the wire goes in and comes out, how it runs home, and 
   coil: { into: [COIL, INNER[0]], out: `M${COIL} ${INNER[1]}`, inside: zigzag(INNER[1] - INNER[0], 27, { down: true, teeth: 7 }) },
 };
 const SCENES = {
-  "learn-1": {}, // three things to choose from
-  "learn-2": { thing: "motor", split: true }, // how much of the power is heat
-  "learn-3": { thing: "coil", tiles: true }, // the motor's bare wire, and squares of 1 W to count
+  "learn-3": {}, // a lamp or a heater
+  "learn-5": { thing: "motor", split: true }, // how much of the power is heat
+  "learn-6": { thing: "motor", split: true },
+  "learn-7": { thing: "coil", tiles: true }, // the motor's bare wire, and squares of 1 W to count
+  "learn-8": { thing: "coil", tiles: true, letters: true }, // and what V, I and R are
   "practice-0": { thing: "coil", tiles: true },
 };
 
@@ -41,9 +44,10 @@ export class Power {
     this.battery = ladder({ x: LEFT, foot: FOOT, step: (BATTERY * VOLT) / CELL.count, ...CELL });
     this.tower = source();
     this.wires = [0, 1].map(() => svg("path", { class: "wire" }));
-    this.area = powerArea({ x: SIDE, foot: FOOT, volt: VOLT, amp: AMP, full: BATTERY });
+    this.area = powerArea({ x: SIDE, foot: FOOT, volt: VOLT, amp: AMP });
     this.tiles = tiles();
-    this.labels = { amps: text(0, 0, "", { class: "side" }), watts: text(0, 0, "", { class: "watts" }), heat: text(0, 0, "", { class: "watts" }) };
+    this.labels = { amps: text(0, 0, "", { class: "side" }), watts: text(0, 0, "", { class: "watts" }), heat: text(0, 0, "", { class: "watts" }), volts: text(0, 0, "", { class: "side letter" }) };
+    this.names = [0, 1].map(() => text(0, 0, "", { class: "thing-name" }));
     this.fade = new Fade([0, INNER[0]], [0, INNER[1]]);
     this.inner = svg("path", { class: "inner", stroke: this.fade.paint, d: `M${COIL} ${INNER[0]}${THINGS.coil.inside}` });
     this.bulb = bulb();
@@ -55,13 +59,15 @@ export class Power {
       only("tiles", this.tiles.ghost), this.area.node, only("tiles", this.tiles.node), this.wires,
       only("cells", this.battery.node), only("tiles", this.tower.node),
       only("coil", glass(...BODY), this.inner), only("lamp", place(this.bulb.node, 612, 330)), only("motor", this.gears.node), this.flow.node,
-      (this.steam = svg("g", {}, this.warm.node)), only("tiles", text(COIL + 18, 606, `${MOTOR_OHMS} Ω`, { "text-anchor": "start", class: "side" })), Object.values(this.labels));
+      (this.steam = svg("g", {}, this.warm.node)), this.names, Object.values(this.labels));
     this.battery.show(CELL.count, false);
   }
 
   open(key) {
     this.scene = SCENES[key];
-    this.motor.set({ held: false, speed: FREE_SPEED, current: FREE_CURRENT });
+    const held = Boolean(this.scene.split && this.state.blocked);
+    this.motor.set(held ? { held, speed: 0, current: BATTERY / MOTOR_OHMS } : { held, speed: FREE_SPEED, current: FREE_CURRENT });
+    this.laid = null; // the names differ from screen to screen
     Object.assign(this.now, this.goal);
   }
 
@@ -72,7 +78,8 @@ export class Power {
   /** The volts and amps that the picture has to show. */
   get goal() {
     if (this.scene.tiles) return { volts: this.state.amps * MOTOR_OHMS, amps: this.state.amps };
-    return { volts: BATTERY, amps: { lamp: LAMP, motor: this.motor.amps, coil: BATTERY / MOTOR_OHMS }[this.thing] };
+    const amps = Math.abs(this.motor.amps - FREE_CURRENT) < NEARLY ? FREE_CURRENT : this.motor.amps; // the text counts with the end of it
+    return { volts: BATTERY, amps: { lamp: LAMP, motor: amps, coil: BATTERY / MOTOR_OHMS }[this.thing] };
   }
 
   /** The watts that become heat. */
@@ -90,8 +97,23 @@ export class Power {
     const gone = FOOT - TOP + (x - LEFT) + (y - TOP);
     this.flow.hole = hidden ? [gone - 4, gone + 34] : null; // no bead is seen in the motor
     for (const one of ["lamp", "motor", "coil"]) this.node.classList.toggle(`has-${one}`, one === this.laid);
+    this.call();
     const [waveX, waveY] = { lamp: [0, 0], motor: [724, 308], coil: [COIL + 60, 431] }[this.laid];
     this.steam.setAttribute("transform", `translate(${waveX} ${waveY}) rotate(90) scale(0.85)`);
+  }
+
+  /** The name of what takes the current, with its ohms. */
+  call() {
+    const { names, words, laid, scene } = this;
+    const ohms = `${scene.letters ? "R = " : ""}${laid === "lamp" ? BATTERY / LAMP : MOTOR_OHMS} Ω`;
+    const name = scene.tiles || laid === "motor" ? words.names.wire : words.names[laid];
+    if (laid === "motor") { // there is room for it only under the wheel
+      put(names[0], 690, 616, name);
+      put(names[1], 690, 648, ohms);
+    } else {
+      put(names[0], ...(laid === "lamp" ? [704, 450] : [646, 641]), `${name}, ${ohms}`, laid === "lamp" ? "middle" : "end");
+      say(names[1], "");
+    }
   }
 
   update(seconds) {
@@ -132,7 +154,8 @@ export class Power {
     const [middle, beside] = [(SIDE + right) / 2, right + 18];
     const watts = power(goal.volts, goal.amps);
     const all = hot > 0.9; // nothing but heat
-    put(labels.amps, middle, top - 14, `${plain(goal.amps)} A`);
+    put(labels.amps, middle, top - 14, `${scene.letters ? "I = " : ""}${plain(goal.amps)} A`);
+    put(labels.volts, SIDE - 24, (top + FOOT) / 2 + 12, scene.letters ? "V" : "");
     labels.heat.classList.toggle("within", all);
     if (scene.tiles) { // each square says itself how much it is
       say(labels.watts, "");
@@ -187,7 +210,7 @@ function tiles() {
 
 /** A lamp that looks to the right, joined at (0, 0) and (0, 44) like the LED of the kit. */
 function bulb() {
-  const light = svg("radialGradient", { id: "bulb-light" }, [[0.2, 0.95], [0.55, 0.4], [1, 0]].map(([offset, opacity]) => svg("stop", { offset, "stop-color": "#ffc42e", "stop-opacity": opacity })));
+  const light = svg("radialGradient", { id: "bulb-light" }, [[0.2, 0.95], [0.55, 0.4], [1, 0]].map(([offset, opacity]) => svg("stop", { offset, "stop-color": "var(--lit)", "stop-opacity": opacity })));
   const glow = svg("circle", { cx: 112, cy: 22, r: 128, fill: "url(#bulb-light)" });
   return {
     node: svg("g", { class: "bulb" }, light, glow, svg("circle", { class: "bulb-glass", cx: 112, cy: 22, r: 58 }), svg("path", { class: "bulb-wire", d: "M0 0H84L92 12L104 -6L112 50L122 -6L130 32L120 44H0" }),
@@ -196,19 +219,21 @@ function bulb() {
   };
 }
 
-/** The yellow gear motor, hanging, with a window in its case: there one sees its wire. */
+/** The yellow gear motor, hanging, with a window in its case: there one sees its wire, in which the voltage falls. Too hot, it turns red. */
 function hangingMotor() {
   const one = gearMotor();
-  const wire = svg("path", { class: "winding", d: `M52 106${zigzag(88, 17, { teeth: 9 })}` });
+  const [fade, d] = [new Fade([52, 0], [140, 0]), `M52 106${zigzag(88, 17, { teeth: 9 })}`];
+  fade.set(1, 0);
+  const red = svg("path", { class: "winding too-warm", d });
   const [x, y] = MOTOR.wheel;
   let warm = 0;
   return {
     node: svg("g", { transform: `translate(${MOTOR.x} ${MOTOR.y}) rotate(90) scale(${MOTOR.size})` }, one.node,
-      svg("rect", { class: "motor-window", x: 44, y: 78, width: 104, height: 56, rx: 8 }), wire, svg("g", { transform: `translate(${x} ${y}) rotate(90)` }, shoe(113))),
+      fade.node, svg("rect", { class: "motor-window", x: 44, y: 78, width: 104, height: 56, rx: 8 }), svg("path", { class: "winding", stroke: fade.paint, d }), red, svg("g", { transform: `translate(${x} ${y}) rotate(90)` }, shoe(113))),
     show(angle, hot, seconds) {
       one.turn(angle);
       warm = follow(warm, hot ? 1 : 0, seconds * 1.6);
-      wire.style.setProperty("--heat", warm.toFixed(2));
+      red.style.setProperty("--heat", warm.toFixed(2));
     },
   };
 }

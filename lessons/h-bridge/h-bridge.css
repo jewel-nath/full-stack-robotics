@@ -1,49 +1,98 @@
 /* The circuit of this lesson, and what is on the table. Wires, signs and parts are in ../drawing/drawing.css. */
 
 .short { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.wire[data-volts="plus"] { stroke: var(--warm); }
-.wire[data-volts="minus"] { stroke: var(--cool); }
-.wire[data-volts="short"] { stroke: var(--danger); }
+.wire[data-volts] { stroke: var(--own); }
 .short { stroke: var(--danger); stroke-width: calc(var(--wire) + 5px); animation: glow 0.5s infinite alternate; }
 @keyframes glow { to { stroke-width: calc(var(--wire) + 13px); } }
 
-.circuit.bridge .loop, .circuit:not(.bridge) :is(.legs, .switch), .circuit:not(.on-table) .table, .circuit.on-table .ground { display: none; }
-.circuit.bridge .battery { pointer-events: none; }
+/* what belongs to one screen only */
+.circuit.bridge .loop, .circuit:not(.bridge) :is(.legs, .switch), .circuit:not(.on-table) .table, .circuit.on-table .ground, .circuit:not(.has-window) .motor-window, .circuit.has-window .motor,
+.circuit:not(.has-ohms) :is(.coil-says, .cell-volts), .circuit:not(.has-amps) .amps, .circuit:not(.has-driver) .driver, .circuit:not(.has-other) .the-other, .circuit.has-other .the-cells { display: none; }
+.circuit.bridge .source, .circuit.has-driver .switch, .circuit.on-table .switch { pointer-events: none; }
 .legs path { stroke-dasharray: 1.02 1; animation: draw 0.7s ease-out; }
 @keyframes draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
 
-.battery { transition: transform 0.5s; transform-origin: 120px 255px; }
-.flipped .battery { transform: rotate(180deg); }
-.motor circle { fill: #fff; stroke: var(--ink); stroke-width: 5; }
+.source { transition: transform 0.5s; transform-origin: 120px 255px; }
+.flipped .source { transform: rotate(180deg); }
+.motor circle, .motor-face { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.motor-face.small { stroke-width: 4; }
 .picture .motor text { font-size: 38px; font-weight: 700; }
-[data-state="short"] .amps { fill: var(--danger); }
+.picture .small-m { font-size: 21px; font-weight: 700; }
+.circuit .coil-wire { stroke-width: 10; }
+.motor-window .wire { --wire: 9px; stroke-linecap: butt; }
+.picture .lying .cell-volts { font-size: 23px; }
+[data-state="short"] .amps:not(.idle) { fill: var(--danger); }
+
+/* the driver, and the computer that gives it orders */
+.driver-chip { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 5; }
+.computer { fill: var(--thing); }
+.picture .computer-name { fill: var(--paper); font-size: 26px; }
+.order-line { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.order-tip { fill: var(--ink); }
+.picture .order { font-weight: 700; }
+.waits { opacity: 0; }
+.waits.on { opacity: 1; }
+.picture .waits { font-weight: 700; }
 
 .table-leg { stroke: var(--ink); stroke-width: 14; }
-.table-mark { stroke: var(--danger); stroke-width: 5; stroke-dasharray: 9 7; }
+.table-mark { stroke: var(--ink); stroke-width: 5; stroke-dasharray: 9 7; }
+
+/* ---- a slide switch, opened ---- */
+
+.slide-case { fill: var(--thing); }
+.slide-room { fill: var(--stage); }
+.slide-pin { fill: none; stroke-width: 18; stroke-linecap: round; transition: stroke 0.15s; }
+.slide-metal { stroke: var(--ink); stroke-width: 3; transition: fill 0.15s; }
+.slide-knob, .slide-stem { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.picture .slide-name { fill: var(--quiet); font-size: 44px; font-weight: 600; opacity: 0.55; }
+.picture .slide-name.on { fill: var(--ink); font-weight: 800; opacity: 1; }
 
 /* ---- on the table ---- */
 
-.slider { transition: transform 0.6s; }
-.slider-body { fill: #8d9aa7; }
-.slider-slot { fill: #26313d; }
-.slider-nub { fill: #fff; transform: translateX(-10px); transition: transform 0.15s; }
-.slider.right .slider-nub { transform: translateX(10px); }
-.picture .slider-name { fill: var(--quiet); font-size: 22px; }
+.bench .away, .cells .cell.away { display: none; }
+.bench .cells .slot.seen { display: inline; }
+.slider { transition: opacity 0.3s; }
+.slider-body { fill: var(--thing); }
+.slider-slot { fill: var(--ink); }
+.slider-nub { fill: var(--paper); transform: translateX(-13px); transition: transform 0.15s; }
+.slider.right .slider-nub { transform: translateX(13px); }
+.slider-nub.loose-nub { transform: none; }
+.picture .slider-name { fill: var(--quiet); font-size: 23px; paint-order: stroke; stroke: var(--paper); stroke-width: 8px; stroke-linejoin: round; } /* readable over the holes */
 .picture :is(.slider:not(.right) .first, .slider.right .second) { fill: var(--ink); font-weight: 800; }
-[data-step="0"] .slider { pointer-events: none; }
-[data-step="0"] .slider-name { opacity: 0; }
-[data-step="0"] .slider-1 { transform: translate(-6px, 250px); }
-[data-step="0"] .slider-2 { transform: translate(-112px, 250px); }
+.bench:not([data-step="run"]) .slider, .bench .board { pointer-events: none; }
 
-.bench:not([data-step="3"]) .measured, .bench[data-step="3"] .direct { display: none; }
-.with-meter, .kit { transition: opacity 0.4s; }
-.bench:not([data-step="0"], [data-step="3"]) .with-meter, .bench:not([data-step="0"]) .kit { opacity: 0; visibility: hidden; }
+.kit { transition: opacity 0.4s; }
+.bench:not([data-step="parts"]) .kit { opacity: 0; visibility: hidden; }
+.bench[data-step="parts"] :is(.slider, .cable, .hole-name), .bench:not([data-step="parts"]) .far { display: none; } /* later the far end of the board is outside the picture */
+.bench:not([data-step="parts"], [data-step="gap"], [data-step="measure"]) .meter, .bench:not([data-step="feel"]) .at-the-wheel { display: none; }
+.picture .what-for { fill: var(--quiet); font-size: 22px; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.by-hand { --own: var(--ink); }
+.by-hand.stiff .arrow-line { stroke-width: 20; }
+.bench:not(.turned) .by-hand { opacity: 0; }
+.picture .feels { font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 10px; stroke-linejoin: round; }
+
+/* where the next thing goes */
+.next-spot { r: 16px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; pointer-events: none; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 19px; } }
 
 /* the diagram beside the real parts, always in the same state */
-.mini :is(.robot, .ground, .table, .amps, .volts, .flow), .mini .robot + text { display: none; }
+.mini :is(.robot, .ground, .table, .amps, .rung, .flow, .motor-window, .driver, .guide-ring), .mini .robot + text { display: none; }
 .picture .mini text { font-size: 50px; font-weight: 700; }
+.mini .plate { stroke-width: 9; }
+.mini .plate.thick { stroke-width: 20; }
 
 @media (max-width: 940px) {
-  .picture .kit text { font-size: 33px; }
-  .picture .slider-name { font-size: 36px; }
+  .picture .kit text { font-size: 29px; }
+  .picture .kit .what-for { font-size: 25px; }
+  .picture .slider-name { font-size: 32px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+  .picture .lying .cell-volts { font-size: 24px; }
+  .picture .small-m { font-size: 24px; }
+  .picture .coil-says { font-size: 31px; }
+  .picture .computer-name { font-size: 31px; }
+  .picture .slide text { font-size: 31px; }
+  .picture .slide .what-for { font-size: 28px; }
+  .picture .slide .slide-name { font-size: 48px; }
 }

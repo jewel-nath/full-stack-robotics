@@ -1,0 +1,63 @@
+/* The multimeter that can be worked, its inside, a glass fuse and a plug: multimeter.js. Its housing, screen and probes are in drawing.css. */
+
+.knob { fill: var(--paper); }
+.knob-hand { stroke: var(--ink); stroke-width: 9; stroke-linecap: round; transform-origin: 100px 178px; transition: transform 0.4s; }
+.knob-ticks { stroke: var(--paper); stroke-width: 2; opacity: 0.7; }
+.picture .multimeter .digits { font-size: 47px; }
+.picture .multimeter .meter-mark { font-size: 18px; }
+.picture .multimeter .meter-mark:is(.number, .small) { font-size: 15.5px; }
+.picture .multimeter .meter-mark.sector { font-size: 20px; }
+.picture .multimeter.shop .meter-mark.number { font-size: 13.8px; }
+.picture .button-mark { font-size: 14px; }
+.meter-button { fill: var(--paper); }
+.wants-button .meter-button { fill: var(--lit); }
+.beep-sign circle { fill: var(--paper); }
+.beep-sign path, .current-sign { fill: none; stroke: var(--paper); stroke-width: 2.4; stroke-linecap: round; }
+.picture .on > .meter-mark, .picture .on > g > .meter-mark { fill: var(--lit); }
+.on > .beep-sign circle { fill: var(--lit); }
+.on > .beep-sign path, .on > g > .current-sign { stroke: var(--lit); }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.lead-end { fill: var(--own); stroke: var(--paper); stroke-width: 3; }
+.sound path { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+
+/* ---- what is inside it ---- */
+
+.inside-box { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.inside-stem { fill: var(--thing-pale); }
+.inside-wire { fill: none; stroke: var(--metal-dark); stroke-width: 7; stroke-linecap: round; }
+.inside-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.inside .inner { stroke: var(--ink); stroke-width: 5; }
+.inside-bar { stroke: var(--metal-dark); stroke-width: 24; }
+.inside .end { fill: var(--own); }
+.inside .away { display: none; }
+.own-battery rect { fill: var(--thing); }
+.picture .own-battery text { fill: var(--paper); font-size: 24px; font-weight: 700; }
+.picture .inside-title { font-size: 25px; font-weight: 700; }
+.picture .inside-word { font-size: 24px; }
+.picture .inside-lead { fill: var(--quiet); font-size: 21px; }
+
+/* ---- a glass fuse, whole or blown, and a plug, joined or apart ---- */
+
+.fuse-glass { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.fuse-wire { fill: none; stroke: color-mix(in srgb, var(--danger) calc(var(--melting, 0) * 100%), var(--metal-dark)); stroke-width: calc(3.5px + var(--melting, 0) * 5px); stroke-linecap: round; }
+.fuse-soot { fill: var(--ink); opacity: 0; }
+.fuse-wire.molten { opacity: 0; }
+.blown .fuse-soot { opacity: 0.55; }
+.blown .fuse-wire.whole { opacity: 0; }
+.blown .fuse-wire.molten { opacity: 1; }
+.plug-body { fill: var(--thing); }
+.plug-pin, .plug-slot { stroke: var(--metal-dark); stroke-width: 6; stroke-linecap: round; }
+.plug-slot { stroke: var(--ink); }
+.plug-half { transition: transform 0.25s; }
+.loose-plug .plug-half { transform: translateX(20px); }
+
+@media (max-width: 940px) { /* on a phone the small meter has larger letters, and names only the hole that is used. The large one stays as it is */
+  .picture .multimeter.large .meter-mark.small { display: inline; }
+  .picture .multimeter:not(.large) .digits { font-size: 52px; }
+  .picture .multimeter:not(.large) .meter-mark { font-size: 26px; }
+  .picture .multimeter:not(.large) .meter-mark.small { display: none; }
+  .picture .multimeter:not(.large) .on > .meter-mark.small { display: inline; font-size: 26px; }
+  .picture .inside-word { font-size: 27px; }
+  .picture .inside-title { font-size: 28px; }
+  .picture .inside-lead { font-size: 25px; }
+}

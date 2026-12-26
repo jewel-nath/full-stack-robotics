@@ -1,17 +1,21 @@
 // Walks through every finished lesson the way learners do, faster than real time, and lists what is wrong: words that are cut off, stand on
 // each other or are too small, a page that is wider than the screen, a text that is longer than a computer's screen, a button to go on that is
-// out of sight, buttons without an effect, errors in a script.
-// Open check.html. For a part of it add ?lesson=h-bridge or ?size=390x844.
+// out of sight, buttons without an effect, errors in a script. On the first page it looks for a step, a lesson or a project that is missing and
+// for links that lead nowhere.
+// Open check.html. For a part of it add ?lesson=h-bridge, ?lesson=first-page or ?size=390x844.
 
-import { COURSES } from "./list.js";
+import { PROJECTS, STEPS, WAY } from "./list.js";
 
 const asked = new URLSearchParams(location.search);
-const SIZES = asked.has("size") ? [asked.get("size").split("x").map(Number)] : [[360, 640], [390, 844], [820, 1180], [1024, 700], [1366, 650], [1360, 820], [1920, 1000]];
-const LESSONS = Object.values(COURSES).flatMap((course) => course.groups.flatMap((group) => group.lessons)).map((one) => one.folder).filter((one) => one && one === (asked.get("lesson") ?? one));
+const SIZES = asked.has("size") ? [asked.get("size").split("x").map(Number)] : [[360, 640], [390, 844], [820, 1180], [1024, 700], [1366, 650], [1366, 768], [1360, 820], [1920, 1000]];
+const PLANNED = STEPS.flatMap((step) => step.groups.flatMap((group) => group.lessons));
+const wanted = (name) => name === (asked.get("lesson") ?? name);
+const LESSONS = PLANNED.map((one) => one.folder).filter((one) => one && wanted(one));
 const SIDE_BY_SIDE = 5; // frames at a time
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const frame = () => new Promise((done) => requestAnimationFrame(done));
 
-/** Opens a lesson in a frame whose clock only the check moves. */
+/** Opens a page in a frame whose clock only the check moves: that of a lesson, or the first one, whose folder is "." */
 async function open(lesson, tongue, [width, height]) {
   let frame;
   for (let n = 0; n < 4 && !frame?.contentDocument?.querySelector("main"); n++) { // a small server may turn one of many requests away
@@ -55,11 +59,14 @@ function look({ win, doc, width, height }) {
   if (/undefined|NaN|[{}[\]]/.test(text.innerText)) faults.push("broken words");
   const [pane, next] = [doc.querySelector(".words"), doc.querySelector(".next").getBoundingClientRect()];
   if (next.top < 0 || next.bottom > height + 1) faults.push("the button to go on is out of sight");
-  if (width > 940 && height >= 800 && pane.scrollHeight > pane.clientHeight + 1) faults.push(`the text is ${pane.scrollHeight - pane.clientHeight} px too long`);
+  const teaches = doc.querySelector(".parts .open").dataset.part === "learn"; // its text has to fit on a laptop too, the others may go on below its edge
+  if (width > 940 && height >= (teaches ? 760 : 800) && pane.scrollHeight > pane.clientHeight + 1) faults.push(`the text is ${pane.scrollHeight - pane.clientHeight} px too long`);
+  if (pane.scrollWidth > pane.clientWidth + 1) faults.push(`the words are ${pane.scrollWidth - pane.clientWidth} px wider than their column`);
   for (const one of doc.querySelectorAll("header *, .words h2, .words p, .words button, .words label, .words li")) {
     const { left, right, width: wide } = one.getBoundingClientRect();
     if (wide && seen(one) && (left < -1 || right > width + 1)) faults.push(`"${one.textContent.trim().slice(0, 24)}" sticks out`);
   }
+  for (const one of doc.querySelectorAll(".steps button")) if (seen(one) && one.scrollWidth > one.clientWidth + 1) faults.push(`"${one.textContent}" does not fit into its button`);
   if (/\[object/.test(doc.querySelector(".picture").textContent)) faults.push("a part of the picture is missing");
   const stage = doc.querySelector(".picture").getBoundingClientRect();
   const words = [...doc.querySelectorAll(".layer.shown text")].filter((one) => one.textContent && seen(one) && !one.closest("[aria-hidden]:not(.names)"))
@@ -71,7 +78,8 @@ function look({ win, doc, width, height }) {
     for (const { one: other, name: its, box: next } of words.slice(n + 1)) {
       const across = Math.min(box.right, next.right) - Math.max(box.left, next.left);
       const down = Math.min(box.bottom, next.bottom) - Math.max(box.top, next.top) - Math.min(box.height, next.height) * 0.3;
-      if (across > 2 && down > 2 && !(one.matches(".rail-sign") && other.matches(".rail-sign"))) faults.push(`${name} stands on ${its}`);
+      const printed = [one, other].every((word) => word.matches(".rail-sign, .hole-name")); // on a breadboard they stand as close as on a real one
+      if (across > 2 && down > 2 && !printed) faults.push(`${name} stands on ${its}`);
     }
   });
   return faults;
@@ -127,15 +135,47 @@ async function visit(lesson, tongue, size) {
     for (let i = 0; i < 100 && !doc.querySelector(".layer.shown"); i++) await wait(50); // 3D is loaded when it is needed
     run(3);
     screens += 1;
+    await frame().then(frame); // until the page has seen how long its text is
+    run(0.1); // and shows the button "more below" or not
     const faults = look(page);
     if (thorough) faults.push(...(await work(page)), ...look(page));
     for (const fault of new Set(faults)) report.push(`${lesson} ${tongue} ${page.size} ${go}: ${fault}`);
   }
+  const [last, home] = [doc.querySelector(".steps .next"), doc.querySelector(".place")].map((one) => one?.lastChild.textContent); // a picture with a class of the player's, such as next, takes the button's words away
+  if (last !== home) report.push(`${lesson} ${tongue} ${page.size}: the last button says "${last}" and not "${home}"`);
   for (const error of new Set(errors)) report.push(`${lesson} ${tongue} ${page.size}: ${error}`);
   page.frame.remove();
 }
 
+/** The first page holds the whole course. */
+async function visitFirst(tongue, size) {
+  const page = await open(".", tongue, size);
+  const { doc, errors } = page;
+  const all = (what) => [...doc.querySelectorAll(what)];
+  const faults = [];
+  page.run(9); // until the robot has driven its way
+  if (doc.documentElement.scrollWidth > page.width) faults.push(`the page is ${doc.documentElement.scrollWidth} px wide`);
+  if (/undefined|NaN|[{}[\]]|\*\*/.test(doc.body.innerText)) faults.push("broken words");
+  for (const [what, count] of [[".way li", STEPS.length], [".index section", STEPS.length], [".index li", PLANNED.length], [".index li a", PLANNED.filter((one) => one.folder).length], [".index dt", STEPS.flatMap((step) => step.topics).length], [".family svg", PROJECTS.length], [".places .reached", WAY.length]]) {
+    if (all(what).length !== count) faults.push(`${all(what).length} of ${what} instead of ${count}`);
+  }
+  for (const one of all("header *, h2, h3, h4, p, li, dt, dd, .stop")) {
+    const { left, right, width } = one.getBoundingClientRect();
+    if (width && (left < -1 || right > page.width + 1)) faults.push(`"${one.textContent.trim().slice(0, 24)}" sticks out`);
+  }
+  for (const one of all(".stand")) {
+    const [box, floor] = [one.querySelector("svg").getBBox(), one.getBoundingClientRect()];
+    if (box.width < 150 || box.width > 236 || box.y < -172 || Math.abs(box.y + box.height) > 2.5 || floor.height < 60) faults.push(`the picture of ${one.nextSibling.textContent} does not stand on its floor`);
+  }
+  for (const one of all('a[href^="#"]')) if (!doc.querySelector(one.getAttribute("href"))) faults.push(`${one.getAttribute("href")} leads nowhere`);
+  if (size === SIZES.at(-1)) for (const one of all(".go, .index li a")) if (!(await fetch(one.href)).ok) faults.push(`${one.getAttribute("href")} leads nowhere`);
+  screens += 1;
+  for (const fault of new Set([...faults, ...errors])) report.push(`first page ${tongue} ${page.size}: ${fault}`);
+  page.frame.remove();
+}
+
 const visits = LESSONS.flatMap((lesson) => ["bn", "en"].flatMap((tongue) => SIZES.map((size) => () => visit(lesson, tongue, size))));
+if (wanted("first-page")) visits.push(...["bn", "en"].flatMap((tongue) => SIZES.map((size) => () => visitFirst(tongue, size))));
 const from = performance.now();
 await Promise.all(Array.from({ length: SIDE_BY_SIDE }, async () => {
   while (visits.length) await visits.shift()().catch((error) => report.push(`the check itself failed: ${error.stack}`));

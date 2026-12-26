@@ -10,28 +10,20 @@
 //   isOn(name)         whether that word is on now
 //   numbers            what {name} shows in the text, and where the sliders stand
 //   set(name, value)   a slider was moved. The lesson's SLIDERS says what each can do
-//   answer(n)          an option was chosen. The reply waits for the promise, if there is one
+//   answer(n)          an option was chosen. The reply waits for the promise, if there is one. It may be the reply itself, { text, right }, where the lesson has to judge
 //   check(value)       a number was written: the name of the reply
 //   state()            the name of the reply where the picture itself is the answer
-//   tick(n, on)        a step of the building was ticked off
+//   guesses()          whether the learner is still to find out what the sentence to keep says. It is hidden so long, as under a question without an answer
+//   tick(n, on)        a step of the building was ticked off. page.ticks holds all that are, on the screen that is open
 //   digit(n)           a key from 1 to 9 was pressed
 
 import { find } from "../list.js";
-import { tongue, translate } from "./language.js";
+import { together, tongue, translate } from "./language.js";
+import { number } from "./number.js";
 import { COMMON } from "./words.js";
 
 const PARTS = ["learn", "practice", "build"];
-const number = (typed) => parseFloat(typed.trim().replace(/[০-৯]/g, (one) => "০১২৩৪৫৬৭৮৯".indexOf(one)).replace(",", "."));
 const fill = (words, values) => words.replace(/\{(\w+)\}/g, (_, name) => values[name]);
-
-/** Keeps on one line what belongs together: "12 V", "0.5 × 40", "+ rail", "back-EMF" and an English word with its Bangla ending, "robot-এর". */
-function together(words) {
-  if (typeof words === "string") {
-    return words.replace(/([\w%Ω])-(?=[\u0980-\u09ff]|EMF)/g, "$1-\u2060").replace(/([\d}]) (?=(V|A|Ω|N|m|g|kg|cm|mm|mA|rpm)(?![\w]))/g, "$1\u00a0").replace(/(\d) ([×÷=]) (?=\d)/g, "$1\u00a0$2\u00a0").replace(/([+−]) (?=rail)/g, "$1\u00a0");
-  }
-  if (Array.isArray(words)) return words.map(together);
-  return words && typeof words === "object" ? Object.fromEntries(Object.entries(words).map(([name, one]) => [name, together(one)])) : words;
-}
 
 export function play(Lesson, words) {
   return new Page(Lesson, words);
@@ -41,7 +33,7 @@ class Page {
   key = null; // of the open screen
   resting = false; // true while the learner holds the picture still
   replies = {}; // what was said to each answer: { text, right, picked }
-  ticks = new Set();
+  done = {}; // the steps that were ticked off, on each screen a set of its own
 
   constructor(Lesson, words) {
     this.words = together({ ...COMMON[tongue], ...words[tongue] });
@@ -72,7 +64,7 @@ class Page {
     document.title = words.title;
     document.body.innerHTML = `
       <header><h1>${words.title}</h1><a class="place" href="../index.html?${tongue}"><span>${fill(words.place, { course: course[tongue], n, count })}</span><span>${words.all}</span></a><nav class="parts"></nav><a class="other"></a></header>
-      <main><div class="picture"></div><section class="words"><div class="text"></div><div class="steps"><button type="button" class="before">${words.before}</button><button type="button" class="next"></button></div></section></main>`;
+      <main><div class="picture"></div><section class="words"><div class="text"></div><div class="steps"><button type="button" class="before">${words.before}</button><button type="button" class="more" aria-label="${words.more}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V19M5.5 12.5L12 19L18.5 12.5"/></svg><span>${words.more}</span></button><button type="button" class="next"></button></div></section></main>`;
     this.folder = folder;
     this.picture = document.querySelector(".picture");
     this.nav = document.querySelector(".parts");
@@ -82,6 +74,21 @@ class Page {
     document.querySelector(".next").addEventListener("click", () => (this.neighbour(1) ? this.step(1) : location.assign(`../index.html?${tongue}`)));
     translate(document.querySelector(".other"), words.other);
     this.picture.append(this.rest());
+    this.goesOn();
+  }
+
+  /** Where the text is longer than the screen, a button says so and leads on. Where three buttons have no room beside each other, it is only an arrow. */
+  goesOn() {
+    const [pane, row, more] = [document.querySelector(".words"), document.querySelector(".steps"), document.querySelector(".more")];
+    const look = () => {
+      more.hidden = pane.scrollHeight - pane.clientHeight - pane.scrollTop < 6;
+      row.classList.remove("tight");
+      row.classList.toggle("tight", row.scrollWidth > row.clientWidth);
+    };
+    more.addEventListener("click", () => pane.scrollBy({ top: pane.clientHeight * 0.6, behavior: "smooth" }));
+    pane.addEventListener("scroll", look, { passive: true });
+    const size = new ResizeObserver(() => requestAnimationFrame(look)); // in the next frame, for it changes what is measured
+    for (const one of [pane, pane.querySelector(".text")]) size.observe(one);
   }
 
   /** The moving picture is the lesson, so it also moves where the system asks for less motion. This button holds it still. */
@@ -132,6 +139,10 @@ class Page {
   get solved() {
     return Boolean(this.replies[this.key]?.right);
   }
+  /** The steps of the building that are ticked off on this screen. */
+  get ticks() {
+    return (this.done[this.key] ??= new Set());
+  }
   neighbour(by) {
     return this.keys[this.keys.indexOf(this.key) + by];
   }
@@ -146,7 +157,6 @@ class Page {
     const after = this.neighbour(1);
     const text = document.querySelector(".text");
     history.replaceState(null, "", `#${key}`);
-    document.body.dataset.part = part;
     text.innerHTML = this.html(own);
     text.parentElement.scrollTop = 0;
     document.querySelector(".next").textContent = !after ? words.all : after.endsWith("-0") ? words.begin[after.split("-")[0]] : words.next;
@@ -161,32 +171,40 @@ class Page {
     this.refresh();
   }
 
-  /** One screen. What it has is in its words: title, lines, formula, sliders, after, ticks, ask, options, unit, replies, warning, aside, sources. */
+  /**
+   * One screen. What it has is in its words: title, lines, formula, sum, sliders, warning, ticks, after, ask, options, unit, replies, remember, aside, sources.
+   * `sum` is a sum step by step, one row for each step. `aside` is a question that only some will ask, and the paragraphs of its answer.
+   */
   html(own) {
     const live = (words) => words
-      .replace(/\[(\w+):([^\]]+)\]([।.,:;?!]?)/g, '<span class="whole"><button type="button" class="do" data-do="$1" aria-pressed="false">$2</button>$3</span>') // a full stop stays with its word
+      .replace(/\[(\w+):([^\]]+)\]((?:-[\u0980-\u09ff]+)?[।.,:;?!]?)/g, '<span class="whole"><button type="button" class="do" data-do="$1" aria-pressed="false">$2</button>$3</span>') // a full stop stays with its word, and so does a Bangla ending
       .replace(/\{(\w+)\}/g, '<output data-show="$1"></output>');
     const lines = (all = []) => all.map((one) => `<p>${live(one)}</p>`).join("");
+    const rows = (all) => all.map((row) => `<tr>${row.map((one) => `<td>${live(one)}</td>`).join("")}</tr>`).join("");
     const list = (kind, all, one) => (all ? `<ul class="${kind}">${all.map((words, n) => `<li>${one(words, n)}</li>`).join("")}</ul>` : "");
     const fold = (head, inside) => `<details class="fold"><summary>${head}</summary>${inside}</details>`; // for whoever wants to know more
     const sliders = Object.entries(own.sliders ?? {}).map(([name, label]) => {
       const { unit, from, to, step } = this.lesson.constructor.SLIDERS[name];
       return `<label>${label} <b><span data-show="${name}"></span>${unit === "°" ? "" : " "}${unit}</b><input type="range" data-set="${name}" min="${from}" max="${to}" step="${step}" aria-label="${label}"></label>`;
     });
+    const warning = own.warning ? `<p class="warning">${own.warning}</p>` : ""; // it stands before the steps that it is about
     return [
       `<h2>${own.title ?? own.ask}</h2>`,
-      own.how ? `<p>${live(own.how)}</p>` : "",
+      lines([own.how ?? []].flat()),
       lines(own.lines),
       own.formula ? `<p class="formula">${live(own.formula)}</p>` : "",
+      own.sum ? `<table class="sum">${rows(own.sum)}</table>` : "",
       sliders.length ? `<div class="sliders">${sliders.join("")}</div>` : "",
-      lines(own.after),
+      own.ticks ? warning : "",
       list("ticks", own.ticks, (words, n) => `<label><input type="checkbox" data-tick="${n}"> <span>${words}</span></label>`),
-      own.title && own.ask ? `<p class="ask">${own.ask}</p>` : "",
-      list("options", own.options, (words, n) => `<button type="button" data-answer="${n}" aria-pressed="false">${words}</button>`),
-      own.unit ? `<form class="field" novalidate><input inputmode="decimal" autocomplete="off" aria-label="${own.ask}"> <span>${own.unit}</span> <button>${this.words.check}</button></form>` : "",
+      lines(own.after),
+      own.title && own.options ? `<p class="ask">${own.ask}</p>` : "",
+      list(own.title && own.options?.every((one) => one.length < 24) ? "options few" : "options", own.options, (words, n) => `<button type="button" data-answer="${n}" aria-pressed="false">${words}</button>`),
+      own.unit ? `<form class="field" novalidate>${own.title ? `<span class="ask">${own.ask}</span>` : ""}<input inputmode="decimal" autocomplete="off" aria-label="${own.ask}"> <span>${own.unit}</span> <button>${this.words.check}</button></form>` : "",
       own.replies ? '<p class="reply" role="status"></p>' : "",
-      own.warning ? `<p class="warning">${own.warning}</p>` : "",
-      own.aside ? fold(own.aside[0], `<p>${own.aside[1]}</p>`) : "",
+      own.ticks ? "" : warning,
+      own.remember ? `<p class="remember"><b>${this.words.remember}</b> ${own.remember}</p>` : "",
+      own.aside ? fold(own.aside[0], lines(own.aside.slice(1))) : "",
       own.sources ? fold(this.words.sources, `<ul>${own.sources.map((one) => `<li>${one}</li>`).join("")}</ul>`) : "",
     ].join("");
   }
@@ -207,7 +225,7 @@ class Page {
     if (set) this.lesson.set(set, Number(target.value));
     if (tick) {
       this.ticks[target.checked ? "add" : "delete"](Number(tick));
-      this.lesson.tick(Number(tick), target.checked);
+      this.lesson.tick?.(Number(tick), target.checked);
     }
     this.refresh();
   }
@@ -223,9 +241,9 @@ class Page {
     const { key, own } = this;
     this.replies[key] = { picked: n };
     this.refresh();
-    await this.lesson.answer(n);
+    const judged = await this.lesson.answer(n);
     if (this.replies[key].picked !== n) return; // another answer came in the meantime
-    this.replies[key] = { picked: n, text: own.replies[n], right: n === own.right };
+    this.replies[key] = { picked: n, text: own.replies[n], right: n === own.right, ...(judged?.text && judged) };
     this.refresh();
   }
 
@@ -245,7 +263,7 @@ class Page {
     const all = (what) => document.querySelectorAll(`.text ${what}`);
     if (own.replies && !own.options && !own.unit) {
       const kind = lesson.state();
-      this.replies[key] = { text: own.replies[kind] ?? "", right: kind === own.right };
+      this.replies[key] = { text: own.replies[kind] ?? "", right: [own.right].flat().includes(kind) }; // there may be several right ones
     }
     const { text = "", right, picked } = this.replies[key] ?? {};
     const verdict = text ? (right ? "right" : "wrong") : "";
@@ -262,6 +280,7 @@ class Page {
       one.setAttribute("aria-pressed", mine);
       one.className = mine ? verdict : "";
     }
+    document.querySelector(".text").classList.toggle("guessing", own.options ? !text : Boolean(lesson.guesses?.())); // what is to be remembered would tell the answer
     for (const one of all(".reply")) {
       if (one.textContent !== text) {
         one.textContent = text;

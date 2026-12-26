@@ -1,0 +1,61 @@
+/* The pictures of this lesson. The balance, the corridor with its robot, the arm and the clock are in ../drawing/drawing.css. */
+
+.picture .road-place { font-size: 34px; font-weight: 700; }
+.picture :is(.road-side, .check-side) { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* the plate is of wood */
+.plate { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; }
+.plate-cells { fill: none; stroke: var(--sand-dark); stroke-width: 1; opacity: 0.5; }
+.plate-asked { fill: none; stroke: var(--loose); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+.plate-wide { fill: none; stroke: var(--ink); stroke-width: 3; }
+.picture .plate-word { font-weight: 700; }
+.plate-load { transition: opacity 0.4s; }
+.plate-battery { fill: var(--thing); }
+.plate-board { fill: var(--robot); }
+.picture .plate-name { fill: var(--paper); font-size: 24px; font-weight: 700; }
+.picture .plate-name.dark { fill: var(--ink); }
+.plate-wheel { fill: var(--thing-dark); }
+
+/* the belt, and beside the real box a pale one */
+.belt { fill: var(--thing); }
+.belt-wheel { fill: var(--metal); }
+.belt-legs { fill: none; stroke: var(--thing); stroke-width: 12; }
+.belt-dots { fill: none; stroke: var(--metal); stroke-width: 8; stroke-linecap: round; }
+.belt-ghost { fill: var(--stage); stroke: var(--loose); stroke-width: 4; stroke-dasharray: 3 9; stroke-linecap: round; }
+.picture .belt-name { font-weight: 700; }
+
+/* the sensor, and what the robot reads from it */
+.sensor-body { fill: var(--thing-dark); }
+.picture .sensor-name { fill: var(--paper); font-weight: 700; }
+.picture .sensor-leg { font-size: 24px; }
+.sensor-wire { fill: none; stroke: var(--loose); stroke-width: 7; stroke-linejoin: round; }
+.sensor-case { fill: var(--robot); }
+.sensor-screen { fill: var(--stage); }
+.picture .sensor-reading { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sensor-mark { fill: none; stroke: var(--ink); stroke-width: 3; }
+.picture .sensor-value { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* the experiment: ruler, paper and pencil are of wood or paper, coins of metal */
+.coin-ruler, .coin-paper, .coin-pencil-wood { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2; }
+.coin-ruler-marks { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.coin-pencil { fill: var(--thing); stroke: var(--thing-dark); stroke-width: 2; }
+.coin-lead { fill: var(--ink); }
+.coin { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; }
+.coin-fold { fill: none; stroke: var(--sand-dark); stroke-width: 1.5; }
+.coin-tape { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.coin-hole { fill: var(--stage); stroke: var(--line); stroke-width: 2.5; }
+.coin-spot { fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; pointer-events: none; animation: coin-spot 0.8s ease-in-out infinite alternate; }
+@keyframes coin-spot { to { stroke-width: 8; } }
+.picture .coin-packet-word { font-size: 28px; font-weight: 700; }
+.picture .coin-mark { font-size: 24px; }
+.picture .coin-count { font-size: 34px; font-weight: 700; }
+.picture .coin-kit-name { font-weight: 700; }
+.picture .coin-kit-job { font-size: 23px; }
+.coins-picture:not([data-step="0"]) .in-kit, .coins-picture:not([data-step="4"]) .in-open, .coins-picture:is([data-step="0"], [data-step="4"]) .in-scene { display: none; }
+
+@media (max-width: 940px) {
+  .picture :is(.sensor-degree, .sensor-leg, .coin-mark) { font-size: 30px; }
+  .picture .coin-kit-name { font-size: 31px; }
+  .picture .coin-kit-job { font-size: 27px; }
+  .picture .belt-name { font-size: 31px; }
+}

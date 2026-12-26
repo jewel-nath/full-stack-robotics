@@ -1,75 +1,101 @@
-/* The levers, the arm and the experiment of this lesson. Arrows, areas and the arm itself are in ../drawing/drawing.css. */
+/* The door, the levers, the arm and the experiment of this lesson. Arrows, areas, the arm and the hand are in ../drawing/drawing.css. */
 
 /* what belongs to one screen only */
-.reach-picture:not(.has-gauge) .in-gauge, .reach-picture:not(.has-areas) .in-areas, .reach-picture:not(.has-way) .in-way, .reach-picture:not(.has-shop) .in-shop, .reach-picture:not(.has-own) .in-own,
-.lever-picture:not(.has-gauge) .in-gauge { display: none; }
+.reach-picture:not(.has-gauge) .in-gauge, .reach-picture:not(.has-areas) .in-areas, .reach-picture:not(.has-way) .in-way, .reach-picture:not(.has-turns) .in-turns, .reach-picture:not(.has-glass) .in-glass,
+.reach-picture:not(.has-shop) .in-shop, .reach-picture:not(.has-own) .in-own,
+.lever-picture:not(.has-steep) .in-steep, .lever-picture:not(.has-gauge) .in-gauge, .lever-picture:not(.has-sides) .in-sides, .lever-picture:not(.has-sizes) .in-sizes, .lever-picture:not(.has-both) .in-both { display: none; }
+:is(.swing-picture, .reach-picture, .lever-picture, .finger-picture, .pull-picture, .units-picture, .table-picture) .away { display: none; }
+
+.picture :is(.push-words, .pull-words, .weight-words) { font-weight: 700; }
+.faint { opacity: 0.42; }
+.hand-way { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 0.1 9; stroke-linecap: round; }
+.picture .on-wall { fill: var(--paper); font-size: 20px; }
 
 .wall { fill: var(--ink); }
-.ticks-on-lever { fill: none; stroke: #bfe3e0; stroke-width: 3; }
+.ticks-on-lever { fill: none; stroke: var(--robot-pale); stroke-width: 3; }
 .picture .marks-on-lever text { fill: var(--quiet); font-size: 22px; }
-.steep .marks-on-lever { display: none; }
-.weight { stroke-linejoin: round; stroke-width: 4; }
-.weight.load { fill: var(--warm); stroke: var(--warm); }
-.weight.hold { fill: var(--cool); stroke: var(--cool); }
+:is(.has-steep, .fallen) .marks-on-lever { display: none; }
+.level-arm { fill: none; stroke: var(--robot); stroke-width: 3; stroke-dasharray: 9 7; }
+.weight { fill: var(--thing); stroke: var(--thing); stroke-width: 4; stroke-linejoin: round; }
 .string, .eye { fill: none; stroke: var(--ink); stroke-width: 4; }
-.picture .weight-words { font-weight: 700; }
-.middle circle { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+.middle circle { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
 .middle path { fill: var(--ink); }
+.loose-joint { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.lying .arm-base { display: none; }
+.picture :is(.says.load) { fill: var(--thing); }
+.picture :is(.says.hold) { fill: var(--robot-words); }
 
-/* the tube of one motor */
-.gauge-back { fill: #fff; }
+/* the apple, and whose ground is under it */
+.beam { fill: var(--ink); }
+.ground { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.crater { fill: color-mix(in srgb, var(--metal-dark) 38%, var(--metal)); }
+.picture .ground-words { font-weight: 700; }
+
+/* the tube of one motor: what a weight asks of it is slate, what it can hold is teal */
+.gauge-back { fill: var(--paper); }
 .gauge-tube { fill: none; stroke: var(--ink); stroke-width: 5; }
-.gauge-load { fill: var(--warm); }
+.gauge-load { fill: var(--thing); }
 .gauge-over { fill: var(--danger); }
-.gauge-mark { fill: none; stroke: var(--cool); stroke-width: 7; stroke-linecap: round; }
+.gauge-mark { fill: none; stroke: var(--robot); stroke-width: 7; stroke-linecap: round; }
 .picture .gauge-value { font-size: 36px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .picture .gauge-value.over { fill: var(--danger); }
-.gauge .cool { font-weight: 700; }
+.picture .gauge-limit { fill: var(--robot-words); font-weight: 700; }
+.picture .gauge-under { font-size: 23px; }
+.picture .gauge-limit + .gauge-under { fill: var(--robot-words); }
 
 /* the bars of several motors */
-.motor-stall { fill: #b9cdf0; }
-.motor-rated { fill: var(--cool); }
-.motor-cut { fill: none; stroke: var(--stage); stroke-width: 6; }
-.picture .motor-number { fill: #fff; font-size: 22px; font-weight: 700; }
-.picture .motor-most { font-size: 24px; }
-.picture .motor-share { font-weight: 700; }
-.picture .motor-share.over { fill: var(--danger); }
+.motor-rated { fill: var(--robot); stroke: var(--robot); stroke-width: 2.5; }
+.picture .motor-number { fill: var(--paper); font-size: 22px; font-weight: 700; }
+.picture .motor-most { fill: var(--quiet); font-size: 26px; }
+.picture .motor-head { fill: var(--quiet); font-size: 23px; }
 .motor-row { transition: opacity 0.25s; }
 .motor-row.pale { opacity: 0.36; }
-.need-line { fill: none; stroke: var(--warm); stroke-width: 7; stroke-linecap: round; }
-.picture .need-words { font-size: 30px; font-weight: 700; }
-.picture .legend text { font-size: 22px; }
+.need-line { fill: none; stroke: var(--thing); stroke-width: 7; stroke-linecap: round; }
+.need-line.more { stroke-width: 5; stroke-dasharray: 2 12; }
+.picture .need-words { fill: var(--thing); font-weight: 700; }
 
 /* the two units */
-.scale-back { fill: #fff; stroke: var(--ink); stroke-width: 5; }
+.scale-back { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
 .scale-lines { fill: none; stroke: var(--ink); stroke-width: 3; }
-.hold-line { fill: none; stroke: var(--cool); stroke-width: 7; stroke-linecap: round; }
-.picture .on-motor { fill: #fff; font-size: 32px; font-weight: 700; }
-.guess { fill: var(--warm); }
+.hold-line { fill: none; stroke: var(--robot); stroke-width: 7; stroke-linecap: round; }
+.picture .on-motor { fill: var(--paper); font-size: 32px; font-weight: 700; }
+.picture .on-motor.small { font-size: 24px; font-weight: 600; }
+.guess { fill: var(--ink); }
 .guess, .guess-words { transition: opacity 0.2s; }
-.picture .guess-words { fill: #c44706; font-size: 34px; font-weight: 700; }
+.picture .guess-words { font-size: 34px; font-weight: 700; }
 
 /* the experiment */
-.ruler { fill: #f3d47a; }
-.ruler-marks { fill: none; stroke: #6b5311; stroke-width: 2; }
-.pencil { fill: #e8b321; stroke: #8a6a12; stroke-width: 2; }
+.pencil { fill: var(--robot); stroke: var(--robot-dark); stroke-width: 2.5; }
 .lead-point { fill: var(--ink); }
-.pencil-end { fill: #e58a9a; }
-.pencil-wood { fill: #f1d6ac; }
-.jar { fill: #ffffffd9; stroke: #8fa1b3; stroke-width: 3; }
-.jar-inside { fill: var(--warm); }
-.jar-lid { fill: #33475b; }
-.picture .mark-word { font-size: 22px; font-weight: 700; }
-.table-picture:not([data-step="2"]) .in-lever, .table-picture:not([data-step="0"]) .in-kit { display: none; }
-.table-picture[data-step="1"] .in-parts { display: none; }
+.pencil-end { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.pencil-wood { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.jar, .tape { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.tape-hole { fill: var(--stage); stroke: var(--line); stroke-width: 2.5; }
+.jar-inside { fill: var(--thing); }
+.jar-lid { fill: var(--thing-dark); }
+.next-spot { fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+@keyframes here { to { stroke-opacity: 0.35; } }
+.picture .mark-word { font-size: 24px; font-weight: 700; }
+.picture.picture .table-picture .area-words { font-size: 27px; }
+.picture .table-picture .counted .area-words { stroke-width: 6px; }
+.picture .kit text { font-weight: 700; }
+.picture .kit .kit-role { fill: var(--quiet); font-size: 24px; font-weight: 500; }
+.table-picture:not([data-step="3"]) .in-sum, .table-picture:not([data-step="0"]) .in-kit { display: none; }
 
 @media (max-width: 940px) {
-  .picture .marks-on-lever text { font-size: 26px; }
+  .picture .marks-on-lever text { font-size: 28px; }
   .picture .gauge-value { font-size: 44px; }
+  .picture .gauge-under { font-size: 29px; }
+  .picture .lever-picture .gauge-under { font-size: 25px; }
   .picture .motor-number, .picture .motor-most { font-size: 27px; }
-  .picture :is(.motor-name, .motor-share) { font-size: 30px; }
-  .picture .need-words { font-size: 33px; }
-  .picture .legend text { font-size: 27px; }
-  .picture .kit text { font-size: 31px; }
-  .picture .mark-word { font-size: 27px; }
+  .picture .motor-name { font-size: 30px; }
+  .picture .motor-head { font-size: 26px; }
+  .picture .need-words { font-size: 31px; }
+  .picture .on-motor.small { font-size: 27px; }
+  .picture .on-wall { font-size: 25px; }
+  .picture .kit text { font-size: 30px; }
+  .picture .kit .kit-role { font-size: 26px; }
+  .picture .mark-word { font-size: 29px; }
+  .picture.picture .table-picture .area-words { font-size: 31px; }
+  .picture.picture .reach-picture .area-words { font-size: 34px; }
 }

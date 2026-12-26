@@ -1,26 +1,36 @@
 // The line of a motor: its speed against the load. One line says everything about a motor, and its two ends are all that a data sheet gives.
+// Each scene is one screen: the tries as dots, the two ends, a weaker battery, the power under the line, its heat, three motors of a shop, one's own.
 
+import { chart } from "../drawing/chart.js";
 import { follow, plain, put, say, svg, text } from "../drawing/draw.js";
+import { distance } from "../drawing/force.js";
 import { waves } from "../drawing/heat.js";
+import { table } from "../drawing/notes.js";
 import { gearMotor } from "../drawing/parts.js";
 import { SLOW } from "../drawing/robot.js";
 import { FREE_SPEED, MOTOR_OHMS } from "../h-bridge/circuit.js";
-import { MOST, SHOP, SPOOL, STALL_CURRENT, WANTED, hanging, inAmps, inRpm, inWatts, measured, needs, power, runs, speed, stops } from "./motor.js";
+import { DRUM, spool } from "./loop.js";
+import { LOADS, MOST, SHOP, SPOOL, STALL_CURRENT, WANTED, hanging, inAmps, inRpm, inWatts, measured, needs, runs, speed, squares, stops } from "./motor.js";
 
-const [LEFT, RIGHT, TOP, FOOT] = [150, 640, 112, 556]; // the two axes
-const SCENES = { "learn-4": "loads", "learn-5": "area", "practice-3": "shop", "build-4": "mine" };
-const CELLS = [3, 4.5, 6]; // V: two, three and four of them
-const HOT = 2; // W in its wire that the motor cannot bear for long, as in the lesson on power and heat
+const SCENES = { "learn-6": "tries", "learn-7": "ends", "learn-8": "both", "learn-9": "squares", "learn-10": "heated", "practice-3": "shop", "build-4": "mine" };
+const VOLTS = [6, 4.5, 3];
+const HOT = 2; // W in its wire that the motor cannot bear for long, assumed, as in the lesson on power and heat
+const PLACE = { left: 150, right: 630, top: 130, foot: 520 };
 
-/** Where a value stands on the two axes, when they reach so far. */
-const scale = (across, up) => [(value) => LEFT + (value / across) * (RIGHT - LEFT - 10), (value) => FOOT - (value / up) * (FOOT - TOP)];
 const grams = (torque) => (torque / SPOOL) * 1000;
 const line = (name, ...points) => svg("path", { class: name, d: `M${points.map((one) => one.join(" ")).join("L")}` });
+const dot = (r = 12) => svg("circle", { class: "chart-dot", r });
+const at = (one, x, y) => (one.setAttribute("cx", x), one.setAttribute("cy", y));
+const reads = (load) => runs(hanging(load)).rpm;
+
+/** The scales of our motor: the load below, and the speed at the side, with a number for each 100 g. */
+const scales = (words, more = {}) => chart({ ...PLACE, across: { name: `${words.load}, g`, to: MOST, marks: LOADS, ...more.across }, up: { name: `${words.speed}, rpm`, to: FREE_SPEED, marks: LOADS.map(reads), show: inRpm }, beside: more.beside, ...more.place });
+const whole = (own) => line("chart-line motor-line", [own.x(0), own.y(FREE_SPEED)], [own.x(MOST), own.y(0)]);
 
 export class Line {
   constructor(words, state) {
     this.state = state;
-    this.scenes = { loads: loads(words), area: area(words), shop: shop(), mine: mine(words) };
+    this.scenes = { tries: tries(words), ends: ends(words), both: both(words), squares: counted(words), heated: heated(words), shop: shop(words), mine: mine(words) };
     this.node = svg("svg", { class: "line-picture", viewBox: "0 0 800 700", role: "group" },
       Object.entries(this.scenes).map(([name, one]) => svg("g", { class: `chart in-${name}` }, one.node)));
   }
@@ -36,148 +46,222 @@ export class Line {
   }
 }
 
-/** The two axes, and the block that hangs under the lower one: how much is on the string. */
-const axes = (both) => svg("path", { class: "chart-axes", d: `M${LEFT} ${TOP - 20}V${FOOT}H${RIGHT}${both ? `V${TOP - 20}` : ""}` });
-function block(x) {
-  const [string, box, words] = [svg("path", { class: "string" }), svg("rect", { width: 128, height: 50, rx: 8 }), text(0, 0, "", { class: "block-word" })];
+/** Each load that was hung on is a line in the table and a dot in the graph. When all five are there, the line through them is drawn. */
+function tries(words) {
+  const own = scales(words);
+  const through = whole(own);
+  const guide = svg("path", { class: "guide" });
+  const dots = LOADS.map(() => dot());
+  LOADS.forEach((load, n) => at(dots[n], own.x(load), own.y(reads(load))));
+  const list = table({ x: 452, y: 34, wide: 236, columns: [[104, "end"], [236, "end"]], line: 46, head: words.tried });
+  const tested = lifting();
   return {
-    node: svg("g", { class: "block" }, string, box, words),
-    show(load) {
-      string.setAttribute("d", `M${x(load)} ${FOOT}v44`);
-      box.setAttribute("x", x(load) - 64);
-      box.setAttribute("y", FOOT + 40);
-      put(words, x(load), FOOT + 75, `${Math.round(load)} g`);
+    node: svg("g", {}, own.node, guide, through, dots, list.node, tested.node),
+    update({ grams: now, tried }, seconds) {
+      tested.update(now, seconds);
+      const all = LOADS.filter((load) => tried.has(load));
+      through.style.opacity = all.length === LOADS.length ? 1 : 0;
+      dots.forEach((one, n) => {
+        one.style.opacity = tried.has(LOADS[n]) ? 1 : 0;
+        one.classList.toggle("now", LOADS[n] === now);
+      });
+      guide.setAttribute("d", now === null ? "" : own.guide(now, own.y(reads(now))));
+      own.plate(now ?? 0, now === null ? "" : `${now} g`);
+      list.show(all.map((load) => [`${load} g`, `${inRpm(reads(load))} rpm`]), all.indexOf(now));
     },
   };
 }
 
-/** Speed and current against the load, on two, three or four cells. */
-function loads(words) {
-  const [x, y] = scale(MOST, FREE_SPEED);
-  const amp = (amps) => FOOT - (amps / STALL_CURRENT) * (FOOT - TOP);
-  const all = CELLS.map((volts) => ({ from: [x(0), y(runs(0, volts).rpm)], to: [x(grams(stops(volts))), FOOT] }));
-  const others = all.map(({ from, to }) => line("other", from, to));
-  const [turning, taking] = [svg("path", { class: "chart-line" }), svg("path", { class: "current-line" })];
-  const beads = svg("path", { class: "current-beads" });
-  const guides = svg("path", { class: "guide" });
-  const dots = [0, 1].map(() => svg("circle", { class: "chart-dot", r: 12 }));
-  const [rpm, unit, amps, cells] = [text(0, 0, "", { class: "volts" }), text(0, 0, "rpm", { class: "small-word" }), text(0, 0, "", { class: "volts" }), text(0, 0, "", { class: "small-word" })];
-  const hangs = block(x);
+/** The motor with its spool, small, and a block on the string for each 100 g. Nothing turns before the first try. */
+function lifting() {
+  const reel = spool();
+  const [string, hook] = [svg("path", { class: "string", d: `M${DRUM} 0V112` }), svg("circle", { class: "eye", cx: DRUM, cy: 118, r: 7 })];
+  const blocks = [0, 1, 2, 3].map((n) => svg("g", { class: "block" }, svg("rect", { x: DRUM - 58, y: 128 + n * 34, width: 116, height: 29, rx: 6 })));
+  let angle = 0;
+  return {
+    node: svg("g", { class: "lifting", transform: "translate(706 368) scale(0.6)" }, svg("rect", { class: "gearbox", x: -132, y: -32, width: 132, height: 64, rx: 11 }), svg("rect", { class: "motor-case", x: -214, y: -44, width: 88, height: 88, rx: 12 }), string, hook, blocks, reel.node),
+    update(load, seconds) {
+      blocks.forEach((one, n) => one.classList.toggle("away", n * 100 >= (load ?? 0)));
+      angle -= load === null ? 0 : (reads(load) / 30) * Math.PI * SLOW * seconds;
+      reel.turn(angle);
+    },
+  };
+}
+
+/** The spool with the load that stops it, and how far the string is from its centre: from grams to a torque. */
+function hung() {
+  const far = distance();
+  far.set(0, DRUM, 128, `${SPOOL} cm`);
+  return svg("g", { class: "hung", transform: "translate(690 138) scale(0.74)" }, svg("path", { class: "string", d: `M${DRUM} 0V158` }), spool().node, svg("path", { class: "plumb", d: "M0 0V138" }), far.node,
+    svg("g", { class: "block" }, svg("rect", { x: DRUM - 66, y: 156, width: 132, height: 48, rx: 8 }), text(DRUM, 190, `${MOST} g`, { class: "block-word" })));
+}
+
+/** The two ends with their names, the load in grams and as a torque, and what the motor can do and what not. */
+function ends(words) {
+  const own = scales(words, { across: { name: words.load, unit: "g", second: { unit: "kg·cm", show: (load) => plain(hanging(load) || 0) } }, place: { foot: 480 } });
+  const guide = svg("path", { class: "guide" });
+  const here = dot();
+  const value = text(0, 0, "", { class: "volts" });
+  const [low, high] = [own.y(0), own.y(FREE_SPEED)];
   let now;
   return {
-    node: svg("g", {}, axes(true), others, line("current-pale", [x(0), amp(needs(0))], [x(MOST), amp(STALL_CURRENT)]), taking, beads, guides, turning, hangs.node, dots,
-      text(LEFT, TOP - 46, words.speed, { class: "chart-name" }), text(RIGHT, TOP - 46, words.current, { class: "chart-name" }), rpm, unit, amps, cells),
-    open: ({ load, volts }) => (now = { load, volts }),
-    update(state, seconds) {
-      for (const name of ["load", "volts"]) now[name] = follow(now[name], state[name], seconds * 9);
-      const end = grams(stops(now.volts));
-      const at = runs(hanging(now.load), now.volts);
-      const [across, high, low] = [x(now.load), y(at.rpm), amp(at.amps)];
-      const free = y(runs(0, now.volts).rpm);
-      turning.setAttribute("d", `M${x(0)} ${free}L${x(end)} ${FOOT}`);
-      put(cells, x(0) + 62, free + 38, `${state.volts} V`, "start");
-      for (const one of [taking, beads]) one.setAttribute("d", `M${x(0)} ${amp(needs(0))}L${x(end)} ${amp(now.volts / MOTOR_OHMS)}`);
-      guides.setAttribute("d", `M${across} ${FOOT}V${Math.min(high, low)}M${LEFT} ${high}H${across}M${across} ${low}H${RIGHT}`);
-      [high, low].forEach((height, n) => {
-        dots[n].setAttribute("cx", across);
-        dots[n].setAttribute("cy", height);
-      });
-      put(rpm, LEFT - 16, high, inRpm(at.rpm), "end");
-      put(unit, LEFT - 16, high + 42, "rpm", "end");
-      put(amps, RIGHT + 16, low + 10, `${inAmps(at.amps)} A`, "start");
-      hangs.show(now.load);
-    },
-  };
-}
-
-/** The rectangle under the line: the power that lifts the load. Beside it the motor, and the heat in its wire. */
-function area(words) {
-  const [x, y] = scale(MOST, FREE_SPEED);
-  const box = svg("rect", { class: "work", x: LEFT });
-  const dot = svg("circle", { class: "chart-dot", r: 12 });
-  const [gears, warm] = [gearMotor(), waves({ count: 4 })];
-  const [out, heat] = [text(0, 0, "", { class: "watts" }), text(622, 316, "", { class: "watts" })];
-  const heated = svg("g", {}, svg("g", { transform: "translate(470 108) scale(0.75)" }, gears.node), svg("g", { transform: "translate(539 156)" }, warm.node), heat);
-  const hangs = block(x);
-  let [now, angle] = [0, 0];
-  return {
-    node: svg("g", {}, box, axes(), line("chart-line", [x(0), y(FREE_SPEED)], [x(MOST), FOOT]), dot, hangs.node, text(LEFT, TOP - 46, words.speed, { class: "chart-name" }), out,
-      heated),
+    node: svg("g", {}, svg("path", { class: "can-do", d: `M${own.x(0)} ${high}L${own.x(MOST)} ${low}H${own.x(0)}Z` }), own.node, guide, whole(own), [[0, high], [MOST, low]].map(([load, y]) => svg("circle", { class: "chart-dot end", r: 12, cx: own.x(load), cy: y })), here,
+      text(own.x(0) + 28, high - 1, "no-load speed", { class: "end-name", "text-anchor": "start" }), text(own.x(MOST) - 34, low - 48, "stall torque", { class: "end-name", "text-anchor": "start" }),
+      text(own.x(66), low - 34, words.can, { class: "volts" }), text(own.x(322), own.y(196), words.cannot, { class: "volts" }), value, hung()),
     open: ({ load }) => (now = load),
     update({ load }, seconds) {
       now = follow(now, load, seconds * 9);
+      const [x, y] = [own.x(now), own.y(reads(now))];
+      guide.setAttribute("d", own.guide(now, y));
+      at(here, x, y);
+      put(value, x + 22, y - 14, `${inRpm(reads(now))} rpm`, "start");
+      own.plate(now, `${Math.round(now)} g`);
+    },
+  };
+}
+
+/** Speed and current against the load, on two, three or four cells. What was tried stands above, so that one sees what stays. */
+function both(words) {
+  const own = scales(words, { beside: { name: `${words.current}, A`, to: STALL_CURRENT, marks: [0.5, 1, 1.5] }, place: { left: 150, right: 620, top: 266, foot: 564 } });
+  const [turning, taking] = [svg("path", { class: "chart-line motor-line" }), svg("path", { class: "current-line" })];
+  const beads = svg("path", { class: "current-beads" });
+  const [down, side] = [svg("path", { class: "guide" }), svg("path", { class: "guide" })];
+  const dots = [dot(), dot()];
+  const names = VOLTS.map((volts) => text(own.x(0) + 20, own.y(runs(0, volts).rpm) - 3, `${volts} V`, { class: "chart-word", "text-anchor": "start" }));
+  const others = VOLTS.map((volts) => line("other-line", [own.x(0), own.y(runs(0, volts).rpm)], [own.x(grams(stops(volts))), own.y(0)]));
+  const list = table({ x: 196, y: 6, wide: 380, columns: [[0, "start"], [220, "end"], [380, "end"]], line: 42, most: 3, head: [words.battery, words.speed, words.current] });
+  let now;
+  return {
+    node: svg("g", {}, own.node, others, down, side, taking, beads, turning, names, dots, list.node),
+    open: ({ volts }) => (now = volts),
+    update({ load, volts, weaker }, seconds) {
+      now = follow(now, volts, seconds * 6);
+      const end = grams(stops(now));
+      const { rpm, amps } = runs(hanging(load), now);
+      const [x, high, low] = [own.x(load), own.y(rpm), own.z(amps)];
+      turning.setAttribute("d", `M${own.x(0)} ${own.y(runs(0, now).rpm)}L${own.x(end)} ${own.y(0)}`);
+      for (const one of [taking, beads]) one.setAttribute("d", `M${own.x(0)} ${own.z(needs(0))}L${own.x(end)} ${own.z(now / MOTOR_OHMS)}`);
+      down.setAttribute("d", own.guide(load, high));
+      side.setAttribute("d", own.guide(load, low, { right: true }));
+      at(dots[0], x, high);
+      at(dots[1], x, low);
+      own.plate(load, `${load} g`);
+      names.forEach((one, n) => (one.style.opacity = weaker.has(VOLTS[n]) ? 1 : 0));
+      others.forEach((one, n) => (one.style.opacity = weaker.has(VOLTS[n]) ? "" : 0));
+      const all = VOLTS.filter((one) => weaker.has(one));
+      list.show(all.map((one) => [`${one} V`, `${inRpm(runs(hanging(load), one).rpm)} rpm`, `${inAmps(runs(hanging(load), one).amps)} A`]), all.indexOf(volts));
+    },
+  };
+}
+
+/** The box under the line, in squares that one can count. */
+function boxed(own) {
+  const face = svg("rect", { class: "power", x: own.x(0) });
+  const grid = svg("path", { class: "grid" });
+  const here = dot();
+  const [wide, tall] = [own.x(100) - own.x(0), own.y(0) - own.y(reads(300))];
+  return {
+    node: [face, grid],
+    here,
+    show(load) {
+      const [across, up] = squares(load);
+      const [right, top] = [own.x(load), own.y(reads(load))];
+      for (const [name, value] of Object.entries({ y: top, width: Math.max(0, right - own.x(0)), height: Math.max(0, own.y(0) - top) })) face.setAttribute(name, value);
+      const uprights = Array.from({ length: Math.max(0, Math.ceil(across) - 1) }, (_, n) => `M${own.x(0) + (n + 1) * wide} ${own.y(0)}V${top}`);
+      const levels = Array.from({ length: Math.max(0, Math.ceil(up) - 1) }, (_, n) => `M${own.x(0)} ${own.y(0) - (n + 1) * tall}H${right}`);
+      grid.setAttribute("d", [...uprights, ...levels].join(""));
+      at(here, right, top);
+      own.plate(load, `${Math.round(load)} g`);
+      return Math.round(across * up * 10) / 10;
+    },
+  };
+}
+
+function counted(words) {
+  const own = scales(words);
+  const box = boxed(own);
+  const says = text(0, 0, "", { class: "watts", "text-anchor": "start" });
+  return {
+    node: svg("g", {}, box.node, own.node, whole(own), box.here, says),
+    update({ grams: load }) {
+      const count = box.show(load);
+      put(says, own.x(load) + 34, own.y(reads(load)) - 26, words.squares.replace("{n}", count), "start");
+    },
+  };
+}
+
+/** The same box, and beside it the motor with the heat in its wire. */
+function heated(words) {
+  const own = scales(words);
+  const box = boxed(own);
+  const [gears, warm] = [gearMotor(), waves({ count: 4 })];
+  const heat = text(624, 292, "", { class: "watts" });
+  const hot = svg("g", {}, svg("g", { transform: "translate(472 96) scale(0.72)" }, gears.node), svg("g", { transform: "translate(538 142)" }, warm.node), heat);
+  let [now, angle] = [0, 0];
+  return {
+    node: svg("g", {}, box.node, own.node, whole(own), box.here, hot),
+    open: ({ load }) => (now = load),
+    update({ load }, seconds) {
+      now = follow(now, load, seconds * 9);
+      if (Math.abs(now - load) < 0.5) now = load;
       const { rpm, amps } = runs(hanging(now));
-      const [across, high] = [x(now), y(rpm)];
-      box.setAttribute("y", high);
-      box.setAttribute("width", Math.max(0, across - LEFT));
-      box.setAttribute("height", FOOT - high);
-      dot.setAttribute("cx", across);
-      dot.setAttribute("cy", high);
-      const watts = power(hanging(now), rpm);
-      const inside = across - LEFT > 190 && FOOT - high > 60;
-      put(out, inside ? (LEFT + across) / 2 : across + 20, inside ? (high + FOOT) / 2 + 14 : FOOT - (across > 480 ? 90 : 26), `${inWatts(watts)} W`, inside ? "middle" : "start"); // else beside it, under the line or above
+      box.show(now);
       const lost = amps ** 2 * MOTOR_OHMS;
       say(heat, `${words.heat} ${inWatts(lost)} W`);
       warm.move(lost, seconds);
-      heated.classList.toggle("hot", lost > HOT);
+      hot.classList.toggle("hot", lost > HOT);
       angle += (rpm / 30) * Math.PI * SLOW * seconds;
       gears.turn(angle);
-      hangs.show(now);
     },
   };
 }
 
-/** Three motors of a shop, and what a wheel has to do: the ring. */
-function shop() {
-  const [x, y] = scale(28, 350);
-  const [wantX, wantY] = [x(WANTED.torque), y(WANTED.rpm)];
-  const spots = { A: [0.86, 36, -10], B: [0.7, 24, -18], C: [0.62, 24, -18] }; // where on its line a letter stands, and how far beside it
+/** What a wheel has to do, the ring, and the line of the motor that was chosen from three. */
+function shop(words) {
+  const own = chart({ ...PLACE, across: { name: "torque, kg·cm", to: 28, marks: [0, WANTED.torque, 10, 20] }, up: { name: `${words.speed}, rpm`, to: 350, marks: [0, 100, 200, 300] } });
+  const [x, y] = [own.x(WANTED.torque), own.y(WANTED.rpm)];
+  const spots = { X: [0.5, 40, 0], Y: [0.62, 34, -14], Z: [0.55, 20, -30] }; // where on its line a letter stands, and how far beside it
   const motors = Object.entries(SHOP).map(([name, motor]) => {
     const [part, right, down] = spots[name];
-    const at = [x(motor.stall * part) + right, y(motor.free * (1 - part)) + down];
-    return svg("g", { class: "shop-motor" }, line("chart-line", [x(0), y(motor.free)], [x(motor.stall), FOOT]), svg("circle", { class: "letter-face", cx: at[0], cy: at[1], r: 23 }), text(at[0], at[1] + 11, name, { class: "letter" }));
+    const [px, py] = [own.x(motor.stall * part) + right, own.y(motor.free * (1 - part)) + down];
+    return svg("g", { class: "shop-motor" }, line("chart-line motor-line", [own.x(0), own.y(motor.free)], [own.x(motor.stall), own.y(0)]), svg("circle", { class: "letter-face", cx: px, cy: py, r: 23 }), text(px, py + 11, name, { class: "letter" }));
   });
-  const reached = svg("circle", { class: "chart-dot", r: 11, cx: wantX });
+  const reached = svg("circle", { class: "chart-dot", r: 11, cx: x });
   const gap = svg("path", { class: "gap" });
-  const ticks = [10, 20].map((torque) => [svg("path", { class: "chart-axes", d: `M${x(torque)} ${FOOT}v12` }), text(x(torque), FOOT + 44, String(torque), { class: "chart-word" })]);
-  const steps = [100, 200, 300].map((rpm) => [svg("path", { class: "chart-axes", d: `M${LEFT} ${y(rpm)}h-12` }), text(LEFT - 22, y(rpm) + 9, String(rpm), { class: "chart-word", "text-anchor": "end" })]);
   return {
-    node: svg("g", {}, axes(), ticks, steps, text(LEFT - 10, TOP - 46, "rpm", { class: "chart-name" }), text(RIGHT + 30, FOOT + 44, "kg·cm", { class: "chart-name", "text-anchor": "end" }),
-      line("guide", [LEFT, wantY], [wantX, wantY]), svg("path", { class: "chart-axes", d: `M${wantX} ${FOOT}v12` }), motors, gap, reached, svg("circle", { class: "task-ring", cx: wantX, cy: wantY, r: 15 }),
-      text(wantX, FOOT + 44, String(WANTED.torque), { class: "chart-word" })),
+    node: svg("g", {}, own.node, svg("path", { class: "guide", d: own.guide(WANTED.torque, y) }), motors, gap, reached, svg("circle", { class: "task-ring", cx: x, cy: y, r: 15 })),
     update({ picked }) {
-      const rpm = picked === null ? 0 : speed(SHOP["ABC"[picked]], WANTED.torque);
-      motors.forEach((one, n) => {
-        one.classList.toggle("chosen", n === picked);
-        one.classList.toggle("pale", picked !== null && n !== picked);
-      });
-      reached.style.opacity = gap.style.opacity = picked === null ? 0 : 1;
-      reached.setAttribute("cy", y(rpm));
-      gap.setAttribute("d", `M${wantX} ${wantY}V${y(rpm)}`);
+      const rpm = picked === null ? 0 : speed(SHOP["XYZ"[picked]], WANTED.torque);
+      motors.forEach((one, n) => one.classList.toggle("away", n !== picked));
+      reached.style.opacity = gap.style.opacity = picked === null || !rpm ? 0 : 1;
+      reached.setAttribute("cy", own.y(rpm));
+      gap.setAttribute("d", `M${x} ${y}V${own.y(rpm)}`);
     },
   };
 }
 
-/** The learner's own motor: its line, and the quarter of its stall torque in which to stay. */
-function mine() {
-  const [free, stall, quarter] = ["", "", ""].map(() => text(0, 0, "", { class: "volts" }));
-  const [own, stay, brace, ends] = [svg("path", { class: "chart-line" }), svg("rect", { class: "stay", x: LEFT, y: TOP - 20, height: FOOT - TOP + 20 }), svg("path", { class: "brace" }), [0, 1].map(() => svg("circle", { class: "chart-dot", r: 12 }))];
+/** The learner's own motor: its line, and the box for steady work at a quarter of its stall torque. */
+function mine(words) {
+  const [LEFT, RIGHT, TOP, FOOT] = [150, 640, 130, 530];
+  const [free, stall, quarter, easy] = Array.from({ length: 4 }, () => text(0, 0, "", { class: "volts" }));
+  const [own, work] = [svg("path", { class: "chart-line motor-line" }), svg("rect", { class: "power", x: LEFT })];
+  const dots = [dot(), dot(), dot(9)];
   return {
-    node: svg("g", {}, stay, axes(), own, brace, ends, text(LEFT - 10, TOP - 46, "rpm", { class: "chart-name" }), text(RIGHT + 30, FOOT + 112, "kg·cm", { class: "chart-name", "text-anchor": "end" }), free, stall, quarter),
+    node: svg("g", {}, work, svg("path", { class: "chart-axes", d: `M${LEFT} ${TOP - 22}V${FOOT}H${RIGHT + 22}` }), own, dots, text(LEFT - 6, TOP - 54, `${words.speed}, rpm`, { class: "chart-name" }), text((LEFT + RIGHT) / 2, FOOT + 100, "torque, kg·cm", { class: "chart-name" }),
+      text(LEFT + 26, TOP + 8, "no-load speed", { class: "end-name", "text-anchor": "start" }), text(RIGHT - 38, FOOT - 52, "stall torque", { class: "end-name", "text-anchor": "start" }), free, stall, quarter, easy),
     update({ mine: numbers }) {
       const motor = measured(numbers);
-      const [x, y] = scale(motor.stall * 1.06, motor.free * 1.06);
-      const [across, high, part] = [x(motor.stall), y(motor.free), x(motor.stall / 4)];
-      own.setAttribute("d", `M${LEFT} ${high}L${across} ${FOOT}`);
-      stay.setAttribute("width", part - LEFT);
-      brace.setAttribute("d", `M${LEFT + 3} ${FOOT + 14}v12H${part}v-12`);
-      [[LEFT, high], [across, FOOT]].forEach(([cx, cy], n) => {
-        ends[n].setAttribute("cx", cx);
-        ends[n].setAttribute("cy", cy);
-      });
-      put(free, LEFT - 24, high + 10, String(Math.round(motor.free)), "end");
-      put(stall, across, FOOT + 56, plain(motor.stall));
-      put(quarter, (LEFT + part) / 2, FOOT + 64, plain(motor.stall / 4));
+      const part = LEFT + (RIGHT - LEFT) / 4;
+      const top = FOOT - ((FOOT - TOP - 24) * 3) / 4;
+      own.setAttribute("d", `M${LEFT} ${TOP + 24}L${RIGHT} ${FOOT}`);
+      for (const [name, value] of Object.entries({ y: top, width: part - LEFT, height: FOOT - top })) work.setAttribute(name, value);
+      at(dots[0], LEFT, TOP + 24);
+      at(dots[1], RIGHT, FOOT);
+      at(dots[2], part, top);
+      put(free, LEFT - 24, TOP + 34, String(Math.round(motor.free)), "end");
+      put(easy, LEFT - 24, top + 10, String(Math.round((motor.free * 3) / 4)), "end");
+      put(stall, RIGHT, FOOT + 46, plain(motor.stall));
+      put(quarter, part, FOOT + 46, plain(motor.stall / 4));
     },
   };
 }

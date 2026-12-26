@@ -2,11 +2,15 @@
 
 import { svg, text } from "./draw.js";
 
-/** A battery, + on top, round (0, 0). Its wires join at (0, -57) and (0, 59). */
-export function batterySign() {
+/**
+ * A battery, + on top, round (0, 0). Its wires join at (0, -57) and (0, 59). With `many: false` it is one pair of plates alone, without the dots that
+ * stand for more of them, and its wires join at (0, -14) and (0, 14).
+ */
+export function batterySign({ many = true } = {}) {
   const plate = (y, half, name) => svg("path", { class: `plate ${name}`, d: `M${-half} ${y}H${half}` });
-  return svg("g", {}, plate(-50, 44, "long"), plate(-24, 22, "thick"), svg("path", { class: "between", d: "M0 -16V16" }), plate(24, 44, "long"), plate(50, 22, "thick"),
-    text(60, -55, "+"), text(60, 73, "−"));
+  const pair = (y) => [plate(y - 13, 44, "long"), plate(y + 13, 22, "thick")];
+  if (!many) return svg("g", {}, pair(0), text(66, -22, "+"), text(66, 46, "−"));
+  return svg("g", {}, pair(-37), svg("path", { class: "between", d: "M0 -16V16" }), pair(37), text(60, -55, "+"), text(60, 73, "−"));
 }
 
 /**

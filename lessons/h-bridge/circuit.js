@@ -8,7 +8,7 @@
 
 export const BATTERY = 6; // V, four AA cells
 export const MOTOR_OHMS = 4; // computed: 6 V ÷ 1.5 A, the current with the wheel blocked
-export const SHORT_OHMS = 0.8; // 0.15 Ω in each of the four cells, the low end of what Energizer gives, and 0.1 Ω assumed in each switch
+export const SHORT_OHMS = 0.8; // 0.15 Ω in each of the four cells, the low end of what Energizer gives, and 0.1 Ω in each switch, the most that the maker of a slide switch allows
 export const FREE_CURRENT = 0.16; // A at 6 V without load. Like the 1.5 A, measured by Adafruit on its TT motor, product 3777
 export const FREE_SPEED = 250; // rpm of the wheel, from the same measurement
 const SETTLING = 0.35; // s, assumed: how fast the wheel follows
@@ -23,6 +23,7 @@ export class Circuit {
   bridge = true; // false: the motor hangs on the battery without switches
   flipped = false; // the battery
   held = false; // the wheel
+  byHand = 0; // rpm, while a hand turns the wheel
   load = 0; // A that the motor needs for its load, on top of its own friction
   live = true; // false while the battery is not connected
   volts = BATTERY;
@@ -81,11 +82,13 @@ export class Circuit {
   step(seconds) {
     const { state } = this;
     const volts = this.live ? this.volts : 0;
-    const across = { forward: volts, back: -volts, brake: 0 }[state];
+    const cut = this.bridge && !this.live && state !== "brake"; // without a battery the way is closed in a brake only
+    const across = cut ? undefined : { forward: volts, back: -volts, brake: 0 }[state];
     for (let left = seconds; left > 1e-6; left -= 0.004) {
       const dt = Math.min(left, 0.004);
       this.current = across === undefined ? 0 : (across - VOLTS_PER_RPM * this.speed) / this.ohms;
       if (this.held) this.speed = 0;
+      else if (this.byHand) this.speed = this.byHand;
       else {
         const pushed = this.speed * INERTIA + this.current * dt;
         const drag = (FREE_CURRENT + this.load) * dt;

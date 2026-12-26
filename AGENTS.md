@@ -1,4 +1,4 @@
-# Robotics Lessons: guide for whoever works here, person or AI
+# Full Stack Robotics: guide for whoever works here, person or AI
 
 The path from programmer to full stack robotics engineer, and interactive lessons in Bangla and English for everybody. [README.md](README.md) says what is where and how far it is.
 

@@ -1,5 +1,5 @@
-// Two faults of real robots that make heat: a wheel that is stuck, and a plug that has worked loose. The number that the learner writes
-// is what the picture shows.
+// Two faults of real robots that make heat: a wheel that is stuck, and a plug that has worked loose. The watts stand in the picture when the learner has
+// found them, and until then a question mark.
 
 import { Flow, plain, put, svg, text, tint } from "../drawing/draw.js";
 import { powerArea, waves } from "../drawing/heat.js";
@@ -20,7 +20,7 @@ export class Faults {
     const big = (one, x, y, size) => svg("g", { transform: `translate(${x} ${y}) scale(${size})` }, one);
 
     this.stuck = robot();
-    this.area = powerArea({ ...AREA, full: STUCK.volts });
+    this.area = powerArea(AREA);
     this.steam = waves({ count: 5, gap: 30 });
     this.watts = text(0, 0, "", { class: "watts" });
     const stuck = only("stuck", this.area.node, text(AREA.x - 14, AREA.foot - (STUCK.volts * AREA.volt) / 2 + 9, `${STUCK.volts} V`, { "text-anchor": "end" }), text(AREA.x + (STUCK.amps * AREA.amp) / 2, AREA.foot - STUCK.volts * AREA.volt - 14, `${STUCK.amps} A`),
@@ -35,26 +35,26 @@ export class Faults {
     this.plugSteam = waves({ count: 5, gap: 34 });
     const plug = only("plug", svg("rect", { class: "pack", x: 40, y: 278, width: PACK - 40, height: 172, rx: 14 }), svg("rect", { class: "pack-band", x: 40, y: 312, width: PACK - 40, height: 104 }),
       text(126, 374, `${PLUG.volts} V`, { class: "pack-word" }), WIRES.map((y, n) => svg("path", { class: "wire", style: `stroke:${tint(1 - n)}`, d: `M${PACK} ${y}H${ROBOT + 20}` })),
-      big(this.plugged.node, 672, 478, 1.28), halves(), this.flows.map((one) => one.node), text(MIDDLE, 500, `${PLUG.ohms} Ω`), text((PACK + MIDDLE - HALF) / 2 + 2, WIRES[0] - 22, `${PLUG.amps} A`), place(this.plugSteam.node, MIDDLE, 276));
+      big(this.plugged.node, 672, 478, 1.28), halves(), this.flows.map((one) => one.node), text(MIDDLE, 500, `${PLUG.ohms} Ω`), text((PACK + MIDDLE - HALF) / 2 + 2, WIRES[0] - 46, `${PLUG.amps} A`), place(this.plugSteam.node, MIDDLE, 276));
 
     this.node = svg("svg", { class: "faults-picture", viewBox: "0 0 800 700", role: "group" }, stuck, plug, this.watts);
   }
 
   open(key) {
-    this.plug = key === "practice-3";
+    this.plug = key === "practice-4";
     this.watts.classList.toggle("within", !this.plug);
     this.node.classList.toggle("has-plug", this.plug);
     this.clock = 0;
   }
 
-  /** `guess` is the number that was written, and `right` whether it is the right one. */
+  /** `guess` is the number that was written, and `right` whether it is the right one. A wrong one is not shown as if it were true. */
   update(seconds) {
     const { guess, right } = this.state;
-    const said = guess === null ? "? W" : `${plain(guess)} W`;
+    const said = right ? `${plain(guess)} W` : "? W";
     this.clock += seconds;
     this.node.classList.toggle("hot", right);
     if (this.plug) {
-      put(this.watts, MIDDLE, 200, said);
+      put(this.watts, MIDDLE, 178, said);
       this.flows.forEach((flow) => flow.move(PLUG.amps * 26 * seconds));
     } else {
       put(this.watts, AREA.x + (STUCK.amps * AREA.amp) / 2, AREA.foot - (STUCK.volts * AREA.volt) / 2 + 15, said);
@@ -65,7 +65,7 @@ export class Faults {
   }
 }
 
-/** The two halves of a yellow plug, a little apart: their pins hardly touch. */
+/** The two halves of a plug, a little apart: their pins hardly touch. */
 function halves() {
   const half = (x, name) => svg("rect", { class: `plug-half ${name}`, x, y: 292, width: HALF, height: 144, rx: 12 });
   const pins = WIRES.map((y) => svg("rect", { class: "plug-pin", x: MIDDLE - 16, y: y - 9, width: 32, height: 18 }));

@@ -3,7 +3,7 @@
 import { put, short, svg, text } from "../drawing/draw.js";
 import { ROBOT_WHEEL, SLOW, robot } from "../drawing/robot.js";
 import { Circuit, FREE_CURRENT, PAIRS } from "../h-bridge/circuit.js";
-import { STALL_CURRENT, climb, needs } from "./motor.js";
+import { STALL_CURRENT, climb, inAmps, needs } from "./motor.js";
 
 const CHART = { left: 110, right: 760, foot: 372, top: 92, seconds: 4 };
 const [FLOOR, FROM, SIZE] = [628, 150, 1.25]; // y of the floor, x where the robot starts, and its size
@@ -72,6 +72,6 @@ export class Start {
     this.line.setAttribute("d", answered ? `M${points.map(([when, amps]) => `${x(when).toFixed(1)} ${y(amps).toFixed(1)}`).join("L")}` : "");
     put(this.peak, x(0) + 26, y(STALL_CURRENT) + 4, answered ? `${short(STALL_CURRENT)} A` : "", "start");
     const level = points.findLast(([when]) => when > OFF - 0.3 && when < OFF)?.[1];
-    put(this.steady, x(OFF) - 8, y(level ?? 0) - 22, answered && level ? `${short(level)} A` : "", "end");
+    put(this.steady, x(OFF) - 8, y(level ?? 0) - 22, answered && level ? `${inAmps(needs(climb(0)))} A` : "", "end"); // what it settles at, a hair below what it is after two seconds
   }
 }

@@ -2,37 +2,66 @@
 
 /* what belongs to one screen only */
 .power-picture:not(.has-tiles) .in-tiles, .power-picture.has-tiles .in-cells, .power-picture:not(.has-lamp) .in-lamp, .power-picture:not(.has-motor) .in-motor, .power-picture:not(.has-coil) .in-coil,
-.hold-picture:not(.has-chart) .in-chart, .hold-picture.has-chart .in-glass, .faults-picture:not(.has-plug) .in-plug, .faults-picture.has-plug .in-stuck { display: none; }
+.hold-picture:not(.has-chart) .in-chart, .hold-picture.has-chart .in-glass, .faults-picture:not(.has-plug) .in-plug, .faults-picture.has-plug .in-stuck,
+.home-picture:not(.shows-iron) .of-iron, .home-picture:not(.shows-fan) .of-fan { display: none; }
 
-.picture .side { font-weight: 700; }
+.picture :is(.side, .servo-name) { font-weight: 700; }
+.picture .letter { font-size: 40px; }
+.picture .thing-name { font-size: 25px; }
+.points-at { fill: none; stroke: var(--ink); stroke-width: 3; }
+
+/* the meter at home, and what runs behind it */
+.home-meter { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.home-screen { fill: var(--stage); stroke: var(--line); stroke-width: 2.5; }
+.picture .home-meter ~ .digits { font-size: 62px; }
+.picture .home-unit { fill: var(--quiet); font-size: 28px; }
+.picture .home-clock { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.home-cable { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.home-ceiling { stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
+.iron-handle { fill: none; stroke: var(--thing-dark); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+.iron-body { fill: var(--thing); }
+.iron-dial { fill: var(--metal); stroke: var(--thing-dark); stroke-width: 3; }
+.iron-lamp { fill: var(--thing-dark); }
+.iron-lamp.on { fill: var(--lit); }
+.fan-hub { fill: var(--thing); }
+.fan-blade { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2.5; }
+
+/* the inside of a wire */
+.inside-wire { fill: color-mix(in srgb, var(--metal) 30%, var(--paper)); stroke: var(--ink); stroke-width: 5; }
+.inside-metal { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.inside-charge { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.picture .inside-name { font-size: 32px; font-weight: 700; }
+.picture .inside-more { font-size: 25px; }
 
 /* things that take a current */
-.motor-window { fill: #22303f; }
-.winding { fill: none; stroke: color-mix(in srgb, #ff4a2e calc(var(--heat, 0) * 100%), #e0935c); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
-.bulb-glass { fill: #fff6d8; stroke: var(--ink); stroke-width: 4; }
-.bulb-wire { fill: none; stroke: #8a6a12; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
-.bulb-base { fill: var(--metal); }
-.bulb-ridges { fill: none; stroke: #8d99a5; stroke-width: 4; }
+.motor-window { fill: var(--paper); stroke: var(--metal-dark); stroke-width: 2.5; }
+.winding { fill: none; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.winding.too-warm { stroke: var(--danger); opacity: var(--heat, 0); }
+.bulb-glass { fill: color-mix(in srgb, var(--lit) 30%, var(--paper)); stroke: var(--ink); stroke-width: 4; }
+.bulb-wire { fill: none; stroke: var(--lit-dark); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.bulb-base { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.bulb-ridges { fill: none; stroke: var(--metal-dark); stroke-width: 4; }
 
 /* squares of 1 W */
-.tile-ghosts rect { fill: none; stroke: #bccbda; stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+.tile-ghosts rect { fill: none; stroke: var(--loose); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
 .cut { fill: none; stroke: var(--ink); stroke-width: 3; }
+.picture .has-tiles .side { paint-order: stroke; stroke: var(--stage); stroke-width: 12; stroke-linejoin: round; } /* the places for the squares to come run behind it */
 .tile-word { transition: opacity 0.2s; }
 
 /* the temperature in time */
 .limit-line { stroke: var(--danger); stroke-width: 4; stroke-dasharray: 12 9; }
 .hot :is(.chart-line, .chart-dot) { stroke: var(--danger); }
+.old-line path { stroke: var(--loose); stroke-width: 5; }
+.chart-tick { stroke: var(--ink); stroke-width: 4; }
 
 /* a resistor and its limit */
-.limit-square { fill: #fff; stroke: var(--ink); stroke-width: 4; }
-.hot .limit-square { fill: #f6cdd2; stroke: var(--danger); }
 .limit-frame { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 12 9; }
 .picture .limit-name { font-size: 32px; font-weight: 600; }
-.lying .resistor-body, .block rect { fill: color-mix(in srgb, #8a3b22 calc(var(--heat, 0) * 55%), #ead2a8); transition: fill 0.8s; }
-.block rect { fill: #f7f4ec; stroke: #c9c1ae; stroke-width: 3; }
-.picture .block-word { fill: #5d5747; font-size: 40px; font-weight: 700; }
-.burnt .lying :is(.resistor-body, rect) { fill: #3b342c; }
-.smoke circle { fill: #8d97a3; opacity: 0; }
+.lying .resistor-body { fill: color-mix(in srgb, var(--danger) calc(var(--heat, 0) * 45%), var(--sand)); transition: fill 0.8s; }
+.block rect { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.picture .block-word { font-size: 40px; font-weight: 700; }
+.burnt .lying :is(.resistor-body, rect) { fill: var(--thing-dark); }
+.smoke circle { fill: var(--loose); opacity: 0; }
 .burnt .smoke circle { opacity: 0.5; animation: drift 2.8s ease-out infinite; }
 .burnt .smoke circle:nth-child(2) { animation-delay: 0.7s; }
 .burnt .smoke circle:nth-child(3) { animation-delay: 1.4s; }
@@ -44,25 +73,49 @@
 .picture .ohms { font-weight: 700; }
 
 /* the stuck wheel and the loose plug */
-.stone { fill: #8b8478; stroke: #6d675d; stroke-width: 4; stroke-linejoin: round; }
-.pack { fill: #2b3847; }
-.pack-band { fill: #41566b; }
-.picture .pack-word { fill: #fff; font-size: 34px; font-weight: 700; }
-.plug-half { fill: color-mix(in srgb, #7a4a1c calc(var(--heat, 0) * 70%), #f2b91f); transition: fill 1.2s; }
+.stone { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 4; stroke-linejoin: round; }
+.pack { fill: var(--thing); }
+.pack-band { fill: var(--quiet); }
+.picture .pack-word { fill: var(--paper); font-size: 34px; font-weight: 700; }
+.plug-half { fill: color-mix(in srgb, var(--danger) calc(var(--heat, 0) * 45%), var(--paper)); stroke: var(--line); stroke-width: 2.5; transition: fill 1.2s; }
 .faults-picture.hot { --heat: 1; }
-.plug-lines { fill: none; stroke: rgb(0 0 0 / 0.2); stroke-width: 5; stroke-linecap: round; }
-.plug-pin { fill: #d9b65a; }
+.plug-lines { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+.plug-pin { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
 
 /* on the table */
-.bench .away { display: none; }
-.bench-meter { transition: opacity 0.4s; }
-.bench[data-step="1"] .bench-meter { opacity: 0.25; }
-.picture .bench .watts { fill: currentColor; font-size: 40px; }
-.picture .felt { font-size: 30px; font-weight: 700; }
+.bench .away, .bench:not([data-step="0"]) .far, .bench[data-step="0"] .hole-name { display: none; } /* the far end of the board is outside the picture when one builds */
+.picture .bench .watts { fill: currentColor; font-size: 34px; }
+.picture .felt { font-size: 28px; font-weight: 700; }
+.picture .what-for { fill: var(--quiet); font-size: 22px; }
+.clip { opacity: 0; }
+.in > .clip { opacity: 1; transition: opacity 0.2s 0.5s; }
+.cable .clip-jaws { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; stroke-dasharray: none; stroke-dashoffset: 0; opacity: 1; }
+.clip-sleeve { fill: var(--own); }
+.finger-skin { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.finger-nail { fill: var(--stage); stroke: var(--line); stroke-width: 2; }
+.next-spot { r: calc(17px * var(--wide)); fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: calc(13px * var(--wide)); } to { r: calc(18px * var(--wide)); } }
 
 @media (max-width: 940px) {
+  .picture .letter { font-size: 48px; }
+  .picture .servo-name { font-size: 28px; }
+  .picture .thing-name { font-size: 31px; }
   .picture .limit-name { font-size: 42px; }
   .picture .block-word { font-size: 44px; }
-  .picture .kit text { font-size: 31px; }
-  .picture .felt { font-size: 36px; }
+  .picture .home-clock { font-size: 42px; }
+  .picture .home-unit { font-size: 34px; }
+  .picture .inside-more { font-size: 32px; }
+  .picture .inside-name { font-size: 38px; }
+  .picture .kit text { font-size: 29px; }
+  .bench[data-step="0"] .meter-mark { font-size: 28px; }
+  .bench[data-step="0"] :is(.dial, .dial-hand) { scale: 0.74; transform-origin: 94px 158px; } /* so that the marks have room round it */
+  .picture .kit .what-for { font-size: 26px; }
+  .picture .felt { font-size: 34px; }
+  .picture .bench .watts { font-size: 38px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+}
+
+@media (max-width: 940px) and (max-height: 699px) {
+  .bench[data-step="0"] .meter-mark { font-size: 32.5px; }
 }

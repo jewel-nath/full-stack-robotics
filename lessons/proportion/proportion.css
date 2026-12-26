@@ -1,0 +1,84 @@
+/* The pictures of this lesson. The robot on its floor, squares, distances and books are in ../drawing/drawing.css. */
+
+.picture .side-word { font-weight: 700; }
+.picture .small-word, .picture .box-word { font-size: 23px; }
+.picture .count-words { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ghost { fill: none; stroke: var(--loose); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+.upright { fill: none; stroke: var(--ink); stroke-width: 3; }
+
+/* braking */
+.brake-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 3 10; stroke-linecap: round; }
+.picture .brake-word { font-weight: 700; }
+.driven.before { fill: var(--robot); }
+.reasons-picture:not(.has-time) .in-time, .reasons-picture:not(.has-mean) .in-mean, .reasons-picture:not(.has-way) .in-way { display: none; }
+
+/* floors, and the line round them. A tile is ceramic */
+.tile { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2; }
+.dust { fill: none; stroke: var(--sand-dark); stroke-width: 6; stroke-linecap: round; }
+.thick { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.from-above .robot-body { stroke: var(--stage); stroke-width: 3; }
+.from-above .robot-band { stroke-width: 4; }
+
+/* three kinds side by side */
+.between-kinds { fill: none; stroke: var(--line); stroke-width: 2.5; }
+.picture .kind-head { font-size: 31px; font-weight: 700; }
+.picture .kind-result { font-size: 39px; font-weight: 700; }
+
+/* the formula. A mark lies on what was pressed */
+.picture .formula-words { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .formula-numbers { font-size: 32px; font-variant-numeric: tabular-nums; }
+.origin-picture .formula-words { font-size: 36px; }
+.part { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.link { fill: none; stroke: var(--loose); stroke-width: 3; stroke-linecap: round; }
+.mark { fill: var(--lit); }
+
+/* battery, arm and lamp. What is in a battery flows, so it is white beads on ink */
+.battery-case { fill: var(--paper); stroke: var(--ink); stroke-width: 8; }
+.battery-cap, .charge { fill: var(--ink); }
+.charge-bead { fill: var(--paper); }
+.picture .charge-word { fill: var(--paper); paint-order: stroke; stroke: var(--ink); stroke-width: 14px; stroke-linejoin: round; font-size: 27px; font-weight: 700; }
+.battery-lead { fill: none; stroke: var(--ink); stroke-width: 15; stroke-linecap: round; }
+.load-square { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.wall { fill: var(--ink); }
+.string { fill: none; stroke: var(--ink); stroke-width: 4; }
+.rays { fill: none; stroke: var(--lit); stroke-width: 6; stroke-linecap: round; }
+.dark-wall { fill: var(--thing-dark); }
+.wall-cell { fill: none; stroke: var(--paper); stroke-width: 2.5; }
+.drop { fill: var(--lit); }
+
+/* the experiment. A marble is a thing, and so is the way that it rolls */
+.channel { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.book { stroke-width: 2.5; }
+.book.one { fill: var(--robot); stroke: var(--robot-dark); }
+.book.two { fill: var(--thing); stroke: var(--thing-dark); }
+.marble { fill: var(--metal); stroke: var(--thing-dark); stroke-width: 4; }
+.matchbox { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.striker { fill: var(--thing-dark); }
+.start-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.picture .knock { font-size: 34px; font-weight: 700; }
+.beat { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.on .beat, .beat.on { fill: var(--lit); }
+.picture .beat-word { font-weight: 700; }
+.next-spot { fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: next-spot 0.8s ease-in-out infinite alternate; }
+@keyframes next-spot { to { stroke-width: 8; } }
+.rolled { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.rolled.asked { fill: none; stroke-dasharray: 3 9; stroke-linecap: round; }
+.rolled-cuts { fill: none; stroke: var(--thing); stroke-width: 3; }
+.tape-case { fill: var(--thing); }
+.tape-strip { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.tape-marks { fill: none; stroke: var(--ink); stroke-width: 2; }
+.pencil { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.phone { fill: var(--thing); }
+.phone-screen { fill: var(--stage); }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+.slope-picture:not([data-step="0"]) .in-kit, .slope-picture[data-step="0"] .in-beat, .slope-picture:not([data-step="4"]) .in-film { display: none; }
+
+@media (max-width: 940px) {
+  .picture :is(.small-word, .box-word) { font-size: 30px; }
+  .picture .kind-head { font-size: 35px; }
+  .picture .kind-result { font-size: 41px; }
+  .picture .charge-word { font-size: 31px; }
+  .picture .kit-name { font-size: 32px; }
+  .picture .kit-job { font-size: 27px; }
+}

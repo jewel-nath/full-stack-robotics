@@ -1,0 +1,114 @@
+/* The pictures of this lesson. The stairs and their digits are in ../drawing/drawing.css. */
+
+/* ---- the two drivers ---- */
+
+.driver-plate { fill: color-mix(in srgb, var(--danger) calc(var(--heat, 0) * 70%), var(--thing)); } /* --heat goes from 0 to 1 */
+.driver-hole { fill: var(--stage); }
+.driver-chip { fill: var(--ink); }
+.driver-pin { fill: var(--metal); }
+.picture .driver-mark { fill: var(--paper); font-size: 40px; font-weight: 700; }
+.picture .driver-name { font-size: 25px; }
+.amp-bar { fill: none; stroke: var(--ink); stroke-width: 38; }
+.picture .unknown { fill: var(--quiet); font-size: 64px; font-weight: 700; }
+.need { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 12 9; }
+.picture .need-words { font-weight: 700; }
+.driver-wire { fill: none; stroke: var(--loose); stroke-width: 7; stroke-linejoin: round; }
+
+/* ---- the sticks ---- */
+
+.piece { fill: var(--sand); }
+.piece.pale-piece { fill: color-mix(in srgb, var(--sand) 45%, var(--paper)); }
+.laid { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.tenths { fill: none; stroke: var(--ink); stroke-width: 3; }
+.picture .stick-number { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .stick-number.on { font-size: 48px; }
+.lens-back { fill: var(--paper); }
+.lens-ring { fill: none; stroke: var(--ink); stroke-width: 6; }
+.lens-cone { fill: none; stroke: var(--ink); stroke-width: 2; }
+
+/* ---- 1000 = 10 × 10 × 10 ---- */
+
+.cell-piece { fill: var(--sand); stroke: var(--sand); stroke-width: 1; }
+.cell-piece.cut { stroke: var(--sand-dark); stroke-width: 2.5; }
+.cell-piece.opened-up { fill: var(--lit); stroke: var(--ink); }
+.cell-piece.away { display: none; }
+.cone { fill: var(--thing-pale); }
+.picture .cut-name { font-size: 32px; font-weight: 700; }
+.picture .cut-count { font-size: 25px; }
+.mark-thing { fill: var(--thing); }
+
+/* ---- things below the stairs, and several values below each other ---- */
+
+.pill { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.pill-line { stroke: var(--line); stroke-width: 3; }
+.photo { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.photo-sun { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2; }
+.photo-hill { fill: var(--thing); }
+.hair { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.picture .row-name { font-size: 26px; }
+.picture .row-number.empty { fill: var(--quiet); font-size: 28px; font-weight: 500; }
+.picture .row-number { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---- the pen in the hand, cricket pitches and Mars ---- */
+
+.pen { fill: var(--thing); }
+.pen-tip { fill: var(--ink); }
+.pitch { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.stumps { fill: none; stroke: var(--sand-dark); stroke-width: 3; }
+.flag-pole { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.flag { fill: var(--ink); }
+.picture .flag-words { fill: var(--paper); font-size: 36px; font-weight: 700; }
+.hint-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.planet { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; }
+.picture .planet-name { font-size: 40px; font-weight: 700; }
+.way { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.way.goal { stroke-dasharray: 14 12; }
+.pale .way { opacity: 0.45; }
+.height path { fill: none; stroke: var(--ink); stroke-width: 3; }
+.picture .height text { font-size: 32px; font-weight: 700; }
+.least { fill: none; stroke: var(--danger); stroke-width: 3; stroke-dasharray: 5 8; }
+.picture .least-words { fill: var(--danger); font-size: 25px; }
+.picture .lost { fill: var(--danger); font-size: 32px; font-weight: 700; }
+.craft-body { fill: var(--thing); stroke: var(--paper); stroke-width: 2; }
+.craft-panel { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
+.craft-dish { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; }
+
+/* ---- way, time and speed ---- */
+
+.clock-face { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.clock-ticks { fill: none; stroke: var(--ink); stroke-width: 4; }
+.clock-hand { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.clock-hub { fill: var(--ink); }
+.picture .clock-words { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.each-second { fill: none; stroke: var(--robot); stroke-width: 6; stroke-linecap: round; }
+.picture .metre-words { font-size: 25px; }
+.picture .undone { text-decoration: line-through; text-decoration-thickness: 6px; }
+.picture .taken { font-weight: 700; }
+
+/* ---- at home ---- */
+
+.charger { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.prong { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.blister { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.bottle { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.water { fill: var(--thing-pale); }
+.cap { fill: var(--thing); }
+.label { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.picture .print { font-size: 34px; font-weight: 700; }
+.picture .print.small { font-size: 25px; font-weight: 600; }
+.book { fill: var(--thing); }
+.ruler { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.ruler-marks { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.picture .ruler-number { font-size: 25px; font-weight: 700; }
+.pile { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.sheet-lines { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.single { fill: none; stroke: var(--ink); stroke-width: 3; }
+.picture .own-sheet { font-size: 56px; }
+.picture .pile-words { font-weight: 700; }
+
+@media (max-width: 940px) {
+  .picture :is(.driver-name, .cut-count, .metre-words, .least-words, .row-name, .print.small, .ruler-number) { font-size: 29px; }
+  .picture .kit text { font-size: 30px; }
+  .picture .need-words { font-size: 34px; }
+  .picture .cut-mark { font-size: 32px; }
+}

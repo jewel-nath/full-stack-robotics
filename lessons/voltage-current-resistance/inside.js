@@ -65,19 +65,19 @@ export class Inside extends Opened {
       const [near, far] = [CAP * side, LEAD * 2 * side].sort((a, b) => a - b);
       return [this.mesh(rod(9.2, from, to), colour, "cap"), this.mesh(rod(1.7, near, far), colour, "cap")];
     };
-    this.core = this.part(0, 0, this.mesh(rod(RADIUS - 0.35, -CAP + 0.5, CAP - 0.5), "#fbf6ea", "groove"), ...end(-1, "warm"), ...end(1, "cool"));
+    this.core = this.part(0, 0, this.mesh(rod(RADIUS - 0.35, -CAP + 0.5, CAP - 0.5), "--sand", "groove"), ...end(-1, "--warm"), ...end(1, "--cool"));
     this.film = this.mesh(new BufferGeometry(), "voltage", "film");
-    this.beads = Array.from({ length: BEADS.most }, () => this.mesh(new SphereGeometry(1.25, 14, 10), "#ffffff", "beads"));
+    this.beads = Array.from({ length: BEADS.most }, () => this.mesh(new SphereGeometry(1.25, 14, 10), "--paper", "beads"));
     this.core.add(this.film, ...this.beads);
     this.bands = [];
     this.halves = [true, false].map((upper) => {
-      const own = RINGS.map((x, n) => this.mesh(half([x - 2.3, x + 2.3].map((at) => [at, (n % 3 ? SLIM : THICK) + 0.12]), upper), "#ffffff", "coat"));
+      const own = RINGS.map((x, n) => this.mesh(half([x - 2.3, x + 2.3].map((at) => [at, (n % 3 ? SLIM : THICK) + 0.12]), upper), "--paper", "coat"));
       this.bands.push(own);
-      return this.part(0, 0, this.mesh(half(coat(), upper), "#ead2a8", "coat"), ...own);
+      return this.part(0, 0, this.mesh(half(coat(), upper), "--sand", "coat"), ...own);
     });
     this.parts = [this.core, ...this.halves];
     this.anchors = {
-      coat: [this.halves[0], 33, 6, 0, [36, -22]], cap: [this.core, -31, 9.2, 0, [-34, -46]],
+      coat: [this.halves[0], 0, SLIM, 0], cap: [this.core, -31, 9.2, 0, [-34, -46]],
       film: [this.core, 19, RADIUS, 0, [112, -50]], groove: [this.core, 15, -RADIUS + 0.4, 0, [112, 54]],
     };
     this.wind(300);

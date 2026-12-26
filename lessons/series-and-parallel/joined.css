@@ -1,0 +1,80 @@
+/* The pictures of this lesson. Wires, parts and signs are in ../drawing/drawing.css, the fuse in ../drawing/multimeter.css. */
+
+:is(.joined, .insides, .bench) .away:not(.lift, .rung) { display: none; }
+
+/* resistors on the ladder */
+.span { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.picture .span-words { font-size: 38px; font-weight: 700; }
+.picture .ohms { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* two robots at night */
+.night-sky { fill: var(--ink); }
+.night-road { fill: var(--thing); }
+.front-tyre { fill: var(--thing); stroke: var(--loose); stroke-width: 2.5; }
+.front-top { fill: var(--thing); }
+.front-inside { fill: var(--stage); }
+.headlight { stroke: var(--metal); stroke-width: 7; }
+.crack { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.picture .robot-name { font-size: 44px; font-weight: 700; }
+.picture .robots .robot-name { fill: var(--paper); }
+.picture .front .pole { fill: var(--ink); font-size: 34px; }
+.bench .front .pole { display: none; } /* the battery holder above it has the same signs */
+.front { --wire: 11px; }
+.front .flow circle { r: 4.4px; stroke: none; }
+
+@media (max-width: 940px) {
+  .picture .span-words { font-size: 48px; }
+  .picture .joined .amps { font-size: 46px; }
+  .picture .robot-name { font-size: 50px; }
+}
+
+/* the inside of a robot, and where a fuse belongs */
+.lamp { cursor: pointer; }
+.taken { opacity: 0.35; }
+.gap { fill: none; stroke: var(--stage); stroke-width: 17; opacity: 0; }
+.open > .gap { opacity: 1; }
+.sensor-body { fill: var(--thing); }
+.sensor-eye { fill: var(--metal); stroke: var(--thing-dark); stroke-width: 5; }
+.sensor-dot { fill: var(--thing-dark); }
+.sensor-dot.on { fill: var(--lit); }
+.picture .takes { font-size: 30px; font-weight: 700; }
+.spot-face, .number-face { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.picture .fuse-spot text { font-size: 28px; font-weight: 700; }
+.only-thought-of { stroke-width: 5; stroke-dasharray: 3 13; }
+.spark path { fill: var(--lit); stroke: var(--danger); stroke-width: 5; stroke-linejoin: round; }
+.spark.calm path { fill: var(--paper); stroke: var(--loose); }
+.picture .spark.calm text { fill: var(--quiet); }
+.picture .spark text { fill: var(--danger); font-weight: 700; }
+
+/* three crooked circuits */
+.crooked { --wire: 11px; }
+.crooked .inner { stroke-width: 8; }
+.crooked.asking .flow { opacity: 0; }
+.number-face.chosen { fill: var(--lit); }
+.picture .number { font-size: 32px; font-weight: 700; }
+
+@media (max-width: 940px) {
+  .picture .insides .amps { font-size: 50px; }
+  .picture .takes { font-size: 36px; }
+  .picture .insides text { font-size: 34px; }
+}
+
+/* on the table */
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench .thing.away { display: inline; opacity: 0; visibility: hidden; }
+.bench:not(.gathering) .kit { display: none; }
+.bench:not(.gathering) .far, .gathering .hole-name { display: none; } /* the far end of the board is outside the picture */
+.one-out .cell:first-of-type { opacity: 0.12; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.picture .what-for { fill: var(--quiet); font-size: 22px; }
+
+@media (max-width: 940px) {
+  .picture .kit text { font-size: 29px; }
+  .picture .kit .what-for { font-size: 26px; }
+  .picture .gathering .rail-sign { font-size: 32px; }
+  .gathering .meter-mark { font-size: 28.5px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+}

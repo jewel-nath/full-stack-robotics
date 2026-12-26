@@ -27,7 +27,7 @@ export function arm(longs) {
   const load = parcel();
   const parts = [part(upper, 32), part(fore, 28), svg("g", {}, hand(end), svg("g", { transform: `translate(${end} 0)` }, load))];
   const joints = [disc(20), disc(15), disc(13)].map((one) => svg("g", {}, one));
-  const base = svg("g", {},
+  const base = svg("g", { class: "arm-base" },
     svg("path", { class: "arm-part", d: "M-30 18H30L46 94H-46Z" }), svg("path", { class: "arm-band", d: "M-37 70H37" }), box(-70, 92, 140, SHOULDER - 92, 9, "arm-motor"), box(-36, -26, 72, 52, 9, "arm-motor"));
   return {
     node: svg("g", { class: "arm" }, base, parts[2], parts[1], parts[0], joints),
