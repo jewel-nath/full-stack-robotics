@@ -5,12 +5,15 @@ import { ROBOT_WHEEL, robot } from "./drawing/robot.js";
 import * as list from "./list.js";
 import { path } from "./needs.js";
 import { together, tongue, translate } from "./player/language.js";
+import { next as nextOf, progress } from "./player/memory.js";
+import { COMMON } from "./player/words.js";
 import { picture } from "./projects.js";
 
 const { PARTS, PROJECTS, STEPS, WAY } = together({ ...list });
 const words = together({
   bn: {
-    path: "প্রথম তার থেকে নিজের robot পর্যন্ত, ছবি নেড়ে শেখা", other: "English", first: "এখান থেকে শুরু", next: "এরপর এটা", open: "শুরু করো", done: "শেষ করেছো",
+    path: "প্রথম তার থেকে নিজের robot পর্যন্ত, ছবি নেড়ে শেখা", other: "English", first: "এখান থেকে শুরু", next: "এরপর এটা", stopped: "এখানে থেমেছিলে: {place}", open: "শুরু করো", goOn: "চালিয়ে যাও", done: "শেষ করেছো", begun: "{place} পর্যন্ত",
+    sofar: "{ready}টা তৈরি lesson-এর {done}টা শেষ করেছো।", all: "যে {ready}টা lesson তৈরি, সব কটা শেষ করেছো!",
     what: {
       "voltage-current-resistance": "একটা LED পুড়ে যায়, আরেকটা বাঁচে। কেন, সেটা ছবি নেড়ে বোঝো। শেষে নিজের meter দিয়ে মিলিয়ে দেখো।",
       multimeter: "একটা মরা robot-এ meter ছুঁইয়ে দোষটা খুঁজে বের করো। আর একটা fuse উড়িয়ে দেখো, এখানে যার দাম লাগে না।",
@@ -29,9 +32,13 @@ const words = together({
     projects: "এগুলো নিজে বানাতে পারবে", links: "আগে নিজে চলা, তারপর হাত, তারপর দুটো এক robot-এ, তারপর ওড়া আর হাঁটা। নকশাগুলো open source হলে link এখানেই বসবে।", after: "ধাপ {n}-এর পরে",
     inside: "কোন ধাপে কী শিখবে", order: "ধাপ 1, 2 আর 3 পাশাপাশি চলে, বাকিগুলো একটার পর একটা। হলুদ নামগুলো এখনই খোলা যায়।", topics: "সব বিষয়",
     count: "{n}টা lesson", some: "{n}টা lesson, {ready}টা তৈরি",
+    everybody: "এই course সবার", free: "এটা open source: যে কেউ পড়তে পারে, বদলাতে পারে, নতুন lesson যোগ করতে পারে।",
+    tell: "কোথাও বুঝতে না পারলে বা ভুল পেলে জানাও। প্রতিটা screen-এর নিজের link আছে, সেটা copy করে সাথে দাও।",
+    stays: "কোনো login নেই। তুমি কতদূর গেছো, সেটা শুধু এই browser মনে রাখে।", report: "GitHub-এ জানাও", source: "সব code আর পুরো course",
   },
   en: {
-    path: "From the first wire to a robot of your own, in pictures that you can move", other: "বাংলা", first: "Start here", next: "This one next", open: "Begin", done: "You have finished it",
+    path: "From the first wire to a robot of your own, in pictures that you can move", other: "বাংলা", first: "Start here", next: "This one next", stopped: "You stopped here: {place}", open: "Begin", goOn: "Go on", done: "You have finished it", begun: "up to {place}",
+    sofar: "You have finished {done} of the {ready} lessons that are ready.", all: "You have finished all {ready} lessons that are ready!",
     what: {
       "voltage-current-resistance": "One LED burns out, another one lives. Find out why by moving the picture. Then check it with a meter of your own.",
       multimeter: "Find the fault in a dead robot with a meter. And blow a fuse, here where it costs nothing.",
@@ -50,26 +57,33 @@ const words = together({
     projects: "You can build these yourself", links: "First driving itself, then an arm, then both in one robot, then flying and walking. The links come here when the designs are open source.", after: "After step {n}",
     inside: "What you learn in each step", order: "Steps 1, 2 and 3 go side by side, the others one after the other. The yellow names can be opened now.", topics: "All topics",
     count: "{n} lessons", some: "{n} lessons, {ready} ready",
+    everybody: "This course is everybody's", free: "It is open source: anybody can read it, change it and add lessons to it.",
+    tell: "Is something hard to understand, or wrong? Tell us. Each screen has a link of its own: copy it and send it along.",
+    stays: "There is no login. How far you have come is remembered by this browser only.", report: "Tell us on GitHub", source: "All of the code and the course",
   },
 }[tongue]);
 
 const $ = (one) => document.querySelector(one);
 const fill = (words, values) => words.replace(/\{(\w+)\}/g, (_, name) => values[name]);
 const all = (step) => step.groups.flatMap((group) => group.lessons);
-const link = (folder) => `${folder}/index.html?${tongue}`;
-const finished = (one) => localStorage.getItem(`done:${one.folder}`);
+const begun = (one) => (progress(one.folder).done ? null : progress(one.folder).at); // the screen where somebody stopped
+const link = (one) => `${one.folder}/?${tongue}${begun(one) ? `#${begun(one)}` : ""}`;
+const place = (key) => `${COMMON[tongue].parts[key.split("-")[0]]} ${Number(key.split("-")[1]) + 1}`; // "learn-4" is Learn 5
 const lessons = STEPS.flatMap(all);
 const ready = lessons.filter((one) => one.folder);
 const MATHEMATICS = 3; // this step is learned beside the others, whenever one of them needs it. So nobody is sent there from here
 const way = path(list.STEPS).filter((one) => one.folder && one.step !== MATHEMATICS);
-const next = ready.find((one) => one.folder === (way.find((other) => !finished(other)) ?? way[0]).folder); // the first on the way that has not been finished yet
+const { folder } = nextOf(ready, way);
+const next = ready.find((one) => one.folder === folder);
+const done = ready.filter((one) => progress(one.folder).done).length;
 
 $(".path").textContent = words.path;
 translate($(".other"), words.other);
-$(".now").textContent = next === ready[0] ? words.first : words.next;
+$(".now").textContent = begun(next) ? fill(words.stopped, { place: place(begun(next)) }) : next === ready[0] ? words.first : words.next;
 $(".lead h3").textContent = next[tongue];
 $(".what").textContent = words.what[next.folder];
-Object.assign($(".go"), { textContent: words.open, href: link(next.folder) });
+Object.assign($(".go"), { textContent: begun(next) ? words.goOn : words.open, href: link(next) });
+if (done) $(".sofar").textContent = fill(done < ready.length ? words.sofar : words.all, { done, ready: ready.length });
 $(".goal h2").innerHTML = words.goal.map((half) => `<span>${half}</span>`).join(" ");
 $(".goal p").textContent = words.method;
 $(".places").innerHTML = WAY.map(({ [tongue]: [name, question] }) => `<li><b>${name}</b> <span>${question}</span></li>`).join("");
@@ -94,11 +108,12 @@ $(".family").append(...PROJECTS.map(({ name, after, [tongue]: what }) => {
 
 const count = (some) => {
   const open = some.filter((one) => one.folder).length;
-  return fill(open ? words.some : words.count, { n: some.length, ready: open });
+  return fill(open ? words.some : words.count, { n: some.length, ready: open }).replace(/^1 lessons/, "1 lesson");
 };
 const lesson = (one) => {
-  const mark = one.folder && finished(one) ? ` <span class="done">${words.done}</span>` : "";
-  return `<li>${one.folder ? `<a href="${link(one.folder)}">${one[tongue]}</a>${mark}` : one[tongue]}</li>`;
+  if (!one.folder) return `<li>${one[tongue]}</li>`;
+  const mark = progress(one.folder).done ? `<span class="done">${words.done}</span>` : begun(one) ? `<span class="begun">${fill(words.begun, { place: place(begun(one)) })}</span>` : "";
+  return `<li><a href="${link(one)}">${one[tongue]}</a> ${mark}</li>`;
 };
 $(".inside h2").textContent = words.inside;
 $(".inside .under").textContent = words.order;
@@ -106,6 +121,10 @@ $(".index").innerHTML = STEPS.map((step) => `<section id="step-${step.n}">
   <h3>${stop(step.n)}${step[tongue].name}</h3>
   <div><p class="count">${count(all(step))}</p>${step.groups.map((group) => `${group[tongue] && `<h4>${group[tongue]}</h4>`}<ol start="${group.lessons[0].n}">${group.lessons.map(lesson).join("")}</ol>`).join("")}</div>
   ${step.topics.length ? `<div><h4>${words.topics}</h4><dl>${step.topics.map(({ [tongue]: [name, about] }) => `<div><dt>${name}</dt> <dd>${about}</dd></div>`).join("")}</dl></div>` : ""}</section>`).join("");
+
+const HOME = "https://github.com/jewel-nath/full-stack-robotics";
+$(".everybody").innerHTML = `<h2>${words.everybody}</h2><p>${words.free}</p><p>${words.tell}</p><p>${words.stays}</p>
+  <p class="links"><a href="${HOME}/issues/new?template=stuck.yml">${words.report}</a> <a href="${HOME}">${words.source}</a></p>`;
 if (location.hash) $(location.hash)?.scrollIntoView(); // the parts were not there when the page was opened
 
 // The robot drives once along the way of a project, from the idea to the finished robot, and stays there.

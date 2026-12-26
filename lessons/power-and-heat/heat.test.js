@@ -1,4 +1,4 @@
-// Run with: node --test "lessons/**/*.test.js"
+// Run with: npm test
 // Checks the numbers that the lesson shows. The worked example of the Robotics Wiki's page "Motor heat" stands in the servo's test.
 
 import assert from "node:assert/strict";

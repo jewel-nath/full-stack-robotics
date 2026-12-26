@@ -1,4 +1,4 @@
-// Run with: node --test "lessons/**/*.test.js"
+// Run with: npm test
 // Checks the numbers that the lesson shows. What Adafruit and Pololu say of their motors, and the Robotics Wiki's calculator, are the measure.
 
 import assert from "node:assert/strict";

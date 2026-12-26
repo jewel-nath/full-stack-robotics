@@ -35,7 +35,7 @@ export const WORDS = {
           "Robot-এ এটা রোজ লাগে। একটা sensor তাপ মাপে, আর robot-কে একটা সংখ্যা পাঠায়। তার সূত্র বলে: এত গরম হলে, এই সংখ্যা। Robot-এর দরকার উল্টোটা: এই সংখ্যা এলে, কত গরম? শেষ practice-এ সেটা তুমিই বের করবে।",
         ],
         remember: "সূত্রে যে একা থাকে, সূত্র সরাসরি শুধু তাকেই দেয়।",
-        aside: ["speed = পথ ÷ সময়, এটা তো আগেই দেখেছি?", "হ্যাঁ, <a href=\"../units/index.html?bn#learn-9\">এককের lesson-এ</a>। ওটা আলাদা সূত্র না, এই একই সূত্র, ঘোরানো। একটা থেকে অন্যটা কীভাবে আসে, এখানে সেটাই দেখবে। তখন পথ, speed আর সময়, তিনটার জন্য একটা সূত্রই যথেষ্ট।"],
+        aside: ["speed = পথ ÷ সময়, এটা তো আগেই দেখেছি?", "হ্যাঁ, <a href=\"../units/?bn#learn-9\">এককের lesson-এ</a>। ওটা আলাদা সূত্র না, এই একই সূত্র, ঘোরানো। একটা থেকে অন্যটা কীভাবে আসে, এখানে সেটাই দেখবে। তখন পথ, speed আর সময়, তিনটার জন্য একটা সূত্রই যথেষ্ট।"],
       },
       {
         name: "=",
@@ -136,7 +136,7 @@ export const WORDS = {
           "অক্ষরেও একই দুই ধাপ। t = d ÷ v, দুই পাশ × v: t × v = d। এবার দুই পাশ ÷ t: v = d ÷ t। আগের সেই সূত্রটাই।",
         ],
         remember: "দাগের নিচে থাকলে দুই ধাপ: আগে তাকে দিয়ে গুণ, তারপর তার পাশে যা রইলো, সেটা দিয়ে ভাগ।",
-        aside: ["আর উত্তরের একক?", "এককেরও একই হিসাব, যেমন দেখেছো <a href=\"../units/index.html?bn#learn-10\">এককের lesson-এ</a>: 6 m ÷ 4 s = 1.5 m/s। অন্য এককেও এটা চলে। Battery কতটা জমা রাখে, সেটা লেখা থাকে mAh-এ: mA, মানে milliampere, গুণ h, মানে ঘণ্টা (hour)। ওটাকে ঘণ্টা দিয়ে ভাগ করলে h কাটা যায়, থাকে mA।"],
+        aside: ["আর উত্তরের একক?", "এককেরও একই হিসাব, যেমন দেখেছো <a href=\"../units/?bn#learn-10\">এককের lesson-এ</a>: 6 m ÷ 4 s = 1.5 m/s। অন্য এককেও এটা চলে। Battery কতটা জমা রাখে, সেটা লেখা থাকে mAh-এ: mA, মানে milliampere, গুণ h, মানে ঘণ্টা (hour)। ওটাকে ঘণ্টা দিয়ে ভাগ করলে h কাটা যায়, থাকে mA।"],
       },
       {
         name: "কোনটা আগে",
@@ -226,7 +226,7 @@ export const WORDS = {
         how: [
           "TMP36 নামের একটা sensor তাপ মাপে, আর robot-কে একটা সংখ্যা পাঠায়। 0 °C-এ সংখ্যাটা 0.5, আর প্রতি °C-তে সেটা 0.01 বাড়ে।",
           "তাই সংখ্যা = 0.5 + 0.01 × T। T হলো কত °C, সময় না। Robot পড়লো 0.75।",
-          `(সংখ্যাটার একক volt। এখানে সেটা না জানলেও চলে, আছে <a href="../voltage-current-resistance/index.html?bn#learn-4">বিদ্যুতের প্রথম lesson-এ</a>।)`,
+          `(সংখ্যাটার একক volt। এখানে সেটা না জানলেও চলে, আছে <a href="../voltage-current-resistance/?bn#learn-4">বিদ্যুতের প্রথম lesson-এ</a>।)`,
         ],
         unit: "°C",
         replies: {
@@ -266,7 +266,7 @@ export const WORDS = {
           "2 cm দাগে একটা coin রাখো, আর 28 cm দাগে একটা। Coin-এর মাঝখানটা দাগের ওপর। Ruler সোজা থাকার কথা।",
           "2 cm দাগে আরেকটা coin দাও। এবার কাত হওয়ার কথা। দেখা হলে সব coin তুলে নাও।",
         ],
-        after: [`কেন 2 আর 28? দুটোই মাঝখান থেকে 13 cm দূরে। Coin যত দূরে বসে, তত জোরে টানে, পার্কের see-saw-এর মতো (কেন, আছে <a href="../torque/index.html?bn">torque-এর lesson-এ</a>)। তাই দুই পাশ সমান দূরে থাকতে হবে। সমান coin-এও কাত হলে ওদের মাঝখান আবার দাগে আনো।`],
+        after: [`কেন 2 আর 28? দুটোই মাঝখান থেকে 13 cm দূরে। Coin যত দূরে বসে, তত জোরে টানে, পার্কের see-saw-এর মতো (কেন, আছে <a href="../torque/?bn">torque-এর lesson-এ</a>)। তাই দুই পাশ সমান দূরে থাকতে হবে। সমান coin-এও কাত হলে ওদের মাঝখান আবার দাগে আনো।`],
       },
       {
         name: "মোট কয়টা",
@@ -314,7 +314,7 @@ export const WORDS = {
           "কাগজে-কলমে: {all} − 3 = {rest}, আর {rest} ÷ 2 = {each}। এবার প্যাকেট খুলে গোনো।",
           "মিলে গেলে তুমি একটা সূত্র হাতে ধরে ঘোরালে: যা জানা ছিল না, তাকে একা করলে, আর পাল্লা একবারও মিথ্যা বলেনি।",
           "না মিললে তিনটা জিনিস দেখো। সব coin কি একই মাপের? স্তূপের মাঝখান কি ঠিক দাগে ছিল? দুই প্যাকেটে কি সমান coin ছিল?",
-          `এই কায়দা এখনই কাজে লাগবে: <a href="../voltage-current-resistance/index.html?bn#learn-10">বিদ্যুতের প্রথম lesson-এ</a> একটা সূত্র তিনভাবে ঘোরাতে হয়।`,
+          `এই কায়দা এখনই কাজে লাগবে: <a href="../voltage-current-resistance/?bn#learn-10">বিদ্যুতের প্রথম lesson-এ</a> একটা সূত্র তিনভাবে ঘোরাতে হয়।`,
         ],
         sources: [
           `1.5 m/s: হিসাব করা, 6 ÷ 4। এটা গড় speed। আসল robot-কে শুরুতে speed তুলতে আর শেষে থামতে হয়, তাই মাঝে সে আরও দ্রুত চলে। <a href="${WALKING}">20 থেকে 59 বছরের মানুষ হাঁটে</a> 1.31 থেকে 1.43 m/s-এ, আর <a href="${WIKI}/robots/tiago.html">TIAGo</a> নামের একটা robot সর্বোচ্চ 1.5-এ।`,
@@ -347,7 +347,7 @@ export const WORDS = {
           "Robots need this every day. A sensor measures how warm it is and sends a number. Its formula says: this warm, so this number. The robot needs the opposite: this number, so how warm? You find that out in the last practice.",
         ],
         remember: "A formula gives you what stands alone in it.",
-        aside: ["speed = distance ÷ time: haven't I seen that before?", "Yes, <a href=\"../units/index.html?en#learn-9\">in the lesson on units</a>. It is not another formula, it is this very one, turned round. Here you see how the one comes out of the other. Then one formula is enough for all three: distance, speed and time."],
+        aside: ["speed = distance ÷ time: haven't I seen that before?", "Yes, <a href=\"../units/?en#learn-9\">in the lesson on units</a>. It is not another formula, it is this very one, turned round. Here you see how the one comes out of the other. Then one formula is enough for all three: distance, speed and time."],
       },
       {
         name: "=",
@@ -448,7 +448,7 @@ export const WORDS = {
           "The same two steps in letters. t = d ÷ v, both sides × v: t × v = d. Now both sides ÷ t: v = d ÷ t. It is the formula that you had before.",
         ],
         remember: "Below the line it takes two steps: first multiply by it, then divide by what is left beside it.",
-        aside: ["And the unit of the answer?", "You reckon with units in the same way, as <a href=\"../units/index.html?en#learn-10\">in the lesson on units</a>: 6 m ÷ 4 s = 1.5 m/s. That works with other units too. How much a battery stores is written in mAh: mA, milliampere, times h, an hour. Divide that by hours, and the h goes away: mA is left."],
+        aside: ["And the unit of the answer?", "You reckon with units in the same way, as <a href=\"../units/?en#learn-10\">in the lesson on units</a>: 6 m ÷ 4 s = 1.5 m/s. That works with other units too. How much a battery stores is written in mAh: mA, milliampere, times h, an hour. Divide that by hours, and the h goes away: mA is left."],
       },
       {
         name: "Which one first",
@@ -538,7 +538,7 @@ export const WORDS = {
         how: [
           "A sensor called TMP36 measures the temperature and sends the robot a number. At 0 °C the number is 0.5, and with each °C it grows by 0.01.",
           "So number = 0.5 + 0.01 × T. T is how many °C, not the time. The robot reads 0.75.",
-          `(The unit of the number is the volt. You do not need to know it here, it comes <a href="../voltage-current-resistance/index.html?en#learn-4">in the first lesson on electricity</a>.)`,
+          `(The unit of the number is the volt. You do not need to know it here, it comes <a href="../voltage-current-resistance/?en#learn-4">in the first lesson on electricity</a>.)`,
         ],
         unit: "°C",
         replies: {
@@ -578,7 +578,7 @@ export const WORDS = {
           "Put a coin on 2 cm and one on 28 cm, their middles on the marks. The ruler should stay level.",
           "Put one more coin on the 2 cm mark. Now it should tip. Then take all coins off.",
         ],
-        after: [`Why 2 and 28? Both are 13 cm from the middle. The further out a coin lies, the harder it pulls, as on a see-saw (more <a href="../torque/index.html?en">in the lesson on torque</a>). If it tips with equal coins, bring their middles back onto the marks.`],
+        after: [`Why 2 and 28? Both are 13 cm from the middle. The further out a coin lies, the harder it pulls, as on a see-saw (more <a href="../torque/?en">in the lesson on torque</a>). If it tips with equal coins, bring their middles back onto the marks.`],
       },
       {
         name: "How many in all",
@@ -626,7 +626,7 @@ export const WORDS = {
           "On paper: {all} − 3 = {rest}, and {rest} ÷ 2 = {each}. Now open a packet and count.",
           "If it fits, you have turned a formula round with your own hands: you got the one that you did not know alone, and the balance stayed true all the way.",
           "If it does not fit, look at three things. Are all coins of one size? Was the middle of each pile exactly on its mark? Did both packets have the same number of coins?",
-          `You will need this very soon: <a href="../voltage-current-resistance/index.html?en#learn-10">in the first lesson on electricity</a> a formula has to be turned round in three ways.`,
+          `You will need this very soon: <a href="../voltage-current-resistance/?en#learn-10">in the first lesson on electricity</a> a formula has to be turned round in three ways.`,
         ],
         sources: [
           `1.5 m/s: computed, 6 ÷ 4. It is an average speed. A real robot has to speed up at the start and stop at the end, so in between it goes faster. <a href="${WALKING}">People of 20 to 59 walk</a> at 1.31 to 1.43 m/s, and a robot called <a href="${WIKI}/robots/tiago.html">TIAGo</a> drives 1.5 at most.`,

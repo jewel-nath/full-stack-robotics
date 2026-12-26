@@ -177,7 +177,7 @@ export const WORDS = {
           "না। 12.9 হলো 30-এর কম, তাই শুরুতে সে ধরে রাখে। কিন্তু 10-এর বেশি, তাই গরম হয়ে হাত ছেড়ে দেয়।",
         ],
         remember: "motor মেলাও rated torque দিয়ে, stall দিয়ে না।",
-        aside: ["নড়ছে না, তবু গরম হয় কেন?", '<a href="../power-and-heat/index.html?bn">“Power আর তাপ” lesson-এ</a> সেটা আছে। ছোট করে: ধরে রাখতে motor-এর ভেতরে বিদ্যুৎ চলে, আর তাতে ভেতরের তামার তারটা গরম হয়।', "কতক্ষণ পারবে, সেটা যারা বানায় তারা লেখে না। ঘর কত গরম আর motor আগে কতটা খেটেছে, তার ওপরও সেটা নির্ভর করে।"],
+        aside: ["নড়ছে না, তবু গরম হয় কেন?", '<a href="../power-and-heat/?bn">“Power আর তাপ” lesson-এ</a> সেটা আছে। ছোট করে: ধরে রাখতে motor-এর ভেতরে বিদ্যুৎ চলে, আর তাতে ভেতরের তামার তারটা গরম হয়।', "কতক্ষণ পারবে, সেটা যারা বানায় তারা লেখে না। ঘর কত গরম আর motor আগে কতটা খেটেছে, তার ওপরও সেটা নির্ভর করে।"],
       },
       {
         name: "Motor বাছা",
@@ -497,7 +497,7 @@ export const WORDS = {
           "No. 12.9 is less than 30, so at first it holds. But it is more than 10, so it gets hot and lets the arm go.",
         ],
         remember: "go by the rated torque, not the stall torque.",
-        aside: ["It does not move, so why does it get hot?", 'That is in <a href="../power-and-heat/index.html?en">the lesson “Power and heat”</a>. In short: to hold something, electricity has to flow in the motor, and that warms the copper wire in it.', "How long it can hold, its maker does not say. It also depends on how warm the room is, and on what the motor did before."],
+        aside: ["It does not move, so why does it get hot?", 'That is in <a href="../power-and-heat/?en">the lesson “Power and heat”</a>. In short: to hold something, electricity has to flow in the motor, and that warms the copper wire in it.', "How long it can hold, its maker does not say. It also depends on how warm the room is, and on what the motor did before."],
       },
       {
         name: "Choose a motor",

@@ -1,4 +1,4 @@
-// Run with: node --test "lessons/**/*.test.js"
+// Run with: npm test
 // Checks the numbers that the lesson shows and says, and the wiring that it asks people to build.
 
 import assert from "node:assert/strict";

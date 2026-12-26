@@ -97,7 +97,7 @@ export const WORDS = {
         name: "Motor-এর নিজের ঠেলা",
         title: "ঘুরন্ত motor নিজেও ঠেলে",
         lines: [
-          "Load-shedding-এর generator-এ engine একটা coil ঘোরায়, magnet-এর পাশে। তাতেই voltage তৈরি হয়। Motor-এর ভেতরেও coil আর magnet, তাই ঘুরলে সে নিজেও voltage বানায়। কেন এমন হয়, সেটা <a href=\"../dc-motor/index.html?bn#learn-3\">“DC motor” lesson-এ</a>।",
+          "Load-shedding-এর generator-এ engine একটা coil ঘোরায়, magnet-এর পাশে। তাতেই voltage তৈরি হয়। Motor-এর ভেতরেও coil আর magnet, তাই ঘুরলে সে নিজেও voltage বানায়। কেন এমন হয়, সেটা <a href=\"../dc-motor/?bn#learn-3\">“DC motor” lesson-এ</a>।",
           "ছবিতে motor-এর ভেতরে তাই একটা ছোট battery। চাকা যত জোরে ঘোরে, সেটা তত বড়। ওর + বড় battery-র + এর মুখোমুখি, তাই সে ঠেলে উল্টো দিকে।",
           "[brake:Brake করো]। বড় battery এই পথে নেই, তাই ছোটটা একাই ফোঁটা চালায়, উল্টো দিকে। Current উল্টো, তাই coil-এর N আর S-ও উল্টো। Magnet তখন coil-কে টানে পেছনের দিকে, সাথে চাকাকেও।",
           "চাকা যত ধীর হয়, ছোট battery তত ছোট, আর শেষে কিছুই চলে না। সাইকেলের dynamo-ও এমন: বাতি জ্বললে pedal ভারী লাগে।",
@@ -406,7 +406,7 @@ export const WORDS = {
         name: "The motor's own push",
         title: "A turning motor pushes too",
         lines: [
-          "In a generator for power cuts an engine turns a coil beside a magnet, and that makes a voltage. A motor has both, so it makes one too when it turns. Why: in <a href=\"../dc-motor/index.html?en#learn-3\">“DC motor”</a>.",
+          "In a generator for power cuts an engine turns a coil beside a magnet, and that makes a voltage. A motor has both, so it makes one too when it turns. Why: in <a href=\"../dc-motor/?en#learn-3\">“DC motor”</a>.",
           "So there is a small battery in the motor, larger the faster it turns. Its + faces the + of the large one, so it pushes the other way.",
           "[brake:Brake]. The large battery is not in this loop, so the small one drives the beads alone, the other way. That swaps the coil's N and S, and the magnets pull coil and wheel back.",
           "The wheel slows, the small battery shrinks, until nothing moves. So with a bicycle's dynamo: lamp on, heavy pedals.",

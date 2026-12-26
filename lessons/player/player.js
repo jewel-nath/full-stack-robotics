@@ -19,6 +19,7 @@
 
 import { find } from "../list.js";
 import { together, tongue, translate } from "./language.js";
+import { opened } from "./memory.js";
 import { number } from "./number.js";
 import { COMMON } from "./words.js";
 
@@ -63,7 +64,7 @@ class Page {
     const { course, n, count } = find(folder);
     document.title = words.title;
     document.body.innerHTML = `
-      <header><h1>${words.title}</h1><a class="place" href="../index.html?${tongue}"><span>${fill(words.place, { course: course[tongue], n, count })}</span><span>${words.all}</span></a><nav class="parts"></nav><a class="other"></a></header>
+      <header><h1>${words.title}</h1><a class="place" href="../?${tongue}"><span>${fill(words.place, { course: course[tongue], n, count })}</span><span>${words.all}</span></a><nav class="parts"></nav><a class="other"></a></header>
       <main><div class="picture"></div><section class="words"><div class="text"></div><div class="steps"><button type="button" class="before">${words.before}</button><button type="button" class="more" aria-label="${words.more}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V19M5.5 12.5L12 19L18.5 12.5"/></svg><span>${words.more}</span></button><button type="button" class="next"></button></div></section></main>`;
     this.folder = folder;
     this.picture = document.querySelector(".picture");
@@ -71,7 +72,7 @@ class Page {
     this.nav.innerHTML = PARTS.map((part) => `<div data-part="${part}"><button type="button" data-go="${part}-0">${words.parts[part]}</button>
       <span>${words[part].map((one, i) => `<button type="button" data-go="${part}-${i}" title="${one.name}" aria-label="${words.parts[part]} ${i + 1}: ${one.name}"></button>`).join("")}</span></div>`).join("");
     document.querySelector(".before").addEventListener("click", () => this.step(-1));
-    document.querySelector(".next").addEventListener("click", () => (this.neighbour(1) ? this.step(1) : location.assign(`../index.html?${tongue}`)));
+    document.querySelector(".next").addEventListener("click", () => (this.neighbour(1) ? this.step(1) : location.assign(`../?${tongue}`)));
     translate(document.querySelector(".other"), words.other);
     this.picture.append(this.rest());
     this.goesOn();
@@ -166,7 +167,7 @@ class Page {
       one.toggleAttribute("aria-current", one.dataset.go === key);
     });
     this.nav.querySelectorAll("div").forEach((one) => one.classList.toggle("open", one.dataset.part === part));
-    if (!after) localStorage.setItem(`done:${this.folder}`, "yes");
+    opened(this.folder, key, this.keys);
     this.lesson.open(key);
     this.refresh();
   }

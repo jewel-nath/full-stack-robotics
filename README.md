@@ -1,21 +1,45 @@
 # Full Stack Robotics
 
-**From programmer to full stack robotics engineer, by building.** The goal is to understand the whole of a robot project yourself: idea, concept, planning, component selection, mechanical and electrical design, software and test, up to the finished robot. Sixteen steps in four parts, with all the basics of electronics, mechanics, mathematics, physics and circuit boards, and something to build at the end of each, from one motor to a product. Pictures first, formulas later, and no expensive AI needed. With interactive lessons in Bangla and English.
+**From programmer to full stack robotics engineer, by building.** A free course in Bangla and English, with interactive lessons: one idea on each screen, in pictures that you can move.
 
-**Programmer থেকে full stack robotics engineer, বানাতে বানাতে।** লক্ষ্য হলো একটা robot project-এর পুরোটা নিজে বোঝা: idea, concept, planning, component selection, mechanical আর electrical design, software আর test হয়ে শেষ robot পর্যন্ত। চার ভাগে ষোলোটা ধাপ: electronics, mechanical, গণিত, physics আর PCB-র পুরো basics, আর প্রতিটার শেষে কিছু একটা বানানো, একটা motor থেকে একটা product পর্যন্ত। ছবি আগে, সূত্র পরে, দামি AI লাগে না। সাথে বাংলা আর English-এ interactive lesson।
+**Programmer থেকে full stack robotics engineer, বানাতে বানাতে।** বাংলা আর English-এ একটা free course, সাথে interactive lesson: প্রতিটা screen-এ একটা কথা, আর ছবি নেড়ে শেখা।
 
-**State, 2026-12-26:** the order and the names of the sixteen steps are decided, and so are the three parts of a lesson (Learn, Practice, Build) and the look. Of the 147 lessons ten lessons are made: in electronics voltage, current, resistance; the multimeter; power and heat; series and parallel; the H-bridge; and the DC motor. In mechanics torque. In mathematics units, proportion and turning a formula round. · **অবস্থা:** ষোলো ধাপের ক্রম আর নাম পাকা, lesson-এর তিন ভাগ (শেখো, Practice, বানাও) আর চেহারাও। 147টা lesson-এর দশটা lesson তৈরি: electronics-এ Voltage, current, resistance; Multimeter; Power আর তাপ; Series আর parallel; H-bridge; আর DC motor। Mechanical-এ Torque। গণিতে একক, অনুপাত আর সূত্র ঘোরানো।
+**Open the lessons · Lesson-গুলো খোলো: [jewel-nath.github.io/full-stack-robotics](https://jewel-nath.github.io/full-stack-robotics/)**
 
-| Open | For |
+[![A screen of the first lesson: on the left a circuit with four batteries, a resistor and a shining LED, on the right the words that explain it](docs/lesson.jpg)](https://jewel-nath.github.io/full-stack-robotics/voltage-current-resistance/)
+
+## The course
+
+You learn to understand the whole of a robot project yourself: idea, concept, planning, component selection, mechanical and electrical design, software and test, up to the finished robot. There are sixteen steps with 147 lessons, and at the end of each step you build something, from one motor to a product. Pictures first, formulas later, and no expensive AI needed.
+
+| Part | Steps |
 |---|---|
-| **[plan.bn.md](plan.bn.md)** | পুরো plan, বাংলায়: ষোলোটা ধাপে কী শিখবে, কতটা গভীরে, কী বানাবে, কোন tool-এ, আর চাকরির প্রস্তুতি |
-| **[plan.en.md](plan.en.md)** | the same plan in English |
-| **[lessons/](lessons/README.md)** | the lessons, how they look and how the next one is made. Show them with `python -m http.server 8771 --bind 127.0.0.1 --directory lessons` |
-| [mockups/](mockups/index.html) | the seven looks that were tried on the H-bridge. "Coloured wires" was chosen, and lives on in `lessons/`. Kept to look back at, not worked on |
-| [research/lesson-design.md](research/lesson-design.md) | how a lesson is made, and why: a well-liked lesson taken apart, four studies, eleven rules |
-| [research/lesson-order.md](research/lesson-order.md) | in which order the lessons are learned, and how that was checked |
-| [research/job-skills/](research/job-skills/README.md) | what 627 open robotics jobs ask for, and the script that counts it |
+| The foundations | electronics · mechanics · mathematics and physics · programming |
+| One joint, then the plan of a whole robot | microcontroller and sensors · motor control · PCB design · system design |
+| Whole robots | ROS 2 and simulation · mobile robot and navigation · robot arm · AI and robot learning |
+| Flying, walking and a product of your own | drone · walking robot · integration, test and safety · product |
 
-**Facts live in the [Robotics Wiki](https://github.com/jewel-nath/robotics-wiki):** parts, prices, courses, guides and calculators. The lessons link there and do not repeat them.
+What you learn in each step, how deep, and what you build: **[the whole course in English](docs/course.en.md)** · **[পুরো course বাংলায়](docs/course.bn.md)**
 
-**The two plans say the same.** Whoever changes one changes the other.
+**Ten lessons are ready:** voltage, current, resistance · multimeter · power and heat · series and parallel · H-bridge · DC motor · torque · units · proportion · turning a formula round. They are new: so far only test readers have read them, and those were AI agents. No person has, and nobody has done a Build part by hand.
+
+## Take part
+
+- **Is something hard to understand, or wrong?** [Write it here](https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml), with the link of the screen. One sentence is enough. This helps most of all.
+- **Do you want to mend something, or make a lesson?** [CONTRIBUTING.md](CONTRIBUTING.md) says how, with an AI agent of your own or without one.
+
+**যোগ দাও:** কোথাও বুঝতে না পারলে বা ভুল পেলে [এখানে লেখো](https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml), বাংলাতেই, screen-টার link সহ। এক লাইনই যথেষ্ট, আর এটাই সবচেয়ে বড় সাহায্য। নিজে কিছু ঠিক করতে বা lesson বানাতে চাইলে [CONTRIBUTING.md](CONTRIBUTING.md) দেখো।
+
+## In this repository
+
+| Folder | Holds |
+|---|---|
+| [lessons/](lessons/README.md) | the website: the first page and the lessons |
+| [docs/](docs/make-a-lesson.md) | the course in [English](docs/course.en.md) and [Bangla](docs/course.bn.md), [how a lesson is made](docs/make-a-lesson.md), [how it looks](docs/look.md), [how it is written](docs/words.md), and [why](docs/evidence.md) |
+| [tools/](tools/check.js), [tests/](tests/words.test.js) | a server for your own computer, and what checks every screen, every number and both languages |
+
+`npm start` shows the lessons on your own computer. It needs [Node 22 or newer](https://nodejs.org), and nothing has to be installed or built.
+
+**This project stands alone.** It belongs to no company, and this folder is all you need. The [Robotics Wiki](https://github.com/jewel-nath/robotics-wiki) is a project of its own too: parts, prices, courses, guides and calculators for whoever builds a robot. The lessons take their facts from there and link to it.
+
+**Licence:** [Apache-2.0](LICENSE). What comes from others is named in [NOTICE](NOTICE).

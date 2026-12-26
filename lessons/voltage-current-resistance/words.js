@@ -123,7 +123,7 @@ export const WORDS = {
         title: "Current: এক second-এ কতটা",
         lines: [
           "তারের একটা জায়গায় চোখ রাখো, ছবিতে যেখানে গোল দাগ। এক second-এ ওখান দিয়ে যতটা charge যায়, সেটাই <b>current</b>। পানির বেলায়: এক second-এ কত লিটার। [water:পানিতে দেখো]।",
-          "মাপা হয় <b>ampere</b>-এ, লেখা হয় A। ছোট current লেখা হয় mA-তে, পুরো নাম milliampere। <a href=\"../units/index.html?bn#learn-2\">Milli</a> মানে হাজার ভাগের এক ভাগ: 1000 mm-এ যেমন 1 m, 1000 mA-তে তেমন 1 A।",
+          "মাপা হয় <b>ampere</b>-এ, লেখা হয় A। ছোট current লেখা হয় mA-তে, পুরো নাম milliampere। <a href=\"../units/?bn#learn-2\">Milli</a> মানে হাজার ভাগের এক ভাগ: 1000 mm-এ যেমন 1 m, 1000 mA-তে তেমন 1 A।",
           "গোল দাগে গুনে দেখো: প্রতি second-এ 2টা ফোঁটা। এই ছবির মাপে 1টা মানে 10 mA, তাই এটা 20 mA। 1 A হলে যেত 100টা।",
           "এবার ঠেলা বদলাও: [one:একটা battery], [two:দুটো], [four:চারটা]। ঠেলা বেশি হলে প্রতিটা ফোঁটা জোরে ছোটে। তাই এক second-এ বেশি ফোঁটা দাগটা পার হয়, মানে current বেশি।",
         ],
@@ -187,7 +187,7 @@ export const WORDS = {
         sum: [["[findI:I = V ÷ R]", "15 ÷ 3 = 5", "কত current যাবে"], ["[findV:V = I × R]", "5 × 3 = 15", "কত volt কমবে"], ["[findR:R = V ÷ I]", "15 ÷ 5 = 3", "কোন resistor লাগবে"]],
         after: ["6 V, 300 Ω আর 0.02 A প্রতিটায় একই। Current সব সময় A-তে বসে, mA-তে না।"],
         remember: "যেকোনো দুটো জানা থাকলে তৃতীয়টা বের করা যায়।",
-        aside: ["এভাবে ঘোরানো যায় কেন?", "একটা পাল্লা দিয়ে ধাপে ধাপে দেখানো আছে <a href=\"../turning-a-formula/index.html?bn\">“সূত্র ঘোরানো” lesson-এ</a>।"],
+        aside: ["এভাবে ঘোরানো যায় কেন?", "একটা পাল্লা দিয়ে ধাপে ধাপে দেখানো আছে <a href=\"../turning-a-formula/?bn\">“সূত্র ঘোরানো” lesson-এ</a>।"],
       },
       {
         name: "LED-র ভাগ",
@@ -275,7 +275,7 @@ export const WORDS = {
         ask: "লম্বা তারে কত V কমে যায়?",
         how: [
           "Robot arm-এর শেষ <b>servo</b>-টা দুর্বল। Servo হলো এমন motor, যে বলে দেওয়া কোণে গিয়ে থামে। পুরো জোর পেতে এর 6 V চাই।",
-          `ওর তার লম্বা আর চিকন, তাই তারের resistance এবার ধরতে হবে: আসা-যাওয়া মিলিয়ে 0.5 Ω। Motor তো শুধু resistor না: কত current নেবে, সে নিজেই ঠিক করে, কিছু তোলার সময় 2 A। কেন, সেটা <a href="../dc-motor/index.html?bn">“DC motor” lesson-এ</a>।`,
+          `ওর তার লম্বা আর চিকন, তাই তারের resistance এবার ধরতে হবে: আসা-যাওয়া মিলিয়ে 0.5 Ω। Motor তো শুধু resistor না: কত current নেবে, সে নিজেই ঠিক করে, কিছু তোলার সময় 2 A। কেন, সেটা <a href="../dc-motor/?bn">“DC motor” lesson-এ</a>।`,
           "এই current তার দিয়েও যায়, আর সেখানে হোঁচটে হোঁচটে কিছু volt কমে। হিসাব করো শুধু তারটার: জানা I আর R, চাই V, তাই V = I × R।",
         ],
         unit: "V",
@@ -307,7 +307,7 @@ export const WORDS = {
           "Meter তিনটাই মাপে: resistance, voltage আর current। কী মাপবে, সেটা ওকে দুই জায়গায় বলতে হয়: লাল তারের <b>গর্তে</b>, আর <b>dial</b>-এ।",
           "লাল তার যায় সেই গর্তে, যার পাশে লেখা যা মাপছো: Ω, V বা mA। Dial-ও সেই চিহ্নে। কালো তার সব সময় COM-এ: common, সব মাপে একই। চাপো [askOhms:Ω], [askVolts:V], [askAmps:mA], ছবি দেখাবে।",
           "এই meter-এ তিনটার একটাই গর্ত, VΩmA। তোমারটা অন্যরকম হতে পারে: [apart:mA-র গর্ত আলাদা], আর dial-এ সংখ্যা নেই, কারণ সীমা সে নিজেই বেছে নেয়। নিয়ম একই।",
-          "Dial-এ সংখ্যা থাকলে প্রতিটা একটা সীমা। নাও যা আসার কথা, তার ঠিক ওপরেরটা। আমাদের তিনটা মাপে: 1000 Ω-এ 2k, 6 V-এ 20, আর 6 V ÷ 1000 Ω, মানে 6 mA-এ 20m। k মানে হাজার, m মানে milli। 10A বড় current-এর জন্য। অন্য যেকোনো meter: পরের lesson <a href=\"../multimeter/index.html?bn\">“Multimeter”</a>-এ।",
+          "Dial-এ সংখ্যা থাকলে প্রতিটা একটা সীমা। নাও যা আসার কথা, তার ঠিক ওপরেরটা। আমাদের তিনটা মাপে: 1000 Ω-এ 2k, 6 V-এ 20, আর 6 V ÷ 1000 Ω, মানে 6 mA-এ 20m। k মানে হাজার, m মানে milli। 10A বড় current-এর জন্য। অন্য যেকোনো meter: পরের lesson <a href=\"../multimeter/?bn\">“Multimeter”</a>-এ।",
         ],
         remember: "সব meter-এ, সব মাপে তিন ধাপ: গর্ত, dial, তারপর দুই probe দিয়ে ছোঁয়া।",
       },
@@ -534,7 +534,7 @@ export const WORDS = {
         title: "Current: how much in a second",
         lines: [
           "Keep your eye on one place of the wire, where the ring is. How much charge passes there in a second is the <b>current</b>. With water it is: how many litres in a second. [water:See it in water].",
-          "It is measured in <b>amperes</b>, written A. Small currents are written in mA, in full milliampere. <a href=\"../units/index.html?en#learn-2\">Milli</a> is a thousandth: as 1000 mm are 1 m, 1000 mA are 1 A.",
+          "It is measured in <b>amperes</b>, written A. Small currents are written in mA, in full milliampere. <a href=\"../units/?en#learn-2\">Milli</a> is a thousandth: as 1000 mm are 1 m, 1000 mA are 1 A.",
           "Count at the ring: 2 beads each second. One bead stands for 10 mA here, so this is 20 mA. At 1 A it would be 100 beads.",
           "Now change the push: [one:one battery], [two:two], [four:four]. With a harder push each bead runs faster. So more beads pass the ring in a second, and that is more current.",
         ],
@@ -598,7 +598,7 @@ export const WORDS = {
         sum: [["[findI:I = V ÷ R]", "15 ÷ 3 = 5", "how much current flows"], ["[findV:V = I × R]", "5 × 3 = 15", "how many volts fall"], ["[findR:R = V ÷ I]", "15 ÷ 5 = 3", "which resistor it takes"]],
         after: ["It is the same 6 V, 300 Ω and 0.02 A each time. The current always goes in as A, not as mA."],
         remember: "know any two, and you can work out the third.",
-        aside: ["Why may one turn it round?", "The lesson <a href=\"../turning-a-formula/index.html?en\">“Turning a formula round”</a> shows it step by step, with a balance."],
+        aside: ["Why may one turn it round?", "The lesson <a href=\"../turning-a-formula/?en\">“Turning a formula round”</a> shows it step by step, with a balance."],
       },
       {
         name: "The LED's share",
@@ -686,7 +686,7 @@ export const WORDS = {
         ask: "How many volts are lost in the long wire?",
         how: [
           "The last <b>servo</b> of a robot's arm is weak. A servo is a motor that goes to the angle it is told and stops there. For its full strength it needs 6 V.",
-          `Its wire is long and thin, so this time the resistance of the wire counts: 0.5 Ω there and back. A motor is more than a resistor: it decides itself how much current it takes, 2 A while it lifts something. Why: in <a href="../dc-motor/index.html?en">the lesson “DC motor”</a>.`,
+          `Its wire is long and thin, so this time the resistance of the wire counts: 0.5 Ω there and back. A motor is more than a resistor: it decides itself how much current it takes, 2 A while it lifts something. Why: in <a href="../dc-motor/?en">the lesson “DC motor”</a>.`,
           "This current goes through the wire too, and bump by bump some volts are lost there. Do the sum for the wire alone: you know I and R and look for V, so V = I × R.",
         ],
         unit: "V",
@@ -718,7 +718,7 @@ export const WORDS = {
           "A meter measures all three: resistance, voltage and current. You tell it which one in two places: by the <b>hole</b> of its red lead, and by its <b>dial</b>.",
           "The red lead goes into the hole that names what you measure: Ω, V or mA. The dial goes to the same sign. The black lead is always in COM: common, the same for all. Press [askOhms:Ω], [askVolts:V], [askAmps:mA], the picture shows it.",
           "This meter has one hole for all three, VΩmA. Yours may be different: [apart:mA has its own hole], and the dial no numbers, it finds the limit by itself. The rule is the same.",
-          "Numbers on a dial are limits. Take the next above what you expect: 2k for 1000 Ω, 20 for 6 V, 20m for 6 V ÷ 1000 Ω, or 6 mA. k is thousand, m milli. 10A is for large currents. Any other meter: the next lesson, <a href=\"../multimeter/index.html?en\">“Multimeter”</a>.",
+          "Numbers on a dial are limits. Take the next above what you expect: 2k for 1000 Ω, 20 for 6 V, 20m for 6 V ÷ 1000 Ω, or 6 mA. k is thousand, m milli. 10A is for large currents. Any other meter: the next lesson, <a href=\"../multimeter/?en\">“Multimeter”</a>.",
         ],
         remember: "any meter, any measurement, three steps: hole, dial, then touch with both probes.",
       },

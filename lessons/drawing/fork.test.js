@@ -1,4 +1,4 @@
-// Run with: node --test "lessons/**/*.test.js"
+// Run with: npm test
 // Beads that divide and meet again: none gets lost, none is added, and nobody sees one jump.
 
 import assert from "node:assert/strict";

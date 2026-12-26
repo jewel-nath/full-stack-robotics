@@ -1,4 +1,4 @@
-// Run with: node --test "lessons/**/*.test.js"
+// Run with: npm test
 // Checks which holes of the breadboard are joined, against the drawing in the data sheet of a real one: BusBoard BB400, 400 holes, four rails.
 
 import assert from "node:assert/strict";

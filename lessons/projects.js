@@ -82,5 +82,5 @@ const dog = () => {
 
 const PICTURES = { "PlayKit": playKit, "EduBot Micro": micro, "EduBot Arm": arms, "EduBot Reach": reach, "EduBot Drone": drone, "EduBot Dog": dog };
 
-/** The picture of a project by its name in the plan. */
+/** The picture of a project by its name on the page of the course. */
 export const picture = (name) => svg("svg", { viewBox: "-112 -172 224 172", "aria-hidden": "true" }, PICTURES[name]());

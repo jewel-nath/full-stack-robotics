@@ -1,0 +1,128 @@
+// Writes lessons/list.js, the index of the whole course, from its two pages in docs/, so that a title is written in one place only: npm run list
+// A lesson that is finished gets a line in READY first.
+
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const READY = { // step and number on the course's page: the lesson's folder
+  "1.1": "voltage-current-resistance", "1.2": "multimeter", "1.3": "power-and-heat", "1.4": "series-and-parallel", "1.21": "h-bridge", "1.22": "dc-motor",
+  "2.2": "torque",
+  "3.1": "units", "3.2": "proportion", "3.3": "turning-a-formula",
+};
+const SHORT = { 1: { bn: "Electronics", en: "Electronics" }, 2: { bn: "Mechanical", en: "Mechanics" }, 3: { bn: "গণিত", en: "Mathematics" } }; // a step's name at the top of its lessons
+
+const PAGES = { // each page of the course, and the words where its parts begin
+  bn: { file: "course.bn.md", all: "## 3. ", step: (n) => `### ধাপ ${n}: `, lessons: "**Interactive lesson**", projects: "### যে project-গুলো ", count: (n) => `**মোট ${n}টা ছোট lesson,**` },
+  en: { file: "course.en.md", all: "## 3. ", step: (n) => `### Step ${n}: `, lessons: "**Interactive lessons**", projects: "### The projects ", count: (n) => `**${n} small lessons in all,**` },
+};
+
+/** Words without Markdown and without the ◆ that marks a calculator. */
+const plain = (words) => words.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*|\s*◆/g, "").trim();
+
+/** What stands under a heading, up to the next one. */
+function part(text, start) {
+  const at = text.indexOf(`\n${start}`);
+  assert.ok(at >= 0, `"${start}" is missing`);
+  return text.slice(at + 1).split(/\n#{2,3} /)[0];
+}
+
+/** Its tables, each a list of rows without the head, and each row a list of cells. */
+const tables = (text) => [...text.matchAll(/^\|.+\n\|---.+\n((?:\|.+\n?)+)/gm)]
+  .map(([, rows]) => rows.trimEnd().split("\n").map((row) => row.replace(/^\|+|\|+$/g, "").split("|").map((cell) => cell.trim())));
+
+/** What a step holds: groups of lessons, each lesson a number and a title, and topics, each a name and its words. */
+function content(text, lessons) {
+  let [groups, topics] = [[], []];
+  for (const [first, second] of tables(text).flat()) {
+    if (/^\d+$/.test(first)) groups.at(-1).lessons.push({ n: Number(first), title: plain(second) });
+    else if (!first && second.startsWith("**")) groups.push({ name: plain(second), lessons: [] });
+    else if (first) topics.push([plain(first), plain(second)]);
+    else topics.at(-1)[1] += `, ${plain(second)}`;
+  }
+  const [, listed] = text.split(`${lessons}\n- `);
+  if (listed) { // then the numbered rows are tasks
+    topics.push(...groups.map(({ name, lessons: tasks }) => [name, tasks.map((one) => one.title).join(", ")]));
+    groups = [{ name: "", lessons: listed.split("\n")[0].split(" · ").map((title, i) => ({ n: i + 1, title: plain(title) })) }];
+  }
+  return { groups, topics };
+}
+
+function read({ file, ...words }) {
+  const text = readFileSync(new URL(`../docs/${file}`, import.meta.url), "utf8");
+  const [overview, way] = tables(part(text, words.all));
+  const [steps, parts] = [[], []];
+  for (const [name, learn, build] of overview) {
+    if (name.startsWith("**")) {
+      parts.push({ name: plain(name), steps: [] });
+      continue;
+    }
+    const n = steps.length + 1;
+    const [, number, title] = /^(\d+)\. (.+)$/.exec(plain(name));
+    assert.equal(Number(number), n, `${file}: step ${number} stands in row ${n}`);
+    parts.at(-1).steps.push(n);
+    steps.push({ words: { name: title, learn: plain(learn), build: plain(build) }, ...content(part(text, words.step(n)), words.lessons) });
+  }
+  const found = steps.flatMap((step) => step.groups).flatMap((group) => group.lessons).length;
+  assert.ok(text.includes(words.count(found)), `${file}: ${found} lessons are found, and the page names another number`);
+  const projects = tables(part(text, words.projects))[0].map(([name, what, after]) => ({ name: plain(name), after: Number(after), what: plain(what) }));
+  return { steps, parts, projects, way: way.map(([place, question]) => [plain(place), plain(question)]) };
+}
+
+/** Two lists side by side, one for each language. */
+function both(bn, en) {
+  assert.equal(bn.length, en.length, `${JSON.stringify(bn).slice(0, 90)} stands beside ${JSON.stringify(en).slice(0, 90)}`);
+  return bn.map((one, i) => [one, en[i]]);
+}
+
+const [bn, en] = [read(PAGES.bn), read(PAGES.en)];
+const steps = both(bn.steps, en.steps).map(([a, b], i) => {
+  const n = i + 1;
+  const groups = both(a.groups, b.groups).map(([mine, other]) => ({
+    bn: mine.name, en: other.name,
+    lessons: both(mine.lessons, other.lessons).map(([one, same]) => {
+      assert.equal(one.n, same.n, `step ${n}: lesson ${one.n} stands beside lesson ${same.n}`);
+      const folder = READY[`${n}.${one.n}`];
+      return { n: one.n, bn: one.title, en: same.title, ...(folder && { folder }) };
+    }),
+  }));
+  groups.flatMap((group) => group.lessons).forEach((one, k) => assert.equal(one.n, k + 1, `step ${n}: the numbers are not in order`));
+  return { n, short: SHORT[n] ?? { bn: a.words.name, en: b.words.name }, bn: a.words, en: b.words, groups, topics: both(a.topics, b.topics).map(([one, other]) => ({ bn: one, en: other })) };
+});
+const parts = both(bn.parts, en.parts).map(([a, b]) => {
+  assert.deepEqual(a.steps, b.steps, a.name);
+  return { bn: a.name, en: b.name, steps: a.steps };
+});
+const projects = both(bn.projects, en.projects).map(([a, b]) => {
+  assert.deepEqual([a.name, a.after], [b.name, b.after]);
+  return { name: a.name, after: a.after, bn: a.what, en: b.what };
+});
+
+const show = (one) => JSON.stringify(one, null, 1);
+writeFileSync(new URL("../lessons/list.js", import.meta.url), `// Written by tools/list.js from the two pages of the course in docs/. Change those, or READY in tools/list.js, and not this file.
+
+/** The steps: what each one teaches, what is built at its end, its lessons and its other topics. */
+export const STEPS = ${show(steps)};
+
+/** The parts of the course, each with the numbers of its steps. */
+export const PARTS = ${show(parts)};
+
+/** The way of a project from its idea to the finished robot: each place with the question that is answered there. */
+export const WAY = ${show(both(bn.way, en.way).map(([a, b]) => ({ bn: a, en: b })))};
+
+/** What one can build with it, each after one of the steps. */
+export const PROJECTS = ${show(projects)};
+
+/** Where a lesson stands: its course, its number and how many the course has. */
+export function find(folder) {
+  for (const { short, groups } of STEPS) {
+    const all = groups.flatMap((group) => group.lessons);
+    const one = all.find((lesson) => lesson.folder === folder);
+    if (one) return { course: short, n: one.n, count: all.length };
+  }
+  throw new Error(\`\${folder} is not in READY of tools/list.js\`);
+}
+`);
+const lessons = steps.flatMap((step) => step.groups).flatMap((group) => group.lessons);
+const ready = lessons.filter((one) => one.folder).length;
+assert.equal(ready, Object.keys(READY).length, "READY names a lesson that is not there");
+console.log(`${steps.length} steps, ${lessons.length} lessons, ${ready} ready, ${projects.length} projects`);

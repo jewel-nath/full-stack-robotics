@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- One loop of wire, for the browser's tab: its colour is the voltage, high at the top and low at the bottom. The numbers are those of warm, rose, violet and cool in player/page.css. -->
+  <linearGradient id="volts" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="27"><stop stop-color="#d14900"/><stop offset=".34" stop-color="#b8497f"/><stop offset=".67" stop-color="#6a56b8"/><stop offset="1" stop-color="#1d62c4"/></linearGradient>
+  <rect x="4.5" y="4.5" width="23" height="23" rx="7" fill="none" stroke="url(#volts)" stroke-width="8"/>
+</svg>

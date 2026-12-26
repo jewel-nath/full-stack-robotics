@@ -3,7 +3,7 @@
 :root {
   --font: "Hind Siliguri", "Nirmala UI", system-ui, sans-serif;
 
-  /* Every colour of the lessons. What each one means is written in lessons/README.md. No other file has a number of its own: colours.test.js */
+  /* Every colour of the lessons. What each one means is written in docs/look.md. No other file has a number of its own: tests/colours.test.js */
   --ink: #142031; --quiet: #52617a; --paper: #ffffff; --stage: #e9f0f7;
   --warm: #d14900; --rose: #b8497f; --violet: #6a56b8; --cool: #1d62c4; /* voltage, from the battery's full one down to 0 V: tint() */
   --robot: #2f7f86; --thing: #33475b; --sand: #ead2a8; --metal: #b9c3cd; --loose: #7c8b9c;

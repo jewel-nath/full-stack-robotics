@@ -1,4 +1,4 @@
-// Run with: node --test "lessons/**/*.test.js"
+// Run with: npm test
 // Checks the numbers that the lesson shows. The worked example of the Robotics Wiki's page "Size the joint of an arm" stands in the third test.
 
 import assert from "node:assert/strict";

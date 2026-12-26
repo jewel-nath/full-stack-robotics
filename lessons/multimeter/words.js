@@ -118,7 +118,7 @@ export const WORDS = {
           "Meter এখন switch-এর জায়গায়: current ঢোকে লাল তারে, বেরোয় কালোটায়, আর robot চলে। Screen-এর সংখ্যা চট করে নেমে 0.16 A-এ থামে, মানে 160 mA। শুরুর মুহূর্তটা VΩmA সইতো না।",
         ],
         remember: "volt মাপো দুই পাশে, ampere পথ কেটে মাঝখানে।",
-        aside: ["চালু হওয়ার মুহূর্তে motor বেশি টানে কেন?", `ঘুরন্ত motor নিজেই একটা ছোট battery-র মতো, সে উল্টো দিকে ঠেলে। তাই ঘুরলে current অল্প, আর আটকে গেলে পুরোটা। চালু হওয়ার মুহূর্তে সে তখনো ঘুরছে না। পুরোটা <a href="../dc-motor/index.html?bn">“DC motor” lesson-এ</a>।`],
+        aside: ["চালু হওয়ার মুহূর্তে motor বেশি টানে কেন?", `ঘুরন্ত motor নিজেই একটা ছোট battery-র মতো, সে উল্টো দিকে ঠেলে। তাই ঘুরলে current অল্প, আর আটকে গেলে পুরোটা। চালু হওয়ার মুহূর্তে সে তখনো ঘুরছে না। পুরোটা <a href="../dc-motor/?bn">“DC motor” lesson-এ</a>।`],
       },
       {
         name: "Fuse গলে যায়",
@@ -411,7 +411,7 @@ export const WORDS = {
           "Now the meter is in the place of the switch: the current comes in by the red lead, leaves by the black one, and the robot runs. The number falls quickly to 0.16 A, or 160 mA. But the start is too much for VΩmA.",
         ],
         remember: "measure volts across a part, amperes in a gap.",
-        aside: ["Why does a motor take more as it starts?", `A turning motor is like a small battery itself, and it pushes the other way. So while it turns it takes little current, and only blocked does it take the full current. In the moment when it starts, it does not turn yet. All of this is in <a href="../dc-motor/index.html?en">the lesson “DC motor”</a>.`],
+        aside: ["Why does a motor take more as it starts?", `A turning motor is like a small battery itself, and it pushes the other way. So while it turns it takes little current, and only blocked does it take the full current. In the moment when it starts, it does not turn yet. All of this is in <a href="../dc-motor/?en">the lesson “DC motor”</a>.`],
       },
       {
         name: "The fuse melts",

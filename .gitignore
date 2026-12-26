@@ -1,7 +1,8 @@
-# Python's leftovers
-__pycache__/
-
-# Secrets and settings of one PC
+# Secrets and settings of one computer
 .env
 .env.*
 .claude/settings.local.json
+
+# Whatever a tool may leave
+node_modules/
+.DS_Store

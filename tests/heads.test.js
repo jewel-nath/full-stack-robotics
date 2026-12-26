@@ -1,0 +1,28 @@
+// Run with: npm test
+// The head of every page is what a chat, a search engine and the browser's tab show of it.
+
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import { STEPS } from "../lessons/list.js";
+
+const SITE = "https://jewel-nath.github.io/full-stack-robotics/";
+const HOME = new URL("../lessons/", import.meta.url);
+const read = (file) => readFileSync(new URL(file, HOME), "utf8");
+const [, bangla] = /\n {2}bn: \{([\s\S]*?)\n {2}en: \{/.exec(read("index.js")); // the sentences of the first page
+const lessons = STEPS.flatMap((step) => step.groups.flatMap((group) => group.lessons)).map((one) => one.folder).filter(Boolean);
+
+for (const page of ["index.html", ...lessons.map((folder) => `${folder}/index.html`)]) {
+  test(`${page} says what it is`, async () => {
+    const html = read(page);
+    const title = page === "index.html" ? "Full Stack Robotics" : (await import(new URL(page.replace("index.html", "words.js"), HOME))).WORDS.bn.title;
+    assert.ok(html.includes(`<title>${title}</title>`), `its title is not "${title}"`);
+    const [, words] = /<meta name="description" property="og:description" content="([^"]+)">/.exec(html) ?? assert.fail("it has no description");
+    if (page !== "index.html") assert.ok(bangla.includes(`"${words}"`), "its description is not the sentence that the first page has for it: `what` in index.js");
+    assert.ok(html.includes(`<meta property="og:image" content="${SITE}preview.jpg">`), "it names no picture");
+    const [, icon] = /<link rel="icon" href="([^"]+)"/.exec(html) ?? assert.fail("it has no icon");
+    assert.ok(existsSync(new URL(icon, new URL(page, HOME))), `there is no ${icon}`);
+  });
+}
+
+test("the picture for chats is there", () => assert.ok(existsSync(new URL("preview.jpg", HOME))));

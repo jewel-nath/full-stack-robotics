@@ -1,0 +1,59 @@
+name: site
+
+# Tests every change. What is pushed to main goes online on GitHub Pages as soon as its tests pass.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Test the numbers, the words, the colours and the order of the lessons
+        run: npm test
+      - name: See whether the index says what the course says
+        run: npm run list && git diff --exit-code lessons/list.js
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: lessons
+
+  # Opens every screen in Chrome, before a change is taken in or when somebody starts it.
+  screens:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Look for faults on every screen, in both languages and at eight sizes
+        run: npm run check
+
+  # A job of its own, as GitHub advises: a step right after the upload can ask for the site before GitHub lists it.
+  publish:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

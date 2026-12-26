@@ -1,4 +1,4 @@
-// Written by list.py from the two plans. Change the plans or READY in list.py, not this file.
+// Written by tools/list.js from the two pages of the course in docs/. Change those, or READY in tools/list.js, and not this file.
 
 /** The steps: what each one teaches, what is built at its end, its lessons and its other topics. */
 export const STEPS = [
@@ -2021,5 +2021,5 @@ export function find(folder) {
     const one = all.find((lesson) => lesson.folder === folder);
     if (one) return { course: short, n: one.n, count: all.length };
   }
-  throw new Error(`${folder} is not in READY of list.py`);
+  throw new Error(`${folder} is not in READY of tools/list.js`);
 }

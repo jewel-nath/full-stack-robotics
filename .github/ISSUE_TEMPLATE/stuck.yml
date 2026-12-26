@@ -1,0 +1,24 @@
+name: Not understood, or wrong · বুঝিনি, বা ভুল পেয়েছি
+description: Which screen, and what. In Bangla or English. · কোন screen, আর কী। বাংলা বা English, যেটা সহজ।
+body:
+  - type: input
+    id: screen
+    attributes:
+      label: Link of the screen · Screen-এর link
+      description: Each screen has its own. Copy it from the address bar. · প্রতিটা screen-এর নিজের link আছে। Browser-এর address bar থেকে copy করো।
+      placeholder: https://jewel-nath.github.io/full-stack-robotics/voltage-current-resistance/index.html?bn#learn-4
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you not understand, or what is wrong? · কী বুঝলে না, বা কী ভুল?
+      description: One sentence is enough. · এক লাইনই যথেষ্ট।
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: What do you know of it already? · বিষয়টার কী কী আগে থেকে জানো?
+      description: Only if you like. · চাইলে লিখো, না লিখলেও চলবে।
+      placeholder: programmer, no electronics since school

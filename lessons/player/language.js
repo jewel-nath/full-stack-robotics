@@ -1,7 +1,9 @@
 // Bangla or English: as the address says (?bn, ?en), else as chosen last time.
 
+import { language, speak } from "./memory.js";
+
 const asked = new URLSearchParams(location.search);
-export const tongue = asked.has("en") ? "en" : asked.has("bn") ? "bn" : (localStorage.getItem("language") ?? "bn");
+export const tongue = asked.has("en") ? "en" : asked.has("bn") ? "bn" : (language() ?? "bn");
 document.documentElement.lang = tongue;
 
 /** Makes a link lead to the same place in the other language. */
@@ -10,7 +12,7 @@ export function translate(link, words) {
   Object.assign(link, { textContent: words, lang: other, href: `?${other}` });
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    localStorage.setItem("language", other);
+    speak(other);
     location.assign(`${location.pathname}?${other}${location.hash}`);
   });
 }

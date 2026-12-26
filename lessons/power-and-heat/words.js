@@ -119,7 +119,7 @@ export const WORDS = {
         sum: [["6 V ÷ 4 Ω = 1.5 A", "Ohm's law: এতটা current যায়"], ["6 V × 1.5 A = 9 W", "এতটা power নেয়"]],
         after: [
           "এই 9 W যায় কোথায়? চাকা নড়ে না, আলোও নেই। আর শক্তি তো হারায় না। তাই পুরোটাই হয় ওই সরু তারের তাপ।",
-          "হাত ধরে রাখা servo-ও এমন। ধরে রাখতে জোর লাগে, আর motor-এর জোর আসে current থেকে, কীভাবে সেটা <a href=\"../dc-motor/index.html?bn\">“DC motor” lesson-এ</a>। কিন্তু সে ঘোরে না, তাই যত power নেয়, সবটাই তাপ। প্রথম ছবির তাপ এসেছিল এখান থেকেই।",
+          "হাত ধরে রাখা servo-ও এমন। ধরে রাখতে জোর লাগে, আর motor-এর জোর আসে current থেকে, কীভাবে সেটা <a href=\"../dc-motor/?bn\">“DC motor” lesson-এ</a>। কিন্তু সে ঘোরে না, তাই যত power নেয়, সবটাই তাপ। প্রথম ছবির তাপ এসেছিল এখান থেকেই।",
         ],
         remember: "motor চালু, অথচ কিছু নড়ে না: তখন পুরো power-ই তাপ।",
       },
@@ -134,7 +134,7 @@ export const WORDS = {
         sum: [["0.16 A × 4 Ω = 0.64 V", "তারের জন্য বাকি ছিল এটুকু"], ["6 V − 0.64 V = 5.36 V", "এতটা motor উল্টো ঠেলছে"], ["0.64 V × 0.16 A = 0.1 W", "তারের তাপ"]],
         after: ["Battery মোট দেয় 6 × 0.16 = 0.96 W। বাকি 0.86 W যায় চাকা ঘোরাতে, gear, মানে দাঁতওয়ালা চাকা, আর বাতাসের ঘষা সামলে। শেষে সেটাও তাপ হয়, তবে তারে না।"],
         remember: "সহজে ঘুরলে motor ঠান্ডা, আটকে গেলে গরম।",
-        aside: ["Motor উল্টো ঠেলে কেন?", "ওর ভেতরে চুম্বক আছে। চুম্বকের পাশে তার নড়লে সেই তারে voltage তৈরি হয়, dynamo-তেও ঠিক তাই। যত দ্রুত ঘোরে, তত বেশি, আর সবসময় battery-র উল্টো দিকে।", "আরও আছে <a href=\"../dc-motor/index.html?bn#learn-2\">“DC motor” lesson-এ</a>।"],
+        aside: ["Motor উল্টো ঠেলে কেন?", "ওর ভেতরে চুম্বক আছে। চুম্বকের পাশে তার নড়লে সেই তারে voltage তৈরি হয়, dynamo-তেও ঠিক তাই। যত দ্রুত ঘোরে, তত বেশি, আর সবসময় battery-র উল্টো দিকে।", "আরও আছে <a href=\"../dc-motor/?bn#learn-2\">“DC motor” lesson-এ</a>।"],
       },
       {
         name: "দ্বিগুণ current",
@@ -198,14 +198,14 @@ export const WORDS = {
           "এবার তোমার পালা: কত তাপ হবে, আর কোনটা টিকবে?",
         ],
         remember: "rated মানে সারাদিন। গরম হতে সময় লাগে, তাই অল্পক্ষণ এর বেশিও পারে।",
-        aside: ["Box তিন গুণ ভারী, তবু current অত বাড়ে না কেন?", "হাতটার নিজেরও ওজন আছে, servo-কে সেটাও ধরতে হয়, আর এখানে সেটাই বড় ভাগ। <a href=\"../torque/index.html?bn#learn-6\">“Torque” lesson-এ দেখো</a>।"],
+        aside: ["Box তিন গুণ ভারী, তবু current অত বাড়ে না কেন?", "হাতটার নিজেরও ওজন আছে, servo-কে সেটাও ধরতে হয়, আর এখানে সেটাই বড় ভাগ। <a href=\"../torque/?bn#learn-6\">“Torque” lesson-এ দেখো</a>।"],
       },
     ],
     practice: [
       {
         name: "অর্ধেক ভার",
         ask: "Motor-এর পুরো ভার অর্ধেক হলে তাপ কত হবে?",
-        how: "এখন box আর হাতের নিজের ওজন মিলে লাগছে 1 A, আর motor-এর তারে তাপ 4 W: ছবির চারটা ঘর। পুরো ভার অর্ধেক হলে current-ও লাগে অর্ধেক। কেন, সেটা <a href=\"../dc-motor/index.html?bn\">“DC motor” lesson-এ</a>।",
+        how: "এখন box আর হাতের নিজের ওজন মিলে লাগছে 1 A, আর motor-এর তারে তাপ 4 W: ছবির চারটা ঘর। পুরো ভার অর্ধেক হলে current-ও লাগে অর্ধেক। কেন, সেটা <a href=\"../dc-motor/?bn\">“DC motor” lesson-এ</a>।",
         options: ["4 W-ই থাকবে", "2 W", "1 W"],
         right: 2,
         replies: [
@@ -365,7 +365,7 @@ export const WORDS = {
           `Charge-এর হোঁচটে ধাতুর কণা কাঁপে: <a href="${JOULE}">Wikipedia</a>। ছবির ফোঁটা, কণা আর চাকা দেখায় কোনটা বেশি আর কোনটা কম, আসল গতি না।`,
           `Motor-এর 0.16 A আর 1.5 A: <a href="${ADAFRUIT}">Adafruit</a>-এর মাপা, একটা হলুদ motor-এ, 6 V-এ। 4 Ω, 5.36 V আর 0.1 W তা থেকে হিসাব করা।`,
           `Servo-র 70 °C, 0.9 A আর প্রতি ampere-এ কত জোর: <a href="${SERVO}">Feetech-এর data sheet</a>, 12 V-এর STS3215-এর জন্য। ওর তারের 4.4 Ω হিসাব করা: 12 V ÷ 2.7 A, আটকে গেলে যত নেয়। ওই কাগজে 1.0 Ω-ও লেখা, কিন্তু সেটা এই 2.7 A-এর সাথে মেলে না। ধরে রাখার সময় servo-র electronics তারে দেয় শুধু যতটুকু volt লাগে।`,
-          `কত minute-এ কত গরম হয়, সেটা maker বলে না: 5 minute-এর হিসাব আর rated ভারে 67 °C তাই ধরে নেওয়া, <a href="${HEAT}">Robotics Wiki-র সূত্রে</a>। 30, 100 আর 270 g-তে কত ভার, হিসাব করা: <a href="../torque/index.html?bn#learn-6">“Torque” lesson</a>।`,
+          `কত minute-এ কত গরম হয়, সেটা maker বলে না: 5 minute-এর হিসাব আর rated ভারে 67 °C তাই ধরে নেওয়া, <a href="${HEAT}">Robotics Wiki-র সূত্রে</a>। 30, 100 আর 270 g-তে কত ভার, হিসাব করা: <a href="../torque/?bn#learn-6">“Torque” lesson</a>।`,
           `Resistor-এর সীমা আর মাপ: Yageo-র data sheet, <a href="${SMALL}">1/4 W</a> আর <a href="${LARGE}">5 W</a>। কত গরম হয়: <a href="${WARMTH}">KOA-র data sheet</a>, একই মাপের resistor 1/4 W-এ বাতাসের চেয়ে 28 °C গরম, বাকিটা সেই অনুপাতে হিসাব করা। দ্বিগুণ রাখা: <a href="${TWICE}">JLCPCB-র পরামর্শ</a>।`,
           `12 V-এ 3 A: Yahboom-এর দেওয়া, তাদের <a href="${MOTORS}">520 motor</a>-এর জন্য। চাকা ঘোরা মাপার sensor: <a href="${ENCODER}">encoder</a>। বাতির 0.5 A, plug-এর 0.1 Ω আর robot-এর 10 A: ধরে নেওয়া।`,
           `আটকানো motor কয়েক second-এ পোড়ে: <a href="${POLOLU}">Pololu</a>। Meter-এর 10A গর্তে fuse নেই, mA-তে 0.2 A: <a href="${VELLEMAN}">Velleman DVM830-এর manual</a>। Meter নিয়ে আরও: <a href="${METER}">wiki</a>।`,
@@ -468,7 +468,7 @@ export const WORDS = {
         sum: [["6 V ÷ 4 Ω = 1.5 A", "Ohm's law: so much current flows"], ["6 V × 1.5 A = 9 W", "so much power it takes"]],
         after: [
           "Where do these 9 W go? The wheel does not move, and there is no light. And energy is never lost. So all of it becomes heat, in that thin wire.",
-          "A servo that holds an arm out is just like that. To hold it has to pull, and a motor's pull comes from its current, as <a href=\"../dc-motor/index.html?en\">the lesson “DC motor”</a> shows. But it does not turn, so all the power it takes is heat. That was the heat in the first picture.",
+          "A servo that holds an arm out is just like that. To hold it has to pull, and a motor's pull comes from its current, as <a href=\"../dc-motor/?en\">the lesson “DC motor”</a> shows. But it does not turn, so all the power it takes is heat. That was the heat in the first picture.",
         ],
         remember: "when a motor is on and nothing moves, all its power is heat.",
       },
@@ -483,7 +483,7 @@ export const WORDS = {
         sum: [["0.16 A × 4 Ω = 0.64 V", "all that is left for the wire"], ["6 V − 0.64 V = 5.36 V", "so much the motor pushes back"], ["0.64 V × 0.16 A = 0.1 W", "the heat in the wire"]],
         after: ["It takes 6 × 0.16 = 0.96 W in all. The other 0.86 W turn the wheel, and end as heat where gears and air rub."],
         remember: "turning freely it is cool, blocked it is hot.",
-        aside: ["Why does the motor push back?", "It has magnets inside. When a wire moves past a magnet, a voltage arises in it, just as in a dynamo. The faster it turns, the more, and always against the battery.", "There is more in <a href=\"../dc-motor/index.html?en#learn-2\">the lesson “DC motor”</a>."],
+        aside: ["Why does the motor push back?", "It has magnets inside. When a wire moves past a magnet, a voltage arises in it, just as in a dynamo. The faster it turns, the more, and always against the battery.", "There is more in <a href=\"../dc-motor/?en#learn-2\">the lesson “DC motor”</a>."],
       },
       {
         name: "Twice the current",
@@ -547,14 +547,14 @@ export const WORDS = {
           "Now it is your turn: how much heat, and what will last?",
         ],
         remember: "rated means all day. Getting hot takes time, so for a while it can do more.",
-        aside: ["Three times the box, but not three times the current?", "The arm has a weight of its own, the servo has to hold that too, and here it is the larger part. <a href=\"../torque/index.html?en#learn-6\">See it in the lesson “Torque”</a>."],
+        aside: ["Three times the box, but not three times the current?", "The arm has a weight of its own, the servo has to hold that too, and here it is the larger part. <a href=\"../torque/?en#learn-6\">See it in the lesson “Torque”</a>."],
       },
     ],
     practice: [
       {
         name: "Half the load",
         ask: "Half of the motor's whole load: how much heat?",
-        how: "Now the box and the arm's own weight together take 1 A, and the motor's wire makes 4 W of heat: the four squares in the picture. Half of the whole load takes half the current. Why is in <a href=\"../dc-motor/index.html?en\">the lesson “DC motor”</a>.",
+        how: "Now the box and the arm's own weight together take 1 A, and the motor's wire makes 4 W of heat: the four squares in the picture. Half of the whole load takes half the current. Why is in <a href=\"../dc-motor/?en\">the lesson “DC motor”</a>.",
         options: ["Still 4 W", "2 W", "1 W"],
         right: 2,
         replies: [
@@ -714,7 +714,7 @@ export const WORDS = {
           `The bumps of the charge shake the particles of the metal: <a href="${JOULE}">Wikipedia</a>. Beads, particles and wheels in the pictures show what is more and what is less, not the true speed.`,
           `The motor's 0.16 A and 1.5 A: measured by <a href="${ADAFRUIT}">Adafruit</a> on one yellow motor, at 6 V. The 4 Ω, the 5.36 V and the 0.1 W are computed from that.`,
           `The servo's 70 °C, its 0.9 A and how hard it pulls for each ampere: <a href="${SERVO}">Feetech's data sheet</a> of the STS3215 for 12 V. The 4.4 Ω of its wire are computed: 12 V ÷ 2.7 A, what it takes when it is blocked. The sheet also says 1.0 Ω, which does not fit these 2.7 A. While it holds, the servo's electronics give the wire only the volts that it needs.`,
-          `The maker does not say in how many minutes it gets how hot. So the 5 minutes and the 67 °C with the rated load rest on assumed figures, with <a href="${HEAT}">the formula of the Robotics Wiki</a>. How much load 30, 100 and 270 g are is computed: <a href="../torque/index.html?en#learn-6">the lesson “Torque”</a>.`,
+          `The maker does not say in how many minutes it gets how hot. So the 5 minutes and the 67 °C with the rated load rest on assumed figures, with <a href="${HEAT}">the formula of the Robotics Wiki</a>. How much load 30, 100 and 270 g are is computed: <a href="../torque/?en#learn-6">the lesson “Torque”</a>.`,
           `Limits and sizes of the resistors: data sheets of Yageo, for <a href="${SMALL}">1/4 W</a> and <a href="${LARGE}">5 W</a>. How warm they get: <a href="${WARMTH}">KOA's data sheet</a>, a resistor of the same size is 28 °C warmer than the air at 1/4 W, the rest is computed in proportion. Twice the watts: <a href="${TWICE}">advice of JLCPCB</a>.`,
           `3 A at 12 V: given by Yahboom for its <a href="${MOTORS}">520 motor</a>. The sensor that counts turns: <a href="${ENCODER}">encoder</a>. The lamp's 0.5 A, the plug's 0.1 Ω and the robot's 10 A: assumed.`,
           `A blocked motor may burn within seconds: <a href="${POLOLU}">Pololu</a>. No fuse behind the 10A hole, and 0.2 A for mA: <a href="${VELLEMAN}">manual of the Velleman DVM830</a>. More on meters: <a href="${METER}">the wiki</a>.`,

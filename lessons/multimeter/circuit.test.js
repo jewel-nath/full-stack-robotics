@@ -1,4 +1,4 @@
-// Run with: node --test "lessons/**/*.test.js"
+// Run with: npm test
 // Checks what the meter shows, wrong settings too, the sums that the text does, and that three touches find every fault.
 
 import assert from "node:assert/strict";
