@@ -1980,10 +1980,10 @@ export const WAY = [
 /** What one can build with it, each after one of the steps. */
 export const PROJECTS = [
  {
-  "name": "PlayKit",
+  "name": "Playbot",
   "after": 5,
-  "bn": "ESP32 board: sensor, পর্দা আর speaker বসালেই চলে, তার লাগাতে হয় না",
-  "en": "an ESP32 board: plug in sensors, a screen and a speaker, and it runs without a wire"
+  "bn": "টেবিলের ছোট ESP32 সঙ্গী, পর্দা আছে, কথাও বলে: তার ছাড়াই joystick বা sensor লাগাও, আর নিজে program করো",
+  "en": "a small ESP32 companion for the desk, with a screen and a voice: snap on a joystick or a sensor without a wire, and program it"
  },
  {
   "name": "EduBot Micro",

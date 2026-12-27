@@ -521,13 +521,13 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 - অচেনা একজন শুধু guide পড়ে robot-টা জোড়া লাগায় আর এক সপ্তাহ চালায়।
 - একটা update পাঠিয়েছো, আবার ফেরতও নিয়েছো।
 
-### যে project-গুলো বানাতে পারবে: PlayKit আর EduBot
+### যে project-গুলো বানাতে পারবে: Playbot আর EduBot
 
-এগুলো আলাদা project, নিজের নিজের repo-তে। Open source হলে link এখানে বসবে। এখনো কোনোটাই বানানো হয়নি: PlayKit আর EduBot Micro, Arm, Reach-এর design চলছে, Drone আর Dog এখনো ভাবনায়।
+এগুলো আলাদা project, নিজের নিজের repo-তে। Open source হলে link এখানে বসবে। এখনো কোনোটাই বানানো হয়নি: Playbot আর EduBot Micro, Arm, Reach-এর design চলছে, Drone আর Dog এখনো ভাবনায়।
 
 | Project | কী | ধাপের পরে |
 |---|---|---|
-| **PlayKit** | ESP32 board: sensor, পর্দা আর speaker বসালেই চলে, তার লাগাতে হয় না | 5 |
+| **Playbot** | টেবিলের ছোট ESP32 সঙ্গী, পর্দা আছে, কথাও বলে: তার ছাড়াই joystick বা sensor লাগাও, আর নিজে program করো | 5 |
 | **EduBot Micro** | দুই চাকায় চলে, ঘরের map বানায়, নিজে পথ খুঁজে যায় | 10 |
 | **EduBot Arm** | দুটো হাত: একটা তুমি নাড়াও, অন্যটা দেখে শেখে | 12 |
 | **EduBot Reach** | Micro আর Arm এক robot-এ: ঘুরে ঘুরে জিনিস তোলে, দেখালে নতুন কাজ শেখে | 12 |
@@ -536,7 +536,7 @@ Programming জানা থাকলে দ্রুত পার হও। ন
 
 - **EduBot এই ক্রমেই সাজানো:** আগে নিজে চলা আর ROS 2 (Micro), তারপর হাত (Arm), তারপর দুটো এক robot-এ, যাকে দেখিয়ে যেকোনো কাজ শেখানো যায় (Reach)। এরপর ওড়া (Drone) আর হাঁটা (Dog)।
 - **EduBot-ই বানাতে চাও?** তাহলে practice-এর robot-গুলোর জায়গায় EduBot-এর গুলো নাও, কিছুই দুবার বানাতে হবে না। ধাপ 1 থেকে 3-এ উদাহরণ নাও Micro-র motor, battery আর body থেকে। ধাপ 7-এ ছোট board-টার পর Joint Board-এর জায়গায় Micro-র নিজের board, তাতে 309টা part। ধাপ 10-এ তোমার Mobile Robot হলো Micro। Arm শুরু হয় ধাপ 11 আর 12-এর একই SO-101 দিয়ে, আর ধাপ 16-এর product হতে পারে Reach।
-- **PlayKit পথেই কাজে লাগে:** ধাপ 5-এ তার ছাড়াই sensor, পর্দা আর শব্দ, আর ধাপ 7-এ তার circuit পড়ে বোঝা।
+- **Playbot পথেই কাজে লাগে:** ধাপ 5-এ তার ছাড়াই sensor, পর্দা আর শব্দ, আর ধাপ 7-এ এর add-on-এর circuit পড়ে বোঝা।
 
 ## 5. প্রতিটা lesson যেমন হবে
 

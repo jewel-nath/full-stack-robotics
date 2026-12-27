@@ -521,13 +521,13 @@ If you can program, pass through quickly. If not, begin with Python, with one of
 - A stranger puts the robot together with the guide alone and uses it for a week.
 - You sent an update out, and took it back.
 
-### The projects that you can build: PlayKit and EduBot
+### The projects that you can build: Playbot and EduBot
 
-These are projects of their own, each in its own repository. Their links come here when they are open source. None is built yet: PlayKit and EduBot Micro, Arm and Reach are being designed, Drone and Dog are still ideas.
+These are projects of their own, each in its own repository. Their links come here when they are open source. None is built yet: Playbot and EduBot Micro, Arm and Reach are being designed, Drone and Dog are still ideas.
 
 | Project | What it is | After step |
 |---|---|---|
-| **PlayKit** | an ESP32 board: plug in sensors, a screen and a speaker, and it runs without a wire | 5 |
+| **Playbot** | a small ESP32 companion for the desk, with a screen and a voice: snap on a joystick or a sensor without a wire, and program it | 5 |
 | **EduBot Micro** | drives on two wheels, maps a room and finds its own way | 10 |
 | **EduBot Arm** | two arms: you move one by hand, the other watches and learns | 12 |
 | **EduBot Reach** | Micro and Arm in one robot: drives about, picks things up, and learns a new task when you show it | 12 |
@@ -536,7 +536,7 @@ These are projects of their own, each in its own repository. Their links come he
 
 - **EduBot is arranged in this order:** first driving itself with ROS 2 (Micro), then the arm (Arm), then both in one robot that can be shown any task (Reach). After that flying (Drone) and walking (Dog).
 - **Do you want to build EduBot anyway?** Then take its robots in place of the ones to practise on, and nothing is built twice. In steps 1 to 3 the examples are Micro's motor, battery and body. In step 7 Micro's own board with its 309 parts follows the small one, in place of the Joint Board. In step 10 Micro is your Mobile Robot. Arm begins with the same SO-101 as steps 11 and 12, and Reach can be the product of step 16.
-- **PlayKit is of use on the way:** in step 5 sensors, a screen and sound without a wire, and in step 7 its circuit to read and understand.
+- **Playbot is of use on the way:** in step 5 sensors, a screen and sound without a wire, and in step 7 the circuit of its add-ons to read and understand.
 
 ## 5. What a lesson looks like
 

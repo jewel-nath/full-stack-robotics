@@ -68,8 +68,7 @@
 .sun { fill: var(--lit); }
 .stop-button { fill: var(--danger); }
 .stick { fill: var(--metal); }
-:is(.mark, .road-line) { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; }
-.road-line { stroke-width: 1.5; }
+.mark { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; }
 .leader .arm-part { fill: var(--loose); }
 .leader .arm-band { stroke: var(--stage); }
 .rotor { fill: var(--paper); stroke: var(--line); stroke-width: 2; }

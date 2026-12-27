@@ -21,16 +21,13 @@ function standing(x, y, size, angles, { name = "", holds = true } = {}) {
   return svg("g", { class: name }, place(x, y - SHOULDER * size, size, one.node));
 }
 
-const playKit = () => [
-  box("dark-part", -17, -113, 34, 14, 3), box("metal-part", -13, -104, 26, 14, 2),
-  line("white-part", "M-96 -84Q-96 -100 -78 -100H78Q96 -100 96 -84V-24Q96 0 74 0Q60 0 50 -7H-50Q-60 0 -74 0Q-96 0 -96 -24Z"),
-  box("metal-part", -13, -98, 26, 13, 2),
-  box("dark-part", -40, -83, 80, 55, 5), box("robot-body", -33, -77, 66, 43, 2), dot("sun", 12, -58, 9), line("dark-part", "M-33 -52H33V-34H-33Z"), line("road-line", "M0 -51L-9 -34M0 -51L9 -34"),
-  dot("dark-part", -66, -77, 13), dot("metal-part", -66, -77, 4),
-  dot("dark-part", -68, -40, 17), dot("stick", -68, -40, 9),
-  dot("dark-part", 62, -78, 12), line("mark", "M62 -78V-87"),
-  dot("robot-body", 78, -50, 9.5), dot("sun", 58, -36, 9.5),
-  [-24, -12, 0, 12, 24].map((x) => dot("sun", x, -16, 4)),
+const playbot = () => [
+  box("metal-part", -52, -52, 104, 5), box("metal-part", -52, -40, 104, 5),
+  box("white-part", -102, -76, 52, 68, 9), dot("dark-part", -76, -56, 14), dot("stick", -76, -56, 8), dot("robot-body", -86, -24, 7), dot("sun", -66, -24, 7),
+  box("dark-part", -26, -95, 12, 6, 2), box("dark-part", -6, -95, 12, 6, 2), box("dark-part", 14, -95, 12, 6, 2),
+  box("white-part", -44, -90, 88, 90, 14), box("dark-part", -35, -81, 70, 72, 7), box("robot-body", -29, -75, 58, 60, 4),
+  eye(-14, -52, 8), eye(12, -52, 8), line("mark", "M-10 -32Q0 -23 10 -32"),
+  box("white-part", 50, -76, 52, 68, 9), [[56, -69], [78, -69], [56, -39], [78, -39]].map(([x, y]) => box("dark-part", x, y, 18, 24, 4)),
 ];
 
 const micro = () => [
@@ -80,7 +77,7 @@ const dog = () => {
   ];
 };
 
-const PICTURES = { "PlayKit": playKit, "EduBot Micro": micro, "EduBot Arm": arms, "EduBot Reach": reach, "EduBot Drone": drone, "EduBot Dog": dog };
+const PICTURES = { "Playbot": playbot, "EduBot Micro": micro, "EduBot Arm": arms, "EduBot Reach": reach, "EduBot Drone": drone, "EduBot Dog": dog };
 
 /** The picture of a project by its name on the page of the course. */
 export const picture = (name) => svg("svg", { viewBox: "-112 -172 224 172", "aria-hidden": "true" }, PICTURES[name]());
