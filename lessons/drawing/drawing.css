@@ -202,6 +202,35 @@
   .picture :is(.sheet, .upright) .chart-word { font-size: 28px; }
 }
 
+.cup-body { fill: var(--paper); stroke: var(--line); stroke-width: 4; }
+.cup-tea { fill: var(--thing-pale); }
+.cup-handle { fill: none; stroke: var(--line); stroke-width: 12; stroke-linecap: round; }
+.drawn.of-thing { stroke: var(--thing); } /* the line of a thing, such as a cup of tea */
+.goal-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 12 8; }
+.gap-lines { fill: none; stroke: var(--loose); stroke-width: 3; }
+.picture .goal-word { font-size: 25px; font-weight: 600; paint-order: stroke; stroke: var(--paper); stroke-width: 9px; stroke-linejoin: round; }
+
+/* ---- papers above each other: what counts as a minus, the line of 0, a ruler along a line, a sum so far, and lines of a program ---- */
+
+.minus-area { fill: var(--thing-pale); }
+.zero-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.picture .sum-word { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--paper); stroke-width: 10px; stroke-linejoin: round; }
+.slope-line { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.code-card { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.code-lit { fill: var(--lit); }
+.picture .code-line { font-size: 31px; font-weight: 600; }
+.paper-sheet { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.list-lines { fill: none; stroke: var(--metal); stroke-width: 6; stroke-linecap: round; }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+@media (max-width: 940px) {
+  .picture .sum-word { font-size: 38px; }
+  .picture .goal-word { font-size: 31px; }
+  .picture .code-line { font-size: 34px; }
+  .picture .kit-name { font-size: 31px; }
+  .picture .kit-job { font-size: 26px; }
+}
+
 /* ---- a floor from above, and the axes of a frame: ink for those of the room, teal for those of the robot ---- */
 
 .plan-floor { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
@@ -372,6 +401,16 @@
 .spring { fill: none; stroke: var(--metal-dark); stroke-width: 4; stroke-linejoin: round; }
 .balance-rod { fill: none; stroke: var(--metal-dark); stroke-width: 5; stroke-linecap: round; }
 .balance-mark { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+
+.can-body { fill: var(--thing); }
+.can-top { fill: color-mix(in srgb, var(--danger) calc(var(--ill, 0) * 100%), var(--metal)); stroke: var(--metal-dark); stroke-width: 2.5; }
+.can-stripe { fill: var(--metal); }
+.can-minus { fill: none; stroke: var(--ink); stroke-width: 5; }
+.can-leg { fill: none; stroke: var(--metal-dark); stroke-width: 6; stroke-linecap: round; }
+.can-smoke circle { fill: var(--loose); opacity: calc(var(--ill, 0) * 0.5); }
+.picture .can-words { fill: var(--paper); font-weight: 700; }
+.ceramic-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.picture .ceramic-word { font-size: 26px; font-weight: 700; }
 
 /* an LED: --shine goes from 0 to 1. Dark it is clear and has no yellow, because yellow is what is on */
 .led { --shine: 0; --yellow: calc(min(1, var(--shine) * 1.6) * 100%); --edge: color-mix(in srgb, var(--lit-dark) var(--yellow), var(--metal-dark)); }

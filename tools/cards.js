@@ -14,6 +14,7 @@ const MOMENTS = {
   "kcl-and-kvl": "learn-6|3",
   "voltage-divider": "learn-3|press('second')|4",
   ground: "learn-9|press('start')|2",
+  capacitor: "learn-1|1.1",
   "h-bridge": "learn-4|2",
   "dc-motor": "learn-2|2",
   torque: "learn-1|press('stretch')|4",
@@ -23,6 +24,7 @@ const MOMENTS = {
   motion: "learn-0|pick(1)|3",
   "moment-of-inertia": "learn-0|pick(1)|3.4",
   "energy-and-power": "learn-0|pick(2)|5.8",
+  "heat-and-heat-sink": "learn-3|1.3",
   units: "learn-1|press('smm')|3",
   proportion: "learn-7|press('x3')|3",
   "turning-a-formula": "learn-1|3",
@@ -33,6 +35,8 @@ const MOMENTS = {
   matrix: "learn-4|press('lean')|3",
   "rate-of-change": "learn-3|slide('step', 1.2)|3",
   "adding-up": "learn-1|slide('count', 12)|3",
+  "comes-to-rest": "learn-2|4.8",
+  "waves-and-frequency": "learn-4|3.4",
 };
 const [WIDE, HIGH, SCALE] = [1000, 700, 0.64]; // px: as wide as a computer's window, so that words have the size that they have there
 const ALONE = "header, .words, .rest { display: none !important; } main { grid-template: 1fr / 1fr !important; }"; // only the stage is left

@@ -54,7 +54,7 @@ class Page {
     let last = performance.now();
     const beat = (now) => {
       requestAnimationFrame(beat);
-      if (!this.resting) this.lesson.move(Math.min(0.25, (now - last) / 1000));
+      if (!this.resting) this.lesson.move(Math.min(0.25, Math.max(0, now - last) / 1000)); // the first frame may carry a time from before the page was ready
       last = now;
     };
     requestAnimationFrame(beat);

@@ -1,0 +1,61 @@
+/* The pictures of this lesson. Papers, thermometer and waves are in ../drawing/drawing.css. */
+
+/* a motor from the side, and what it is fixed to */
+.motor-can { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.motor-cap, .motor-shaft { fill: var(--thing); }
+.motor-window { fill: var(--paper); stroke: var(--metal-dark); stroke-width: 2.5; }
+.winding { fill: none; stroke: var(--ink); stroke-width: 6; }
+.print-box { fill: var(--paper); stroke: var(--line); stroke-width: 9; }
+.picture .mount-name { font-size: 27px; font-weight: 700; }
+
+/* steps of temperature */
+.warm-bar { fill: var(--thing); transition: fill 0.2s; }
+.warm-bar.is-air { fill: var(--loose); }
+.warm-bar.too-warm { fill: var(--danger); }
+.warm-bar.unknown { fill: none; stroke: var(--thing); stroke-width: 4; stroke-dasharray: 10 8; }
+.picture .warm-value { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--stage); stroke-width: 9px; stroke-linejoin: round; }
+.drop-arrow { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.picture .drop-way { font-size: 26px; font-weight: 700; }
+.picture .drop-falls { font-size: 26px; font-variant-numeric: tabular-nums; }
+.least-line { fill: none; stroke: var(--danger); stroke-width: 5; stroke-dasharray: 14 9; }
+.bars-picture .sum-word, .slab-picture .sum-word, .sink-picture .sum-word { stroke: var(--stage); }
+
+/* what lies in the way */
+.warm-block, .chip-body { fill: var(--thing); }
+.warm-block.too-warm { fill: var(--danger); }
+.cold-block { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.slab.aluminium { fill: var(--metal); stroke: var(--ink); stroke-width: 3; }
+.slab.steel { fill: var(--metal-dark); stroke: var(--ink); stroke-width: 3; }
+.slab.plastic { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.slab.gap { fill: var(--stage); }
+.slab-picture .wave { stroke: var(--lit); stroke-width: 7; }
+.picture .block-degrees { font-size: 42px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .block-degrees:first-of-type { fill: var(--paper); }
+
+/* fins and fan */
+.fin { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.picture .chip-name { fill: var(--paper); font-size: 26px; font-weight: 700; }
+.fan-frame { fill: var(--thing); }
+.blade { fill: var(--metal); }
+.wind { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 14 12; }
+
+/* lines, and what gives in */
+.housing-line { stroke-dasharray: 2 11; }
+.gives-back { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.gives .gives-back { fill: var(--danger-pale); stroke: var(--danger); }
+.picture .gives-degrees { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .gives-words { font-size: 26px; }
+
+/* ice */
+.ice-body { fill: color-mix(in srgb, var(--thing) 12%, var(--paper)); stroke: var(--line); stroke-width: 3; }
+.ice-shine { fill: none; stroke: var(--paper); stroke-width: 7; stroke-linecap: round; }
+.pool { fill: var(--thing-pale); }
+.pan-body { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.pan-handle { fill: none; stroke: var(--thing); stroke-width: 18; stroke-linecap: round; }
+
+@media (max-width: 940px) {
+  .picture :is(.mount-name, .drop-way, .drop-falls) { font-size: 31px; }
+  .picture .warm-value { font-size: 36px; }
+  .picture .gives-words { font-size: 30px; }
+  .picture .chip-name { font-size: 31px; }
+}

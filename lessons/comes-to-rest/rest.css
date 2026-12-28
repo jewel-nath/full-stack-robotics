@@ -1,0 +1,20 @@
+/* The pictures of this lesson. Papers, lines and the cup are in ../drawing/drawing.css. */
+
+.rest-bar { fill: none; stroke: var(--thing); stroke-width: 11; opacity: 0.55; }
+.drawn.thin { stroke-width: 4; }
+.corner-dot { fill: var(--thing); }
+.raw-line { fill: none; stroke: var(--loose); stroke-width: 3; stroke-linejoin: round; }
+.picture .half-word { fill: var(--quiet); font-size: 28px; font-weight: 700; }
+
+/* the cup on the table */
+.thermo-rod { fill: none; stroke: var(--metal-dark); stroke-width: 9; stroke-linecap: round; }
+.thermo-body { fill: var(--thing); }
+.thermo-screen { fill: var(--stage); }
+.picture .thermo-word { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .air-word { font-size: 27px; }
+.picture .row-time { fill: var(--quiet); font-size: 28px; }
+.picture .row-value { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 940px) {
+  .picture .half-word { font-size: 32px; }
+}

@@ -8,7 +8,7 @@ Anybody can take part: a learner who did not understand something, somebody who 
 2. **Do a Build part by hand,** and tell which parts you took, what you measured and where the page did not fit. Nobody has done that yet.
 3. **Read a lesson on your phone,** in Safari or in Firefox. The check runs in Chrome only.
 4. **Mend something:** a sentence, a number with a better source, a picture.
-5. **Make a lesson.** The [course](docs/course.en.md#3-the-sixteen-steps) names 147, and twenty-six are made. The next ones are what comes to rest slowly, and the capacitor. [How a lesson is made](docs/make-a-lesson.md).
+5. **Make a lesson.** The [course](docs/course.en.md#3-the-sixteen-steps) names 147, and thirty are made. The next ones are springs and vibration, and stress and strain. [How a lesson is made](docs/make-a-lesson.md).
 
 ## Set up
 

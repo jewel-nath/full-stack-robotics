@@ -2,18 +2,11 @@
 
 .strip-bars { fill: none; stroke: var(--robot); stroke-width: 2.5; }
 .too-much { fill: color-mix(in srgb, var(--robot) 62%, var(--stage)); }
-.minus-area { fill: var(--thing-pale); }
-.zero-line { fill: none; stroke: var(--ink); stroke-width: 3; }
-.picture .sum-word { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--paper); stroke-width: 10px; stroke-linejoin: round; }
-.slope-line { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
 .between-arrow { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .picture .between-word { font-size: 27px; font-weight: 700; }
 .drawn.thin { stroke-width: 4; }
 .reading-bar { fill: var(--robot-pale); stroke: var(--robot); stroke-width: 3; }
 .picture .reading-word { font-size: 28px; font-weight: 700; }
-.code-card { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
-.code-lit { fill: var(--lit); }
-.picture .code-line { font-size: 31px; font-weight: 600; }
 
 /* bus and speedometer */
 .meter-face { fill: var(--paper); stroke: var(--ink); stroke-width: 6; }
@@ -31,15 +24,7 @@
 .phone-screen { fill: var(--stage); }
 .map-way { fill: none; stroke: var(--robot); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 .map-dot { fill: var(--ink); }
-.paper-sheet { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
-.list-lines { fill: none; stroke: var(--metal); stroke-width: 6; stroke-linecap: round; }
-.picture .kit-name { font-weight: 700; }
-.picture .kit-job { font-size: 23px; }
 
 @media (max-width: 940px) {
-  .picture .sum-word { font-size: 38px; }
   .picture .between-word { font-size: 32px; }
-  .picture .code-line { font-size: 34px; }
-  .picture .kit-name { font-size: 31px; }
-  .picture .kit-job { font-size: 26px; }
 }

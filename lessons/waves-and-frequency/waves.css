@@ -1,0 +1,26 @@
+/* The pictures of this lesson. Papers are in ../drawing/drawing.css. The first wave is teal, the second slate, and what they are together is ink. */
+
+.wave-one, .wave-two, .wave-sum { fill: none; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.wave-one { stroke: var(--robot); }
+.wave-two { stroke: var(--loose); }
+.wave-sum { stroke: var(--ink); }
+.stick { fill: none; stroke-width: 9; }
+.stick.one { stroke: var(--robot); opacity: 0.55; }
+.stick.two { stroke: var(--loose); opacity: 0.8; }
+.turn-ring { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.turn-arm { fill: none; stroke: var(--robot); stroke-width: 12; stroke-linecap: round; }
+.chart-line-thin { fill: none; stroke: var(--ink); stroke-width: 3; }
+.period-mark { fill: none; stroke: var(--ink); stroke-width: 4; }
+.trial-wave { fill: none; stroke: var(--lit-dark); stroke-width: 4; stroke-dasharray: 9 7; }
+.spectrum-bar { fill: none; stroke: var(--robot); stroke-width: 26; }
+.spectrum-bar.now { stroke: var(--robot-dark); }
+.believed { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.read-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.stack-picture .sum-word { stroke: var(--stage); }
+
+/* the nut on its string */
+.swing-string { fill: none; stroke: var(--loose); stroke-width: 5; stroke-linecap: round; }
+.swing-nut path { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.swing-nut circle { fill: var(--stage); stroke: var(--metal-dark); stroke-width: 3; }
+.picture .swing-word { font-size: 32px; font-weight: 700; }
+.picture .swing-count { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }

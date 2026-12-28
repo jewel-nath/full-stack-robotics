@@ -74,7 +74,8 @@ export const STEPS = [
      {
       "n": 8,
       "bn": "Capacitor",
-      "en": "Capacitor"
+      "en": "Capacitor",
+      "folder": "capacitor"
      },
      {
       "n": 9,
@@ -285,7 +286,8 @@ export const STEPS = [
      {
       "n": 9,
       "bn": "Heat আর heat sink",
-      "en": "Heat and heat sink"
+      "en": "Heat and heat sink",
+      "folder": "heat-and-heat-sink"
      },
      {
       "n": 10,
@@ -490,12 +492,14 @@ export const STEPS = [
      {
       "n": 10,
       "bn": "যা আস্তে আস্তে থামে",
-      "en": "What comes to rest slowly"
+      "en": "What comes to rest slowly",
+      "folder": "comes-to-rest"
      },
      {
       "n": 11,
       "bn": "Wave আর frequency",
-      "en": "Waves and frequency"
+      "en": "Waves and frequency",
+      "folder": "waves-and-frequency"
      }
     ]
    },

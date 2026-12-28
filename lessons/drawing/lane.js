@@ -76,14 +76,14 @@ export function upright({ x, wide = 88, foot, metre, most, size = 1 }) {
 }
 
 /** A stop watch at (x, y) with its seconds beside it, to the left. Its hand goes round once in ten seconds. */
-export function clock({ x, y }) {
+export function clock({ x, y, unit = "s" }) {
   const [hand, words] = [svg("path", { class: "clock-hand", d: "M0 4V-19" }), text(x - 44, y + 15, "", { class: "clock-words", "text-anchor": "end" })];
   const ticks = Array.from({ length: 10 }, (_, n) => svg("path", { d: "M0 -23V-27", transform: `rotate(${n * 36})` }));
   return {
     node: svg("g", {}, svg("g", { class: "clock", transform: `translate(${x} ${y})` }, svg("path", { class: "clock-knob", d: "M-8 -40H8M0 -40V-32" }), svg("circle", { class: "clock-face", r: 32 }), ticks, hand), words),
     show(seconds) {
       hand.setAttribute("transform", `rotate(${((seconds % 10) * 36).toFixed(1)})`);
-      say(words, `${seconds.toFixed(1)} s`);
+      say(words, `${seconds.toFixed(unit === "s" ? 1 : 0)} ${unit}`);
     },
   };
 }

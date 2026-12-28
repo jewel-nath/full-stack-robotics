@@ -1,47 +1,8 @@
 // Papers above each other: a line, and below it what comes out when it is added up. What stands on them is in SCENES.
 
 import { follow, put, svg, text } from "../drawing/draw.js";
-import { sheet } from "../drawing/sheet.js";
+import { THREE, TWO, Scenes, graph, papers, span } from "../drawing/papers.js";
 import { ASKED, ERROR, READ, TRIP, USES, show, speed, strays, straysTwice, trembling, way } from "./sums.js";
-
-const [LEFT, RIGHT, AT] = [130, 740, 40];
-const TWO = [{ top: 74, foot: 262 }, { top: 368, foot: 594 }];
-const THREE = [{ top: 62, foot: 178 }, { top: 258, foot: 374 }, { top: 454, foot: 594 }];
-const REST = 1.6;
-const span = (from, to, count = 60) => Array.from({ length: count + 1 }, (_, n) => from + ((to - from) * n) / count);
-
-/** Papers above each other with one scale below. `ups` are the scales at the side, from above to below. */
-function papers(places, across, ups) {
-  return places.map((place, n) => {
-    const last = n === places.length - 1;
-    const own = sheet({ left: LEFT, right: RIGHT, ...place, across: last ? across : { ...across, name: "", show: () => "" }, up: { at: AT, ...ups[n] } });
-    const zero = ups[n].from ? svg("path", { class: "zero-line", d: `M${LEFT} ${own.y(0)}H${RIGHT}` }) : svg("g");
-    return { ...own, node: svg("g", {}, own.node, zero) };
-  });
-}
-
-/** A line on a paper with what lies between it and 0: teal above, slate below 0. `to(time)` draws it so far. */
-function graph(paper, points, { filled = false, kind = "drawn" } = {}) {
-  const [plus, minus, line] = [svg("path", { class: "below-line" }), svg("path", { class: "minus-area" }), svg("path", { class: kind })];
-  const value = (t) => {
-    const n = Math.max(1, points.findIndex(([at]) => at >= t));
-    const [[t0, v0], [t1, v1]] = [points[n - 1], points[n]];
-    return t1 === t0 ? v1 : v0 + ((t - t0) / (t1 - t0)) * (v1 - v0);
-  };
-  const node = svg("g", {}, plus, minus, line);
-  return {
-    node, value,
-    to(time) {
-      const sofar = [...points.filter(([t]) => t <= time), ...(time < points.at(-1)[0] ? [[time, value(time)]] : [])];
-      line.setAttribute("d", sofar.length > 1 ? paper.line(sofar) : "");
-      if (!filled) return;
-      const last = sofar.at(-1)[0];
-      const shape = (clip) => (sofar.length > 1 ? `${paper.line([[sofar[0][0], 0], ...sofar.map(([t, v]) => [t, clip(v)]), [last, 0]])}Z` : "");
-      plus.setAttribute("d", shape((v) => Math.max(0, v)));
-      minus.setAttribute("d", shape((v) => Math.min(0, v)));
-    },
-  };
-}
 
 /** Steps such as [[0.5, 2], [2, 1]] as the points of a line, and the sum that grows below it. */
 function stairs(parts) {
@@ -207,27 +168,8 @@ SCENES["practice-0"] = (names) => {
   return { ...own, update(time, { told }) { own.upper.to(2.5); own.lower.to(told ? (time / 4) * 2.5 : 0); } };
 };
 
-export class Stack {
-  now = { time: 0 };
-  made = {};
-
+export class Stack extends Scenes {
   constructor(words, state) {
-    Object.assign(this, { names: words.names, state });
-    this.node = svg("svg", { class: "stack-picture", viewBox: "0 0 800 700", role: "group" });
-  }
-
-  open(key) {
-    this.scene = this.made[key] ??= SCENES[key](this.names);
-    this.node.replaceChildren(...[this.scene.node].flat(Infinity));
-    this.now.time = 0;
-  }
-
-  update(seconds) {
-    const { now, scene, state } = this;
-    const mark = `${state.use}${state.back}${state.goes}${state.tried}${state.told}${state.picked}`;
-    if (now.mark !== mark) Object.assign(now, { mark, time: 0 });
-    now.time += seconds;
-    if (scene.long && now.time > scene.long + REST) now.time = 0;
-    scene.update(Math.min(scene.long ?? 0, now.time), state, seconds);
+    super(words, state, SCENES, ({ use, back, goes, tried, told, picked }) => `${use}${back}${goes}${tried}${told}${picked}`);
   }
 }

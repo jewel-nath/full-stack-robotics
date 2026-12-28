@@ -93,7 +93,7 @@
 .phone-body { fill: var(--thing); }
 .phone-screen { fill: var(--stage); }
 .picture .film-word { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.picture .sum-word { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .sum-word { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; stroke: none; }
 .clock-face { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
 .clock-mark { stroke: var(--ink); stroke-width: 3; }
 .clock-hand { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }

@@ -1,0 +1,52 @@
+/* The pictures of this lesson. Wires, batteries, parts, papers and the can are in ../drawing/drawing.css. */
+
+.bench .away:not(.lift, .rung) { display: none; }
+
+/* the circuit */
+.two-way { fill: none; stroke: var(--ink); stroke-width: 12; stroke-linecap: round; }
+.cap-plate { stroke: var(--stage); stroke-width: 2; }
+.cap-bead { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.cap-gap { fill: none; stroke: var(--cool); stroke-width: 3; stroke-dasharray: 5 4; }
+.picture .cap-volts { font-size: 42px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.spark path { fill: none; stroke: var(--danger); stroke-width: 7; stroke-linecap: round; }
+.ground-sign path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+
+/* water */
+.pipe-wall.thin { stroke-width: 24; }
+.pipe-water.thin { stroke-width: 12; }
+.tap-shut { fill: var(--ink); transition: opacity 0.2s; }
+.tank-ticks { fill: none; stroke: var(--ink); stroke-width: 4; }
+.picture .tank-mark { font-size: 25px; font-variant-numeric: tabular-nums; }
+.picture .tank-note { font-size: 25px; }
+.picture .tank-says { font-size: 36px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* the voltage of a brain */
+.burst-band { fill: var(--power); }
+.least-line { fill: none; stroke: var(--danger); stroke-width: 5; stroke-dasharray: 14 9; }
+.drawn.too-low { stroke: var(--danger); }
+
+.picture .leg-word { font-size: 26px; }
+
+/* on the table */
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench:not(.gathering) :is(.kit, .kit-new) { display: none; }
+.bench:not(.gathering) .far, .gathering .hole-name { display: none; } /* the far end of the board is outside the picture */
+.free-pin { fill: none; stroke: var(--metal-dark); stroke-width: 5; stroke-linecap: round; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.picture .kit text { font-size: 25px; font-weight: 700; }
+.picture .kit .what-for { fill: var(--quiet); font-size: 21px; font-weight: 600; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+
+@media (max-width: 940px) {
+  .picture :is(.leg-word, .tank-mark, .tank-note) { font-size: 30px; }
+  .picture .tank-says { font-size: 40px; }
+  .picture .cap-volts { font-size: 48px; }
+  .picture .kit text { font-size: 28px; }
+  .picture .bench .cells text { font-size: 31px; }
+  .picture .kit .what-for { font-size: 26.5px; }
+  .picture .gathering .rail-sign { font-size: 37px; }
+  .gathering .meter-mark { font-size: 30.5px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+}
