@@ -14,11 +14,11 @@ import { Wire } from "./wire.js";
 import { WORDS } from "./words.js";
 
 const VIEWS = {
-  hill: ["learn-0", "learn-5"], loop: ["learn-1", "learn-2", "practice-1", "practice-2"], wire: ["learn-3", "learn-4"],
-  line: ["learn-6", "learn-7", "learn-8", "learn-9", "learn-10", "practice-3", "build-4"], start: ["practice-0"], bench: ["build-0", "build-1", "build-2", "build-3"],
+  hill: ["learn-0", "learn-6"], loop: ["learn-1", "learn-2", "practice-1", "practice-2"], wire: ["learn-3", "learn-4", "learn-5"],
+  line: ["learn-7", "learn-8", "learn-9", "learn-10", "learn-11", "practice-3", "build-4"], start: ["practice-0"], bench: ["build-0", "build-1", "build-2", "build-3"],
 };
 const BEGIN = { slope: 0, hand: 0, rpm: FREE_SPEED, grams: 0, load: 100, volts: BATTERY, answered: false, right: false, picked: null };
-const OPENS = { "learn-6": { grams: null }, "learn-9": { grams: 100 }, "learn-10": { load: MOST / 2 }, "practice-1": { grams: 200 } }; // how things stand when a screen opens, where that is not as above
+const OPENS = { "learn-7": { grams: null }, "learn-10": { grams: 100 }, "learn-11": { load: MOST / 2 }, "practice-1": { grams: 200 } }; // how things stand when a screen opens, where that is not as above
 const SOLVED = { "practice-0": { answered: true }, "practice-1": { answered: true }, "practice-2": { right: true }, "practice-3": { picked: 1 } }; // and when its question has been answered rightly before
 const HANDS = { slow: 60, fast: 120, other: -60 }; // rpm
 const SHARES = { half: MOST / 2, quarter: MOST / 4 }; // g on the string

@@ -13,6 +13,6 @@ The [test reader](../../docs/test-reader.md) is asked these eight. The numbers i
 
 What b) wants is the plain sentence: a wire that moves pushes its charge back, so it always works against what drives it. That a magnet pushes moving charge to the side is a law of nature, and the lesson takes it as it is.
 
-**Tried so far:** test readers could do seven of eight. b) asked for more then, and was only partly reached. The goal and its two screens were made simpler after that, and nobody has read them yet. The last one read on 2026-12-26.
+**Tried so far:** test readers could do seven of eight. b) asked for more then, and was only partly reached. The goal and its two screens were made simpler after that, and nobody has read them yet. The last one read on 2026-12-26. On 2026-12-28 the second of these screens became two: first the battery moves the wire, then the wire pushes back, with both pushes as arrows. Nobody has read those either.
 
 **Still to be tried:** no person has read the lesson yet, and nobody has done its Build part by hand.

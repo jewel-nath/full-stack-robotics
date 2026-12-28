@@ -100,6 +100,10 @@
 .next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; pointer-events: none; animation: here 0.8s ease-in-out infinite alternate; }
 @keyframes here { from { r: 14px; } to { r: 21px; } }
 
+/* the two pushes along the wire, against each other: the battery's has the colour of its voltage */
+.by-battery { --own: var(--warm); }
+.picture .both-word { font-size: 25px; font-weight: 700; }
+
 @media (max-width: 940px) {
   .picture .small-word { font-size: 28px; }
   .picture .loop-picture .distance-words { font-size: 27px; }
@@ -113,6 +117,7 @@
   .picture .magnet-name { font-size: 38px; }
   .picture .wire-word { font-size: 33px; }
   .picture .turn-word { font-size: 52px; }
+  .picture .both-word { font-size: 29px; }
   .wire-picture .pole { display: none; }
   .picture .dial-value { font-size: 44px; }
   .picture .letter { font-size: 34px; }

@@ -121,7 +121,7 @@ export const WORDS = {
         remember: "আগে পড়ো পাশে কী লেখা, তারপর রেখা।",
         aside: [
           "নিচে কি সব সময় সময় থাকে?",
-          'না। নিচে থাকে যেটা নিজে থেকে এগোয় বা যেটা তুমি বদলাও, পাশে যেটা তুমি মাপো। যেমন <a href="../dc-motor/?bn#learn-6">motor-এর একটা graph-এ</a> নিচে থাকে motor কতটা load তুলছে, আর পাশে সে কত দ্রুত ঘোরে। তাই নিচের লেখাটাও পড়ো।',
+          'না। নিচে থাকে যেটা নিজে থেকে এগোয় বা যেটা তুমি বদলাও, পাশে যেটা তুমি মাপো। যেমন <a href="../dc-motor/?bn#learn-7">motor-এর একটা graph-এ</a> নিচে থাকে motor কতটা load তুলছে, আর পাশে সে কত দ্রুত ঘোরে। তাই নিচের লেখাটাও পড়ো।',
         ],
       },
       {
@@ -488,7 +488,7 @@ export const WORDS = {
         remember: "First read what stands at the side, then the line.",
         aside: [
           "Is it always the time that stands below?",
-          'No. Below stands what goes on by itself, or what you change, and at the side what you measure. In <a href="../dc-motor/?en#learn-6">a graph of a motor</a> it is the load that the motor lifts below, and at the side how fast it turns. So read the words below as well.',
+          'No. Below stands what goes on by itself, or what you change, and at the side what you measure. In <a href="../dc-motor/?en#learn-7">a graph of a motor</a> it is the load that the motor lifts below, and at the side how fast it turns. So read the words below as well.',
         ],
       },
       {

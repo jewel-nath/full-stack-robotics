@@ -2,12 +2,13 @@
 // across two others and can slide on them, down or up. There is one law, a magnet pushes moving charge to the side, a quarter turn clockwise, and it
 // is seen twice:
 //   a hand moves the wire, and the charge with it, so the magnet pushes it along the wire. That makes one end + and the other −
-//   a battery sends the charge along the wire, so the magnet pushes it down or up, and the wire with it. That is a motor. And because its wire moves,
-//   it has the first case too: another quarter turn, so half a turn in all, right against the battery. The small clock shows these turns
+//   a battery sends the charge along the wire, so the magnet pushes it down or up, and the wire with it. That is a motor
+// On the third screen both happen at once: because the wire of a motor moves, it has the first case too. There two long arrows show what pushes along the
+// wire: the battery, and the wire itself against it. The small clock shows the law for the case that the screen is about.
 // The magnet's N looks at us, as at the ring in the corner: so in front of it a coil that turns anticlockwise moves its wires down.
 
 import { coil } from "../drawing/coil.js";
-import { Fade, follow, say, svg, text, tint } from "../drawing/draw.js";
+import { Fade, follow, svg, text, tint } from "../drawing/draw.js";
 import { arrow } from "../drawing/force.js";
 import { pushed } from "./motor.js";
 
@@ -44,6 +45,7 @@ export class Wire {
     this.slider = svg("g", {}, svg("path", { class: "sliding", d: `M${LEFT} 0H${RIGHT}` }), svg("path", { class: "sliding-colour", d: `M${LEFT} 0H${RIGHT}`, stroke: this.fade.paint }), this.signs);
     this.moves = SPOTS.map(() => arrow("by-hand"));
     this.pushes = SPOTS.map(() => arrow("hold"));
+    this.both = ["by-battery", "hold"].map((kind, n) => ({ one: arrow(kind), name: text(0, 0, words.two[n], { class: "both-word" }) })); // what pushes along the wire
     this.beads = Array.from({ length: 46 }, () => svg("circle", { r: 5 }));
     this.batteries = { drive: battery(1), swap: battery(-1) };
     this.meter = meter(words.volts);
@@ -61,11 +63,12 @@ export class Wire {
       svg("circle", { class: "near-ring", cx: ring, cy: CORNER.y, r: 16 }), svg("path", { class: "near-line", d: `M${ring - 12} ${CORNER.y + 11}L${ring - 42} ${CORNER.y + 31}` }),
       legend(110, "by-hand", words.moves), legend(158, "hold", words.pushed), svg("g", { transform: "translate(742 236) scale(0.62)" }, this.rule.node), // below the button that holds the picture
       svg("rect", { class: "magnet-face", x: 222, y: 240, width: 356, height: 300, rx: 12 }), text(400, 520, words.magnet, { class: "magnet-name" }),
-      this.rails, this.below, this.slider, svg("g", { class: "flow" }, this.beads), this.moves.map((one) => one.node), this.pushes.map((one) => one.node), Object.values(this.batteries), this.meter.node, this.hand);
+      this.rails, this.below, this.slider, svg("g", { class: "flow" }, this.beads), this.moves.map((one) => one.node), this.pushes.map((one) => one.node), this.both.map(({ one, name }) => [one.node, name]), Object.values(this.batteries), this.meter.node, this.hand);
   }
 
   open(key) {
     this.metered = key === "learn-3"; // there a hand moves the wire, and a meter shows what that does
+    this.meets = key === "learn-5"; // there one sees the two pushes against each other
     this.set(null);
   }
 
@@ -102,19 +105,20 @@ export class Wire {
     this.needle = follow(this.needle, pulled ? -42 * way : 0, seconds * 9);
     this.meter.turn(this.needle);
 
-    // the law, once for the charge that the battery or the hand moves, and once more for the wire that a battery has set moving
-    const goes = driven ? [way, 0] : [0, way];
+    // the law, for the way that the charge goes along the wire, or with the wire
+    const goes = driven && !this.meets ? [way, 0] : [0, way];
     const push = pushed(goes);
-    const own = driven ? pushed(push) : push; // along the wire: what makes one of its ends +
+    const own = pushed([0, way]); // along the wire: what makes one of its ends +
     const shown = (driven && seen) || pulled;
     this.moves.forEach((one, n) => this.point(one, n, y, goes, shown, way));
-    this.pushes.forEach((one, n) => this.point(one, n, y, push, shown, way));
-    this.rule.show(...(by ? [goes, push] : [[1, 0], pushed([1, 0])]), driven ? own : null); // at rest one case of the law
+    this.pushes.forEach((one, n) => this.point(one, n, y, push, shown && !this.meets, way));
+    this.face(y, way, shown && this.meets, own[0]);
+    this.rule.show(...(by ? [goes, push] : [[1, 0], pushed([1, 0])])); // at rest one case of the law
     this.signs.style.opacity = (driven && seen && part > 0.03 && moving) || pulled ? 1 : 0;
     this.ends.forEach(({ sign }, n) => (sign.textContent = (n === 0) === own[0] < 0 ? "+" : "−"));
 
     this.given = follow(this.given, pulled ? own[0] * GIVES : 0, seconds * 7);
-    if (driven && seen) this.gone += goes[0] * 105 * seconds;
+    if (driven && seen) this.gone += way * 105 * seconds;
     this.lay(y, seen);
     this.hand.style.opacity = pulled ? 1 : 0;
     this.hand.setAttribute("transform", `translate(0 ${y.toFixed(1)})`);
@@ -129,6 +133,18 @@ export class Wire {
     if (!shown) one.set(0, 0, 0, 0);
     else if (dx) one.set(SPOTS[n] - 28 * dx, y - 36 * way, 62 * dx, 0);
     else one.set(SPOTS[n], y + 18 * dy, 0, 58 * dy);
+  }
+
+  /** Two long arrows on the side that the wire leaves: the battery's push, and against it the wire's own. */
+  face(y, way, shown, own) {
+    this.both.forEach(({ one, name }, n) => {
+      const [side, to] = [y - way * (n ? 34 : 78), n ? own : -own];
+      one.set(400 - to * 176, side, shown ? to * 160 : 0, 0);
+      name.style.opacity = shown ? 1 : 0;
+      name.setAttribute("x", 400 - to * 2);
+      name.setAttribute("text-anchor", to > 0 ? "start" : "end");
+      name.setAttribute("y", side + 9);
+    });
   }
 
   /** The beads stand all round the loop, at even distances, and the way of the loop changes with the wire. */
@@ -149,27 +165,20 @@ export class Wire {
   }
 }
 
-/** The law on the face of a clock: which way the charge goes, a quarter turn on the push of the magnet, and one more where the wire then moves. Below it
- * stands how far that is in all. `name` is the word for a turn. */
+/** The law on the face of a clock: which way the charge goes, and a quarter turn on the push of the magnet. `name` is the word for a turn. */
 function clock(name) {
   const [FACE, HAND, ROUND] = [62, 52, 79];
   const marks = Array.from({ length: 12 }, (_, n) => svg("path", { class: "clock-mark", d: `M0 ${-FACE + 3}v9`, transform: `rotate(${n * 30})` }));
-  const hands = [arrow("hold"), arrow("hold"), arrow("by-hand")];
+  const hands = [arrow("hold"), arrow("by-hand")];
   const at = (degrees, radius) => [Math.cos, Math.sin].map((one) => (one((degrees * Math.PI) / 180) * radius).toFixed(1)).join(" ");
-  const turns = [0, 1].map(() => svg("g", { class: "quarter-turn" }, svg("path"), svg("path", { class: "quarter-tip" })));
-  const sum = text(0, 138, "", { class: "turn-word" });
+  const [round, tip] = [svg("path"), svg("path", { class: "quarter-tip" })];
   return {
-    node: svg("g", {}, svg("circle", { class: "clock-face", r: FACE }), marks, turns, hands.map((one) => one.node), sum),
-    show(goes, push, again) {
-      say(sum, `${again ? "½" : "¼"} ${name}`);
-      [push, again, goes].forEach((way, n) => hands[n].set(0, 0, ...(way ?? [0, 0]).map((one) => one * HAND)));
+    node: svg("g", {}, svg("circle", { class: "clock-face", r: FACE }), marks, svg("g", { class: "quarter-turn" }, round, tip), hands.map((one) => one.node), text(0, 138, `¼ ${name}`, { class: "turn-word" })),
+    show(goes, push) {
+      [push, goes].forEach((way, n) => hands[n].set(0, 0, ...way.map((one) => one * HAND)));
       const from = (Math.atan2(goes[1], goes[0]) * 180) / Math.PI;
-      turns.forEach((one, n) => {
-        const start = from + n * 90;
-        one.style.opacity = n && !again ? 0 : 1;
-        one.children[0].setAttribute("d", `M${at(start + 14, ROUND)}A${ROUND} ${ROUND} 0 0 1 ${at(start + 62, ROUND)}`);
-        one.children[1].setAttribute("d", `M${at(start + 80, ROUND)}L${at(start + 58, ROUND + 11)}L${at(start + 58, ROUND - 11)}Z`);
-      });
+      round.setAttribute("d", `M${at(from + 14, ROUND)}A${ROUND} ${ROUND} 0 0 1 ${at(from + 62, ROUND)}`);
+      tip.setAttribute("d", `M${at(from + 80, ROUND)}L${at(from + 58, ROUND + 11)}L${at(from + 58, ROUND - 11)}Z`);
     },
   };
 }

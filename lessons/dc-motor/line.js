@@ -12,7 +12,7 @@ import { FREE_SPEED, MOTOR_OHMS } from "../h-bridge/circuit.js";
 import { DRUM, spool } from "./loop.js";
 import { LOADS, MOST, SHOP, SPOOL, STALL_CURRENT, WANTED, hanging, inAmps, inRpm, inWatts, measured, needs, runs, speed, squares, stops } from "./motor.js";
 
-const SCENES = { "learn-6": "tries", "learn-7": "ends", "learn-8": "both", "learn-9": "squares", "learn-10": "heated", "practice-3": "shop", "build-4": "mine" };
+const SCENES = { "learn-7": "tries", "learn-8": "ends", "learn-9": "both", "learn-10": "squares", "learn-11": "heated", "practice-3": "shop", "build-4": "mine" };
 const VOLTS = [6, 4.5, 3];
 const HOT = 2; // W in its wire that the motor cannot bear for long, assumed, as in the lesson on power and heat
 const PLACE = { left: 150, right: 630, top: 130, foot: 520 };
