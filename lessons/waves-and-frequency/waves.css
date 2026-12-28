@@ -23,4 +23,3 @@
 .swing-nut path { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
 .swing-nut circle { fill: var(--stage); stroke: var(--metal-dark); stroke-width: 3; }
 .picture .swing-word { font-size: 32px; font-weight: 700; }
-.picture .swing-count { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }

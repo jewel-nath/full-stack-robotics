@@ -1,0 +1,29 @@
+/* The pictures of this lesson. Papers, bars and weights are in ../drawing/drawing.css. */
+
+.drawn.faint-thing { stroke: var(--loose); opacity: 0.55; }
+.break-cross { fill: none; stroke: var(--danger); stroke-width: 7; stroke-linecap: round; }
+
+/* a cut, with its square millimetres */
+.cells { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.cell-lines { fill: none; stroke: var(--line); stroke-width: 2; }
+
+/* materials beside each other */
+.row-back { fill: var(--thing-pale); }
+.row-bar { fill: var(--loose); }
+.row-bar.metal { fill: var(--thing); }
+.picture .row-value { font-size: 26px; font-weight: 700; }
+.row-bar.metal + .row-value[text-anchor="end"] { fill: var(--paper); }
+
+.bolt-thread { fill: none; stroke: var(--metal-dark); stroke-width: 2.5; }
+
+/* the strip of a bag with its bottle */
+.film { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.film-mark { fill: none; stroke: var(--ink); stroke-width: 5; }
+.flask-glass { fill: none; stroke: var(--line); stroke-width: 4; stroke-linejoin: round; }
+.flask-water { fill: var(--thing-pale); stroke: none; }
+.flask-cap { fill: var(--thing); }
+.flask-string { fill: none; stroke: var(--loose); stroke-width: 4; }
+.pen { fill: var(--thing); }
+@media (max-width: 940px) {
+  .picture .row-value { font-size: 31px; }
+}

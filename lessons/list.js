@@ -292,7 +292,8 @@ export const STEPS = [
      {
       "n": 10,
       "bn": "Spring আর vibration",
-      "en": "Springs and vibration"
+      "en": "Springs and vibration",
+      "folder": "springs-and-vibration"
      }
     ]
    },
@@ -303,17 +304,20 @@ export const STEPS = [
      {
       "n": 11,
       "bn": "Stress আর strain",
-      "en": "Stress and strain"
+      "en": "Stress and strain",
+      "folder": "stress-and-strain"
      },
      {
       "n": 12,
       "bn": "Bending",
-      "en": "Bending"
+      "en": "Bending",
+      "folder": "bending"
      },
      {
       "n": 13,
       "bn": "Torsion, shear, buckling",
-      "en": "Torsion, shear, buckling"
+      "en": "Torsion, shear, buckling",
+      "folder": "torsion-shear-buckling"
      },
      {
       "n": 14,

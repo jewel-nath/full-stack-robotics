@@ -1,0 +1,16 @@
+/* The pictures of this lesson. Papers, bars and springs are in ../drawing/drawing.css. */
+
+.stack-picture .spring { stroke-width: 6; }
+.shaken-block { fill: var(--thing); }
+.picture .block-word { font-size: 32px; font-weight: 700; }
+.chart-dot.lit { fill: var(--lit); }
+.wave-base { fill: none; stroke: var(--loose); stroke-width: 4; }
+
+/* a camera on rubber */
+.camera-body { fill: var(--paper); stroke: var(--line); stroke-width: 4; }
+.camera-ring { fill: var(--thing); }
+.camera-eye { fill: var(--ink); }
+
+/* the ruler on the table */
+.tape-strip { fill: none; stroke: var(--loose); stroke-width: 4; }
+.foam { fill: none; stroke: var(--loose); stroke-width: 16; }

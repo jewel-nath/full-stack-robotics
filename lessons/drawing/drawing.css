@@ -477,3 +477,30 @@
   .picture .name text { font-size: 16px; }
   .hint { bottom: 6px; font-size: 14px; }
 }
+
+/* ---- a bar that is pulled, bent or folded, the wall that holds it, and a weight on it ---- */
+
+.bar-body { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.bar-body.metal { fill: var(--metal); stroke: var(--metal-dark); }
+.bar-body.wood { fill: var(--sand); stroke: var(--sand-dark); }
+.bar-body.robot { fill: var(--robot); stroke: var(--robot-dark); }
+.bar-fibre, .bar-cut { fill: none; stroke: var(--line); stroke-width: 2.5; }
+.picture .weight-says { fill: var(--paper); font-weight: 700; }
+.floor-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.picture .beside-word { font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 9px; stroke-linejoin: round; }
+.picture .beside-word.on-paper { stroke: var(--paper); }
+.picture .sum-word.on-stage { stroke: var(--stage); }
+.picture .note-word { font-size: 24px; } /* below a picture: how much larger something is drawn */
+.bolt-body { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; stroke-linejoin: round; }
+
+/* ---- what is on the table of Build: coins, a heavy book, and what was counted ---- */
+
+.coin { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; }
+.book-cover { fill: var(--robot); stroke: var(--robot-dark); stroke-width: 2.5; }
+.book-cover.other { fill: var(--thing); stroke: var(--thing-dark); }
+.picture .swing-count { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 940px) {
+  .picture .weight-says { font-size: 31px; }
+  .picture .beside-word { font-size: 32px; }
+  .picture .note-word { font-size: 28px; }
+}

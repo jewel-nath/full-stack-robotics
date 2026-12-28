@@ -1,0 +1,17 @@
+/* The pictures of this lesson. Bars, walls and weights are in ../drawing/drawing.css. */
+
+.section { fill: var(--paper); stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; }
+
+/* which side gets longer */
+.edge-long, .edge-short { fill: none; stroke: var(--robot); stroke-width: 9; }
+.edge-short { stroke: var(--thing); }
+.edge-middle { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 14 9; }
+
+.crack { fill: none; stroke: var(--danger); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.spot circle { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+
+/* the table */
+.bag-water { fill: var(--thing-pale); stroke: var(--line); stroke-width: 4; }
+.bag-string, .bag-tie { fill: none; stroke: var(--loose); stroke-width: 5; }
+.zigzag { fill: none; stroke: var(--loose); stroke-width: 5; stroke-linejoin: round; }
+.paper-bridge { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }

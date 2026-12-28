@@ -221,6 +221,9 @@ export function books(count = 3) {
   }));
 }
 
+/** One heavy book that holds something down on y = 0 round x = 0. */
+export const heavyBook = () => svg("g", {}, svg("rect", { class: "book-cover", x: -80, y: -44, width: 160, height: 44, rx: 5 }), svg("rect", { class: "pages", x: 62, y: -36, width: 18, height: 28 }));
+
 /** A wire of cubic curves that can be followed both ways: [x, y], then [x1, y1, x2, y2, x, y] for each curve. */
 export function cable(start, ...curves) {
   const points = [start, ...curves.map((one) => one.slice(4))];
