@@ -1,6 +1,7 @@
 // The robot of all lessons, and its wheel. Real wheels turn too fast for the eye, so both turn at a fifth of their speed.
 
 import { svg } from "./draw.js";
+import { centre } from "./force.js";
 
 export const SLOW = 0.2;
 export const ROBOT_WHEEL = 30; // units: the radius of the robot's wheels
@@ -55,6 +56,20 @@ export function robot() {
     svg("circle", { class: "robot-pupil", cx: 70, cy: -66, r: 5 }),
     wheels.map((one) => one.node));
   return { node, turn: (angle) => wheels.forEach((one) => one.turn(angle)) };
+}
+
+/** A flat robot whose heavy battery can be moved: its rear wheels stand at x = `rear`, its front ones `wide` further, on y = `floor`. `battery(x)` puts it there, `top` is the y on which it lies. */
+export function flatbed({ rear, wide, floor }) {
+  const R = 40;
+  const top = floor - R - 34;
+  const wheels = [rear, rear + wide].map((x) => ({ x, own: wheel(R) }));
+  const battery = svg("g", {}, svg("rect", { class: "holder", x: -56, y: -66, width: 112, height: 66, rx: 8 }), svg("rect", { class: "copper", x: 56, y: -48, width: 10, height: 30, rx: 2 }), svg("g", { transform: "translate(0 -33)" }, centre()));
+  return {
+    top,
+    node: svg("g", {}, svg("rect", { class: "robot-body", x: rear - 66, y: top, width: wide + 132, height: 26, rx: 8 }), wheels.map(({ x, own }) => svg("g", { transform: `translate(${x} ${floor - R})` }, own.node)), battery),
+    battery: (x) => battery.setAttribute("transform", `translate(${x} ${top})`),
+    turn: (angles) => wheels.forEach(({ own }, n) => own.turn(angles[n])),
+  };
 }
 
 /** A small drone from the side, round the place where its rope is tied. */

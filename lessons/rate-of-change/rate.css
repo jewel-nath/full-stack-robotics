@@ -1,0 +1,35 @@
+/* The pictures of this lesson. Paper, pencil and lines are in ../drawing/drawing.css. */
+
+.picture .speed-words { font-size: 46px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.step-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 9 7; }
+.chord-line { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.chord-line.straight { stroke-width: 3; stroke-dasharray: 3 12; }
+.zero-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.curve-picture .ruler-body { fill-opacity: 0.85; }
+.lens-ring { fill: none; stroke: var(--ink); stroke-width: 9; }
+.part-band { fill: var(--lit); opacity: 0; fill-opacity: 0.32; }
+.drawn.thin { stroke-width: 4; }
+.wood-lines { fill: none; stroke: var(--sand-dark); stroke-width: 2.5; }
+.cup-inside { fill: var(--paper); }
+.tea { fill: color-mix(in srgb, var(--sand) 55%, var(--ink)); }
+.cup-wall { fill: none; stroke: var(--line); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.number-ring { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.picture .number-word { font-size: 36px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.number-lines { fill: none; stroke: var(--line); stroke-width: 3; }
+.picture .row-name { font-size: 25px; font-weight: 600; paint-order: stroke; stroke: var(--stage); stroke-width: 12px; stroke-linejoin: round; } /* the lines behind it do not cross it */
+.ground-floor { fill: var(--metal); }
+.table-legs { fill: none; stroke: var(--sand-dark); stroke-width: 16; }
+.marble { fill: var(--thing); }
+.marble-light { fill: var(--paper); }
+.phone-body { fill: var(--ink); }
+.phone-screen { fill: var(--stage); }
+.phone-lens { fill: var(--paper); }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .speed-words { font-size: 52px; }
+  .picture .row-name { font-size: 30px; }
+  .picture .kit-name { font-size: 31px; }
+  .picture .kit-job { font-size: 26px; }
+}

@@ -18,12 +18,15 @@ const MOMENTS = {
   "dc-motor": "learn-2|2",
   torque: "learn-1|press('stretch')|4",
   "free-body-diagram": "learn-1|press('cut')|3",
+  "centre-of-mass": "learn-0|pick(1)|3.6",
+  friction: "learn-10|2",
   units: "learn-1|press('smm')|3",
   proportion: "learn-7|press('x3')|3",
   "turning-a-formula": "learn-1|3",
   "reading-a-graph": "learn-5|pick(1)|5",
   "force-and-vectors": "learn-3|3.5",
   "angle-sine-cosine": "learn-2|slide('angle', 40)|2",
+  "rate-of-change": "learn-3|slide('step', 1.2)|3",
 };
 const [WIDE, HIGH, SCALE] = [1000, 700, 0.64]; // px: as wide as a computer's window, so that words have the size that they have there
 const ALONE = "header, .words, .rest { display: none !important; } main { grid-template: 1fr / 1fr !important; }"; // only the stage is left

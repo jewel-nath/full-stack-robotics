@@ -249,12 +249,14 @@ export const STEPS = [
      {
       "n": 4,
       "bn": "Centre of mass",
-      "en": "Centre of mass"
+      "en": "Centre of mass",
+      "folder": "centre-of-mass"
      },
      {
       "n": 5,
       "bn": "Friction",
-      "en": "Friction"
+      "en": "Friction",
+      "folder": "friction"
      }
     ]
    },
@@ -471,7 +473,8 @@ export const STEPS = [
      {
       "n": 8,
       "bn": "Rate of change: speed আর acceleration",
-      "en": "Rate of change: speed and acceleration"
+      "en": "Rate of change: speed and acceleration",
+      "folder": "rate-of-change"
      },
      {
       "n": 9,

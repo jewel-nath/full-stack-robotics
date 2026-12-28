@@ -1,0 +1,34 @@
+/* The pictures of this lesson. Arrows and crates are in ../drawing/drawing.css. */
+
+.wood-lines { fill: none; stroke: var(--sand-dark); stroke-width: 2.5; }
+.stone, .ground-floor { fill: var(--metal); }
+.stone-lines { fill: none; stroke: var(--metal-dark); stroke-width: 2.5; }
+.ice { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.drawn.pulls { stroke: var(--ink); stroke-width: 5; stroke-dasharray: 3 13; }
+.drawn.holds { stroke: var(--sand-dark); stroke-width: 8; }
+.rough-air { fill: var(--stage); }
+.rough-upper { fill: var(--thing); }
+.rough-lower { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.rough-tips { fill: none; stroke: var(--lit); stroke-width: 13; }
+.glass-ring { fill: none; stroke: var(--ink); stroke-width: 7; }
+.glass-lines { fill: none; stroke: var(--quiet); stroke-width: 2.5; }
+.glass-spot { fill: none; stroke: var(--ink); stroke-width: 4; }
+.sector-line { fill: none; stroke: var(--ink); stroke-width: 4; }
+.steel-line { fill: none; stroke: var(--metal-dark); stroke-width: 3; }
+.grip-finger { fill: var(--robot); opacity: 0.9; }
+.grip-box { opacity: 0.45; } /* so that the arrows in it are seen */
+.grip-pad { fill: var(--robot-dark); }
+.soft-pads .grip-pad { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.axle-pin { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.oil-film { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2.5; }
+.coin { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.eraser { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.eraser-sleeve { fill: var(--thing); }
+.cloth { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .kit-name { font-size: 31px; }
+  .picture .kit-job { font-size: 26px; }
+}

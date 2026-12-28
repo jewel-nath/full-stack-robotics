@@ -1,0 +1,35 @@
+/* The pictures of this lesson. Arrows, distances and the sign of a centre of mass are in ../drawing/drawing.css. */
+
+.rack { fill: var(--robot-dark); }
+.shelf { fill: var(--robot-dark); }
+.plumb-string { fill: none; stroke: var(--ink); stroke-width: 4; }
+.plumb-nut { fill: var(--metal); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.wood-lines { fill: none; stroke: var(--sand-dark); stroke-width: 2.5; }
+.ground-floor { fill: var(--metal); }
+.board-post { fill: none; stroke: var(--metal-dark); stroke-width: 10; stroke-linecap: round; }
+.hinge { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.faint-tower :is(.rack, .shelf, .robot-body, .robot-band, .wheel, .holder, .copper) { opacity: 0.5; } /* lines and signs over it can be read */
+.tilt-sector { fill: var(--paper); stroke: var(--ink); stroke-width: 3; opacity: 0.85; }
+.to-centre { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.unmarked .mass-centre { display: none; }
+.part-dot { fill: var(--ink); stroke: var(--paper); stroke-width: 3; }
+.picture .block-word { fill: var(--paper); font-weight: 700; }
+.picture .block-word.dark { fill: var(--ink); }
+.wheel-band { fill: var(--paper); fill-opacity: 0.55; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-dasharray: 16 10; }
+.above-body { opacity: 0.55; }
+.nearest-line { fill: none; stroke: var(--ink); stroke-width: 6; }
+.picture .around-name { font-weight: 700; }
+.card-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; stroke-linejoin: round; }
+.card-hole { fill: var(--stage); stroke: var(--sand-dark); stroke-width: 2.5; }
+.pencil-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.coin { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.pin-head { fill: var(--thing); stroke: var(--ink); stroke-width: 3; }
+.needle { fill: none; stroke: var(--metal-dark); stroke-width: 6; stroke-linecap: round; }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .kit-name { font-size: 31px; }
+  .picture .kit-job { font-size: 26px; }
+  .picture .around-name { font-size: 31px; }
+}
