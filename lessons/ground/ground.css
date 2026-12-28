@@ -1,0 +1,89 @@
+/* The pictures of this lesson. Wires, batteries, parts and signs are in ../drawing/drawing.css. */
+
+:is(.heights, .signs, .two, .back, .face, .bench) .away:not(.lift, .rung) { display: none; }
+.text b { font-weight: 700; }
+
+/* heights and what is written beside them */
+.height-span { fill: none; stroke: var(--ink); stroke-width: 4; }
+.picture :is(.height-words, .place-words) { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .height-rung { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .side-name { font-weight: 700; }
+.picture :is(.height-words, .height-rung, .side-name, .part-ohms, .floor-name, .signal-says, .sensor-volts, .zero-word, .back .amps) { paint-order: stroke; stroke: var(--stage); stroke-width: 9px; stroke-linejoin: round; } /* a line behind them does not cross them */
+.probe-lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.height-post { fill: none; stroke: var(--loose); stroke-width: 5; stroke-linecap: round; }
+.zero-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 13 9; }
+.picture .zero-word { font-size: 32px; font-weight: 700; }
+.picture .height-rung.is-zero { font-size: 36px; }
+
+/* the diagram */
+.diagram-thing { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.picture .diagram-name { font-weight: 700; }
+.ground-sign path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.picture .sign-name { font-size: 25px; font-weight: 700; }
+
+/* two boards */
+.picture .feels-word { font-size: 25px; }
+.picture .feels-volts { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .floor-name { font-size: 24px; }
+.picture .signal-says { font-size: 40px; font-weight: 700; }
+
+/* the way back */
+.chip-body { fill: var(--thing); }
+.ruler-lines { fill: none; stroke: var(--paper); stroke-width: 3; }
+.picture .ruler-volts { fill: var(--paper); font-size: 28px; font-weight: 700; }
+.picture .chip-name { fill: var(--paper); font-weight: 700; }
+.reads-plate rect { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.reads-plate.dark rect { fill: var(--lit); }
+.picture .reads-volts { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sensor-rim { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; }
+.sensor-way { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.sun-ray { fill: none; stroke: var(--lit-dark); stroke-width: 6; stroke-linecap: round; }
+.picture .sensor-volts { font-size: 34px; font-weight: 700; }
+.lamp-body { fill: var(--metal); stroke: var(--ink); stroke-width: 4; }
+.lamp-glow { fill: var(--lit); opacity: 0; }
+.robot-lamp.on .lamp-body { fill: var(--lit); }
+.robot-lamp.on .lamp-glow { opacity: 0.45; }
+
+/* the boards on the table */
+.face-board { fill: var(--robot); }
+.face-chip { fill: var(--thing-dark); }
+.leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; }
+.face-pin { fill: var(--metal); stroke: var(--ink); stroke-width: 4; }
+.supply-body { fill: var(--thing); }
+.picture .supply-sign { fill: var(--paper); font-size: 40px; font-weight: 700; }
+.picture .power-name { font-size: 25px; }
+.picture .signal-volts { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bit-ring { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.on > .bit-ring { fill: var(--lit); }
+.picture .bit-word { font-size: 36px; font-weight: 700; }
+.motor-leads { fill: none; stroke: var(--loose); stroke-width: 8; }
+.servo-body { fill: var(--thing); }
+.servo-horn { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2.5; }
+.servo-screw { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+
+/* on the table */
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench:not(.gathering) :is(.kit, .kit-new) { display: none; }
+.bench:not(.gathering) .far, .gathering .hole-name { display: none; } /* the far end of the board is outside the picture */
+.one-out .slot + .cell { opacity: 0.12; } /* the uppermost of the four */
+.free-pin { fill: none; stroke: var(--metal-dark); stroke-width: 5; stroke-linecap: round; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.picture .which-battery { font-weight: 700; }
+.picture .kit text { font-size: 25px; font-weight: 700; }
+.picture .kit .what-for { fill: var(--quiet); font-size: 21px; font-weight: 600; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+
+@media (max-width: 940px) {
+  .picture :is(.height-rung, .power-name, .feels-word, .sign-name, .floor-name) { font-size: 30px; }
+  .picture :is(.side-name, .diagram-name, .lamp-words) { font-size: 33px; }
+  .picture .chip-name { font-size: 33px; }
+  .picture .part-ohms { font-size: 34px; }
+  .picture .kit text { font-size: 28px; }
+  .picture .bench .cells text { font-size: 31px; }
+  .picture .kit .what-for { font-size: 26.5px; }
+  .picture .gathering .rail-sign { font-size: 37px; }
+  .gathering .meter-mark { font-size: 30.5px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+}

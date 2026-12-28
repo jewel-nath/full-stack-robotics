@@ -13,6 +13,7 @@ const MOMENTS = {
   "series-and-parallel": "learn-0|pick(2)|4",
   "kcl-and-kvl": "learn-6|3",
   "voltage-divider": "learn-3|press('second')|4",
+  ground: "learn-9|press('start')|2",
   "h-bridge": "learn-4|2",
   "dc-motor": "learn-2|2",
   torque: "learn-1|press('stretch')|4",

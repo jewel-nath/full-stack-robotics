@@ -31,3 +31,6 @@ export function switchSign(long, label) {
     svg("path", { class: "lever", d: `M0 0H${long}`, style: "transform-origin:0px 0px;--open:-30deg" }),
     svg("circle", { class: "contact", r: 9 }), svg("circle", { class: "contact", cx: long, r: 9 }));
 }
+
+/** The sign for ground: three lines below each other, each shorter than the one above. Its wire joins it at (0, 0). */
+export const groundSign = () => svg("g", { class: "ground-sign" }, svg("path", { d: "M0 0V26M-34 26H34M-22 40H22M-10 54H10" }));

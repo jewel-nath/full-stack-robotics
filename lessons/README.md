@@ -4,7 +4,7 @@ This folder is what stands at [robotics.jewelnath.dev](https://robotics.jewelnat
 
 | Lesson | |
 |---|---|
-| Electronics | [Voltage, current, resistance](voltage-current-resistance/) · [Multimeter](multimeter/) · [Power and heat](power-and-heat/) · [Series and parallel](series-and-parallel/) · [KCL and KVL](kcl-and-kvl/) · [Voltage divider](voltage-divider/) · [H-bridge](h-bridge/) · [DC motor](dc-motor/) |
+| Electronics | [Voltage, current, resistance](voltage-current-resistance/) · [Multimeter](multimeter/) · [Power and heat](power-and-heat/) · [Series and parallel](series-and-parallel/) · [KCL and KVL](kcl-and-kvl/) · [Voltage divider](voltage-divider/) · [Ground](ground/) · [H-bridge](h-bridge/) · [DC motor](dc-motor/) |
 | Mechanics | [Force and vectors](force-and-vectors/) · [Torque](torque/) |
 | Mathematics | [Units](units/) · [Proportion](proportion/) · [Turning a formula round](turning-a-formula/) · [Reading a graph](reading-a-graph/) · [Angle, sine and cosine](angle-sine-cosine/) |
 

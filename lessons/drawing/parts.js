@@ -64,23 +64,24 @@ export function breadboard({ named = false, press = null } = {}) {
 }
 
 /**
- * Four AA cells in a holder, 190 × 220. Its + lead leaves at `plus`, its − lead at `minus`. The cells are those of the ladder, laid down: the lowest
- * one begins at 0 V, and each lifts the voltage a step further. `fill(false)` takes them out: then one sees the signs in the holder that say how each
- * cell goes in. `middles` are the places of the four.
+ * AA cells in a holder, four in 190 × 220, or two in 190 × 118. Its + lead leaves at `plus`, its − lead at `minus`. The cells are those of the ladder, laid
+ * down: the lowest one begins at 0 V, and each lifts the voltage a step further. `full` is how many cells make the full voltage of the picture.
+ * `fill(false)` takes them out: then one sees the signs in the holder that say how each cell goes in. `middles` are the places of the cells.
  */
-export function cells() {
-  const middles = [0, 1, 2, 3].map((n) => [95, 33 + n * 51]);
+export function cells({ count = 4, full = count } = {}) {
+  const middles = Array.from({ length: count }, (_, n) => [95, 33 + n * 51]);
   const way = (n) => (n % 2 ? -1 : 1); // where the + of a cell looks
   const slot = ([x, y], n) => svg("g", { class: "slot" }, svg("rect", { x: x - 74, y: y - 21, width: 148, height: 42, rx: 9 }), text(x - 58 * way(n), y + 8, "−"), text(x + 58 * way(n), y + 8, "+"));
   const cell = ([x, y], n) => {
-    const [low, high] = [(3 - n) / 4, (4 - n) / 4]; // parts of the full voltage at its two ends
+    const [low, high] = [(count - 1 - n) / full, (count - n) / full]; // parts of the full voltage at its two ends
     const fade = new Fade([x - 74 * way(n), 0], [x + 74 * way(n), 0]);
     fade.set(low, high);
     return svg("g", { class: "cell" }, fade.node, svg("rect", { x: x + 75 * way(n) - 6, y: y - 9, width: 12, height: 18, rx: 3, fill: tint(high) }), svg("rect", { x: x - 74, y: y - 21, width: 148, height: 42, rx: 9, fill: fade.paint }),
       text(x - 58 * way(n), y + 8, "−"), text(x, y + 8, "1.5 V", { class: "cell-volts" }), text(x + 58 * way(n), y + 8, "+"));
   };
-  const node = svg("g", { class: "cells" }, svg("rect", { class: "holder", width: 190, height: 220, rx: 14 }), middles.map(slot), middles.map(cell));
-  return { node, plus: [190, 38], minus: [190, 182], middles, fill: (on) => node.classList.toggle("empty", !on) };
+  const high = 16 + count * 51;
+  const node = svg("g", { class: "cells" }, svg("rect", { class: "holder", width: 190, height: high, rx: 14 }), middles.map(slot), middles.map(cell));
+  return { node, plus: [190, 38], minus: [190, high - 38], middles, fill: (on) => node.classList.toggle("empty", !on) };
 }
 
 /** The yellow gear motor with its wheel, 402 × 212. Its two ends are at `ends`. */

@@ -62,7 +62,8 @@ export const STEPS = [
      {
       "n": 7,
       "bn": "Ground",
-      "en": "Ground"
+      "en": "Ground",
+      "folder": "ground"
      }
     ]
    },
