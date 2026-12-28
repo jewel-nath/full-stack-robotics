@@ -1,0 +1,27 @@
+/* The pictures of this lesson. Arrows, the cut line, the crate and the drone are in ../drawing/drawing.css. */
+
+.wood { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.wood-lines { fill: none; stroke: var(--sand-dark); stroke-width: 2.5; }
+.picture .around-name { font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 9px; stroke-linejoin: round; }
+.foam-body { fill: color-mix(in srgb, var(--sand) 32%, var(--paper)); stroke: var(--sand-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.pencil-body { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2.5; }
+.hook-rod { fill: none; stroke: var(--metal-dark); stroke-width: 9; stroke-linecap: round; }
+.on-large-wheels .wheel { display: none; }
+.picture .speed-words { font-size: 48px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gap-line { fill: none; stroke: var(--ink); stroke-width: 4; }
+.hinge { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.picture .wheel-name { font-size: 24px; }
+.string { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.bench-picture .bottle-water { opacity: 0.62; } /* the finger in it is seen */
+.spool { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.spool-thread { fill: var(--thing); }
+.cloth { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .kit-name { font-size: 31px; }
+  .picture .kit-job { font-size: 26px; }
+  .picture .around-name { font-size: 31px; }
+  .picture .wheel-name { font-size: 28px; }
+}

@@ -3,7 +3,7 @@
 
 import { CM, arm } from "../drawing/arm.js";
 import { follow, svg, text } from "../drawing/draw.js";
-import { arrow, distance } from "../drawing/force.js";
+import { arrow, centre, distance } from "../drawing/force.js";
 import { finger } from "../drawing/hand.js";
 import { ruler } from "../drawing/parts.js";
 import { ARM, POSES, RULER, reach } from "./torque.js";
@@ -14,9 +14,6 @@ const SIDE = 9; // cm: where the finger is when the ruler tips
 const HIGHEST = 13; // degrees, for the eye: a real one would fall off
 const MIDDLE = reach(POSES.far, 0).middle; // cm from the shoulder to the arm's own
 const THICK = 19; // units from the middle of the arm down to where the finger touches it
-
-/** The sign of a centre of mass, as in drawings of machines: a disc in black and white quarters. */
-export const centre = () => svg("g", { class: "middle" }, svg("circle", { r: 13 }), svg("path", { d: "M0 0V-13A13 13 0 0 1 13 0ZM0 0V13A13 13 0 0 1 -13 0Z" }));
 
 export class Finger {
   now = { at: SIDE, tilt: 0, arm: 0 };

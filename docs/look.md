@@ -24,7 +24,7 @@
 | Slate, `--thing` | things, and the pull of their weight | housings, meter, battery holder; weights and boxes, with the arrow and the area of their torque; what is asked of a motor |
 | Yellow, `--lit` | it is on: a pressed word, a ticked step, the screen where one is, the knob of a slider, a lamp | what a motor turns is yellow too: the wheel of the robot kit, as in the shop, with its gear motor, and the joints of an arm |
 | Pale yellow, `--power` | power, and power is always an area | volts times amperes, and speed times load. Its edge is ink, or red when it is too much |
-| Sand, `--sand` | wood, paper and ceramic | a stick, a ruler, the body of a resistor |
+| Sand, `--sand` | wood, paper and ceramic, and the push of a floor or a wall, which are of wood (`arrow("push")`) | a stick, a ruler, the body of a resistor; the arrows under the wheels of a robot |
 | Red, `--danger` | too much of something | a short, a part beyond its limit, heat that it cannot bear. A wrong answer is no danger and stays in ink |
 | Grey, `--loose` | joined to nothing, or not known yet | a loose wire; a wire that the meter has not touched |
 | Green, `--good` | the answer is right | |
@@ -51,6 +51,7 @@ An idea that comes back in a later lesson is shown as before, so that one knows 
 | Ground | **a floor.** Each battery stands on its own, a thick line in ink. A wire between two places makes them equally high, and what no wire joins is grey and drifts up and down | `Two` in [two.js](../lessons/ground/two.js) |
 | A ground wire in which volts fall | **a slope,** and the brain at its upper end is a ruler that somebody has lifted, so it reads too little | `Back` in [back.js](../lessons/ground/back.js) |
 | Sine and cosine | **the two shadows of an arm:** on the floor from a lamp above, on the wall from a lamp at the side. Both fall on a ruler. An arrow that is split into two has the same two shadows | `Arm` in [arm.js](../lessons/angle-sine-cosine/arm.js) |
+| A thing that is cut free, for its free-body diagram | **a dashed line in ink round it, drawn by a pair of scissors.** All outside fades, and what touched the thing becomes an arrow. An arrow that pushes ends at the thing, one that pulls begins there | `cutting()` and `force()` in [cut.js](../lessons/drawing/cut.js) |
 | Forces added up | **arrows head to tail,** and one in ink from the start to the end. The parts of a force are dashed and paler | `Yard` in [yard.js](../lessons/force-and-vectors/yard.js), `Slant` in [slant.js](../lessons/force-and-vectors/slant.js) |
 | Torque | **an area,** as wide as the distance to the side and as high as the weight. Lines divide it into cells of 1 kg·cm. In daily life it is a door that is pushed at its handle or near its hinge | `area()` in [force.js](../lessons/drawing/force.js), `door()` in [door.js](../lessons/drawing/door.js) |
 | Power | **an area in pale yellow,** as high as the voltage and as wide as the current | `powerArea()` in [heat.js](../lessons/drawing/heat.js) |

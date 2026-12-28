@@ -243,7 +243,8 @@ export const STEPS = [
      {
       "n": 3,
       "bn": "Free-body diagram",
-      "en": "Free-body diagram"
+      "en": "Free-body diagram",
+      "folder": "free-body-diagram"
      },
      {
       "n": 4,

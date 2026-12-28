@@ -17,6 +17,7 @@ const MOMENTS = {
   "h-bridge": "learn-4|2",
   "dc-motor": "learn-2|2",
   torque: "learn-1|press('stretch')|4",
+  "free-body-diagram": "learn-1|press('cut')|3",
   units: "learn-1|press('smm')|3",
   proportion: "learn-7|press('x3')|3",
   "turning-a-formula": "learn-1|3",

@@ -76,6 +76,10 @@
 .arrow-line { fill: none; stroke: var(--own); stroke-width: 9; }
 .arrow-tip { fill: var(--own); }
 .own { --own: var(--ink); } /* what a person pushes */
+.push { --own: var(--sand-dark); --pale: color-mix(in srgb, var(--sand) 60%, var(--stage)); } /* what a floor, a table or a wall does, all of them wood */
+.cut-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 15 11; stroke-linejoin: round; }
+.scissors path { fill: var(--metal); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.scissors circle { fill: none; stroke: var(--ink); stroke-width: 5; }
 .area rect { fill: var(--pale); stroke: var(--own); stroke-width: 3; }
 .area-cells { fill: none; stroke: var(--own); stroke-width: 2; }
 .picture .counted .area-words { paint-order: stroke; stroke: var(--pale); stroke-width: 14px; stroke-linejoin: round; } /* readable over the lines */
@@ -83,6 +87,16 @@
 .distance path { fill: none; stroke: var(--ink); stroke-width: 3; }
 .picture .distance-words { font-weight: 700; }
 .plumb { fill: none; stroke: var(--quiet); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; }
+.mass-centre circle { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.mass-centre path { fill: var(--ink); }
+.picture .pull-name { font-size: 31px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--stage); stroke-width: 9px; stroke-linejoin: round; }
+.pull-rope { fill: none; stroke: var(--loose); stroke-width: 5; stroke-linecap: round; }
+.crate-body { fill: var(--thing); }
+.crate-boards { fill: none; stroke: var(--thing-pale); stroke-width: 4; }
+.crate-hook { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.drone-arm { fill: none; stroke: var(--robot-dark); stroke-width: 9; stroke-linejoin: round; }
+.rotor-disc { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.see-through { opacity: 0.42; } /* so that the arrows in it can be seen */
 
 /* ---- a person's hand, and the door ---- */
 
@@ -387,6 +401,7 @@
   .picture .pole { font-size: 46px; }
   .picture .on-pan-words { font-size: 28px; }
   .picture .rider-words { font-size: 33px; }
+  .picture .pull-name { font-size: 35px; }
   .picture .metre-word { font-size: 31px; }
   .picture .clock-words { font-size: 50px; }
   .picture .watts { font-size: 52px; }

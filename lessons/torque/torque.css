@@ -18,8 +18,6 @@
 .level-arm { fill: none; stroke: var(--robot); stroke-width: 3; stroke-dasharray: 9 7; }
 .weight { fill: var(--thing); stroke: var(--thing); stroke-width: 4; stroke-linejoin: round; }
 .string, .eye { fill: none; stroke: var(--ink); stroke-width: 4; }
-.middle circle { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
-.middle path { fill: var(--ink); }
 .loose-joint { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
 .lying .arm-base { display: none; }
 .picture :is(.says.load) { fill: var(--thing); }

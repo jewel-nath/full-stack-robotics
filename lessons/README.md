@@ -5,7 +5,7 @@ This folder is what stands at [robotics.jewelnath.dev](https://robotics.jewelnat
 | Lesson | |
 |---|---|
 | Electronics | [Voltage, current, resistance](voltage-current-resistance/) · [Multimeter](multimeter/) · [Power and heat](power-and-heat/) · [Series and parallel](series-and-parallel/) · [KCL and KVL](kcl-and-kvl/) · [Voltage divider](voltage-divider/) · [Ground](ground/) · [H-bridge](h-bridge/) · [DC motor](dc-motor/) |
-| Mechanics | [Force and vectors](force-and-vectors/) · [Torque](torque/) |
+| Mechanics | [Force and vectors](force-and-vectors/) · [Torque](torque/) · [Free-body diagram](free-body-diagram/) |
 | Mathematics | [Units](units/) · [Proportion](proportion/) · [Turning a formula round](turning-a-formula/) · [Reading a graph](reading-a-graph/) · [Angle, sine and cosine](angle-sine-cosine/) |
 
 [player/](player/) is the page that every lesson runs in, [drawing/](drawing/) is what the pictures are made of, and [vendor/](vendor/) is three.js. How a lesson is made, and what else is here: [docs/make-a-lesson.md](../docs/make-a-lesson.md).

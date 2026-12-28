@@ -5,17 +5,12 @@
 .pale-pull .arrow-line { stroke-dasharray: 11 8; }
 .pale-pull.hold { --own: color-mix(in srgb, var(--robot) 62%, var(--stage)); }
 .pale-pull.load { --own: color-mix(in srgb, var(--thing) 62%, var(--stage)); }
-.picture .pull-name { font-size: 31px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--stage); stroke-width: 9px; stroke-linejoin: round; }
 .picture .sum-name { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--stage); stroke-width: 11px; stroke-linejoin: round; }
 .picture .angle-word { font-size: 30px; font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 8px; stroke-linejoin: round; }
 .sector-line { fill: none; stroke: var(--ink); stroke-width: 4; }
 .picture .ground-name { font-weight: 700; }
 
 .floor-squares { fill: none; stroke: var(--metal); stroke-width: 2; }
-.pull-rope { fill: none; stroke: var(--loose); stroke-width: 5; stroke-linecap: round; }
-.crate-body { fill: var(--thing); }
-.crate-boards { fill: none; stroke: var(--thing-pale); stroke-width: 4; }
-.crate-hook { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
 
 /* the bag on the balance */
 .beam, .ceiling { fill: var(--ink); }
@@ -37,11 +32,8 @@
 .picture .tile-words { font-size: 29px; font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 12px; stroke-linejoin: round; }
 
 /* the drone, the crate and the slope */
-.drone-arm { fill: none; stroke: var(--robot-dark); stroke-width: 9; stroke-linejoin: round; }
-.rotor-disc { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
 .slant-floor { fill: none; stroke: var(--ink); stroke-width: 6; }
 .ramp { fill: var(--thing-pale); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
-.see-through { opacity: 0.42; } /* so that the arrows in it can be seen */
 .part-lines { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 3 8; stroke-linecap: round; }
 
 /* the lamp */
@@ -67,7 +59,6 @@
 @media (max-width: 940px) {
   .picture .kit-name { font-size: 31px; }
   .picture .kit-job { font-size: 26px; }
-  .picture .pull-name { font-size: 35px; }
   .picture .tile-words { font-size: 31px; }
   .picture .ground-name { font-size: 31px; }
   .yard-picture .table text { font-size: 28px; }

@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const READY = { // step and number on the course's page: the lesson's folder
   "1.1": "voltage-current-resistance", "1.2": "multimeter", "1.3": "power-and-heat", "1.4": "series-and-parallel", "1.5": "kcl-and-kvl", "1.6": "voltage-divider", "1.7": "ground", "1.21": "h-bridge", "1.22": "dc-motor",
-  "2.1": "force-and-vectors", "2.2": "torque",
+  "2.1": "force-and-vectors", "2.2": "torque", "2.3": "free-body-diagram",
   "3.1": "units", "3.2": "proportion", "3.3": "turning-a-formula", "3.4": "reading-a-graph", "3.5": "angle-sine-cosine",
 };
 const SHORT = { 1: { bn: "Electronics", en: "Electronics" }, 2: { bn: "Mechanical", en: "Mechanics" }, 3: { bn: "Math", en: "Mathematics" } }; // a step's name at the top of its lessons

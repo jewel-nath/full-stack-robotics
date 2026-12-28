@@ -2,7 +2,7 @@
 
 import { follow, put, svg, text } from "../drawing/draw.js";
 import { arrow } from "../drawing/force.js";
-import { robot } from "../drawing/robot.js";
+import { drone, robot } from "../drawing/robot.js";
 import { CLIMBER, DRONE, GRAVITY, HEAVY, ROPE, along, show, up } from "./force.js";
 
 const FLOOR = 560; // y
@@ -11,10 +11,6 @@ const FOOT = [80, 524]; // of the slope
 const LONG = 660; // units of it
 const HIGH = 62; // units from the slope to the middle of the robot
 const radians = (degrees) => (degrees * Math.PI) / 180;
-
-/** A small drone from the side, round the place where its rope is tied. */
-export const drone = () => svg("g", { class: "drone" }, [-62, 62].map((x) => [svg("rect", { class: "arm-motor", x: x - 9, y: -52, width: 18, height: 24, rx: 4 }), svg("ellipse", { class: "rotor-disc", cx: x, cy: -56, rx: 46, ry: 6 })]),
-  svg("path", { class: "drone-arm", d: "M-62 -30L-20 -22H20L62 -30" }), svg("rect", { class: "robot-body", x: -36, y: -40, width: 72, height: 34, rx: 13 }), svg("circle", { class: "robot-eye", cx: 20, cy: -25, r: 8 }), svg("circle", { class: "robot-pupil", cx: 23, cy: -25, r: 3.5 }));
 
 export class Slant {
   now = { lean: 30, slope: 20 };

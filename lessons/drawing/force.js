@@ -1,6 +1,6 @@
 // What pulls and what holds: arrows, straight and round a joint, and torque as an area.
-// A force has the colour of what exerts it. The kind gives it: "load" is the pull of a weight, slate as the weight itself, and "hold" is what the
-// motor does, teal as the robot.
+// A force has the colour of what exerts it. The kind gives it: "load" is the pull of a weight, slate as the weight itself, "hold" is what the
+// motor does, teal as the robot, and "push" is what a wooden floor or wall does.
 
 import { say, svg, text } from "./draw.js";
 
@@ -96,3 +96,6 @@ export function height() {
     },
   };
 }
+
+/** The sign of a centre of mass, as in drawings of machines: a disc in black and white quarters. */
+export const centre = () => svg("g", { class: "mass-centre" }, svg("circle", { r: 13 }), svg("path", { d: "M0 0V-13A13 13 0 0 1 13 0ZM0 0V13A13 13 0 0 1 -13 0Z" }));

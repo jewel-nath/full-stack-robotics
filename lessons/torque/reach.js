@@ -2,11 +2,10 @@
 
 import { CM, SHOULDER, arm, parcel } from "../drawing/arm.js";
 import { follow, plain, put, svg, text } from "../drawing/draw.js";
-import { area, arrow, distance } from "../drawing/force.js";
+import { area, arrow, centre, distance } from "../drawing/force.js";
 import { thermometer, waves } from "../drawing/heat.js";
 import { LIMIT, ROOM, Servo } from "../power-and-heat/heat.js";
 import { gauge, motors } from "./gauge.js";
-import { centre } from "./finger.js";
 import { pair } from "./lever.js";
 import { ARM, ARM_MASS, BOX, POSES, RESERVE, SERVOS, choose, reach } from "./torque.js";
 
