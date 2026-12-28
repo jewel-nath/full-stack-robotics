@@ -19,7 +19,7 @@ You learn to understand the whole of a robot project yourself: idea, concept, pl
 
 What you learn in each step, how deep, and what you build: **the whole course in [English](docs/course.en.md) and in [Bangla](docs/course.bn.md)**
 
-**Twenty-three lessons are ready:** voltage, current, resistance · multimeter · power and heat · series and parallel · KCL and KVL · voltage divider · ground · H-bridge · DC motor · force and vectors · torque · free-body diagram · centre of mass · friction · motion and F = m·a · moment of inertia · energy and power · units · proportion · turning a formula round · reading a graph · angle, sine and cosine · rate of change. They are new: so far only test readers have read them, and those were AI agents. No person has, and nobody has done a Build part by hand.
+**Twenty-six lessons are ready:** voltage, current, resistance · multimeter · power and heat · series and parallel · KCL and KVL · voltage divider · ground · H-bridge · DC motor · force and vectors · torque · free-body diagram · centre of mass · friction · motion and F = m·a · moment of inertia · energy and power · units · proportion · turning a formula round · reading a graph · angle, sine and cosine · places and frames · matrix · rate of change · adding up. They are new: so far only test readers have read them, and those were AI agents. No person has, and nobody has done a Build part by hand.
 
 ## Take part
 

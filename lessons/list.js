@@ -460,12 +460,14 @@ export const STEPS = [
      {
       "n": 6,
       "bn": "জায়গা আর frame",
-      "en": "Places and frames"
+      "en": "Places and frames",
+      "folder": "places-and-frames"
      },
      {
       "n": 7,
       "bn": "Matrix: ঘোরানো আর সরানো",
-      "en": "Matrix: turning and moving"
+      "en": "Matrix: turning and moving",
+      "folder": "matrix"
      }
     ]
    },
@@ -482,7 +484,8 @@ export const STEPS = [
      {
       "n": 9,
       "bn": "জমা করা: speed থেকে distance",
-      "en": "Adding up: from speed to distance"
+      "en": "Adding up: from speed to distance",
+      "folder": "adding-up"
      },
      {
       "n": 10,

@@ -1,6 +1,6 @@
 # Full Stack Robotics: the course
 
-Sixteen steps from the first wire to a robot of your own, with 147 lessons. Twenty-three of them are ready: **[open them](https://robotics.jewelnath.dev/)**. [This page in Bangla](course.bn.md)
+Sixteen steps from the first wire to a robot of your own, with 147 lessons. Twenty-six of them are ready: **[open them](https://robotics.jewelnath.dev/)**. [This page in Bangla](course.bn.md)
 
 **For whom:** somebody who wants to build a robot from the first idea to the end. A programmer, for example, who knows nothing of electronics and mechanics and has not done mathematics or physics for years. The lessons are written for that person.
 

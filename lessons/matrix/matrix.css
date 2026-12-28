@@ -1,0 +1,54 @@
+/* The pictures of this lesson. The floor and the axes are in ../drawing/drawing.css: the old steps are ink, the new ones teal. */
+
+.letter { fill: color-mix(in srgb, var(--thing) 58%, var(--paper)); stroke: color-mix(in srgb, var(--thing) 58%, var(--paper)); stroke-width: 5; vector-effect: non-scaling-stroke; } /* so pale that the steps can be seen on it */
+.letter.pale { fill: var(--stage); stroke: var(--line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.letter.wished { fill: none; stroke: var(--thing); stroke-width: 3; stroke-dasharray: 7 6; vector-effect: non-scaling-stroke; }
+.bent-lines { fill: none; stroke: color-mix(in srgb, var(--robot) 42%, var(--paper)); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.old-axes { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0.55; }
+.ticks span { overflow-wrap: anywhere; }
+.matrix-edge { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.matrix-lit { fill: var(--lit); opacity: 0; }
+.picture .matrix-number { font-size: 36px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.legs { fill: none; stroke: color-mix(in srgb, var(--robot) 50%, var(--paper)); stroke-width: 15; }
+.point { fill: var(--thing); stroke: var(--paper); stroke-width: 4; }
+.zero-ring { fill: none; stroke: var(--lit-dark); stroke-width: 6; }
+.picture :is(.walk-word, .leg-word) { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--paper); stroke-width: 9px; stroke-linejoin: round; }
+.picture .order-word { font-size: 26px; font-weight: 600; }
+.picture .order-word.now { paint-order: stroke; stroke: var(--lit); stroke-width: 12px; stroke-linejoin: round; }
+.ball { fill: var(--thing); stroke: var(--paper); stroke-width: 4; }
+.camera { fill: var(--thing-dark); stroke: var(--paper); stroke-width: 2.5; }
+.sight { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-dasharray: 3 8; stroke-linecap: round; }
+.equation .ticks span { overflow-wrap: anywhere; }
+.matrix-edge { stroke-width: 5; }
+.picture .chain-picture .matrix-number { font-size: 27px; }
+.arm-floor { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.arm-link { fill: none; stroke: color-mix(in srgb, var(--robot) 60%, var(--paper)); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+.picture .hand-picture .matrix-number { font-size: 29px; }
+
+/* paper and browser */
+.paper-sheet { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.pencil-line { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.own-line { stroke: var(--robot); }
+.corner { fill: var(--ink); }
+.own-corner { fill: var(--robot); }
+.picture .size-word { font-size: 29px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 9px; stroke-linejoin: round; }
+.window { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.window-bar { fill: none; stroke: var(--ink); stroke-width: 3; }
+.window-dot { fill: var(--metal); }
+.window-lines { fill: none; stroke: var(--metal); stroke-width: 12; stroke-linecap: round; }
+.heading-box { fill: var(--stage); }
+.picture .heading-word { font-size: 38px; font-weight: 700; }
+.computer { fill: var(--thing); }
+.computer-screen { fill: var(--stage); }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .order-word { font-size: 31px; }
+  .picture .matrix-number { font-size: 40px; }
+  .picture .chain-picture .matrix-number { font-size: 31px; }
+  .picture .hand-picture .matrix-number { font-size: 32px; }
+  .picture .kit-name { font-size: 32px; }
+  .picture .kit-job { font-size: 27px; }
+  .picture .size-word { font-size: 34px; }
+}

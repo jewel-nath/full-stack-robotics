@@ -29,7 +29,10 @@ const MOMENTS = {
   "reading-a-graph": "learn-5|pick(1)|5",
   "force-and-vectors": "learn-3|3.5",
   "angle-sine-cosine": "learn-2|slide('angle', 40)|2",
+  "places-and-frames": "learn-7|slide('bend', 40)|3",
+  matrix: "learn-4|press('lean')|3",
   "rate-of-change": "learn-3|slide('step', 1.2)|3",
+  "adding-up": "learn-1|slide('count', 12)|3",
 };
 const [WIDE, HIGH, SCALE] = [1000, 700, 0.64]; // px: as wide as a computer's window, so that words have the size that they have there
 const ALONE = "header, .words, .rest { display: none !important; } main { grid-template: 1fr / 1fr !important; }"; // only the stage is left

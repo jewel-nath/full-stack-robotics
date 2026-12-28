@@ -202,6 +202,18 @@
   .picture :is(.sheet, .upright) .chart-word { font-size: 28px; }
 }
 
+/* ---- a floor from above, and the axes of a frame: ink for those of the room, teal for those of the robot ---- */
+
+.plan-floor { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.plan-lines { fill: none; stroke: var(--metal); stroke-width: 1.5; }
+.picture .plan-number { font-size: 24px; font-variant-numeric: tabular-nums; }
+.axis .arrow-line { stroke-width: 7; }
+.axis.second .arrow-line { stroke-dasharray: 11 6; } /* so that one knows y from x without a word */
+.axis.room { --own: var(--ink); }
+.axis.body { --own: var(--robot); }
+.picture .axis-name { font-size: 31px; font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 9px; stroke-linejoin: round; }
+.picture .axis-name.body { fill: var(--robot-words); }
+
 /* ---- what is written into a picture: a ring round a wire with its box, and small tables ---- */
 
 .tag-ring, .tag-stem { fill: none; stroke: var(--ink); stroke-width: 5; }
@@ -401,6 +413,8 @@
   .picture .pole { font-size: 46px; }
   .picture .on-pan-words { font-size: 28px; }
   .picture .rider-words { font-size: 33px; }
+  .picture .plan-number { font-size: 31px; }
+  .picture .axis-name { font-size: 37px; }
   .picture .pull-name { font-size: 35px; }
   .picture .metre-word { font-size: 31px; }
   .picture .clock-words { font-size: 50px; }

@@ -1,6 +1,6 @@
 # Full Stack Robotics: পুরো course
 
-প্রথম তার থেকে নিজের robot পর্যন্ত ষোলোটা ধাপ, 147টা lesson। তার তেইশটা তৈরি: **[এখানে খোলো](https://robotics.jewelnath.dev/)**। [This page in English](course.en.md)
+প্রথম তার থেকে নিজের robot পর্যন্ত ষোলোটা ধাপ, 147টা lesson। তার ছাব্বিশটা তৈরি: **[এখানে খোলো](https://robotics.jewelnath.dev/)**। [This page in English](course.en.md)
 
 **কার জন্য:** যে একটা robot শুরু থেকে শেষ পর্যন্ত নিজে বানাতে চায়। যেমন একজন programmer, যে electronics আর mechanical-এর কিছুই জানে না, আর math-physics অনেকদিন করেনি। Lesson-গুলো তাকে ধরেই লেখা।
 

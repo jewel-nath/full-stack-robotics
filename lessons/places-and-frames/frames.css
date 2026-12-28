@@ -1,0 +1,45 @@
+/* The pictures of this lesson. The floor and the axes are in ../drawing/drawing.css. */
+
+.ball { fill: var(--thing); stroke: var(--paper); stroke-width: 4; }
+.ghost-ball { fill: var(--paper); stroke: var(--thing); stroke-width: 4; stroke-dasharray: 7 6; }
+.picture .ghost-word { font-size: 25px; font-weight: 700; }
+.charger { fill: var(--thing); }
+.lightning { fill: var(--lit); }
+.camera { fill: var(--thing-dark); stroke: var(--paper); stroke-width: 2.5; }
+.person circle { fill: var(--paper); }
+.shoes { fill: none; stroke: var(--ink); stroke-width: 13; stroke-linecap: round; }
+.legs { fill: none; stroke: color-mix(in srgb, var(--robot) 50%, var(--paper)); stroke-width: 15; }
+.drops { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-dasharray: 9 7; }
+.sight { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-dasharray: 3 8; stroke-linecap: round; }
+.sight.believed { stroke: var(--loose); }
+.sector { fill: var(--robot-pale); stroke: var(--robot); stroke-width: 3; stroke-linejoin: round; }
+.picture .leg-word { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--paper); stroke-width: 9px; stroke-linejoin: round; }
+.round-way, .dial-round { fill: none; stroke: var(--loose); stroke-width: 3; }
+.round-way { stroke-dasharray: 3 8; stroke-linecap: round; }
+.dial-marks { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.picture .dial-number { fill: var(--quiet); font-size: 27px; }
+.picture .dial-number.main { fill: var(--ink); font-size: 31px; font-weight: 700; }
+.picture .round-word { font-size: 46px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.shadow-bar { fill: none; stroke: var(--ink); stroke-width: 15; }
+.picture .bar-word { font-size: 31px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--paper); stroke-width: 9px; stroke-linejoin: round; }
+.quiet-step { opacity: 0.45; }
+
+/* paper */
+.paper-sheet { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.paper-sheet.turned { fill: color-mix(in srgb, var(--sand) 38%, var(--paper)); stroke: var(--sand-dark); }
+.pencil-line { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.pencil-dot { fill: none; stroke: var(--ink); stroke-width: 18; stroke-linecap: round; }
+.picture .size-word { font-size: 30px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 9px; stroke-linejoin: round; }
+.phone { fill: var(--thing); }
+.phone-screen { fill: var(--stage); }
+.picture .phone-word { font-size: 30px; font-weight: 700; }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .leg-word { font-size: 38px; }
+  .picture .ghost-word { font-size: 31px; }
+  .picture .kit-name { font-size: 32px; }
+  .picture .kit-job { font-size: 27px; }
+  .picture .size-word { font-size: 36px; }
+}
