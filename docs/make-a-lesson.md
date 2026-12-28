@@ -22,7 +22,7 @@ The [course](course.en.md#3-the-sixteen-steps) names 147 lessons. Take one that 
 4. **The numbers in a file of their own** without any drawing, such as [circuit.js](../lessons/h-bridge/circuit.js), with a test beside it. Each number says whether it is measured, computed, a maker's figure or assumed, and the last screen tells the learner the same. Before a whole explanation stands on an assumed number, look for a better one.
 5. **The pictures** from [drawing/](../lessons/drawing/draw.js). A part that a second lesson could use goes there.
 6. **What it builds on** stands in [needs.js](../lessons/needs.js). Is a word used that no earlier lesson explains? Explain it here, or link to its lesson.
-7. **Put it on the first page:** a line in `READY` of [tools/list.js](../tools/list.js), then `npm run list`, and a sentence on what the lesson does in `what` of [index.js](../lessons/index.js). The same sentence in Bangla is the description in the head of its `index.html`, for chats and search engines. Its name goes into the table of [lessons/README.md](../lessons/README.md) and into the [README](../README.md) too.
+7. **Put it on the first page:** a line in `READY` of [tools/list.js](../tools/list.js), then `npm run list`, its best screen in `MOMENTS` of [tools/cards.js](../tools/cards.js), then `npm run cards <lesson>` for its picture, and a sentence on what the lesson does in `what` of [index.js](../lessons/index.js). The same sentence in Bangla is the description in the head of its `index.html`, for chats and search engines. Its name goes into the table of [lessons/README.md](../lessons/README.md) and into the [README](../README.md) too.
 
 ## Before it is finished
 

@@ -6,40 +6,14 @@
 // were ticked off, once more with its folded question open, and a question after a wrong and after the right answer. "learn", "practice" or "build" is
 // all that of one part.
 // A moment is a screen and what is done there, such as "learn-1|press('four')|2": a number lets so many seconds of the lesson pass, at once. What
-// can be done there: see HANDS. Where a text is longer than the screen, a second picture named "rest" shows its end.
+// can be done there: see hands.js. Where a text is longer than the screen, a second picture named "rest" shows its end.
 // Writes 01-learn-1.jpg and so on, and sheet.png with all of them.
 
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { open, pause } from "./browser.js";
+import { HANDS, STILL } from "./hands.js";
 
-const HANDS = `(() => {
-  const due = [];
-  let now = 1000;
-  window.requestAnimationFrame = (one) => due.push(one);
-  performance.now = () => now;
-  const find = (what, name) => document.querySelector(\`[data-\${what}="\${name}"]\`);
-  Object.assign(window, {
-    async goOn(seconds) { // the lesson's clock is moved by this alone
-      for (let n = 0; n < seconds * 20; n++) {
-        now += 50;
-        for (const one of due.splice(0)) one(now);
-        if (n % 10 === 0) await 0;
-      }
-    },
-    press: (name) => find("do", name).click(), // a framed word
-    pick: (n) => find("answer", n).click(), // an option, from 0
-    tick: (n) => find("tick", n).click(), // a step of the building
-    unfold: () => (document.querySelector(".fold").open = true), // the first folded question
-    tap: (where) => document.querySelector(".layer.shown " + where).dispatchEvent(new MouseEvent("click", { bubbles: true })), // something in the picture, by its selector
-    slide: (name, value) => Object.assign(find("set", name), { value }).dispatchEvent(new Event("input", { bubbles: true })),
-    type(value) { // a number into the field
-      document.querySelector(".field input").value = value;
-      document.querySelector(".field button").click();
-    },
-  });
-})()`;
-const STILL = "*, ::before, ::after { transition: none !important; animation: none !important; }"; // styles that change slowly are at their end at once
 const SETTLE = 80; // ms, until the browser has drawn it
 const SHEET = { width: 2100, wide: 3, tall: 6 }; // of the sheet: its width, and how many pictures stand in a row
 

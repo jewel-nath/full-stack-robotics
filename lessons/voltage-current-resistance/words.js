@@ -643,7 +643,7 @@ export const WORDS = {
         options: ["Before the resistor", "After the resistor", "The same at both"],
         right: 2,
         replies: [
-          "No, it is 20 mA at both. The round way is packed with charge, so when less gets through in one place, less moves everywhere. A resistor makes the current smaller on the whole way.",
+          "No, it is 20 mA at both. The whole circuit is packed with charge, so when less gets through in one place, less moves everywhere. A resistor makes the current smaller on the whole way.",
           "No, it is 20 mA at both. If there were more after it, where would the extra charge come from? Nobody makes charge on the way.",
           "Right. What goes in comes out. Only the voltage gets less: the colour of the wire has changed, the speed of the beads has not. So a resistor may sit before the LED or after it, the LED gets the same current.",
         ],
@@ -770,7 +770,7 @@ export const WORDS = {
           "Holder's + lead into that + rail, − lead into that − rail.",
           "Now the batteries, as the holder's + and − show.",
         ],
-        after: ["The round way is ready, the LED comes last. Below it is as engineers draw it: a battery's long line is +, its short one −."],
+        after: ["The circuit is closed now, and the LED comes last. Below is the same circuit as engineers draw it: a battery's long line is +, its short one −."],
         aside: ["The holder's lead does not go into the hole?", "Twist its thin wires into one stiff end. If it still does not go in, do not force it. Take one more jumper wire: wind the holder's lead tightly round the pin at one end of it, and push the other end into the hole."],
       },
       {

@@ -1,4 +1,4 @@
-// The first page: where to begin, the steps, the projects that one can build with them, and what each step holds.
+// The first page: where to begin, the lessons that are ready, the steps, the projects that one can build with them, and what each step holds.
 
 import { svg, tint } from "./drawing/draw.js";
 import { ROBOT_WHEEL, robot } from "./drawing/robot.js";
@@ -26,12 +26,15 @@ const words = together({
       proportion: "Speed দ্বিগুণ হলে robot থামতে কত জায়গা নেয়? আন্দাজ করো, তারপর দেখো কেন। শেষে একটা মার্বেল গড়িয়ে নিজেই মেপে নাও।",
       "turning-a-formula": "একটা robot-এর হাতে 4 second সময়। কোন speed-এ চলবে? পাল্লা সোজা রেখে formula ঘোরাও, তারপর না খুলেই বলো প্যাকেটে কয়টা coin।",
       "reading-a-graph": "একটা রেখা দেখে বলো robot-টা কী করেছিল। তারপর নিজে robot চালিয়ে রেখা আঁকো, আর শেষে বোতলের পানি কতদূর উঠবে, মাপার আগেই বলে দাও।",
+      "angle-sine-cosine": "Motor জানে শুধু angle, কিন্তু robot-কে জানতে হবে হাত কোথায়। দুইটা বাতি জ্বালিয়ে arm-এর দুই ছায়া দেখো, তারপর কাগজ ভাঁজ করে মেপে নাও।",
       "series-and-parallel": "Robot-এর একটা আলো নষ্ট হলে অন্যটাও কি নিভবে? আন্দাজ করো, ছবিতে দেখো কেন, তারপর breadboard-এ দুভাবেই বানিয়ে মাপো।",
       "kcl-and-kvl": "Robot-এর 0.3 A হারিয়ে গেছে, আরেকটার 1.5 V। দুটো নিয়ম দিয়ে খুঁজে বের করো, তারপর breadboard-এ মেপে মেলাও।",
       "voltage-divider": "5 V থেকে 3.3 V বানাও দুটো resistor দিয়ে, দেখো কেন সেখান থেকে motor চলে না, তারপর একটা knob ঘুরিয়ে meter-এর সংখ্যা ওঠাও-নামাও।",
+      "force-and-vectors": "দুই robot 10 করে টানে, তবু একসাথে 20 হয় না। কেন, সেটা তীর দিয়ে দেখো, তারপর ঢাল আর দড়ির হিসাব করো, শেষে তিনটা rubber band-এ মিলিয়ে নাও।",
       torque: "হাত বাড়ালেই robot-এর motor হাঁপায় কেন? হিসাবটা চোখে দেখো, তারপর নিজের robot-এর motor বেছে নাও।",
     },
     goal: ["Idea থেকে শেষ robot পর্যন্ত,", "পুরোটা নিজে বুঝে"], method: "প্রতিটা বিষয় ছবি নেড়ে দেখবে, নিজে হিসাব করবে, তারপর হাতে বানিয়ে মাপবে। Math-এ দুর্বল হলেও চলবে: ছবি আগে, formula পরে।",
+    ready: "{n}টা lesson তৈরি", shelf: "প্রথমটা থেকে শুরু করো, বা যেটা জানতে চাও সেটা নাও। কোনো lesson-এ অঙ্ক লাগলে Math-এর lesson-গুলো আছে।",
     whole: "ষোলো ধাপে পুরো robot", way: "প্রতিটা ধাপে আগে শিখবে, তারপর নিজে কিছু একটা বানাবে। মোট {n}টা lesson, {ready}টা তৈরি।",
     learn: "শিখবে", build: "বানাবে",
     projects: "এগুলো নিজে বানাতে পারবে", links: "আগে নিজে চলা, তারপর হাত, তারপর দুটো এক robot-এ, তারপর ওড়া আর হাঁটা। Design-গুলো open source হলে link এখানেই বসবে।", after: "ধাপ {n}-এর পরে",
@@ -51,12 +54,15 @@ const words = together({
       proportion: "Twice the speed: how much room does a robot need to stop? Guess, then see why. In the end you roll a marble and measure it yourself.",
       "turning-a-formula": "A robot has 4 seconds to get there. How fast must it drive? Turn a formula round on a balance that stays level, then say how many coins are in a closed packet.",
       "reading-a-graph": "Look at a line and say what the robot did. Then drive a robot yourself to draw one, and in the end say how high the water in a bottle will get before you measure it.",
+      "angle-sine-cosine": "A motor knows only its angle, but a robot has to know where its hand is. Light two lamps and see the two shadows of an arm, then fold paper and measure.",
       "series-and-parallel": "When one light of a robot breaks, does the other go out too? Guess, see why, then build it both ways on a breadboard and measure.",
       "kcl-and-kvl": "One robot misses 0.3 A, another one 1.5 V. Find both with two laws, then check the laws on a breadboard with your meter.",
       "voltage-divider": "Make 3.3 V out of 5 V with two resistors, see why no motor runs from there, then turn a knob and move the number on your meter.",
+      "force-and-vectors": "Two robots pull with 10 each, and yet it is not 20. See why with arrows, work out slopes and ropes, and in the end try it with three rubber bands.",
       torque: "Why does a robot's motor strain as soon as the arm stretches? See the sum before your eyes, then choose the motor for a robot of your own.",
     },
     goal: ["From an idea to the finished robot,", "and you understand all of it"], method: "You see each topic in a picture that you can move, work it out yourself, then build it and measure. Weak at mathematics? No matter: pictures first, formulas later.",
+    ready: "{n} lessons are ready", shelf: "Begin with the first one, or take what you want to know. Mathematics is there for when a lesson needs it.",
     whole: "A whole robot in sixteen steps", way: "In each step you first learn, and then build something yourself. {n} lessons in all, {ready} of them ready.",
     learn: "You learn", build: "You build",
     projects: "You can build these yourself", links: "First driving itself, then an arm, then both in one robot, then flying and walking. The links come here when the designs are open source.", after: "After step {n}",
@@ -93,6 +99,13 @@ $(".places").innerHTML = WAY.map(({ [tongue]: [name, question] }) => `<li><b>${n
 // The way is a wire: its colour rises from the first step to the last, as a voltage does.
 const colour = (n) => tint((n - 1) / STEPS.length);
 const stop = (n) => `<span class="stop" style="--own: ${colour(n)}">${n}</span>`;
+// The lessons that are ready, each with a picture of itself: tools/cards.js takes it.
+const state = (one) => (progress(one.folder).done ? `<span class="done">${words.done}</span>` : begun(one) ? `<span class="begun">${fill(words.begun, { place: place(begun(one)) })}</span>` : "");
+$(".ready h2").textContent = fill(words.ready, { n: ready.length });
+$(".ready .under").textContent = words.shelf;
+$(".shelf").innerHTML = STEPS.map((step) => [step, all(step).filter((one) => one.folder)]).filter(([, some]) => some.length).map(([{ n, short }, some]) => `<h3>${stop(n)}${short[tongue]}</h3>
+  <ul>${some.map((one) => `<li><a href="${link(one)}"><img src="${one.folder}/card.webp" width="640" height="448" alt="" loading="lazy"><span><b>${one[tongue]}</b> ${state(one)}<span class="about">${words.what[one.folder]}</span></span></a></li>`).join("")}</ul>`).join("");
+
 $(".twelve h2").textContent = words.whole;
 $(".twelve .under").textContent = fill(words.way, { n: lessons.length, ready: ready.length });
 const stage = ({ n, [tongue]: { name, learn, build } }) => `<li style="--from: ${colour(n)}; --to: ${colour(n + 1)}">
@@ -114,21 +127,29 @@ const count = (some) => {
 };
 const lesson = (one) => {
   if (!one.folder) return `<li>${one[tongue]}</li>`;
-  const mark = progress(one.folder).done ? `<span class="done">${words.done}</span>` : begun(one) ? `<span class="begun">${fill(words.begun, { place: place(begun(one)) })}</span>` : "";
-  return `<li><a href="${link(one)}">${one[tongue]}</a> ${mark}</li>`;
+  return `<li><a href="${link(one)}">${one[tongue]}</a> ${state(one)}</li>`;
 };
 $(".inside h2").textContent = words.inside;
 $(".inside .under").textContent = words.order;
-$(".index").innerHTML = STEPS.map((step) => `<section id="step-${step.n}">
-  <h3>${stop(step.n)}${step[tongue].name}</h3>
-  <div><p class="count">${count(all(step))}</p>${step.groups.map((group) => `${group[tongue] && `<h4>${group[tongue]}</h4>`}<ol start="${group.lessons[0].n}">${group.lessons.map(lesson).join("")}</ol>`).join("")}</div>
-  ${step.topics.length ? `<div><h4>${words.topics}</h4><dl>${step.topics.map(({ [tongue]: [name, about] }) => `<div><dt>${name}</dt> <dd>${about}</dd></div>`).join("")}</dl></div>` : ""}</section>`).join("");
+$(".index").innerHTML = STEPS.map((step) => `<details id="step-${step.n}">
+  <summary><h3>${stop(step.n)}${step[tongue].name}</h3><span class="count">${count(all(step))}</span></summary>
+  <div class="holds"><div>${step.groups.map((group) => `${group[tongue] && `<h4>${group[tongue]}</h4>`}<ol start="${group.lessons[0].n}">${group.lessons.map(lesson).join("")}</ol>`).join("")}</div>
+  ${step.topics.length ? `<div><h4>${words.topics}</h4><dl>${step.topics.map(({ [tongue]: [name, about] }) => `<div><dt>${name}</dt> <dd>${about}</dd></div>`).join("")}</dl></div>` : ""}</div></details>`).join("");
 
 const HOME = "https://github.com/jewel-nath/full-stack-robotics";
 $("footer").innerHTML = `<a href="${HOME}">GitHub</a>`;
 const { button, box } = tell(COMMON[tongue].tell, () => "First page");
 $("footer").prepend(button, box);
-if (location.hash) $(location.hash)?.scrollIntoView(); // the parts were not there when the page was opened
+/** Opens the step that the address names, and goes there: at the start too, for the parts were not there when the page was opened. */
+function unfold() {
+  const one = /^#step-\d+$/.test(location.hash) && $(location.hash);
+  if (!one) return;
+  one.open = true;
+  one.scrollIntoView();
+}
+addEventListener("hashchange", unfold);
+document.addEventListener("click", ({ target }) => target.closest?.(`a[href="${location.hash || "#"}"]`) && unfold()); // the address stays the same then
+unfold();
 
 // The robot drives once along the way of a project, from the idea to the finished robot, and stays there.
 const TRIP = 7; // s

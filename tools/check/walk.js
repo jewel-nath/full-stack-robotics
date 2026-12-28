@@ -173,9 +173,10 @@ async function visitFirst(tongue, size) {
   page.run(9); // until the robot has driven its way
   if (doc.documentElement.scrollWidth > page.width) faults.push(`the page is ${doc.documentElement.scrollWidth} px wide`);
   if (/undefined|NaN|[{}[\]]|\*\*/.test(doc.body.innerText)) faults.push("broken words");
-  for (const [what, count] of [[".way li", STEPS.length], [".index section", STEPS.length], [".index li", PLANNED.length], [".index li a", PLANNED.filter((one) => one.folder).length], [".index dt", STEPS.flatMap((step) => step.topics).length], [".family svg", PROJECTS.length], [".places .reached", WAY.length]]) {
+  for (const [what, count] of [[".way li", STEPS.length], [".index details", STEPS.length], [".shelf img", PLANNED.filter((one) => one.folder).length], [".index li", PLANNED.length], [".index li a", PLANNED.filter((one) => one.folder).length], [".index dt", STEPS.flatMap((step) => step.topics).length], [".family svg", PROJECTS.length], [".places .reached", WAY.length]]) {
     if (all(what).length !== count) faults.push(`${all(what).length} of ${what} instead of ${count}`);
   }
+  for (const one of all(".index details")) one.open = true; // what is folded has to fit too
   for (const one of all("header *, h2, h3, h4, p, li, dt, dd, .stop")) {
     const { left, right, width } = one.getBoundingClientRect();
     if (width && (left < -1 || right > page.width + 1)) faults.push(`"${one.textContent.trim().slice(0, 24)}" sticks out`);
@@ -185,7 +186,7 @@ async function visitFirst(tongue, size) {
     if (box.width < 150 || box.width > 236 || box.y < -172 || Math.abs(box.y + box.height) > 2.5 || floor.height < 60) faults.push(`the picture of ${one.nextSibling.textContent} does not stand on its floor`);
   }
   for (const one of all('a[href^="#"]')) if (!doc.querySelector(one.getAttribute("href"))) faults.push(`${one.getAttribute("href")} leads nowhere`);
-  if (size === SIZES.at(-1)) for (const one of all(".go, .index li a")) if (!(await fetch(one.href)).ok) faults.push(`${one.getAttribute("href")} leads nowhere`);
+  if (size === SIZES.at(-1)) for (const one of all(".go, .index li a, .shelf img")) if (!(await fetch(one.href ?? one.src)).ok) faults.push(`${one.getAttribute("href") ?? one.getAttribute("src")} leads nowhere`);
   doc.defaultView.scrollTo(0, doc.documentElement.scrollHeight);
   faults.push(...told(page));
   screens += 1;

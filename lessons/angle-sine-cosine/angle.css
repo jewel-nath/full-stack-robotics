@@ -1,0 +1,85 @@
+/* The pictures of this lesson. Shadows are ink: they are no thing and no force, only lengths. */
+
+.end-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.sector { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.sector-line { fill: none; stroke: var(--ink); stroke-width: 4; }
+.picture .angle-word { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--stage); stroke-width: 8px; stroke-linejoin: round; }
+.shadow-bar { fill: none; stroke: var(--ink); stroke-width: 14; }
+.shadow-bar.lit { stroke: var(--lit); }
+.shadow-bar.second { stroke: var(--quiet); }
+.ray { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 3 8; stroke-linecap: round; }
+.picture .ruler-number { font-size: 23px; font-variant-numeric: tabular-nums; }
+.picture .ruler-unit { fill: var(--quiet); font-size: 24px; }
+.picture .note-word { font-size: 29px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.round-way { fill: none; stroke: var(--loose); stroke-width: 3; stroke-dasharray: 3 8; stroke-linecap: round; }
+
+/* the arm that would be, and is not */
+.pale-link .arm-part { fill: var(--stage); stroke: var(--robot); stroke-width: 5; stroke-dasharray: 12 8; }
+.pale-link :is(.arm-band, .arm-motor, .finger) { display: none; }
+
+/* degrees round the joint */
+.dial-round { fill: none; stroke: var(--loose); stroke-width: 3; }
+.dial-marks { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.picture .dial-number { fill: var(--quiet); font-size: 25px; }
+.picture .dial-number.main { fill: var(--ink); font-size: 30px; font-weight: 700; }
+
+/* the two lamps */
+.beam { fill: color-mix(in srgb, var(--lit) 34%, var(--stage)); }
+.cast { fill: var(--thing-pale); }
+.lamp-case { fill: var(--thing-dark); }
+.lamp-light { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2; }
+
+/* three equal parts */
+.third-arms { fill: none; stroke: var(--robot-pale); stroke-width: 26; stroke-linecap: round; }
+.picture .lift-word { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* the string of the radians */
+.string-round { fill: none; stroke: var(--ink); stroke-width: 11; }
+.knot { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.picture .knot-number { font-size: 32px; font-weight: 700; }
+
+/* the wave */
+.wave-zero { fill: none; stroke: var(--ink); stroke-width: 3; }
+.drawn.ahead-line { stroke-dasharray: 14 12; }
+.picture .wave-name { font-size: 31px; font-weight: 700; }
+.wave-picture:not(.with-cosine) :is(.pale-link, .with-cos) { display: none; }
+
+/* the robot and the ball */
+.floor-squares { fill: none; stroke: var(--metal); stroke-width: 2; }
+.legs { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linejoin: round; }
+.ball { fill: var(--thing); stroke: var(--stage); stroke-width: 4; }
+.picture .leg-word { font-size: 32px; font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 10px; stroke-linejoin: round; }
+.face-picture .angle-word { font-size: 38px; paint-order: stroke; stroke: var(--stage); stroke-width: 12px; stroke-linejoin: round; }
+
+/* the load, as in the lesson on torque */
+.weight { fill: var(--thing); }
+.string { fill: none; stroke: var(--ink); stroke-width: 4; }
+.eye { fill: none; stroke: var(--thing); stroke-width: 6; }
+
+/* paper */
+.paper-picture .angle-word { stroke: none; }
+.picture .edge-word { fill: var(--quiet); font-size: 26px; }
+.paper-sheet { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.paper-sheet.turned, .paper-sheet.folded { fill: color-mix(in srgb, var(--sand) 38%, var(--paper)); stroke: var(--sand-dark); }
+.fold-gone { fill: none; stroke: var(--loose); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+.crease { fill: none; stroke: var(--quiet); stroke-width: 3; stroke-dasharray: 12 9; }
+.picture .fold-number { font-size: 34px; font-weight: 700; }
+.corner-ring { fill: none; stroke: var(--lit); stroke-width: 8; }
+.pencil-line { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.pencil-dot { fill: none; stroke: var(--ink); stroke-width: 20; stroke-linecap: round; }
+.drawn-size { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 12 8; }
+.picture .size-word { font-size: 34px; font-weight: 700; }
+.phone { fill: var(--thing); }
+.phone-screen { fill: var(--stage); }
+.picture .phone-word { font-size: 30px; font-weight: 700; }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .ruler-number { font-size: 27px; }
+  .picture .ruler-unit { font-size: 28px; }
+  .picture .kit-name { font-size: 32px; }
+  .picture .kit-job { font-size: 27px; }
+  .picture .dial-number { font-size: 29px; }
+  .picture .note-word { font-size: 33px; }
+}

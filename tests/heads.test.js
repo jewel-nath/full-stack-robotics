@@ -27,4 +27,6 @@ for (const page of ["index.html", ...lessons.map((folder) => `${folder}/index.ht
 
 test("README.md of the lessons has them all", () => assert.deepEqual(lessons.filter((folder) => !read("README.md").includes(`](${folder}/)`)), []));
 
+test("every lesson has its picture for the first page: npm run cards", () => assert.deepEqual(lessons.filter((folder) => !existsSync(new URL(`${folder}/card.webp`, HOME))), []));
+
 test("the picture for chats is there", () => assert.ok(existsSync(new URL("preview.jpg", HOME))));

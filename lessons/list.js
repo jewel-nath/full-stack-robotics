@@ -230,7 +230,8 @@ export const STEPS = [
      {
       "n": 1,
       "bn": "Force আর vector",
-      "en": "Force and vectors"
+      "en": "Force and vectors",
+      "folder": "force-and-vectors"
      },
      {
       "n": 2,
@@ -446,7 +447,8 @@ export const STEPS = [
      {
       "n": 5,
       "bn": "Angle, sin আর cos",
-      "en": "Angle, sine and cosine"
+      "en": "Angle, sine and cosine",
+      "folder": "angle-sine-cosine"
      },
      {
       "n": 6,

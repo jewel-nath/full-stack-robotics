@@ -8,10 +8,11 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
-    "start": "node tools/serve.js",
+    "start": "node tools/start.js",
     "test": "node --test",
     "check": "node tools/check.js",
     "pictures": "node tools/pictures.js",
+    "cards": "node tools/cards.js",
     "preview": "node tools/preview.js",
     "list": "node tools/list.js"
   }

@@ -28,6 +28,8 @@
 | Red, `--danger` | too much of something | a short, a part beyond its limit, heat that it cannot bear. A wrong answer is no danger and stays in ink |
 | Grey, `--loose` | joined to nothing, or not known yet | a loose wire; a wire that the meter has not touched |
 | Green, `--good` | the answer is right | |
+| Ink, an arrow | what several forces do together (`arrow("sum")`) | the pull of two robots at one crate |
+| Ink, a bar | a length that a shadow or a ruler shows | the two shadows of an arm |
 | White with a thin line, and ink | a person: their hand ([hand.js](../lessons/drawing/hand.js)), and how hard it pushes (`arrow("own")`) | the hand at the door, the finger under the ruler |
 
 - **A force has the colour of the thing that exerts it:** the pull of a weight is slate, the pull of the motor is teal. An arm is pulled down by its own weight too, and that is slate like any other.
@@ -46,6 +48,8 @@ An idea that comes back in a later lesson is shown as before, so that one knows 
 | Once round a loop | **the loop, rolled out into a line.** To the right one sees how far one has walked, upwards how high one is. Start and end are one place, so they stand at one height. A yellow ring walks it | `Walk` in [walk.js](../lessons/drawing/walk.js) |
 | A junction | **a small white circle where wires meet,** with a ring on each wire that says how much flows, and an arrow in ink that says which way. What nobody has measured says "? A" | `Crossing` in [crossing.js](../lessons/drawing/crossing.js) |
 | The wire between two resistors | **it has a height of its own, and finds it by itself.** When more flows in than out it rises, else it sinks, until both are equal. A load hangs beside the lower resistor. In water it is a glass tube | `Middle` in [middle.js](../lessons/drawing/middle.js), `Level` in [level.js](../lessons/drawing/level.js) |
+| Sine and cosine | **the two shadows of an arm:** on the floor from a lamp above, on the wall from a lamp at the side. Both fall on a ruler. An arrow that is split into two has the same two shadows | `Arm` in [arm.js](../lessons/angle-sine-cosine/arm.js) |
+| Forces added up | **arrows head to tail,** and one in ink from the start to the end. The parts of a force are dashed and paler | `Yard` in [yard.js](../lessons/force-and-vectors/yard.js), `Slant` in [slant.js](../lessons/force-and-vectors/slant.js) |
 | Torque | **an area,** as wide as the distance to the side and as high as the weight. Lines divide it into cells of 1 kg·cm. In daily life it is a door that is pushed at its handle or near its hinge | `area()` in [force.js](../lessons/drawing/force.js), `door()` in [door.js](../lessons/drawing/door.js) |
 | Power | **an area in pale yellow,** as high as the voltage and as wide as the current | `powerArea()` in [heat.js](../lessons/drawing/heat.js) |
 | Heat | **waves,** in ink as long as a part can bear it, in red when it cannot | [heat.js](../lessons/drawing/heat.js) |

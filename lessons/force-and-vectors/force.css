@@ -1,0 +1,74 @@
+/* The pictures of this lesson. Arrows are in ../drawing/drawing.css. What several forces do together is an arrow in ink. */
+
+.sum { --own: var(--ink); }
+.sum .arrow-line { stroke-width: 12; }
+.pale-pull .arrow-line { stroke-dasharray: 11 8; }
+.pale-pull.hold { --own: color-mix(in srgb, var(--robot) 62%, var(--stage)); }
+.pale-pull.load { --own: color-mix(in srgb, var(--thing) 62%, var(--stage)); }
+.picture .pull-name { font-size: 31px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--stage); stroke-width: 9px; stroke-linejoin: round; }
+.picture .sum-name { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--stage); stroke-width: 11px; stroke-linejoin: round; }
+.picture .angle-word { font-size: 30px; font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 8px; stroke-linejoin: round; }
+.sector-line { fill: none; stroke: var(--ink); stroke-width: 4; }
+.picture .ground-name { font-weight: 700; }
+
+.floor-squares { fill: none; stroke: var(--metal); stroke-width: 2; }
+.pull-rope { fill: none; stroke: var(--loose); stroke-width: 5; stroke-linecap: round; }
+.crate-body { fill: var(--thing); }
+.crate-boards { fill: none; stroke: var(--thing-pale); stroke-width: 4; }
+.crate-hook { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+
+/* the bag on the balance */
+.beam, .ceiling { fill: var(--ink); }
+.bag-body { fill: var(--thing); }
+.bag-string { fill: none; stroke: var(--metal-dark); stroke-width: 6; }
+.bag-tie { fill: none; stroke: var(--thing-pale); stroke-width: 6; }
+.picture .bag-words { fill: var(--paper); font-size: 38px; font-weight: 700; }
+.earth-ground { fill: var(--thing-pale); }
+.moon-ground { fill: var(--metal); }
+.crater { fill: color-mix(in srgb, var(--metal-dark) 38%, var(--metal)); }
+
+/* the three squares */
+.tiles { stroke-width: 3; }
+.tiles:is(.first, .second) { fill: var(--robot-pale); stroke: var(--robot); }
+.tiles.long { fill: var(--paper); stroke: var(--ink); }
+.tile-lines { fill: none; stroke-width: 1.5; }
+.tile-lines:is(.first, .second) { stroke: var(--robot); }
+.tile-lines.long { stroke: var(--loose); }
+.picture .tile-words { font-size: 29px; font-weight: 700; paint-order: stroke; stroke: var(--stage); stroke-width: 12px; stroke-linejoin: round; }
+
+/* the drone, the crate and the slope */
+.drone-arm { fill: none; stroke: var(--robot-dark); stroke-width: 9; stroke-linejoin: round; }
+.rotor-disc { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.slant-floor { fill: none; stroke: var(--ink); stroke-width: 6; }
+.ramp { fill: var(--thing-pale); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.see-through { opacity: 0.42; } /* so that the arrows in it can be seen */
+.part-lines { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 3 8; stroke-linecap: round; }
+
+/* the lamp */
+.lamp-shade { fill: var(--thing); }
+.lamp-bulb { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2.5; }
+
+/* rubber bands on paper */
+.card-board { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.paper-white { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.paper-fold { fill: color-mix(in srgb, var(--sand) 38%, var(--paper)); stroke: var(--sand-dark); stroke-width: 3; stroke-linejoin: round; }
+.pencil-light { fill: none; stroke: var(--loose); stroke-width: 3.5; stroke-linecap: round; }
+.pencil-spot { fill: var(--ink); }
+.pin-head { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2.5; }
+.pin-shine { fill: var(--paper); }
+.pin-needle { fill: none; stroke: var(--metal-dark); stroke-width: 4; stroke-linecap: round; }
+.rubber { fill: none; stroke: var(--robot); stroke-width: 6; }
+.clip-edge { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.clip-wire { fill: none; stroke: var(--metal); stroke-width: 3.5; stroke-linecap: round; }
+.bands-picture .angle-word { stroke: var(--paper); }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .kit-name { font-size: 31px; }
+  .picture .kit-job { font-size: 26px; }
+  .picture .pull-name { font-size: 35px; }
+  .picture .tile-words { font-size: 31px; }
+  .picture .ground-name { font-size: 31px; }
+  .yard-picture .table text { font-size: 28px; }
+}

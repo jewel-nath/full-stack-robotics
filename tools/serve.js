@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const LESSONS = fileURLToPath(new URL("../lessons/", import.meta.url));
 const CHECK = fileURLToPath(new URL("check/", import.meta.url)); // stands at /check/
-const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".jpg": "image/jpeg" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".webp": "image/webp" };
 
 /** The file or folder that an address names, or null. */
 async function find(parts) {
