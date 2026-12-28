@@ -43,7 +43,7 @@ export const NEEDS = {
   "Friction": ["Centre of mass", "Reading a graph"],
   "Motion and F = m·a": ["Free-body diagram", "Rate of change"],
   "Moment of inertia": ["Motion and F = m·a", "Proportion"],
-  "Energy and power": ["Motion and F = m·a"],
+  "Energy and power": ["Motion and F = m·a", "Power and heat"],
   "Heat and heat sink": ["Energy and power", "Power and heat", "What comes to rest slowly"],
   "Springs and vibration": ["Motion and F = m·a", "Waves and frequency"],
   "Stress and strain": ["Force and vectors", "Reading a graph"],

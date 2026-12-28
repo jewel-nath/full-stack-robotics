@@ -1,0 +1,41 @@
+/* The pictures of this lesson. Arrows, areas, power and robot are in ../drawing/drawing.css. */
+
+.picture .speed-words { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .bar-name { font-size: 27px; font-weight: 600; }
+.work-area { fill: color-mix(in srgb, var(--sand) 60%, var(--stage)); stroke: var(--sand-dark); stroke-width: 3; }
+.own-work { --own: var(--ink); --pale: var(--paper); }
+.wood-lines { fill: none; stroke: var(--sand-dark); stroke-width: 2.5; }
+.brake-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 9 7; }
+.drum-spoke { fill: none; stroke: var(--metal-dark); stroke-width: 5; }
+.picture .weight-word { fill: var(--paper); font-size: 30px; font-weight: 700; paint-order: stroke; stroke: var(--thing); stroke-width: 8px; }
+.bar-height { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.bar-motion { fill: var(--robot-pale); stroke: var(--robot); stroke-width: 3; }
+.bar-heat { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.stage-box { fill: var(--thing); }
+.gear-teeth { fill: none; stroke: var(--paper); stroke-width: 10; stroke-dasharray: 6.5 6; }
+.gear-face { fill: var(--paper); }
+.gear-pin { fill: var(--thing); }
+.picture .motor-sign { font-size: 34px; font-weight: 700; }
+.trade-picture .chart-axes { fill: none; }
+.same-area { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-dasharray: 3 9; stroke-linecap: round; }
+.mountain { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; stroke-linejoin: round; }
+.tower { fill: var(--thing); }
+.rail { fill: none; stroke: var(--metal-dark); stroke-width: 9; stroke-linecap: round; }
+.figure :is(rect, circle) { fill: var(--paper); }
+.figure .outline { stroke: var(--ink); }
+.limb { fill: none; stroke: var(--ink); stroke-width: 17; stroke-linejoin: round; stroke-linecap: round; }
+.limb-inside { fill: none; stroke: var(--paper); stroke-width: 12; stroke-linejoin: round; stroke-linecap: round; }
+.water-bottle { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.written-lines { fill: none; stroke: var(--line); stroke-width: 3; }
+.pencil-shape { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.phone-body { fill: var(--ink); }
+.phone-screen { fill: var(--stage); }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .speed-words { font-size: 50px; }
+  .picture .bar-name { font-size: 31px; }
+  .picture .kit-name { font-size: 31px; }
+  .picture .kit-job { font-size: 26px; }
+}

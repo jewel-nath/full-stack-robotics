@@ -1,0 +1,34 @@
+/* The pictures of this lesson. Arrows, paper, robot and arm are in ../drawing/drawing.css. */
+
+.picture .speed-words { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.weight-disc { fill: var(--thing); }
+.picture .weight-word { fill: var(--paper); font-size: 26px; font-weight: 700; }
+.axle-case { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.axle-pin { fill: var(--ink); }
+.round-way { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-dasharray: 3 9; stroke-linecap: round; }
+.picture .way-word { font-size: 24px; paint-order: stroke; stroke: var(--stage); stroke-width: 9px; }
+.far-square { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.far-tiles { fill: none; stroke: var(--thing); stroke-width: 2; }
+.race-ring { fill: none; stroke: var(--thing); stroke-width: 15; }
+.race-disc { fill: var(--thing); }
+.race-mark { fill: var(--lit); }
+.end-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 9 7; }
+.bar-hold { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.bar-start { fill: var(--robot-pale); stroke: var(--robot); stroke-width: 3; }
+.arm-belt { fill: none; stroke: var(--ink); stroke-width: 5; }
+.aa-cell { fill: var(--thing); }
+.skewer { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.thread { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.middle-mark { fill: none; stroke: var(--ink); stroke-width: 4; }
+.phone-body { fill: var(--ink); }
+.phone-screen { fill: var(--stage); }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .speed-words { font-size: 50px; }
+  .picture .weight-word { font-size: 30px; }
+  .picture .way-word { font-size: 30px; }
+  .picture .kit-name { font-size: 31px; }
+  .picture .kit-job { font-size: 26px; }
+}

@@ -267,17 +267,20 @@ export const STEPS = [
      {
       "n": 6,
       "bn": "Motion আর F = m·a",
-      "en": "Motion and F = m·a"
+      "en": "Motion and F = m·a",
+      "folder": "motion"
      },
      {
       "n": 7,
       "bn": "Moment of inertia",
-      "en": "Moment of inertia"
+      "en": "Moment of inertia",
+      "folder": "moment-of-inertia"
      },
      {
       "n": 8,
       "bn": "Energy আর power",
-      "en": "Energy and power"
+      "en": "Energy and power",
+      "folder": "energy-and-power"
      },
      {
       "n": 9,

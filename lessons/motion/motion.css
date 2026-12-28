@@ -1,0 +1,39 @@
+/* The pictures of this lesson. Arrows, paper, robot and hand are in ../drawing/drawing.css. */
+
+.total { --own: var(--ink); }
+.picture .speed-words { font-size: 46px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kilo { fill: var(--thing); stroke: var(--stage); stroke-width: 2; }
+.picture .kilo-word { fill: var(--paper); font-size: 27px; font-weight: 700; }
+.stone, .ground-floor { fill: var(--metal); }
+.stone-lines { fill: none; stroke: var(--metal-dark); stroke-width: 2.5; }
+.wood-lines { fill: none; stroke: var(--sand-dark); stroke-width: 2.5; }
+.ice { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.ice-lines { fill: none; stroke: var(--line); stroke-width: 2.5; }
+.star { fill: var(--ink); }
+.ball { fill: var(--thing); }
+.ball-trace { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 2; stroke-dasharray: 4 6; }
+.picture .ball-word { fill: var(--paper); font-weight: 700; }
+.brake-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 9 7; }
+.stop-wall { fill: var(--ink); }
+.toy { fill: var(--thing); }
+.toy-window { fill: var(--thing-pale); }
+.thread { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.reel { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; }
+.reel-line { fill: none; stroke: var(--sand-dark); stroke-width: 4; }
+.reel-pencil { fill: var(--ink); }
+.pencil-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.paper-cup { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.coin { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.coin.extra { fill: var(--lit); stroke: var(--lit-dark); }
+.table-legs { fill: none; stroke: var(--sand-dark); stroke-width: 16; }
+.phone-body { fill: var(--ink); }
+.phone-screen { fill: var(--stage); }
+.picture .kit-name { font-weight: 700; }
+.picture .kit-job { font-size: 23px; }
+
+@media (max-width: 940px) {
+  .picture .speed-words { font-size: 52px; }
+  .picture .kilo-word { font-size: 34px; }
+  .picture .kit-name { font-size: 31px; }
+  .picture .kit-job { font-size: 26px; }
+}
