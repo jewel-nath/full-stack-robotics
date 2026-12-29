@@ -74,7 +74,7 @@ export function road() {
     items.forEach((one, n) => one.classList.toggle("reached", gone >= (n ? pieces[n - 1].from + pieces[n - 1].long : 0) - 24));
   }
 
-  new ResizeObserver(lay).observe(node);
+  new ResizeObserver(() => requestAnimationFrame(lay)).observe(node); // in the next frame, for it changes what is measured
   document.fonts.ready.then(lay);
   requestAnimationFrame(ride);
   return node;

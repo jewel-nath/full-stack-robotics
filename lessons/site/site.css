@@ -219,7 +219,7 @@ footer .tell :focus-visible { outline-color: var(--ink); }
   .tabs span { display: none; }
   .window { height: 560px; }
   .window iframe { pointer-events: none; }
-  .whole-lesson { position: absolute; inset: 0; z-index: 1; display: grid; align-items: end; justify-items: center; padding: 0 0 18px; }
+  .whole-lesson { position: absolute; inset: 0; z-index: 1; display: grid; align-items: end; justify-items: center; padding-bottom: 20px; background: linear-gradient(to top, var(--paper) 88px, transparent 190px); text-decoration: none; }
   .sample-row { gap: 18px; }
   .track li { position: relative; translate: none; padding-bottom: 26px; text-align: left; }
   .track li a { display: grid; grid-template-columns: 54px 1fr; justify-items: start; column-gap: 18px; }

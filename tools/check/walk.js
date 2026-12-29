@@ -169,7 +169,7 @@ async function visit(lesson, tongue, size) {
 
 const some = (step) => step.groups.flatMap((group) => group.lessons);
 const PAGES = { // what each of them has to hold, and what else has to be right there
-  "first-page": { at: ".", holds: [[".track li", STEPS.length], [".road-lit", STEPS.length - 1], [".family svg", PROJECTS.length], [".part[role=button]", 9], [".tabs button", 3]], more: stands },
+  "first-page": { at: ".", holds: [[".track li", STEPS.length], [".road-lit", STEPS.length - 1], [".family svg", PROJECTS.length], [".part[role=button]", 9], [".tabs button", 3]], more: async (page) => [...stands(page), ...(await hosts(page))] },
   syllabus: { at: "syllabus", holds: [[".steps-list a", STEPS.length]], more: listed },
   guide: { at: "guide", holds: [[".starts button", 3], [".first-six img", 6], [".tools li", 6]], more: started },
 };
@@ -180,6 +180,18 @@ function stands({ doc }) {
     const [box, floor] = [one.querySelector("svg").getBBox(), one.getBoundingClientRect()];
     return box.width < 150 || box.width > 236 || box.y < -172 || Math.abs(box.y + box.height) > 2.5 || floor.height < 60 ? [`the picture of ${one.nextSibling.textContent} does not stand on its floor`] : [];
   });
+}
+/** The real lesson opens in its window. Where a button lies over it that opens it whole, the lesson shows no buttons of its own below that one. */
+async function hosts({ doc }) {
+  const pane = doc.querySelector(".window");
+  pane.scrollIntoView();
+  const inside = () => pane.querySelector("iframe")?.contentDocument;
+  for (let i = 0; i < 100 && !(inside()?.querySelector(".layer.shown") && inside().querySelector("base")); i++) await wait(50);
+  if (!inside()?.querySelector(".layer.shown")) return ["the real lesson does not open in its window"];
+  const over = seen(doc.querySelector(".whole-lesson"));
+  const buttons = [...inside().querySelectorAll(".steps button, .rest button")].filter(seen);
+  if (over && buttons.length) return [`the button over the lesson lies on "${buttons[0].textContent || buttons[0].title}"`];
+  return over || buttons.length ? [] : ["the lesson in its window has no button at all"];
 }
 /** Every step shows its lessons and topics, every lesson unfolds, and the search finds what is there and says what is not. */
 async function listed(page) {

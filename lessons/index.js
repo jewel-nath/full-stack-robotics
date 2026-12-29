@@ -31,6 +31,8 @@ const SAMPLE = ready.find((one) => one.folder === "centre-of-mass");
 const SCREENS = { learn: "learn-4", practice: "practice-0", build: "build-1" };
 const WIDE = 1180; // px: the lesson is drawn at this width and made smaller, so that it looks as on a laptop
 const NARROW = 640; // px: a window that is narrower shows it as a phone does
+// The lesson is a guest here: its links open the whole page. Where a button lies over it that opens it whole, it is only looked at, and has no buttons of its own
+const GUEST = '<base target="_top"><style>.place, .tongue, .looked-at :is(.steps, .rest) { display: none !important; } .looked-at .words { overflow: hidden; }</style>';
 
 const { parts } = COMMON[tongue];
 const lesson = (part) => `${to.file(SAMPLE.folder)}/?${tongue}#${SCREENS[part]}`;
@@ -44,6 +46,7 @@ function size() {
   if (!inside) return;
   const { clientWidth: wide, clientHeight: high } = pane;
   const scale = wide < NARROW ? 1 : Math.min(1, wide / WIDE);
+  inside.contentDocument?.documentElement.classList.toggle("looked-at", getComputedStyle(sample.querySelector(".whole-lesson")).display !== "none");
   Object.assign(inside.style, { width: `${wide / scale}px`, height: `${high / scale}px`, transform: `scale(${scale})` });
 }
 /** Marks a part, and with `load` opens its screen in the window. */
@@ -57,7 +60,8 @@ function choose(part, load = true) {
   if (!load) return;
   inside?.remove();
   inside = Object.assign(document.createElement("iframe"), { src: lesson(part), title: fill(own.sample, { name: SAMPLE[tongue] }) });
-  inside.addEventListener("load", ({ target }) => target.contentDocument?.head.insertAdjacentHTML("beforeend", '<base target="_top"><style>.place, .tongue { display: none !important; }</style>')); // it is a guest here: its links open the whole page
+  inside.addEventListener("load", ({ target }) => target.contentDocument?.head.insertAdjacentHTML("beforeend", GUEST));
+  inside.addEventListener("load", size);
   pane.append(inside);
   size();
 }
