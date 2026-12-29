@@ -5,7 +5,7 @@ import { distance } from "../drawing/force.js";
 import { axes } from "../drawing/frame.js";
 import { breadboard, cable, place, resistor, ruler } from "../drawing/parts.js";
 import { ahead, box, ray } from "../drawing/rays.js";
-import { sonar as sonarFront } from "../drawing/chip.js";
+import { onShelf } from "../drawing/shelf.js";
 import { chip, eyes, line, said, seen } from "./room.js";
 import { EIGHTH, TAPED, show } from "./sensors.js";
 import { KILO, LINES, PINS, RESISTORS, SENSOR, WIRES } from "./table.js";
@@ -25,15 +25,14 @@ const cushion = () => svg("rect", { class: "cushion", x: -60, y: -62, width: 120
 const pane = () => svg("g", {}, svg("rect", { class: "window-pane", x: -52, y: -92, width: 104, height: 92, rx: 3 }), svg("path", { class: "lane", d: "M0 -92V0M-52 -46H52" }));
 
 const KIT = { // where each thing stands, and for which way it is needed
-  brain: { at: [130, 190], ways: ["sound", "light"] }, sonar: { at: [400, 190], ways: ["sound"] }, laser: { at: [670, 190], ways: ["light"] },
-  board: { at: [130, 370], ways: ["sound", "light"] }, kilos: { at: [400, 370], ways: ["sound"] }, targets: { at: [670, 370], ways: ["sound", "light"] },
-  torch: { at: [130, 560], ways: ["none"] }, mirror: { at: [400, 560], ways: ["none"] }, tape: { at: [670, 560], ways: ["sound", "light", "none"] },
+  brain: { at: [130, 186], ways: ["sound", "light"] }, sonar: { at: [400, 186], ways: ["sound"] }, laser: { at: [670, 186], ways: ["light"] },
+  board: { at: [130, 388], ways: ["sound", "light"] }, kilos: { at: [400, 388], ways: ["sound"] }, targets: { at: [670, 388], ways: ["sound", "light"] },
+  torch: { at: [130, 590], ways: ["none"] }, mirror: { at: [400, 590], ways: ["none"] }, tape: { at: [670, 590], ways: ["sound", "light", "none"] },
 };
 const scaled = (size, node, x = 0, y = 0) => svg("g", { transform: `translate(${x} ${y}) scale(${size})` }, node);
+export const REAL = { brain: "esp32-devkitc", sonar: "hc-sr04", laser: "vl53l0x", board: "breadboard", kilos: "resistor-1k" }; // what one buys is shown as it looks, and can be turned
 const DRAWINGS = {
-  brain: () => scaled(0.5, brain(true), -34, -132), sonar: () => scaled(1, sonarFront(74).node, 0, -40),
-  laser: () => svg("g", {}, svg("rect", { class: "sonar-board", x: -44, y: -64, width: 88, height: 60, rx: 5 }), svg("rect", { class: "puck-head", x: -15, y: -48, width: 30, height: 18, rx: 3 }), [-30, -10, 10, 30].map((x) => svg("circle", { class: "window-pane", cx: x, cy: -14, r: 4 }))),
-  board: () => scaled(0.31, breadboard().node, -74, -104), kilos: () => [-74, -46, -18].map((y) => place(resistor(1000, 60, 22).node, -52, y)), targets: () => svg("g", {}, scaled(0.8, cushion(), -42), scaled(0.8, pane(), 52)),
+  targets: () => svg("g", {}, scaled(0.8, cushion(), -42), scaled(0.8, pane(), 52)),
   torch: () => scaled(1, torch(), 44, -34), mirror: () => svg("g", {}, svg("rect", { class: "mirror-face", x: -66, y: -84, width: 52, height: 76, rx: 4 }), place(paperSheet(56, 78), 34, -8)), tape: () => scaled(1, ruler(9, 14), -62, -14),
 };
 
@@ -41,10 +40,10 @@ const EXAMPLE = Array.from({ length: 360 / EIGHTH }, (_, n) => Math.round(ray(bo
 export const example = () => Object.fromEntries(EXAMPLE.map((far, n) => [n * EIGHTH, far]));
 
 export const BENCH = {
-  "build-0": (names, kit) => {
+  "build-0": (names, kit, open) => {
     const items = Object.keys(kit).map((name) => {
       const [x, y] = KIT[name].at;
-      return { name, node: svg("g", { class: "kit-item", transform: `translate(${x} ${y})` }, DRAWINGS[name](), text(0, 32, kit[name][0], { class: "kit-name" }), text(0, 60, kit[name][1], { class: "kit-job" })) };
+      return { name, node: svg("g", { class: "kit-item", transform: `translate(${x} ${y})` }, REAL[name] ? svg("g", { transform: "translate(0 -58)" }, onShelf(REAL[name], () => open(name))) : DRAWINGS[name](), text(0, 32, kit[name][0], { class: "kit-name" }), text(0, 60, kit[name][1], { class: "kit-job" })) };
     });
     return { node: items.map((one) => one.node), update: (_, { way }) => items.forEach(({ name, node }) => node.classList.toggle("not-now", !KIT[name].ways.includes(way))) };
   },

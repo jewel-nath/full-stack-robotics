@@ -12,7 +12,7 @@ const ALLOWED = [ // what may stand in another file, and why
   { file: "drawing/opened.js", number: "0x000000", why: "no colour: the 3D picture is wiped until one sees the stage behind it" },
 ];
 
-const NUMBER = /#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})\b|\b0x[\da-f]{6}\b|\b(?:rgb|hsl)a?\(\s*[\d.$]|\b(?:hwb|(?:ok)?lab|(?:ok)?lch)\(\s*[\d.$]|\bcolor\(/gi;
+const NUMBER = /#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})\b|\b0x[\da-f]{6}\b|\b(?:rgb|hsl)a?\(\s*[\d.$]|\b(?:hwb|(?:ok)?lab|(?:ok)?lch)\(\s*[\d.$]|(?<!new )\bcolor\(/gi; // new Color( … ) of three.js is none: its number would be found by itself
 const NAMED = "white|black|gr[ae]y|silver|red|maroon|orange|gold|yellow|olive|lime|green|teal|aqua|cyan|blue|navy|purple|violet|magenta|fuchsia|pink|brown|beige|tan|crimson|tomato|coral";
 const IN_CSS = new RegExp(`[{;]\\s*[-\\w]+\\s*:[^;{}]*?(?<![-\\w])(${NAMED})(?![-\\w])`, "gi"); // fill: white
 const IN_JS = new RegExp(`(?:fill|stroke|color|background)["']?\\s*[:=,]\\s*["'\`](${NAMED})["'\`]`, "gi"); // { fill: "white" }

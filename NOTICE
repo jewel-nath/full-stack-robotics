@@ -5,5 +5,10 @@ This product includes three.js 0.188.0 (https://github.com/mrdoob/three.js),
 MIT, copyright 2010-2026 three.js authors, unchanged. Its licence lies beside
 it, in lessons/vendor/three.
 
+The shapes of real parts in lessons/vendor/parts3d come from the Electronic
+Parts 3D Library by sin1's studio (https://github.com/sin1n24/electronic-parts-3d),
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. The README there says
+what was changed.
+
 The pages load the font Hind Siliguri (SIL Open Font License 1.1) from Google
 Fonts. It is no part of this repository.

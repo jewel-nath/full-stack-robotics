@@ -8,6 +8,7 @@
 - **Three parts: Learn, Practice, Build,** all on the same light blue stage. The line at the top shows the part and how much is left.
 - **The words work the picture.** What can be pressed in the text stands in a frame, and turns yellow when it is on.
 - **Flat pictures,** also of real parts. 3D only where a flat picture cannot teach the thing, such as a motor that is taken apart, with the same colours and lines.
+- **The real thing, where one takes it in the hand:** among the parts of a Build a bought part is shown as it looks, in its own colours, and a press opens it to be turned ([shelf.js](../lessons/drawing/shelf.js)). It is there to be recognised. What a part does, with voltage and current, stays in the flat pictures, and the two never stand in one picture of a circuit.
 - **Hind Siliguri** in one size for reading: 21 px on a large screen, 19.5 px on a laptop, 19 px on a phone. Digits are Latin, as in formulas and data sheets.
 - **A screen of Learn fits at 1366 × 768 without scrolling.** Where a text does go on below the edge, it fades there, and a button says so.
 - **On a phone the picture stands above the words,** and beside them when the phone lies on its side. A button opens it over the whole window, where two fingers make it larger, for the words in it are small there. Whatever is pressed or dragged in it goes on working.

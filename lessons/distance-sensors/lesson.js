@@ -1,8 +1,9 @@
 // Lesson 6 of microcontroller and sensors: four distance sensors in the same room, when each of them lies, and what a robot makes of an answer that is none.
 
 import { Scenes } from "../drawing/papers.js";
+import { Table } from "../drawing/shelf.js";
 import { play } from "../player/player.js";
-import { BENCH, example } from "./bench.js";
+import { BENCH, REAL, example } from "./bench.js";
 import { asked, crosstalk, halt, oneMissing, otherGap, pairs, planes, three, unknown } from "./deeds.js";
 import { LASER, LIDAR, SONAR, STEP, covered, judgeGap, judgeHalt, judgeX, show, stops, wide } from "./sensors.js";
 import { aslant, bent, doorway, flat, gaps, pane, reaches, tooNear } from "./sights.js";
@@ -33,9 +34,10 @@ class DistanceSensors {
   constructor(page) {
     this.page = page;
     const { words } = page;
-    const scenes = { ...SCENES, ...BENCH, "build-0": (names) => BENCH["build-0"](names, words.kit) };
+    const scenes = { ...SCENES, ...BENCH, "build-0": (names) => BENCH["build-0"](names, words.kit, (name) => this.table.open(REAL[name])) };
     this.scenes = new Scenes(words, this.now, scenes, ({ tilt, soft, stuff, drives, turns, series, speed, told, tried }) => [tilt, soft, stuff, drives, turns, series, speed, told, tried].join());
     page.add(this.scenes.node, "scenes");
+    this.table = new Table(page, () => page.show("scenes"));
   }
 
   open(key) {
@@ -47,7 +49,7 @@ class DistanceSensors {
     page.show("scenes");
   }
 
-  move = (seconds) => this.scenes.update(seconds);
+  move = (seconds) => (this.page.view === "real" ? this.table : this.scenes).update(seconds);
 
   // ---- what the learner does ----
 

@@ -43,6 +43,7 @@ The [course](course.en.md#3-the-sixteen-steps) names 147 lessons. Take one that 
 | [lessons/syllabus/](../lessons/syllabus/syllabus.js), [guide/](../lessons/guide/guide.js) | the list of all lessons with its search, and how to learn with the course |
 | [lessons/site/](../lessons/site/frame.js) | what these three pages share: the bar, the footer, the wish for another language and all their [words](../lessons/site/words.js). [robot.js](../lessons/site/robot.js) is the robot that opens on the first page, a list of parts, so that another robot can take its place. [road.js](../lessons/site/road.js) is the road of the sixteen steps |
 | [lessons/vendor/three/](../lessons/vendor/three/LICENSE) | three.js 0.188.0, MIT. Loaded only when a screen needs 3D |
+| [lessons/vendor/parts3d/](../lessons/vendor/parts3d/README.md) | real parts in 3D, CC BY 4.0, and their pictures. `onShelf()` and `Table` in [shelf.js](../lessons/drawing/shelf.js) show them; [Distance sensors](../lessons/distance-sensors/lesson.js) does it. How to add one stands there, and the plan for the other lessons in [real-parts.md](real-parts.md) |
 | [tools/](../tools/check.js) | the server, the check, the pictures and the index. `npm run` lists them |
 | [tests/](../tests/words.test.js) | what holds for all lessons: their words, their colours, their order and the heads of their pages |
 

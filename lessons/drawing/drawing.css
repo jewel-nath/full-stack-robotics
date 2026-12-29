@@ -455,6 +455,27 @@
 .picture .name.picked text { font-weight: 800; }
 .hint { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; font-size: 16px; line-height: 1.4; text-align: center; color: var(--quiet); pointer-events: none; }
 
+/* ---- a real part, to be turned, and its still picture among the things that one needs ---- */
+
+.real-stage { position: absolute; inset: 0; }
+.real-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.real-stage canvas:active { cursor: grabbing; }
+.picture .real-names text { font-weight: 600; paint-order: stroke; stroke: var(--stage); stroke-width: 6px; stroke-linejoin: round; }
+.real-head { position: absolute; top: 14px; left: 20px; display: flex; align-items: center; gap: 16px; pointer-events: none; }
+.real-head button { padding: 5px 15px 3px; border: 2px solid var(--ink); border-radius: 9px; background: var(--paper); font-size: 17px; font-weight: 600; line-height: 1.5; pointer-events: auto; }
+.real-head button::before { content: "←"; margin-right: 8px; }
+.real-head p { margin: 0; font-size: 19px; line-height: 1.25; }
+.real-head span { margin-left: 10px; color: var(--quiet); font-size: 16px; white-space: nowrap; }
+.real-foot { position: absolute; left: 20px; right: 70px; bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 18px; margin: 0; font-size: 15px; line-height: 1.4; color: var(--quiet); pointer-events: none; }
+.real-foot a { color: inherit; pointer-events: auto; text-underline-offset: 3px; }
+.real.own .real-foot a { display: none; }
+.on-shelf { cursor: pointer; }
+.shelf-card { fill: transparent; stroke: transparent; stroke-width: 2.5; }
+.on-shelf:hover .shelf-card, .on-shelf:focus-visible .shelf-card { fill: var(--paper); stroke: var(--ink); }
+.on-shelf:focus-visible { outline: none; }
+.turn-sign circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.turn-sign path { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
 @media (min-width: 941px) { /* on the table the corner at the top belongs to the breadboard */
   .picture[data-view="bench"] > .rest { top: auto; bottom: 14px; }
 }
@@ -490,6 +511,11 @@
   .picture .digits.unit { font-size: 26px; }
   .picture .name text { font-size: 16px; }
   .hint { bottom: 6px; font-size: 14px; }
+  .real-head { top: 8px; left: 10px; right: 60px; gap: 10px; }
+  .real-head button { padding: 3px 10px 1px; font-size: 15px; }
+  .real-head p { font-size: 16px; }
+  .real-head span { font-size: 14px; }
+  .real-foot { left: 12px; right: 12px; bottom: 5px; font-size: 13px; }
 }
 
 /* ---- a bar that is pulled, bent or folded, the wall that holds it, and a weight on it ---- */
