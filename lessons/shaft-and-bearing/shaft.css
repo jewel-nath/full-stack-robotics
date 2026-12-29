@@ -1,0 +1,26 @@
+/* The pictures of this lesson. Bearings, bars, arrows and the robot are in ../drawing/drawing.css. */
+
+.pale-floor { opacity: 0.35; }
+.sore { fill: none; stroke: var(--danger); stroke-width: 7; }
+.load-way { fill: none; stroke: var(--sand); stroke-width: 8; stroke-dasharray: 22 14; stroke-linejoin: round; }
+.load-way.under { stroke: var(--sand-dark); stroke-width: 15; stroke-dasharray: none; }
+.coupling { fill: var(--thing); }
+.coupling-cuts { fill: none; stroke: var(--thing-pale); stroke-width: 4; }
+.cover { fill: none; stroke: var(--loose); }
+.cover.rubber { stroke: var(--thing-dark); }
+.rub-bar { fill: var(--thing); }
+.hinge { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.spot-dot { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.lit-box { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.picture .bearing-name { font-size: 76px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* the table */
+.mug { fill: var(--paper); stroke: var(--line); stroke-width: 4; stroke-linejoin: round; }
+.mug-handle { fill: none; stroke: var(--line); stroke-width: 14; stroke-linecap: round; }
+.pencil-end { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; }
+.soap { fill: var(--thing); }
+.stick-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+@media (max-width: 940px) {
+  .picture .kit-job { font-size: 28px; }
+  .picture .kit-name { font-size: 29px; }
+}

@@ -1,0 +1,29 @@
+/* A schematic: signs and lines in ink, and what is meant lies on yellow. */
+
+.sign-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.sign-joint { fill: var(--ink); }
+.sign-box { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.sign-end { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.sign-flag { fill: var(--paper); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.sign-hit { fill: none; stroke: transparent; stroke-width: 26; }
+.sign-halo { fill: none; stroke: var(--lit); stroke-width: 18; stroke-linejoin: round; stroke-linecap: round; opacity: 0; }
+.sign-halo.lit { opacity: 1; }
+.sign-lit { fill: var(--lit); opacity: 0; }
+.lit > .sign-lit, .lit > g > .sign-lit { opacity: 1; }
+.pulled .sign-line { stroke: var(--loose); stroke-dasharray: 3 11; }
+.schematic [tabindex]:focus-visible .sign-hit { stroke: color-mix(in srgb, var(--ink) 35%, transparent); }
+.schematic .mosfet-sign path { stroke-width: 4; }
+.schematic .mosfet-sign .mosfet-arrow { stroke-width: 2; }
+.schematic .diode-arrow { stroke-width: 4; }
+.schematic .diode-bar { stroke-width: 5; }
+.schematic .diode-rays { stroke-width: 3; }
+.schematic .ground-sign path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.picture .sign-word { font-size: 26px; font-weight: 700; pointer-events: none; }
+.picture .sign-word.value { font-weight: 500; }
+.picture .sign-word.net { font-weight: 600; }
+.picture .sign-word.number { font-size: 25px; font-weight: 600; fill: var(--quiet); }
+
+@media (max-width: 940px) {
+  .picture .sign-word { font-size: 28px; }
+  .picture .sign-word.number { font-size: 28px; }
+}

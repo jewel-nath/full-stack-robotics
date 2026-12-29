@@ -1,0 +1,16 @@
+# What somebody can do after this lesson
+
+The [test reader](../../docs/test-reader.md) is asked these eight. The numbers in b) to f) stand nowhere in the lesson. Before this lesson the reader has done those on [PWM](../pwm/goals.md) and [the inside of a microcontroller](../inside-a-microcontroller/goals.md), and what these build on, such as [bits, bytes and hex](../bits-and-hex/goals.md), [variables, memory and pointers](../memory-and-pointers/goals.md) and the [filter](../filter/goals.md). For the servo it leans on [stepper, servo and BLDC](../stepper-servo-bldc/goals.md).
+
+- a) say who switches a pin on and off while the program sits in `delay`, and what the program had to do for that;
+- b) find frequency and duty of a timer that gets 48 MHz, with prescaler 4, top 599 and compare value 150;
+- c) say how many beats a round has with top 511, and what the pin does with a compare value of 0 and of 512;
+- d) find the most bits that fit at 8 kHz when the timer gets 80 MHz, and say what a higher frequency costs;
+- e) find the number for a servo pulse of 1.2 ms at 50 Hz with 13 bits, and say why a servo jumps with only 8 bits;
+- f) judge 200 Hz, 20 kHz and 200 kHz for a motor behind an L298;
+- g) say why a servo fails when the motor's frequency is changed, mend it, and say why a new compare value waits for the next round;
+- h) with an ESP32 or an Uno: choose the number for a voltage behind a filter and measure it, and choose the number that turns a servo by an angle.
+
+**Tried so far:** four readings by test readers on 2026-12-29, two in Bangla and two in English, each by a new one, and the lesson was mended after each. In the first e), g) and h) were "partly": a pulse was never turned into its number step by step, the cure for the shared timer stood only in a fold, and an Uno's owner got answers that were meant for an ESP32. In the second f) and h) were "partly": the hum below 20 kHz stood only in a fold, and that reader saw Build only with an ESP32, as did the third, where h) alone was "partly". The last one saw Build for both boards, and answered all eight with "yes". All four name the step with two pins on one timer in Build among the hardest places, and the screens with the bits and with the new number in mid-round. The first screen, the staircase with its dashed line, and one timer for two pins are what they found clearest.
+
+**Still to be tried:** nobody has read the lesson since the last small changes. No person has read it at all, on a computer or on a real phone, and nobody has built it. The programs ran in Wokwi on 2026-12-29 and never on a real board: LED, two pins on one timer and servo on its ESP32 and ESP32-S3 with core 4.0.0, LED and servo on its Uno. That pin 10 of an Uno falls to 0 when the library for servos starts was seen there with a program that counts how often the pin is on, not with a meter. What cores up to 3.2.0 do was only read in their code. The simulated servo turned by 32° for the number that should make 30°. Nobody has measured the 1 V behind the filter, or seen whether a servo takes the 3.3 V of an ESP32 for a 1. The L298's times are typical values of its maker, and how its output goes up and down is drawn from them as straight lines.

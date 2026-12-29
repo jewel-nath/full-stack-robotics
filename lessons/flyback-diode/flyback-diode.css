@@ -1,0 +1,72 @@
+/* The pictures of this lesson. Wires, batteries, the MOSFET, papers and parts are in ../drawing/drawing.css, the screen of the scope in ../drawing/scope.css. */
+
+.bench .away { display: none; }
+.picture .loop-word { font-weight: 700; }
+.picture .loop-volts { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .loop-volts.over, .picture .loop-says.danger { fill: var(--danger); }
+.picture .loop-says { font-weight: 700; }
+.picture .guard-volts { font-size: 31px; font-weight: 700; }
+.loop-spot { fill: none; stroke: var(--ink); stroke-width: 5; }
+.coil-line { fill: none; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.wire.in-danger { stroke: var(--danger) !important; }
+.too-much .tag-box { fill: var(--paper); }
+.guard.hides .diode-stripe { display: none; }
+.picture .trace-mark { fill: var(--paper); font-size: 21px; font-weight: 700; }
+
+/* the brain, with what its pin gives */
+.leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.chip-body { fill: var(--thing); }
+.chip-mark, .chip-plate { fill: var(--thing-dark); }
+.picture .chip-name { fill: var(--paper); font-size: 30px; font-weight: 700; }
+.picture .chip-reads { fill: var(--paper); font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-feels="noticed"] .chip-plate { fill: var(--lit); }
+.picture [data-feels="noticed"] .chip-reads { fill: var(--ink); }
+
+/* water */
+.tap-shut { fill: var(--ink); transition: opacity 0.15s; }
+.flap { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.wheel-house { fill: var(--thing); }
+.heavy-wheel { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.wheel-blades { fill: none; stroke: var(--thing-dark); stroke-width: 9; stroke-linecap: round; }
+.wheel-pin { fill: var(--ink); }
+
+/* on paper */
+.drawn.by-guard { stroke: var(--ink); }
+.field-square { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 4; }
+.field-cuts { fill: none; stroke: var(--thing); stroke-width: 1.5; }
+.field-one { fill: var(--thing); }
+
+/* long wires, and an H-bridge */
+.small-board { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.wire-field ellipse { fill: none; stroke: var(--loose); stroke-width: 4; }
+.sign-wire, .diode-wire { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.diode-wire { stroke: var(--loose); }
+.bridge-diode.leads .diode-wire { stroke: var(--lit); stroke-width: 9; }
+.bridge-diode.leads .diode-arrow { fill: var(--lit); }
+.switch-on { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+.picture .small-battery text { font-size: 28px; }
+.picture .small-name { font-size: 40px; font-weight: 700; }
+
+/* on the table */
+.one-out .cell:first-of-type { opacity: 0.12; }
+.bench:not(.kit) .far, .kit :is(.hole-name, .rail-sign, .meter-mark, .cells text) { display: none; } /* the far end of the board is outside the picture, and in the kit such words are too small */
+.picture .the-holder .slot text, .picture .the-holder .cell text:not(.cell-volts) { font-size: 30px; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.picture .leg-name { fill: var(--paper); font-size: 17px; font-weight: 700; }
+.picture .leg-word { font-size: 24px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 8px; stroke-linejoin: round; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+.picture .kit text { font-size: 24px; font-weight: 700; }
+.picture .kit .what-for { fill: var(--quiet); font-size: 21px; font-weight: 600; }
+
+@media (max-width: 940px) {
+  .picture .loop-word, .picture .leg-word { font-size: 30px; }
+  .picture .trace-mark { font-size: 27px; }
+  .picture .leg-name { display: none; } /* too small there, and the text names the holes */
+  .picture .kit text { font-size: 27px; }
+  .picture .kit .what-for { font-size: 25px; }
+  .picture .guard-volts { font-size: 34px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+}

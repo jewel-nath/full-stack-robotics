@@ -1,0 +1,31 @@
+/* Lines of a program and the memory beside them: program.js and bytes.js. Ink on paper, and yellow for what was just done. */
+
+.picture .code-text { font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace; font-weight: 500; }
+.picture .code-number, .picture .code-remark { fill: var(--quiet); }
+.code-lit.second { fill: var(--power); stroke: var(--lit-dark); stroke-width: 2; }
+.code-part { fill: none; stroke: var(--ink); stroke-width: 3; }
+.program .away, .street .away { display: none; }
+
+.box { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.picture .box-number { font-size: 22px; font-weight: 500; fill: var(--quiet); font-variant-numeric: tabular-nums; }
+.picture .box-byte { font-size: 27px; font-variant-numeric: tabular-nums; }
+.picture .box-bit { font-variant-numeric: tabular-nums; }
+.bit-mark { fill: var(--lit); stroke: var(--ink); stroke-width: 2; }
+
+.plate { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.plate-ticks { fill: none; stroke: var(--thing); stroke-width: 2; }
+.picture .plate-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .plate-name { font-size: 25px; font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace; }
+.plated.robot .plate { fill: var(--robot-pale); stroke: var(--robot); }
+.plated.lit .plate { fill: var(--lit); }
+.plated.hurt .plate { fill: var(--danger-pale); stroke: var(--danger); stroke-width: 6; }
+.plated.gone .plate { fill: var(--stage); stroke: var(--loose); stroke-dasharray: 7 7; }
+.plated.gone text { fill: var(--quiet); }
+.array-line { fill: none; stroke: var(--thing); stroke-width: 3; }
+.points-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.points-tip { fill: var(--ink); }
+
+@media (max-width: 940px) {
+  .picture .box-number { font-size: 27.5px; }
+  .picture .plate-name { font-size: 28px; }
+}

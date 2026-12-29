@@ -1,0 +1,66 @@
+/* The pictures of this lesson. The board itself is in ../drawing/board.css: there a colour is a material. */
+
+.walk-picture { touch-action: pinch-zoom; } /* so that the ring keeps the finger. It works only on the whole picture, not on a shape in it */
+.solid-stage > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* cuts through a board, true to scale: no line round them, for it would be thicker than the copper */
+.cut-core { fill: var(--sand); }
+.cut-fill { fill: color-mix(in srgb, var(--sand) 60%, var(--paper)); }
+.cut-copper { fill: var(--copper); }
+.cut-mask { fill: var(--mask); }
+.cut-hole { fill: var(--stage); }
+.cut-paper { fill: var(--paper); stroke: var(--line); stroke-width: 1.5; }
+.cut-print { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.size-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.size-line.thin { stroke-width: 2; }
+.drill-body { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.drill-twist { fill: none; stroke: var(--metal-dark); stroke-width: 5; }
+
+/* pieces of a board from above */
+.plan-board { fill: var(--mask); }
+.plan-core { fill: var(--sand); }
+.plan-pad { fill: var(--copper); stroke: var(--copper-dark); stroke-width: 2; }
+.plan-other, .plan-dull { fill: var(--dull); }
+.plan-track { fill: none; stroke: var(--dull); stroke-width: 26; }
+.plan-below { fill: none; stroke: var(--copper); stroke-width: 22; stroke-dasharray: 14 10; opacity: 0.75; }
+.plan-wish { fill: none; stroke: var(--paper); stroke-width: 5; stroke-dasharray: 4 12; stroke-linecap: round; }
+.plan-paint { fill: var(--mask); stroke: var(--paper); stroke-width: 2.5; stroke-dasharray: 8 6; }
+.plan-via { fill: var(--dull); stroke: var(--copper-dark); stroke-width: 2; }
+.plan-hole { fill: var(--stage); stroke: var(--copper-dark); stroke-width: 2; }
+.plan-pour, .plan-spoke { fill: var(--dull); }
+.plan-free { fill: var(--mask); }
+.fault-ring { fill: none; stroke: var(--danger); stroke-width: 7; }
+.heat-ways path { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.picture .on-mask { fill: var(--paper); font-weight: 700; }
+.picture .pour-letter { font-size: 44px; font-weight: 700; fill: var(--paper); }
+.picture .pad-letter { font-size: 32px; font-weight: 700; fill: var(--paper); pointer-events: none; }
+
+/* parts and solder */
+.solder { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.solder.too-much { stroke: var(--danger); stroke-width: 6; }
+.part-leg, .part-ends { fill: color-mix(in srgb, var(--metal) 55%, var(--paper)); stroke: var(--metal-dark); stroke-width: 2.5; }
+.part-case { fill: var(--thing); }
+.part-screw { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.part-screw-slot { fill: none; stroke: var(--metal-dark); stroke-width: 9; }
+.spot circle { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+
+/* the table: a card with foil, a staple, and an old gadget */
+.card { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.card-fold-line { fill: none; stroke: var(--sand-dark); stroke-width: 2.5; }
+.foil { fill: color-mix(in srgb, var(--metal) 60%, var(--paper)); stroke: var(--metal-dark); stroke-width: 2.5; }
+.foil-roll { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.foil-behind { fill: color-mix(in srgb, var(--metal) 40%, var(--sand)); stroke: var(--metal-dark); stroke-width: 2.5; stroke-dasharray: 9 7; }
+.staple { fill: none; stroke: var(--thing-dark); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.picture .foil-letter { font-size: 34px; font-weight: 700; }
+.stapler, .glue-cap { fill: var(--thing); stroke: var(--thing-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.glue, .mouse { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.mouse-line { fill: none; stroke: var(--line); stroke-width: 3; }
+.mouse-wheel { fill: var(--thing); }
+.torch-light { fill: none; stroke: var(--lit); stroke-width: 8; stroke-linecap: round; }
+.loud .beep-sign path { stroke: var(--ink); }
+.loud .beep-sign circle { fill: var(--ink); }
+.look-ring { fill: none; stroke: var(--lit); stroke-width: 7; }
+
+@media (max-width: 940px) {
+  .picture .pad-letter { font-size: 36px; }
+}

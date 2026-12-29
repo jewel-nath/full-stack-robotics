@@ -1,0 +1,86 @@
+/* The pictures of this lesson. Copper and the motor switch are in ../drawing/board.css, the meter in ../drawing/multimeter.css. */
+
+.text label:has([data-set="quick"]) b { display: none; } /* it would show the number of its place; the text says the frequency */
+
+/* a sheet of copper from above, seen through the board, and a trace over it */
+.sheet-copper { fill: var(--dull); stroke: var(--mask-dark); stroke-width: 4; }
+.sheet-copper.plain { stroke: none; }
+.sheet-gap { fill: var(--stage); }
+.trace path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trace-edge { fill: none; stroke: var(--copper-dark); stroke-width: 18; stroke-linecap: round; }
+.trace-line { fill: none; stroke: var(--copper); stroke-width: 13; stroke-linecap: round; }
+.trace.second { opacity: 0.45; }
+.trace.below .trace-line { stroke: var(--dull); }
+.trace.below .trace-edge { stroke-dasharray: 16 8; stroke-linecap: butt; }
+.lit-trace .trace-line { stroke: var(--lit); }
+.return-line { fill: none; stroke: var(--ink); stroke-width: 2; opacity: 0.55; }
+.return-bead { fill: var(--paper); }
+.board-part rect:first-child { fill: var(--thing); }
+.picture .part-word { fill: var(--paper); font-size: 24px; font-weight: 700; }
+.edge-core { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 1.5; }
+.edge-copper { fill: var(--dull); stroke: var(--copper-dark); stroke-width: 1.5; }
+.edge-copper.bright { fill: var(--copper); }
+.picture .edge-word { font-size: 24px; }
+.loop-between { fill: var(--ink); opacity: 0.3; stroke: none; }
+.via-ring { fill: var(--copper); stroke: var(--copper-dark); stroke-width: 2; }
+.via-hole { fill: var(--stage); }
+.look-ring { fill: none; stroke: var(--ink); stroke-width: 6; }
+
+/* words and numbers */
+.picture .big-word { font-size: 33px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .stage-word { font-size: 28px; font-weight: 700; }
+.picture .on-copper { fill: var(--paper); font-size: 24px; font-weight: 700; }
+.picture .hidden-word { fill: var(--paper); font-size: 96px; font-weight: 700; }
+.picture .volt-word { fill: var(--paper); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .volt-word.jumps { fill: var(--lit); }
+.share-all { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.share-under { fill: var(--copper); }
+.cost { stroke: var(--ink); stroke-width: 2; }
+.cost.byR { fill: var(--sand); }
+.cost.byL { fill: var(--thing); }
+.picture .cost-word { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .cost-word.on-bar { fill: var(--paper); }
+.wins { fill: none; stroke: none; }
+.wins.chosen { stroke: var(--lit); stroke-width: 8; }
+.beat-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.now-line { fill: none; stroke: var(--quiet); stroke-width: 2; stroke-dasharray: 5 6; }
+.picture .beat-word { font-size: 25px; }
+
+/* a motor and a sensor, one ground or two, a cable */
+.sensor-wire { fill: none; stroke: var(--copper); stroke-width: 9; stroke-linecap: round; }
+.movable rect:first-child { stroke: var(--lit); stroke-width: 6; }
+.movable .pull-grip:focus-visible { stroke: var(--ink); stroke-width: 4; }
+.one-square rect { fill: none; stroke: var(--paper); stroke-width: 3; stroke-dasharray: 9 7; }
+.cable-coat { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.core-ring { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.core-ground { fill: var(--ink); }
+.core-signal { fill: var(--copper); stroke: var(--copper-dark); stroke-width: 2; }
+.picture .wire-word { font-size: 25px; font-weight: 700; }
+.pair-wire { fill: none; stroke: var(--ink); stroke-width: 17; stroke-linecap: round; }
+.pair-wire.signal { stroke: var(--copper); }
+.guess-line { fill: none; stroke: var(--paper); stroke-width: 6; stroke-dasharray: 14 11; stroke-linejoin: round; }
+.letter circle { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.picture .letter text { font-size: 29px; font-weight: 700; }
+.square-lines { fill: none; stroke: var(--ink); stroke-width: 3; }
+
+/* the table */
+.cardboard { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.foil { fill: color-mix(in srgb, var(--metal) 72%, var(--paper)); stroke: var(--metal-dark); stroke-width: 2; }
+.foil-cut { fill: var(--sand); }
+.bench-picture .return-bead { stroke: var(--metal-dark); stroke-width: 2; }
+.pen-mark { fill: none; stroke: var(--ink); stroke-width: 4; }
+.bench-picture .square-lines { stroke-width: 1.5; stroke-dasharray: 5 4; }
+.twisted { fill: none; stroke: var(--metal-dark); stroke-width: 6; stroke-linecap: round; }
+.ruler-wood { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2; }
+.ruler-lines { fill: none; stroke: var(--ink); stroke-width: 2; }
+.next-spot { r: 15px; fill: color-mix(in srgb, var(--lit) 45%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 11px; } to { r: 16px; } }
+
+@media (max-width: 940px) {
+  .picture :is(.stage-word, .beat-word, .edge-word, .wire-word) { font-size: 31px; }
+  .picture .part-word { font-size: 27px; }
+  .picture .on-copper { font-size: 28px; }
+  .picture .bench-picture :is(.cell text, .slot text) { font-size: 28px; }
+  .picture .bench-picture .cell .cell-volts { font-size: 27px; }
+}

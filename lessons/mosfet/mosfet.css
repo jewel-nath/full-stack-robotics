@@ -1,0 +1,83 @@
+/* The pictures of this lesson. Wires, batteries, the lamp, the MOSFET and papers are in ../drawing/drawing.css. */
+
+.bench .away { display: none; }
+.picture .loop-word { font-weight: 700; }
+.picture .loop-volts { font-size: 38px; font-weight: 700; }
+.picture .loop-says { font-weight: 700; }
+.picture .loop-says.danger { fill: var(--danger); }
+.picture .watts-word { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* the brain, with what its pin says or is asked for */
+.leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.chip-body { fill: var(--thing); }
+.chip-mark, .chip-plate { fill: var(--thing-dark); }
+.picture .chip-name { fill: var(--paper); font-size: 30px; font-weight: 700; }
+.picture .chip-reads { fill: var(--paper); font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-feels="over"] .chip-plate { fill: var(--danger); }
+[data-feels="noticed"] .chip-plate { fill: var(--lit); }
+.picture [data-feels="noticed"] .chip-reads { fill: var(--ink); }
+.chip-smoke circle { fill: var(--loose); opacity: 0; }
+.chip-smoke.on circle { opacity: 0.55; }
+
+/* the diode inside: thicker while the current takes that way. In one question nobody says which end is which */
+.by-diode .mosfet-diode > path { stroke: var(--lit); stroke-width: 9; }
+.by-diode .mosfet-diode .diode-arrow { fill: var(--lit); }
+.hides .mosfet-letter { display: none; }
+
+/* a thin pipe that opens the tap */
+.thin-pipe, .thin-water { fill: none; stroke: var(--thing); stroke-width: 20; stroke-linejoin: round; }
+.thin-water { stroke-width: 10; }
+
+/* numbers: where it begins, and the rows of a data sheet */
+.starts-band { fill: color-mix(in srgb, var(--thing) 16%, transparent); }
+.signal-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 12 8; }
+.picture .scale-number { font-size: 28px; font-weight: 700; }
+.sheet-rule { fill: none; stroke: var(--line); stroke-width: 2.5; }
+.picture .sheet-title { font-size: 38px; font-weight: 700; }
+.picture .sheet-head { fill: var(--quiet); font-size: 24px; }
+.picture .sheet-cell { font-size: 28px; font-variant-numeric: tabular-nums; }
+.row-lit { fill: var(--lit); }
+.place-mark { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.picture .place-number { font-size: 24px; font-weight: 700; }
+.picture .watts-word.no { fill: var(--danger); }
+
+/* four small circuits in signs */
+.sign-wire { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.small-lamp { fill: none; stroke: var(--ink); stroke-width: 5; }
+.small-glow { fill: var(--lit); }
+.small-brain { fill: var(--thing); }
+.picture .small-pin { fill: var(--paper); font-size: 24px; font-weight: 700; }
+.picture .small-battery text { font-size: 28px; }
+.picture .small-name { font-size: 44px; font-weight: 700; }
+
+/* on the table */
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench:not(.gathering) .kit, .gathering .built, .bench:not(.gathering) .far, .gathering .hole-name { display: none; } /* the far end of the board is outside the picture */
+.one-out .cell:first-of-type { opacity: 0.12; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.picture .what-for { fill: var(--quiet); font-size: 22px; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+.picture .sign-ohms { font-size: 24px; }
+.bare-end { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; opacity: 0; }
+.cable.in .bare-end { opacity: 1; }
+.picture .leg-name { fill: var(--paper); font-size: 17px; font-weight: 700; }
+.block-body { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.picture .block-name { font-size: 20px; font-weight: 700; }
+
+@media (max-width: 940px) {
+  .picture .loop-word { font-size: 32px; }
+  .picture .short .mosfet-letter { font-size: 35px; }
+  .picture .sheet-head { font-size: 28px; }
+  .picture .leg-name { display: none; } /* too small there, and the text names the holes */
+  .picture .block-name { font-size: 24px; }
+  .picture .kit text { font-size: 29px; }
+  .picture .kit .what-for { font-size: 26px; }
+  .picture .kit .block-name { font-size: 25px; }
+  .picture .gathering .rail-sign { font-size: 32px; }
+  .gathering .meter-mark { font-size: 28.5px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+  .picture .sign-ohms { font-size: 30px; }
+}

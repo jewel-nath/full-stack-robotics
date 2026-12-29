@@ -1,0 +1,6 @@
+/* A load cell, a bar that bends under a weight: loadcell.js. Its strips are ink, for they are what feels. */
+
+.cell-body { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; stroke-linejoin: round; }
+.cell-hole { fill: var(--stage); stroke: var(--metal-dark); stroke-width: 2.5; }
+.cell-strips { fill: none; stroke: var(--ink); stroke-width: 7; }
+.cell-screw { fill: var(--metal-dark); }

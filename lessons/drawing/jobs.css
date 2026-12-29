@@ -1,0 +1,22 @@
+/* What a program does over the time, one lane for each job: jobs.js. Yellow is on, teal is what the robot does, grey stripes are time in which the program stands still. */
+
+.jobs-bed { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.jobs-block { fill: var(--thing); stroke: var(--paper); stroke-width: 2; }
+.jobs-block.on { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2; }
+.jobs-block.robot { fill: var(--robot); }
+.jobs-block.waits { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 2; stroke-dasharray: 7 6; }
+.jobs-block.late { fill: var(--danger-pale); stroke: var(--danger); stroke-width: 3; }
+.jobs-ticks { fill: none; stroke: var(--ink); stroke-width: 4; }
+.jobs-ticks.thin { stroke-width: 1.4; }
+.jobs-ticks.on { stroke: var(--lit-dark); }
+.jobs-marks { fill: none; stroke: var(--ink); stroke-width: 3; }
+.jobs-now { fill: none; stroke: var(--ink); stroke-width: 4; }
+.picture .jobs-name { font-size: 25px; }
+.picture .jobs-mark, .picture .jobs-scale { font-size: 23px; font-variant-numeric: tabular-nums; }
+.picture .jobs-scale { font-weight: 700; }
+.picture .jobs-words { font-size: 24px; }
+.picture .jobs-words:is(.job, .robot) { fill: var(--paper); }
+
+@media (max-width: 940px) {
+  .picture :is(.jobs-name, .jobs-mark, .jobs-scale, .jobs-words) { font-size: 28px; }
+}

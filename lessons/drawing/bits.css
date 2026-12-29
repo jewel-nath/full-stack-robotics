@@ -1,0 +1,19 @@
+/* A row of bits: see bits.js. */
+
+.bits-box { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.bits-cell[data-bit="1"] .bits-box { fill: var(--lit); }
+.bits-cell[data-bit="0"] .bits-box { fill: var(--metal); }
+.picture .bits-word { font-weight: 700; }
+.picture .bits-worth { font-size: 25px; font-variant-numeric: tabular-nums; }
+.bits-cell.lit .bits-box { stroke-width: 7; }
+.bits-cell.pale { opacity: 0.32; }
+.bits-slot { fill: var(--thing); }
+.bits-knob { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; transition: transform 0.18s; }
+.bits-cell[data-bit="0"] .bits-knob { transform: translateY(14px); }
+
+/* a mask: a hole lets the bit above it through, what is shut does not */
+.bits-cell.mask[data-bit="0"] .bits-box { fill: var(--thing); }
+.picture .bits-cell.mask[data-bit="0"] .bits-word { fill: var(--paper); }
+.bits-cell.mask[data-bit="1"] .bits-box { fill: var(--stage); stroke-dasharray: 9 7; }
+
+@media (max-width: 940px) { .picture .bits-worth { font-size: 27px; } }

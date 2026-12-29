@@ -1,0 +1,30 @@
+/* Circuit boards, flat and in 3D. Here a colour is a material and no voltage. Copper has to be found by its colour, so it keeps its own, made of two of a resistor's rings. */
+
+:root {
+  --copper: color-mix(in srgb, var(--ring-gold) 62%, var(--ring-brown)); --copper-dark: color-mix(in srgb, var(--copper) 50%, var(--ink));
+  --mask: color-mix(in srgb, var(--thing) 72%, var(--stage)); --mask-dark: color-mix(in srgb, var(--mask) 60%, var(--ink));
+  --dull: color-mix(in srgb, var(--copper) 52%, var(--mask)); /* copper that is seen through the mask */
+}
+
+.board-mask { fill: var(--mask); stroke: var(--mask-dark); stroke-width: 0.12; }
+.board-core { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 0.12; }
+:is(.copper-track, .copper-pad, .copper-via, .copper-sheet) { fill: var(--copper); }
+:is(.copper-pad, .copper-sheet) { stroke: var(--copper-dark); stroke-width: 0.08; }
+.covered :is(.copper-track, .copper-via, .copper-sheet) { fill: var(--dull); }
+.covered .copper-sheet { stroke: none; }
+.board-print { fill: none; stroke: var(--paper); stroke-linecap: round; stroke-linejoin: round; }
+.board-hole { fill: var(--stage); stroke: var(--copper-dark); stroke-width: 0.08; }
+.board [data-net]:not([data-net=""]) { cursor: pointer; }
+.board .lit-net { fill: var(--lit); }
+.board .copper-pad.lit-net { stroke: var(--lit-dark); stroke-width: 0.16; }
+
+/* the parts on it */
+.board-parts { pointer-events: none; }
+.part-block { fill: var(--thing); stroke: var(--thing-dark); stroke-width: 0.12; }
+.part-dark { fill: var(--thing-dark); }
+.part-white { fill: var(--paper); stroke: var(--line); stroke-width: 0.1; }
+.part-slot-white { fill: var(--stage); stroke: var(--line); stroke-width: 0.1; }
+.part-metal { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 0.1; }
+.part-sand { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 0.08; }
+.part-lamp { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 0.08; }
+.part-slot { fill: none; stroke: var(--metal-dark); stroke-width: 0.45; }

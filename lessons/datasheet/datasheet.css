@@ -1,0 +1,68 @@
+/* The pictures of this lesson. Papers, heat and graphs are in ../drawing/drawing.css, the page of a sheet in ../drawing/leaf.css. */
+
+/* the pages of a sheet, small */
+.small-paper { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.small-page.lit .small-paper { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.picture .small-number { font-size: 22px; }
+.picture .small-place { font-size: 30px; font-weight: 700; }
+.small-lines { stroke-width: 4; }
+
+/* the strip: white is promised, on grey nobody promises anything, red breaks */
+.strip-works { fill: var(--paper); }
+.strip-grey { fill: color-mix(in srgb, var(--loose) 45%, var(--stage)); }
+.strip-breaks { fill: color-mix(in srgb, var(--danger) 55%, var(--paper)); }
+.strip-none { fill: transparent; }
+.strip-edge { fill: none; stroke: var(--ink); stroke-width: 4; }
+.strip-tick { fill: none; stroke: var(--ink); stroke-width: 3; }
+.strip-usual { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 10 7; }
+.strip-here { fill: none; stroke: var(--ink); stroke-width: 9; }
+.strip-dot { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.strip-dot.out { fill: var(--ink); }
+.picture .strip-name { font-size: 28px; font-weight: 700; }
+.picture .strip-note { font-size: 25px; font-variant-numeric: tabular-nums; }
+.picture .strip-says { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* chips */
+.chip-case { fill: var(--thing); }
+.chip-leg, .chip-pad { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; }
+.chip-dot { fill: var(--thing-pale); }
+.chip-hole { fill: var(--paper); stroke: var(--metal-dark); stroke-width: 2; }
+.picture .chip-print { fill: var(--paper); font-size: 26px; font-weight: 700; }
+.case-face { fill: transparent; stroke: var(--line); stroke-width: 3; }
+.case-card.lit .case-face { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.picture .case-card.lit .sum-word { stroke: var(--paper); }
+.pin-lit { fill: transparent; }
+.picture .pin-name { fill: var(--paper); font-size: 25px; }
+.pin-of.lit .pin-lit { fill: var(--lit); }
+.picture .pin-of.lit .pin-name { fill: var(--ink); }
+.picture .pin-word { font-size: 25px; }
+.pin-wire { fill: none; stroke: var(--ink); stroke-width: 4; }
+.motor-sign { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.picture .motor-sign + .sum-word { stroke: none; }
+
+.drawn.ink-line { stroke: var(--ink); }
+.drawn.curve-85 { stroke: var(--thing); }
+.drawn.curve-25 { stroke-dasharray: 16 11; }
+.drawn.curve-40 { stroke: var(--loose); }
+.left-volts { transition: fill 0.2s; }
+.picture .beside-word.over { fill: var(--danger); }
+
+/* notes on paper, the list of Build, and what lies on the table */
+.picture .note-letter { font-size: 34px; font-weight: 700; }
+.picture .note-line { font-size: 27px; font-weight: 500; }
+.note-ring { fill: none; stroke: var(--ink); stroke-width: 5; }
+.note-ring.wrong-line { stroke: var(--lit); stroke-width: 7; }
+.list-face { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.list-row.lit .list-face { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.picture .list-row .sum-word { stroke: none; }
+.picture .list-word { font-size: 26px; }
+.phone-body { fill: var(--thing); }
+
+@media (max-width: 940px) {
+  .picture :is(.pin-name, .pin-word, .strip-note) { font-size: 26.5px; }
+  .picture .small-number { font-size: 26px; }
+  .picture .strip-name { font-size: 30px; }
+  .picture .strip-says { font-size: 32px; }
+  .picture .chip-print { font-size: 27px; }
+  .picture :is(.note-line, .list-word) { font-size: 27.5px; }
+}

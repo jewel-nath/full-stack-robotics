@@ -1,0 +1,35 @@
+/* The pictures of this lesson. Bars, walls, weights and graphs are in ../drawing/drawing.css. */
+
+/* stress, from white to nearly black in six steps: each darker than the one before, so that they are told apart without colour. Red with stripes is more than the part bears */
+.tone { stroke: none; }
+.part-edge.filled.tone-1 { fill: color-mix(in srgb, var(--thing) 17%, var(--paper)); }
+.tone-0 { fill: var(--paper); }
+.tone-1 { fill: color-mix(in srgb, var(--thing) 17%, var(--paper)); }
+.tone-2 { fill: color-mix(in srgb, var(--thing) 36%, var(--paper)); }
+.tone-3 { fill: color-mix(in srgb, var(--thing) 58%, var(--paper)); }
+.tone-4 { fill: color-mix(in srgb, var(--thing) 84%, var(--paper)); }
+.tone-5 { fill: var(--ink); }
+.stripe-ground { fill: var(--danger); }
+.stripe { fill: var(--paper); }
+.part-edge { fill: none; stroke: var(--thing-dark); stroke-width: 2.5; stroke-linecap: round; }
+.mesh-line { fill: none; stroke: var(--loose); stroke-width: 1.2; stroke-linejoin: round; }
+.node { fill: var(--ink); }
+
+.window { fill: none; stroke: var(--ink); stroke-width: 3; }
+.window-ground { fill: var(--paper); fill-opacity: 0.35; }
+.typed-box { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.told { fill: var(--thing); }
+.told.by-hand { fill: var(--ink); }
+.told.own { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.crack { fill: none; stroke: var(--danger); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.chart-line { fill: none; }
+.probe { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 3; }
+.the-round { fill: none; stroke: var(--thing); stroke-width: 6; stroke-linejoin: round; stroke-dasharray: 2 12; stroke-linecap: round; }
+.the-sharp { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+
+/* the table of Build */
+.ruler-side { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.tape-body { fill: var(--thing); }
+.tape-strip { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2.5; }
+
+.arrow.sum { --own: var(--ink); }

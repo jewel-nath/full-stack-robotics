@@ -1,0 +1,87 @@
+/* The pictures of this lesson. The cells of a message are in ../drawing/frames.css, wires, papers and real parts in ../drawing/drawing.css. */
+
+.picture .can-word { font-size: 26px; font-variant-numeric: tabular-nums; }
+.picture .can-word.small { font-size: 24px; }
+.picture .can-word.large { font-size: 33px; font-weight: 700; }
+.picture .can-word.bit { font-size: 30px; font-weight: 700; }
+.picture .can-word.pale { fill: var(--quiet); font-weight: 500; }
+.picture .can-word.on-dark { fill: var(--paper); }
+.picture .can-word.on-paper { paint-order: stroke; stroke: var(--paper); stroke-width: 8px; stroke-linejoin: round; }
+.picture .can-word.on-stage { paint-order: stroke; stroke: var(--stage); stroke-width: 10px; stroke-linejoin: round; }
+.wire.thin { stroke-width: 9; }
+.wire.slim { stroke-width: 7; }
+
+/* parts on the bus */
+.part-body { fill: var(--thing); }
+.part-body.meant, .talker.takes .part-body { stroke: var(--lit); stroke-width: 9; }
+.part-body.asleep { fill: color-mix(in srgb, var(--thing) 55%, var(--loose)); }
+.joint-dot { fill: var(--ink); }
+.chip-plate { fill: var(--thing-dark); }
+.talker.takes .chip-plate { fill: var(--lit); }
+.talker.speaks .chip-plate { fill: var(--paper); }
+.picture .talker:is(.takes, .speaks) .chip-plate ~ .can-word:not(:nth-of-type(1)) { fill: var(--ink); }
+.drop-line { fill: none; stroke: var(--loose); stroke-width: 5; }
+.capsule { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+
+/* noise, and what the listener makes of it */
+.jolt { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.volts-line { fill: none; stroke-width: 5; stroke-linejoin: round; }
+.wrong-ring { fill: none; stroke: var(--ink); stroke-width: 4; }
+.gap-line { fill: none; stroke: var(--ink); stroke-width: 4; }
+
+/* the end of the cable: what goes is full, what comes back is hollow */
+.wave-there { fill: var(--ink); }
+.wave-back { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.end-ohms { fill: none; stroke: var(--loose); stroke-width: 5; }
+.resistor-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.race-start { stroke: var(--ink); stroke-width: 4; }
+
+/* messages */
+.wire-ground { fill: color-mix(in srgb, var(--paper) 55%, var(--stage)); }
+.bit-square { fill: var(--thing-pale); stroke: var(--line); stroke-width: 2; }
+.bit-square[data-kind="own"] { fill: var(--paper); }
+.bit-square[data-kind="pause"] { fill: none; stroke-dasharray: 5 5; }
+.bit-square.lit { fill: var(--lit); stroke: var(--ink); }
+.empty-bar { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.block, .used-bar { fill: var(--thing); }
+.block.back, .used-bar.pale { fill: var(--loose); }
+:is(.block, .used-bar).over { fill: var(--danger); }
+.runner { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+
+/* the game with two cards */
+.beat-box { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.beat-box:is([data-level="1"], [data-level="now"]) { fill: var(--lit); }
+.beat-box[data-level="0"] { fill: var(--thing-pale); }
+.beat-now { fill: var(--ink); }
+
+/* on the table */
+.bench .away { display: none; }
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench:not(.gathering) :is(.kit, .far), .gathering .hole-name { display: none; } /* the far end of the board is outside the picture */
+.one-out .slot + .cell { opacity: 0.12; } /* the uppermost of the four */
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.knob-cap { fill: var(--thing); }
+.knob-mark { fill: none; stroke: var(--paper); stroke-width: 7; stroke-linecap: round; }
+.knob-can { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.knob-neck { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.knob-legs { fill: none; stroke: var(--metal-dark); stroke-width: 6; stroke-linecap: round; }
+.picture .what-for { fill: var(--quiet); font-size: 22px; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+.picture .leg-name { fill: var(--paper); font-size: 17px; font-weight: 700; }
+.picture .gathering .rail-sign { font-size: 27px; }
+
+@media (max-width: 940px) {
+  .picture .can-word { font-size: 28px; }
+  .picture .can-word.small { font-size: 26px; }
+  .picture .can-word.large { font-size: 35px; }
+  .picture .leg-name { display: none; } /* too small there, and the text names the holes */
+  .picture .kit text { font-size: 28px; }
+  .picture .kit .what-for { font-size: 25px; }
+  .picture .gathering .cells text { font-size: 30px; }
+  .picture .gathering .rail-sign { font-size: 37px; }
+  .gathering .meter-mark { font-size: 30.5px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+}

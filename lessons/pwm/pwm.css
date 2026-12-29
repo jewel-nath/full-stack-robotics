@@ -1,0 +1,103 @@
+/* The pictures of this lesson. Wires, the MOSFET, the scope, papers and parts are in ../drawing/. */
+
+.stack-picture .away:not(.lift, .rung), .bench .away { display: none; }
+.text code { padding: 0.1em 0.4em; border-radius: 6px; background: var(--stage); font: 600 0.88em/1.5 ui-monospace, Consolas, monospace; }
+.picture :is(.row-word, .zone-word) { font-weight: 700; }
+.picture .row-volts { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* the row: the MOSFET lies on its side, its letters stand. And volts written over a line on paper */
+.row .mosfet-letter { transform: rotate(90deg); }
+.chart-axes { fill: none; }
+.picture .on-paper { paint-order: stroke; stroke: var(--paper); stroke-width: 10px; stroke-linejoin: round; }
+.picture .small-name { font-size: 40px; font-weight: 700; }
+
+/* volts over time: a line, blocks of a cell each, and the mean */
+.volts-line { fill: none; stroke-width: 9; stroke-linejoin: round; stroke-linecap: round; }
+.volt-block { stroke: var(--paper); stroke-width: 3; }
+.volt-area { opacity: 0.45; }
+.span-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.picture .span-word { font-size: 26px; font-weight: 700; }
+.robot-line { stroke: var(--robot); }
+.guess-line { fill: none; stroke: var(--loose); stroke-width: 5; stroke-dasharray: 2 13; stroke-linecap: round; }
+.ground-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+
+/* an LED moved past in the dark */
+.night { fill: var(--ink); }
+.light-dash { fill: none; stroke: var(--lit); stroke-width: 18; }
+.moved-led { fill: none; stroke: var(--paper); stroke-width: 4; }
+
+/* what one hears */
+.sound-arc { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.zone { fill: color-mix(in srgb, var(--thing) 26%, var(--paper)); }
+.zone.heard { fill: color-mix(in srgb, var(--thing) 52%, var(--paper)); }
+.zone.good { fill: color-mix(in srgb, var(--good) 30%, var(--paper)); }
+.ruler-mark { fill: var(--ink); }
+.ruler-box { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+
+/* a hobby servo */
+.plastic-box { fill: var(--thing); }
+.servo-horn { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.servo-hub { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+
+/* the chip with eight legs, on the board and large */
+.dip-leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; }
+.dip-body { fill: var(--thing-dark); stroke: var(--ink); stroke-width: 1.5; }
+.dip-mark { fill: var(--metal); }
+.picture .dip-name { fill: var(--paper); font-size: 30px; font-weight: 700; }
+.picture .dip-word { font-size: 21px; }
+
+/* how a 555 keeps time */
+.knob-bar { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; }
+.knob-part { fill: none; stroke: var(--ink); stroke-width: 11; stroke-linecap: round; }
+.can-plates { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.timer-box { fill: var(--thing-dark); }
+.picture .timer-name { fill: var(--paper); font-size: 40px; font-weight: 700; }
+.picture .timer-leg { fill: var(--paper); font-size: 28px; font-weight: 700; }
+
+/* the open way of the 555's circuit, and the same circuit small beside the board */
+.open-way { fill: none; stroke: var(--lit); stroke-width: 34; stroke-linejoin: round; stroke-linecap: round; }
+.plan-line { fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.plan-knob { fill: none; stroke: currentColor; stroke-width: 4; }
+.plan-part { color: var(--loose); }
+.plan-part.done, .plan-part.due { color: var(--ink); }
+.plan-part :is(.diode-arrow, .diode-bar, .diode-rays) { stroke: currentColor; }
+.plan-due { fill: none; }
+.plan-part.due .plan-due { fill: var(--lit); }
+.plan-leg { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.picture .plan-word { font-size: 20px; font-weight: 700; }
+
+/* the two bars of the speed */
+.rubs { fill: var(--thing); }
+.turns { fill: var(--robot); }
+.picture .bar-word { fill: var(--paper); font-size: 25px; font-weight: 700; }
+
+/* the knob, and what stands on the table */
+.knob-cap { fill: var(--thing); }
+.knob-mark { fill: none; stroke: var(--paper); stroke-width: 7; stroke-linecap: round; }
+.knob-can { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.knob-neck { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.knob-legs { fill: none; stroke: var(--metal-dark); stroke-width: 6; stroke-linecap: round; }
+.one-out .slot + .cell { opacity: 0.12; } /* the uppermost of the four */
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 12px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 9px; } to { r: 13px; } }
+.picture .leg-name { fill: var(--paper); font-size: 16px; font-weight: 700; }
+.picture .leg-word { font-size: 20px; font-weight: 700; }
+.picture .kit text { font-size: 25px; font-weight: 700; }
+.picture .kit .what-for { fill: var(--quiet); font-size: 21px; font-weight: 600; }
+.kit :is(.rail-sign, .meter-mark, .cells text) { display: none; } /* too small there */
+.picture .kit .ceramic-word { font-size: 30px; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+
+@media (max-width: 940px) {
+  .picture :is(.row-word, .zone-word, .span-word) { font-size: 30px; }
+  .picture .leg-name { display: none; } /* too small there, and the text names the holes */
+  .picture .dip-word { font-size: 25px; }
+  .picture .plan-word { font-size: 24px; }
+  .picture .leg-word { font-size: 25px; }
+  .picture .kit text { font-size: 28px; }
+  .picture .kit .what-for { font-size: 24px; }
+  .picture .kit .ceramic-word { font-size: 36px; }
+  .picture .bench .hole-name { font-size: 22px; }
+}

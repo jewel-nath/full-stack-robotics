@@ -1,0 +1,41 @@
+/* The pictures of this lesson. Bars, weights and arrows are in ../drawing/drawing.css. */
+
+/* blocks of what is asked, under the line of what is borne */
+.asked { stroke: var(--stage); stroke-width: 2; fill: color-mix(in srgb, var(--thing) var(--deep, 100%), var(--stage)); }
+.part-1 { --deep: 72%; }
+.part-2 { --deep: 54%; }
+.part-3 { --deep: 38%; }
+.too-much { fill: var(--danger); stroke: var(--stage); stroke-width: 2; }
+.block-cuts { fill: none; stroke: var(--stage); stroke-width: 5; }
+.free-blocks { fill: none; stroke: var(--thing); stroke-width: 3; stroke-dasharray: 5 7; }
+.label-line { fill: none; stroke: var(--loose); stroke-width: 5; }
+
+.string { fill: none; stroke: var(--ink); stroke-width: 3; }
+.crack { fill: none; stroke: var(--danger); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* a heap of equal prints, and the load that comes */
+.print-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.print-dot.gone { fill: var(--danger); }
+.load-line { fill: none; stroke: var(--thing); stroke-width: 8; }
+
+/* customs on a ruler */
+.custom.breaks { fill: var(--thing); }
+.custom.yields { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.custom.up-to { opacity: 0.5; }
+
+/* two joints */
+.arm-line { fill: none; stroke: var(--robot); stroke-width: 26; stroke-linecap: round; }
+.motor-box { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 4; }
+
+/* the table with spaghetti */
+.noodle { fill: none; stroke: var(--sand-dark); stroke-width: 7; stroke-linecap: round; }
+.noodle.thin { stroke-width: 5; }
+.noodle.fresh { stroke: var(--robot); }
+.salt-cup { fill: var(--paper); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.salt { fill: var(--metal); }
+.bowl { fill: var(--thing); }
+.tape { fill: none; stroke: var(--paper); stroke-width: 12; }
+.middle-mark { fill: none; stroke: var(--ink); stroke-width: 6; }
+.lens { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.frame-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.weakest-ring { fill: none; stroke: var(--lit-dark); stroke-width: 8; }

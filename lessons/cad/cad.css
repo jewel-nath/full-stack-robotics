@@ -1,0 +1,74 @@
+/* The pictures of this lesson: a sketch with its constraints, the holder and its motor, and a drawing. */
+
+.sketch { touch-action: pan-y; }
+.holder-stage .opened { position: absolute; inset: 0 0 34%; }
+.holder-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.holder-stage .hint { bottom: 2px; }
+
+/* the sketch: grey while it is loose, ink when it stands, red where it contradicts itself */
+.side { fill: none; stroke: var(--loose); stroke-width: 6; stroke-linecap: round; transition: stroke 0.2s; }
+.side.stands { stroke: var(--ink); }
+.corner { fill: var(--paper); stroke: var(--loose); stroke-width: 6; pointer-events: none; transition: stroke 0.2s; }
+.corner.stands { fill: var(--ink); stroke: var(--ink); }
+.side-sign rect { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.side-sign path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.nail { fill: var(--ink); }
+.zero-cross path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.picture .corner-words { font-size: 26px; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--paper); stroke-width: 9px; stroke-linejoin: round; pointer-events: none; }
+.picture .free-count { font-size: 42px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sketch .distance text { paint-order: stroke; stroke: var(--paper); stroke-width: 9px; stroke-linejoin: round; }
+.side.clashes { stroke: var(--danger); }
+.distance.clashes path { stroke: var(--danger); }
+.picture .distance.clashes text, .picture .sum-word.clashes { fill: var(--danger); }
+.distance.repeats path { stroke: var(--loose); }
+.picture .distance.repeats text { fill: var(--quiet); }
+
+/* the holder, its holes and what is in their way */
+.holder { fill: var(--robot); stroke: var(--robot-dark); stroke-width: 3; stroke-linejoin: round; }
+.holder.see-through { opacity: 0.72; }
+.holder.only-sketched { fill: none; stroke: var(--ink); opacity: 1; }
+.holder-face { fill: var(--robot); stroke: var(--robot-dark); stroke-width: 3; stroke-linejoin: round; }
+.drawn-only .holder-face { fill: var(--paper); stroke: var(--ink); }
+.part-name path { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.motor-hole { fill: var(--thing-dark); }
+.belong-here { fill: none; stroke: var(--paper); stroke-width: 3; stroke-dasharray: 5 5; }
+.misses { fill: none; stroke: var(--danger); stroke-width: 6; }
+.cut-open { fill: var(--robot); stroke: var(--robot-dark); stroke-width: 3; }
+.in-the-way { fill: var(--danger); stroke: var(--danger); stroke-width: 1; }
+.robot-floor { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.lens-ground { fill: var(--stage); }
+.lens-rim { fill: none; stroke: var(--ink); stroke-width: 5; }
+.lens-lead { fill: none; stroke: var(--ink); stroke-width: 3; }
+
+/* the steps of the part, and the edges with their numbers */
+.tree-box { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.tree-step.last .tree-box { fill: var(--lit); stroke: var(--ink); }
+.tree-step.later .tree-box { fill: var(--stage); }
+.picture .tree-step.later text { fill: var(--quiet); }
+.picture .tree-step text { font-size: 28px; }
+.edge-tag circle { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.edge-tag.taken circle { fill: var(--lit); }
+.picture .edge-tag text { font-size: 25px; font-weight: 700; }
+
+/* a drawing with three views, a mesh, and files */
+.view-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.view-hidden { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 9 7; }
+.sketch-axis { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.view-axis { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.size-lit { fill: none; stroke: var(--lit); stroke-width: 18; stroke-linecap: round; }
+.mesh-lines { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.card-fold { fill: var(--stage); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.file-card.taken .code-card { stroke: var(--ink); stroke-width: 6; }
+.picture .file-name { font-size: 32px; font-weight: 700; }
+
+/* the table */
+.pencil-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.card { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.card.fold { fill: color-mix(in srgb, var(--sand) 78%, var(--ink)); }
+.bench-picture > g > * { transition: opacity 0.3s; }
+
+@media (max-width: 940px) {
+  .picture .corner-words { font-size: 32px; }
+  .picture .free-count { font-size: 46px; }
+  .picture .edge-tag text { font-size: 27px; }
+}

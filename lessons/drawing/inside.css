@@ -1,0 +1,28 @@
+/* A microcontroller without its lid, and what lies behind one of its pins: inside.js and pin.js. */
+
+.inside-module { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.inside-chip { fill: var(--thing); }
+.inside-face { fill: var(--paper); stroke: var(--thing-dark); stroke-width: 2.5; }
+.inside-block.clock .inside-face { fill: var(--metal); }
+.inside-block.lit .inside-face { fill: var(--lit); stroke: var(--ink); }
+.picture .inside-name { font-size: 25px; font-weight: 700; }
+.inside-line { fill: var(--loose); }
+.inside-box { fill: var(--paper); stroke: var(--thing); stroke-width: 2.5; }
+.inside-beat, .inside-round { fill: none; stroke: var(--thing); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.inside-join { fill: none; stroke: var(--metal); stroke-width: 9; }
+.inside-picture .leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.inside-lid { pointer-events: none; }
+.inside-lid rect { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.picture .inside-lid text { font-size: 30px; }
+
+.pin-box { fill: var(--thing); }
+.pin-wire { fill: none; stroke-width: 11; stroke-linejoin: round; stroke-linecap: round; }
+.pin-inside .lever { stroke: var(--metal); }
+.pin-pull { fill: none; stroke: var(--loose); stroke-width: 5; stroke-linejoin: round; stroke-dasharray: 5 9; opacity: 0.55; }
+.pin-pull.on { stroke: var(--sand); stroke-dasharray: none; opacity: 1; }
+.picture .pin-word { fill: var(--paper); font-size: 24px; }
+
+@media (max-width: 940px) {
+  .picture .inside-name { font-size: 28px; }
+  .picture .pin-word { font-size: 27px; }
+}

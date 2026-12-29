@@ -1,0 +1,85 @@
+/* The pictures of this lesson. Wires, papers, tanks, parts and tables are in ../drawing/drawing.css, the dark plates with a number in ../drawing/bands.css. */
+
+.text code { padding: 0.1em 0.4em; border-radius: 6px; background: var(--stage); font: 600 0.92em/1.5 ui-monospace, Consolas, monospace; white-space: nowrap; }
+.text sup { line-height: 0; }
+
+/* the ruler of an ADC, and what is no longer possible */
+.ruler-paper { fill: var(--paper); }
+.ruler-gone { fill: color-mix(in srgb, var(--loose) 55%, var(--stage)); }
+.ruler-lines { fill: none; stroke: var(--line); stroke-width: 2; }
+.ruler-edge { fill: none; stroke: var(--ink); stroke-width: 4; }
+.picture .ruler-word { font-size: 24px; font-variant-numeric: tabular-nums; }
+
+/* bits */
+.bit-box { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.bit-box[data-bit="1"] { fill: var(--lit); }
+.bit-box[data-bit="0"] { fill: var(--metal); }
+.picture .bit-word { font-size: 42px; font-weight: 700; }
+
+/* the arm on its knob, and the chip */
+.ring-edge { fill: none; stroke: var(--sand-dark); stroke-width: 53; stroke-linecap: round; }
+.ring-body { fill: none; stroke: var(--sand); stroke-width: 48; stroke-linecap: round; }
+.ring-way { fill: none; stroke-width: 10; stroke-linecap: round; }
+.finger-arm { fill: none; stroke: var(--metal-dark); stroke-width: 11; stroke-linecap: round; }
+.finger-tip { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 4; }
+.arm-part { fill: var(--robot); }
+.arm-band { fill: none; stroke: var(--robot-pale); stroke-width: 5; stroke-linecap: round; }
+.leg, .dip-leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; }
+.chip-body { fill: var(--thing); }
+.chip-mark { fill: var(--thing-dark); }
+.chip-plate { display: none; }
+.picture .chip-name { fill: var(--paper); font-size: 30px; font-weight: 700; }
+
+/* lines on paper: what the program reads is ink, what the arm truly does is dotted teal */
+.signal-in, .signal-out, .truly, .passing { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.signal-out { stroke: var(--ink); stroke-width: 5; }
+.signal-in { stroke: var(--loose); stroke-width: 2.5; opacity: 0.6; }
+.truly { stroke: var(--robot); stroke-width: 5; stroke-dasharray: 1 11; }
+.passing { stroke: var(--ink); stroke-width: 6; }
+.read-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.maker-dot { fill: var(--ink); }
+.chart-dot.lit { fill: var(--lit); }
+.tremble-bar { fill: var(--metal); stroke: var(--ink); stroke-width: 3; }
+.tremble-bar.lit { fill: color-mix(in srgb, var(--lit) 45%, var(--paper)); }
+
+/* water in the chip */
+.chip-room { fill: color-mix(in srgb, var(--thing) 16%, var(--stage)); stroke: var(--thing); stroke-width: 4; }
+.pipe-water { transition: none; }
+.tap-shut { fill: var(--ink); }
+.amp-box { fill: var(--thing); }
+.picture .amp-name { fill: var(--paper); font-size: 24px; font-weight: 700; }
+
+/* on the table */
+.bench .away { display: none; }
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench:not(.gathering) .kit, .bench:not(.gathering) .far, .gathering :is(.hole-name, .stair-word) { display: none; } /* the far end of the board is outside the picture */
+.one-out .slot + .cell { opacity: 0.12; } /* the uppermost of the four */
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 12px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 9px; } to { r: 13px; } }
+.dip-body { fill: var(--thing-dark); stroke: var(--ink); stroke-width: 1.5; }
+.dip-mark { fill: var(--metal); }
+.picture .dip-name { fill: var(--paper); font-size: 30px; font-weight: 700; }
+.picture .dip-word { font-size: 22px; }
+.knob-cap { fill: var(--thing); }
+.knob-mark { fill: none; stroke: var(--paper); stroke-width: 7; stroke-linecap: round; }
+.knob-can { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.knob-neck { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.knob-legs { fill: none; stroke: var(--metal-dark); stroke-width: 6; stroke-linecap: round; }
+.picture .stair-word { font-size: 24px; font-weight: 700; }
+.picture .kit text { font-size: 25px; font-weight: 700; }
+.picture .kit .what-for { fill: var(--quiet); font-size: 21px; font-weight: 600; }
+.picture .gathering .rail-sign { font-size: 27px; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+
+@media (max-width: 940px) {
+  .picture .ruler-word { font-size: 28px; }
+  .picture .dip-word { font-size: 25px; }
+  .picture .kit text { font-size: 28px; }
+  .picture .kit .what-for { font-size: 26px; }
+  .picture .gathering .cells text { font-size: 30px; }
+  .picture .gathering .rail-sign { font-size: 37px; }
+  .gathering .meter-mark { font-size: 30.5px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+}

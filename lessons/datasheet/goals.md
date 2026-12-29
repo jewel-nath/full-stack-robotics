@@ -1,0 +1,16 @@
+# What somebody can do after this lesson
+
+The [test reader](../../docs/test-reader.md) is asked these eight. The parts in b), c), d), e) and f) are invented, and their numbers stand nowhere in the lesson. Before this lesson the reader has done those on [reading a graph](../reading-a-graph/goals.md), [heat and heat sink](../heat-and-heat-sink/goals.md), the [MOSFET](../mosfet/goals.md), the [logic level and pull-up](../logic-level/goals.md), the [capacitor](../capacitor/goals.md), [noise and decoupling](../noise-and-decoupling/goals.md), the [H-bridge](../h-bridge/goals.md), the [DC motor](../dc-motor/goals.md) and the [battery](../battery/goals.md).
+
+- a) name the five places of a datasheet that one reads first, and say what each of them answers;
+- b) say what happens to a part at 12, 16 and 20 V, when its absolute maximum is 18 V and its recommended conditions are 4 to 15 V;
+- c) say what is promised, and what is not, by a row with “0.2 Ω typ, 0.45 Ω max, at 5 V and 25 °C”, for a chip that runs hot on 3 V;
+- d) say whether a driver that switches itself off at “3 A min, 4.5 A typ” surely stays on with a motor that takes 3.5 A, and why the min counts here, but with a resistance the max;
+- e) take a number from a graph at one's own current, and say why it is no promise, and what a place without a line means;
+- f) find how warm a chip gets inside with 0.5 Ω at most, 1.2 A and 90 °C for each watt, in a room of 30 °C;
+- g) say what the last letters of a part's name, the revision and the errata can change, where to get a datasheet, and how one may notice a fake;
+- h) find five limits in the real datasheet of a motor driver, say with them whether it suits two given motors, and do the same with a part of their own.
+
+**Tried so far:** four readings by test readers on 2026-12-29, two in Bangla and two in English, each by a new one, and the lesson was mended after each. b), c), d) and e) were "yes" in all four. a) was "partly" in the first two, for their pictures had the headings of two places only; now a list shows all five, and it was "yes" in the last two. f) was "partly", "yes", "partly" and "partly to yes": the way from ohms to °C is shown once, for two motors, and practised only in one answer. g) was "partly" but for the third reading: how one notices a fake rests on one example. h) was "partly" in all four: for the TB6612FNG the reader is led to the page and the name of the row, for a part of one's own there are only words to search for, and nobody can say there whether a number is right. All four named the screen with the choice of the driver as the hardest, and all of them the search in the real PDF among the hardest.
+
+**Still to be tried:** nobody has read the lesson since the changes after the last reading. No person has read it at all, on a computer or on a real phone, and nobody has done its Build part by hand: the test readers saw only our drawing of the first page, not the PDF. All °C and W are computed, with 6 V that real cells would not hold and with 0.6 Ω above 85 °C, where the maker says nothing. The lines of the L298 were read by eye against the grid of its figure 3, and agree with its table within 0.03 V. The ten chips of the bag are invented. Whether the links to the three makers stay alive has to be looked at now and then.

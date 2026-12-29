@@ -1,0 +1,80 @@
+/* The pictures of this lesson. Arrows, distances and what stands on the table are in ../drawing/drawing.css. */
+
+.guessing :is(.later, .fold:has(.later), .sliders:has(~ .options)) { display: none; } /* what would tell the answer, or needs it */
+.text:has(.options):has(.later, .sliders) { display: flex; flex-direction: column; align-items: flex-start; } /* and then it stands below the reply */
+.text:has(.options) :is(p:has(> .later), .sliders) { order: 1; align-self: stretch; }
+.text:has(.options):has(.later, .sliders) :is(.remember, .fold) { order: 2; }
+
+/* the holder as a solid. --light is how much light a face gets */
+.made { --own: var(--robot); --edge: var(--robot-dark); }
+.made.metal { --own: var(--metal); --edge: var(--metal-dark); }
+.made.steel { --own: var(--thing); --edge: var(--thing-dark); }
+.made-face { fill: color-mix(in srgb, var(--own) var(--light, 80%), var(--paper)); stroke: color-mix(in srgb, var(--own) var(--light, 80%), var(--paper)); stroke-width: 1; stroke-linejoin: round; }
+.metal .made-face { fill: color-mix(in srgb, var(--own) var(--light, 80%), var(--thing)); stroke: color-mix(in srgb, var(--own) var(--light, 80%), var(--thing)); }
+.made-edge { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.made-hole { fill: var(--edge); }
+.made-layers { fill: none; stroke: var(--robot-dark); stroke-width: 1.4; opacity: 0.7; }
+
+/* the mill */
+.raw { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.raw.behind, .raw.spare { fill: color-mix(in srgb, var(--metal) 45%, var(--stage)); }
+.cleared { fill: var(--stage); }
+.cleared-way { fill: none; stroke: var(--stage); stroke-linecap: round; stroke-linejoin: round; }
+.cutter-end { fill: var(--thing); stroke: var(--thing-dark); stroke-width: 3; }
+.cutter-radius { fill: none; stroke: var(--paper); stroke-width: 4; }
+.cutter-body { fill: var(--thing); }
+.cutter-turns { fill: none; stroke: var(--thing-pale); stroke-width: 5; }
+.cutter-holder { fill: var(--thing-dark); }
+.mill-table, .jaw { fill: var(--thing); }
+.box-in { fill: color-mix(in srgb, var(--paper) 88%, var(--stage)); stroke: var(--ink); stroke-width: 3; }
+.in-the-way { fill: var(--danger); }
+
+/* laser and sheet */
+.raw-sheet { fill: var(--robot-pale); stroke: var(--robot); stroke-width: 2; }
+.sheet-piece { fill: color-mix(in srgb, var(--robot) 60%, var(--paper)); stroke: var(--robot-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.laser-cut { fill: none; stroke: var(--ink); stroke-width: 2; }
+.laser-spot { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.tab-end { fill: var(--robot); stroke: var(--robot-dark); stroke-width: 2.5; }
+.picture .beside-word:is(.on-tab, .on-steel) { fill: var(--paper); stroke: none; }
+.sheet-body, .sheet-face { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; stroke-linejoin: round; }
+.sheet-gap { fill: var(--stage); stroke: var(--metal-dark); stroke-width: 2; }
+.keep-free { fill: var(--power); opacity: 0.85; }
+rect.keep-free { opacity: 0.6; }
+.picture circle.made-hole, .warped-hole { fill: var(--thing-dark); }
+.warped-hole.bad { fill: var(--danger); }
+.axis-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 9 7; }
+.axis-part { fill: none; stroke: var(--ink); stroke-width: 6; stroke-dasharray: 16 10; }
+.axis-part.small { stroke-width: 4; stroke-dasharray: none; }
+.axis-part.lit { stroke: var(--lit); stroke-width: 12; stroke-dasharray: none; paint-order: stroke; }
+.axis-part.small.lit { stroke-width: 8; }
+.spoke { fill: none; stroke: var(--ink); stroke-width: 3; }
+.spoke-dot { fill: var(--ink); }
+
+/* the mould */
+.steel-half { fill: color-mix(in srgb, var(--thing) 62%, var(--stage)); stroke: var(--thing-dark); stroke-width: 1.5; }
+.cast { fill: var(--robot); stroke: var(--robot-dark); stroke-width: 2; stroke-linejoin: round; }
+.cast.behind { fill: var(--robot-pale); }
+.catch-ring { fill: none; stroke: var(--danger); stroke-width: 8; }
+.rubbed { fill: none; stroke: var(--danger); stroke-width: 7; }
+.warm-core { fill: var(--power); }
+
+/* prices */
+.price-line { fill: none; stroke-width: 7; stroke-linecap: round; }
+.price-line.print { stroke: var(--robot); }
+.price-line:is(.mould, .dear) { stroke: var(--ink); }
+.price-line.sheet { stroke: var(--loose); }
+.price-line.mill { stroke: var(--thing); stroke-dasharray: 14 12; }
+.offer { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+
+/* the table */
+.carton, .of-carton .sheet-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2; }
+.carton-waves { fill: none; stroke: var(--sand-dark); stroke-width: 1.4; opacity: 0.6; }
+.fold-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 10 7; }
+.fold-line.pressed { stroke-width: 6; stroke-dasharray: none; }
+.pen { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.pen-tip { fill: var(--metal-dark); }
+.clay { fill: color-mix(in srgb, var(--sand) 70%, var(--metal)); stroke: var(--sand-dark); stroke-width: 3; }
+.film { fill: color-mix(in srgb, var(--paper) 70%, transparent); stroke: var(--line); stroke-width: 2.5; }
+.film-line { fill: none; stroke: var(--paper); stroke-width: 4; }
+.marble { fill: var(--thing); stroke: var(--thing-dark); stroke-width: 3; }
+@media (max-width: 940px) { .picture .kit-job { font-size: 28px; } } /* the long title leaves the picture less room */

@@ -1,0 +1,89 @@
+/* The pictures of this lesson. Batteries, beads, papers, heat, meter and parts are in ../drawing/drawing.css. */
+
+/* how long it lasts */
+.charge { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 5; }
+.charge.spare { fill: var(--paper); stroke-dasharray: 9 7; stroke-width: 3; }
+
+/* lines on paper: that of a voltage has the colour of its height */
+.by-volts .drawn, .volts-line { stroke: var(--own, var(--warm)); }
+.drawn.ink-line { stroke: var(--ink); }
+.no-zero .zero-line { display: none; }
+.here-dot { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+
+/* a battery as high as its volts and as wide as its Ah */
+.pack-face { fill: var(--own); }
+.pack-cuts { fill: none; stroke: var(--paper); stroke-width: 3; }
+.picture .box-word { transition: opacity 0.3s; }
+.joining { fill: none; stroke-width: 9; stroke-linecap: round; }
+.label-card { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.picture .label-name { font-size: 44px; }
+.picture .label-word { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* the resistor inside */
+.battery-case { fill: none; stroke: var(--thing); stroke-width: 4; stroke-dasharray: 14 9; }
+.zigzag-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.pole { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.load-face { stroke: var(--ink); stroke-width: 4; }
+.danger-line { stroke: var(--danger); }
+.floor-line { fill: none; stroke: var(--thing); stroke-width: 6; }
+.asleep :is(.robot-eye, .robot-pupil) { fill: var(--thing-dark); }
+
+/* how hard it is pulled */
+.pull-bar { fill: var(--ink); }
+.pull-bar.over { fill: var(--danger); }
+.time-bar { fill: var(--thing); }
+.picture .sum-word.on-bar { fill: var(--paper); stroke: none; }
+.pouch .pouch-face { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 4; stroke-linejoin: round; }
+.pouch .tab { fill: var(--metal-dark); }
+.pouch-ring { fill: none; stroke: var(--metal-dark); stroke-width: 4; }
+
+/* the guard */
+.cell-glass { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.cell-bar { fill: var(--rose); }
+.cell-bar.over { fill: var(--danger); }
+.guard-wire { stroke: var(--rose); }
+.guard-box { fill: var(--paper); stroke: var(--thing); stroke-width: 5; }
+.picture .sum-word.over { fill: var(--danger); }
+
+/* lithium that is hurt, put away or on fire */
+.round-arrow { fill: none; stroke: var(--loose); stroke-width: 10; stroke-linecap: round; }
+.lit-arrow .round-arrow { stroke: var(--danger); }
+.free-part { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.asked-part { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.closed-part { fill: var(--thing-dark); }
+.house, .room { fill: var(--paper); stroke: var(--thing); stroke-width: 5; stroke-linejoin: round; }
+.house-door { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 4; stroke-linejoin: round; }
+.sand-fill { fill: var(--sand); }
+.plastic-box { fill: none; stroke: var(--loose); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.tape { fill: var(--ink); }
+.picture .beside-word.on-sand { stroke: var(--sand); }
+.walker { fill: var(--paper); stroke: var(--ink); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.walker path { fill: none; }
+.walker circle { stroke-width: 5; }
+.slope { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 4; }
+
+/* on the table */
+.bench .away { display: none; }
+.thing { transition: transform 0.6s; }
+.bench:not(.gathering) .kit { display: none; }
+.bench:not(.gathering) .far, .gathering .hole-name { display: none; }
+.bare .holder { display: none; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.picture .bench .digits:not(.unit) { font-size: 38px; }
+.picture .kit text { font-size: 25px; font-weight: 700; }
+.picture .kit .cell text { font-size: 24px; }
+.picture .kit .what-for { fill: var(--quiet); font-size: 21px; font-weight: 600; }
+
+@media (max-width: 940px) {
+  .picture .label-word { font-size: 31px; }
+  .picture .kit text { font-size: 28px; }
+  .picture .kit .what-for { font-size: 26.5px; }
+  .picture .bench .cells text { font-size: 31px; }
+  .picture .bench .digits { font-size: 41px; }
+  .picture .bench .digits.unit { font-size: 38px; }
+  .picture .bench .meter-mark:not(.small) { font-size: 30px; }
+  .picture .gathering .rail-sign { font-size: 37px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+}

@@ -1,0 +1,731 @@
+// The words of this lesson, in Bangla and in English. [name:words] can be pressed, {name} is a number that the picture gives back.
+
+import { BUILD } from "./programs.js";
+
+const TWO = "../two-jobs/";
+const LEVEL = "../logic-level/";
+const INSIDE = "../inside-a-microcontroller/";
+const FUSE = "../fuse-and-wire/";
+const ATTACH = "https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/";
+const UNO = "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf";
+const GAMMON = "https://www.gammon.com.au/interrupts";
+const WATCHDOG = "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html";
+const LEVELS = "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/intr_alloc.html";
+const RAM = "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/memory-types.html";
+const TIMER = "https://docs.espressif.com/projects/arduino-esp32/en/latest/api/timer.html";
+const ERRATA = "https://docs.espressif.com/projects/esp-chip-errata/en/latest/esp32/03-errata-description/index.html";
+const STORE = "https://github.com/arduino/ArduinoCore-avr/blob/master/cores/arduino/HardwareSerial.cpp";
+const COUNTS = "https://robotics-wiki.jewelnath.dev/wiki/components/motors/dc-gear-motor.html";
+const BOUNCING = "https://my.eng.utah.edu/%7Ecs5780/debouncing.pdf";
+const WOKWI = "https://wokwi.com/projects/new/esp32";
+const FLASH = "https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html";
+const JUMPING = "https://docs.wokwi.com/parts/wokwi-pushbutton";
+
+/** A whole program, as it is copied. */
+const listing = (source) => `<code class="listing">${source.trimEnd().replaceAll("&", "&amp;").replaceAll("<", "&lt;")}</code>`;
+const EVEN = listing(`hw_timer_t* timer = timerBegin(1000000);
+timerAttachInterrupt(timer, onTimer);
+timerAlarm(timer, 10000, true, 0);`);
+
+export const WORDS = {
+  bn: {
+    title: "Interrupt: pin যখন নিজে ডাকে",
+    names: {
+      light: "আলো", wheel: "চাকার তার", looks: "তাকায়", counts: "গোনে", counted17: "17টার মধ্যে গোনে {n}টা", ms: "ms", us: "µs", loop: "loop()", isr: "ISR", clock: "millis()", standing: "ঘড়ি থেমে আছে",
+      processor: "Processor", place: "কোন লাইনে", hand: "হাতের সংখ্যা", aside: "তুলে রাখা", nothing: "কিছু না", inRam: "RAM-এ", line: "লাইন {n}", pulse: "pulse",
+      did: ["Loop আছে লাইন 5-এ", "একটা pulse এলো। যে instruction শুরু হয়ে গেছে, সেটা আগে শেষ হয়", "Processor নিজের জায়গা লিখে রাখে: লাইন 5", "হাতের সংখ্যাটা ISR তুলে রাখে", "লাইন 2: count এক বাড়ল", "সংখ্যাটা আবার হাতে", "ফিরে লাইন 5-এ, যেন কিছুই হয়নি"],
+      button: "button", sensor: "চাকা", calls: "ডাক", pressed: "চাপা", oneCall: "একটা ডাক, বড় করে", wayIn: ["যাওয়া", "47 beat"], wayBack: ["ফেরা", "35 beat"], oneMs: "program-এর 1 ms (1000 µs)", unknown: "কেউ জানে না কতক্ষণ",
+      made: "Compiler যা বানিয়েছে", without: ["1. pressed আনো", "2. 1 হলে এগিয়ে যাও", "3. এখানেই ঘোরো"], withIt: ["1. pressed আনো", "2. 1 হলে এগিয়ে যাও", "3. 1-এ ফেরো"], starts: "robot চলে!", waits: "অপেক্ষা …",
+      ram: ["count,", "RAM-এ"], copy: ["copy,", "loop-এর হাতে"], strikes: "pulse!", low: "নিচের byte", held: "pulse অপেক্ষা করে", makes: "= {n}", wire: "তার", press: "চাপা", letGo: "ছাড়া", between: "150 ms চেপে ধরা", counted: "গোনা", down: "down",
+      timer: "onTimer()", onPulse: "onPulse()", pin: "Pin 2 ডাকে", lost: "হারায়", rounds: "round", reads: "count পড়ে", sums: "হিসাব করে", always: "সবসময় 10", range: "{a} থেকে {b}",
+      table: ["কাজ", "থাকে", "নাও"], rows: [["menu-র button", "100 ms", "তাকাও"], ["battery-র volt", "সবসময়", "তাকাও"], ["চাকার pulse", "0.62 ms", "interrupt"]], battery: "battery", motors: "motor", brain: "brain", stop: "stop", tells: "brain শুধু খবর পায়", lets: "ছাড়লে",
+      taps: "আঙুল", printed: "লেখে", each: "2 s-এর বেশি ধরে দেখানো",
+    },
+    kit: { board: ["ESP32 board", "বা Arduino Uno"], cable: ["USB cable", "data-ও যায় এমন"], bread: ["Breadboard", "সব জোড়া লাগে"], leds: ["3টা LED", "যেকোনো রঙ"], ohms: ["3 × 330 Ω", "LED প্রতি একটা"], key: ["Push button", "6 × 6 mm"], wires: ["9টা তার", "যেকোনো রঙ"], computer: ["Computer", "Wokwi-তে এটাই যথেষ্ট"] },
+    learn: [
+      {
+        name: "Pulse গুনবে কে?",
+        title: "চাকার pulse গুনবে কে?",
+        lines: [
+          "Robot-এর চাকায় একটা sensor থাকে, সে <b>pulse</b> পাঠায়: ওর তার উঁচু হয়, আবার নিচু। একটা মানে 0.62 mm পথ। তাই second-এ 0.5 m গেলে 1.24 ms পরপর একটা আসে।",
+          "Program তাকায় প্রতি round-এ একবার, 7 ms পরপর। এর নাম <b>polling</b>। আগেরবার তার নিচু ছিল আর এখন উঁচু হলে সে 1 যোগ করে (<code>!</code> মানে “না”)।",
+        ],
+        ask: "ছবিতে আসে 17টা pulse। সে কয়টা গোনে?",
+        options: ["17টাই", "প্রায় অর্ধেক", "1টা"],
+        right: 2,
+        replies: [
+          "না, মাত্র 1টা। সে তাকায় 0, 7, 14 আর 21 ms-এ, আর একবারই তারটা আগে নিচু, পরে উঁচু ছিল। মাঝে যা হয়, কেউ জানে না। Round ছোট করো: কখন সে সবগুলো গোনে?",
+          "না, মাত্র 1টা। সে তাকায় 0, 7, 14 আর 21 ms-এ, আর একবারই তারটা আগে নিচু, পরে উঁচু ছিল। মাঝে যা হয়, কেউ জানে না। Round ছোট করো: কখন সে সবগুলো গোনে?",
+          "ঠিক। সে তাকায় 0, 7, 14 আর 21 ms-এ, আর একবারই তারটা আগে নিচু, পরে উঁচু ছিল। মাঝে যা হয়, কেউ জানে না। Round ছোট করো: কখন সে সবগুলো গোনে?",
+        ],
+        sliders: { round: "এক round" },
+        remember: "পরেরবার তাকানোর আগেই যা শেষ, polling তা দেখে না।",
+        aside: ["Round কত ছোট হলে চলে?", "প্রতিটা pulse 0.62 ms উঁচু থাকে, আর ততক্ষণই নিচু। প্রতিটা উঁচুতে আর প্রতিটা নিচুতে একবার করে তাকাতে হবে, তাই round 0.62 ms-এর কম: কখনো কোনো echo-র অপেক্ষা না, লম্বা print না। এমন দুটো তার নিয়ে “Encoder” lesson বের করবে, চাকা কোন দিকে ঘোরে।"],
+      },
+      {
+        name: "দরজার bell",
+        title: "তার যদি নিজেই ডাকে?",
+        lines: [
+          "কেউ এলো কি না দেখতে সারাদিন দরজায় দাঁড়িয়ে থাকে না কেউ। Bell আছে। Pin-এরও এমন bell আছে: তারে বদল হলে সে processor-কে ডাকে। এই ডাকের নাম <b>interrupt</b>।",
+          "Processor তখন তোমার ছোট একটা function করে, নাম <b>ISR</b> (interrupt service routine), এখানে <code>onPulse</code>। Loop তখন ছিল লাইন 5-এর মাঝখানে। [step:পরের ধাপ]।",
+        ],
+        formula: "{did}।",
+        after: ["হাতের সংখ্যা মানে processor এখন যেটা নিয়ে কাজ করছে। তুলে রাখার লাইনগুলো compiler নিজে লেখে। শেষ ধাপে জায়গা আর সংখ্যা দুটোই আগের মতো, তাই loop কিছুই টের পায় না।"],
+        remember: "Pin ডাকে। Processor জায়গাটা লিখে রাখে। ISR হাতের সংখ্যা তুলে রাখে, নিজের কাজ করে, সংখ্যাটা ফেরত দেয়। তারপর loop আগের জায়গা থেকে এগোয়।",
+        aside: ["এটা কি event handler-এর মতো?", "প্রায়। তবে click-এর handler অপেক্ষা করে, browser-এর হাতের কাজ শেষ হওয়া পর্যন্ত। ISR ঢোকে মাঝখানে, এমনকি একই লাইনের দুটো ছোট instruction-এর মাঝেও। সেজন্যই সামনের কয়েকটা screen-এ সাবধান হতে হবে।"],
+      },
+      {
+        name: "কোন বদলে?",
+        title: "কোন বদলে bell বাজবে?",
+        lines: [
+          "<code>setup()</code>-এর এক লাইনে bell লাগে pin 23-এ। <code>onCall</code> তোমার ISR, পেছনে ব্র্যাকেট নেই, কারণ এখানে শুধু নামটা দিচ্ছ। শেষ শব্দটা বলে কখন বাজবে:",
+          "[rising:RISING]: 0 থেকে 1।<br>[falling:FALLING]: 1 থেকে 0।<br>[change:CHANGE]: দুটোতেই।",
+          `Button-এ pull-up আছে, তাই <a href="${LEVEL}?bn#learn-8">চাপা মানে 0</a>। চাকা গোনা যায় RISING-এ বা FALLING-এ। CHANGE প্রতি pulse-এ ডাকে দুবার, তাই প্রতিটা ডাক মানে অর্ধেক পথ।`,
+        ],
+        after: ["Arduino Uno-তে এমন bell আছে শুধু pin 2 আর 3-এ, ESP32-তে প্রায় সব pin-এ।"],
+        remember: "Pull-up থাকলে চাপা মানে FALLING, ছাড়া মানে RISING।",
+        aside: ["এসব bell নিয়ে আর কী জানার আছে?", "ওদের নিজের নম্বর আছে। Uno-তে pin 2-এর bell 0, pin 3-এর 1। <code>digitalPinToInterrupt</code> ঠিক নম্বরটা খুঁজে দেয়।", `ESP32 বানায় Espressif। <a href="${ERRATA}">ওদের ভুলের তালিকা</a> বলে, 0 থেকে 31-এর একাধিক pin-এ এমন bell থাকলে মাঝে মাঝে একটা ডাক বাদ পড়তে পারে। দুটো লাগলে একটা লাগাও 32 থেকে 39-এর কোনো pin-এ। তবে 34 থেকে 39-এর ভেতরে pull-up নেই: ওখানে বোতাম লাগালে আলাদা একটা resistor লাগে।`],
+      },
+      {
+        name: "একটা ডাকের দাম",
+        title: "একটা ডাকে কত সময় যায়?",
+        lines: [
+          `Arduino Uno-তে ISR-এর প্রথম লাইন পর্যন্ত যেতে লাগে 47 <a href="${INSIDE}?bn#learn-2">beat</a>, ফিরতে 35। এক beat 62.5 ns, তাই 82-তে 5.125 µs। ISR নিজে যা করে, সেটা এর বাইরে।`,
+          "আমাদের চাকা ডাকে 1.24 ms পরপর, মানে second-এ 808 বার। 808 × 5.125 µs = 4.1 ms, 1000 ms-এর 0.4%। ডাক বাড়লে?",
+        ],
+        sliders: { calls: "Second-এ ডাক" },
+        sum: [["{many} × 5.125 µs = {busy} ms", "এক second-এর {share}%"]],
+        after: ["1 s ÷ 5.125 µs = 195,000 ডাকে loop-এর জন্য কিছুই থাকত না। ESP32-র জন্য কোনো সংখ্যা আমরা পাইনি, মাপিওনি।"],
+        remember: "একটা ডাকে যায় কয়েক µs। Second-এ কয়েকশো হলে টের পাওয়া যায় না, এক লাখ হলে যায় অর্ধেক সময়।",
+        aside: ["এত beat কেন?", "জায়গা লিখে রাখা, ISR-এ যাওয়া আর ফেরা মিলে chip-এর নিজের লাগে মাত্র 11 beat। বাকিটা যায় হাতের সংখ্যাগুলো তুলে রাখতে আর ফেরত আনতে। তোমার ISR কোনগুলো ব্যবহার করবে, <code>attachInterrupt</code> জানে না। তাই একটা function যা যা ব্যবহার করতে পারে, সব তুলে রাখে।"],
+      },
+      {
+        name: "ISR-এ কী থাকে?",
+        title: "ISR-এর ভেতরে কী থাকবে?",
+        lines: [
+          "ISR যতক্ষণ চলে, বাকি সব থেমে থাকে: loop, অন্য ডাক, আর Uno-তে <code>millis()</code>-এর ঘড়িও, কারণ সেটাও একটা interrupt। ভরে দেখো:",
+          `[count:শুধু গোনা]: সাথে সাথে শেষ।<br>[sum:3 ms-এর হিসাব]: ততক্ষণে আসে দু-তিনটা pulse, chip মনে রাখে একটা।<br>[print:Serial.println]: ওর <a href="${TWO}?bn#learn-6">জমানোর জায়গা</a> ভরা থাকলে প্রতিটা অক্ষরের জন্য অপেক্ষা, 9600 baud-এ পাঁচটায় 5.2 ms।<br>[wait:delay(10)]: এমন ঘড়ির অপেক্ষা, যেটা থেমে আছে।`,
+        ],
+        formula: "17টা pulse-এর মধ্যে হারায়: {lost}",
+        after: ["ESP32 পাহারা দেয়: ISR-এ 300 ms-এর বেশি গেলে সে লেখে <b>Interrupt wdt timeout</b>, আর গোড়া থেকে চালু হয়।"],
+        remember: "ISR-এ শুধু লিখে রাখো, গোনো, বা একটা flag তোলো, মানে এমন variable যেটা loop() দেখে। আসল কাজ loop()-এর।",
+        aside: ["ESP32-তে ISR-এর আগে IRAM_ATTR কেন লেখে?", "<code>void IRAM_ATTR onPulse()</code> function-টাকে RAM-এ রাখে, যাতে processor-কে সেটা আগে ধীর flash থেকে আনতে না হয়। Uno এই শব্দ চেনে না।"],
+      },
+      {
+        name: "Loop flag দেখে না",
+        title: "Robot চলে না কেন?",
+        lines: ["ISR শুধু একটা <b>flag</b> তোলে, মানে একটা চিহ্ন: <code>pressed</code> হয় true, মানে 1। Robot সেটা দেখার অপেক্ষায় থাকে। Board-টা একটা Uno। তুমি button চাপলে।"],
+        ask: "ISR pressed-এ রাখল 1। Robot কী করে?",
+        options: ["চলতে শুরু করে", "বসেই থাকে", "Program-এ ভুল ধরা পড়ে"],
+        right: 1,
+        replies: [
+          "না, সে বসেই থাকে। এই loop-এ কেউ pressed বদলায় না। তাই compiler সেটা আনায় একবারই, আর processor হাতের ওই 0 নিয়ে ঘুরতেই থাকে। RAM-এর 1 সে কখনো দেখে না।",
+          "ঠিক। এই loop-এ কেউ pressed বদলায় না। তাই compiler সেটা আনায় একবারই, আর processor হাতের ওই 0 নিয়ে ঘুরতেই থাকে। RAM-এর 1 সে কখনো দেখে না।",
+          "না, কেউ কোনো ভুল ধরে না, সে শুধু বসে থাকে। এই loop-এ কেউ pressed বদলায় না। তাই compiler সেটা আনায় একবারই, আর processor হাতের ওই 0 নিয়ে ঘুরতেই থাকে।",
+        ],
+        after: ["<code>volatile</code> একটা শব্দ, লেখে variable-এর আগে। উত্তর দেওয়ার পরে মেলাও: [plain:ওটা ছাড়া], [guarded:ওটা সহ]।"],
+        remember: "<code>volatile</code> ছাড়া compiler ধরে নিতে পারে, আর কেউ এটা বদলায় না, তখন নানা রকম ভুল হতে পারে। থাকলে প্রতিবার আনে।",
+        aside: ["আর ESP32-তে?", "সেখানে হয় অন্য কিছু। আমাদের compiler অপেক্ষার পুরো loop-টাই বাদ দিয়েছে: robot চলতে শুরু করে সাথে সাথে, কেউ না চাপলেও। দুটোর কারণ একই, আছে মনে রাখার বাক্যটায়।", "অনেক program volatile ছাড়াও চলে, যেমন loop-এর ভেতরে অন্য কোনো function-এর ডাক থাকলে। সেটা কপাল।"],
+      },
+      {
+        name: "ছেঁড়া সংখ্যা",
+        title: "255, তারপর 256। Loop কী পড়ে?",
+        lines: ["Uno একবারে আনে একটা byte। <code>count</code>-এর চারটা, তাই চার ধাপ, নিচের byte আগে। Count এখন 255। মাঝখানে একটা pulse আসে, আর ISR RAM-এ লেখে 256। কয়টা byte আনার পরে এলে ভুল হয়?"],
+        sliders: { strike: "Pulse-এর আগে আনা" },
+        sum: [["{b0} + {b1} × 256", "= {copy}"]],
+        after: ["255 আর 256, দুটোই ঠিক হতো। সমাধান: [cure:আগে noInterrupts(), পরে interrupts()]। চারটা আনা পর্যন্ত ডাকটা অপেক্ষা করে, হারায় না।"],
+        remember: "কয়েক byte-এর সংখ্যা copy করো <code>noInterrupts()</code> আর <code>interrupts()</code>-এর মাঝে, নইলে 255 আর 256 মিলে 511 হতে পারে।",
+        aside: ["আর ESP32-তে?", "সে চার byte একবারেই আনে, তাই একটা <code>uint32_t</code> ছেঁড়ে না। কিন্তু যে দুটো সংখ্যা একসাথে লাগে, তাদের মাঝে ছিঁড়তে পারে।", "আর ওর processor দুটো: একটাকে থামালে অন্যটা থামে না। সেখানে লাগে একটা তালা, <code>portENTER_CRITICAL</code>। সেটা আসবে “RTOS-এর সময় ভাগ”-এ।"],
+      },
+      {
+        name: "একবার চাপা, অনেক ডাক",
+        title: "একবার চাপলে কয়বার গোনে?",
+        lines: [
+          `Button <a href="${LEVEL}?bn#learn-8">লাফায় (bounce)</a>: প্রথম কয়েক ms-এ ভেতরের ধাতু কয়েকবার জোড়ে আর ছাড়ে। ISR সব টের পায়: [bare:সব ডাক গোনো]।`,
+          "তাই প্রতিটা ডাক সময় লিখে রাখুক <code>last</code>-এ। আগের ডাক থেকে 20 ms না গেলে সেটা গোনা হয় না: [quiet:20 ms চুপ]।",
+        ],
+        ask: "চেপে 150 ms ধরে রেখে ছাড়লে। এই program কয়বার গোনে?",
+        options: ["1 বার", "2 বার", "5 বার"],
+        right: 1,
+        replies: [
+          "না, 2 বার। ছাড়ার সময়ও লাফায়, আর তাতে তার আবার নামে। তার আগে অনেকক্ষণ চুপ ছিল, তাই সেটাও গোনা হয়।",
+          "ঠিক। ছাড়ার সময়ও লাফায়, আর তাতে তার আবার নামে। তার আগে অনেকক্ষণ চুপ ছিল, তাই সেটাও গোনা হয়।",
+          "না, 2 বার। চাপার প্রথম ডাকটাই গোনা হয়। কিন্তু ছাড়ার সময়ও লাফায়, আর তাতে তার আবার নামে।",
+        ],
+        remember: "Button অনেকবার ডাকে, চাপার সময় আর ছাড়ার সময়ও। নাও শুধু চুপের পরের প্রথম ডাকটা।",
+        aside: ["20 ms কেন?", `<a href="${BOUNCING}">18টা switch মেপে</a> একজন পেয়েছেন, লাফায় গড়ে 1.6 ms, সবচেয়ে বেশি 6.2 ms। 20 তার চেয়ে নিশ্চিন্তে বেশি, আর আঙুল এত তাড়াতাড়ি দুবার চাপে না।`],
+      },
+      {
+        name: "চাপা না ছাড়া?",
+        title: "ডাকটা চাপার, না ছাড়ার?",
+        lines: [
+          "চুপের পরের প্রথম ডাকটা চাপা। পরের চুপের পরে সেটা ছাড়া, তারপর আবার চাপা: সবসময় পালা করে। তাই ISR-কে মনে রাখতে হয় একটাই জিনিস: button এখন চাপা (<code>down</code>), না না?",
+          "এবার তাকে ডাকা হয় প্রতি CHANGE-এ। চুপের পরে <code>down = !down</code> false-কে করে true, আর true-কে false। গোনে শুধু true হলে।",
+          "মেলাও: [quiet:শুধু 20 ms চুপ], [half:down সহ]।",
+        ],
+        formula: "গোনে {counted} বার",
+        after: ["কখনো একটা ডাক হারালে পালা উল্টে যায়, আর সে গোনে ছাড়াটা। তাই চুপের সময় loop() নিজে pin-টা দেখে, আর <code>down</code> ঠিক করে দেয়। লাইনটা আছে Build-এ।"],
+        remember: "চুপের পরের প্রথম ডাক পালা করে চাপা আর ছাড়া। গোনো একটা পরপর।",
+      },
+      {
+        name: "দুটো ডাক একসাথে",
+        title: "দুজন একসাথে ডাকলে?",
+        lines: [
+          "Uno-তে এক সময়ে একটাই ISR চলে। তখন যে ডাকে সে অপেক্ষা করে, আর chip মনে রাখে: ডাক এসেছে। দুজন অপেক্ষা করলে আগে যায় chip-এর তালিকায় যে ওপরে: pin 2, তারপর pin 3, timer পরে।",
+          "কিন্তু মনে রাখে শুধু যে pin ডেকেছে, <b>কয়বার</b> সেটা না। এখানে চাকা ডাকে, আর দুবার ডাকে একটা <b>timer</b>, chip-এর ভেতরের একটা ঘড়ি। ওর ISR কতক্ষণ চলতে পারে?",
+        ],
+        sliders: { lasts: "onTimer() চলে" },
+        formula: "17টা pulse-এর মধ্যে হারায়: {lost}",
+        after: ["Pulse আসে 1.24 ms পরপর। তাই 1.2 ms পর্যন্ত মাঝে একটার বেশি আসে না, আর একটা মনে থাকে।"],
+        remember: "ডাক অপেক্ষা করতে পারে, কিন্তু এক pin-এর কয়েকটা ডাকের মনে থাকে একটা। তাই প্রতিটা ISR ছোট।",
+        aside: ["আর ESP32-তে?", `সেখানে প্রতিটা ডাকের একটা level আছে, <a href="${LEVELS}">1 থেকে 7</a>। ওপরের level-এর ডাক নিচেরটার চলতি ISR-এর মাঝেও ঢুকতে পারে। সমান level হলে অপেক্ষা।`],
+      },
+      {
+        name: "সমান তাল",
+        title: "Timer ডাকে সমান তালে",
+        lines: [
+          `যে robot নিজের speed ধরে রাখে, তার চাকার count লাগে সমান সময় পরপর। <a href="${TWO}?bn#learn-7">“একসাথে দুটো কাজ”</a>-এ round ছিল অসমান, তাই প্রতিবার সময় মাপতে হতো।`,
+          `[inLoop:Loop-এ পড়ো]: 10 ms গেছে কি না, সে দেখে শুধু round-এর শুরুতে।<br>[byTimer:Timer-এর ISR-এ পড়ো]: timer হলো <a href="${INSIDE}?bn#learn-8">নিজে নিজে গোনা একটা যন্ত্র</a>। <code>setup()</code> তাকে বলে 10 ms পরপর ডাকতে। ISR শুধু count-টা তুলে রাখে, আর একটা flag তোলে।`,
+        ],
+        formula: "দুই পড়ার মাঝে: {gap} ms",
+        after: ["পরের round-এ <code>control()</code> নতুন count থেকে পুরোনোটা বাদ দেয়, 10 ms দিয়ে ভাগ করে, আর motor ঠিক করে। একটু দেরি হতে পারে, কিন্তু সংখ্যাটা ঠিক মুহূর্তের।"],
+        remember: "Timer-এর ISR পড়ে সমান তালে, হিসাব করে loop()।",
+        aside: ["ESP32-তে এটা লেখে কীভাবে?", `<code>setup()</code>-এ তিনটা লাইন, <a href="${TIMER}">Espressif-এর library</a> থেকে:`, EVEN, "Timer গোনে second-এ 1,000,000, মানে প্রতি µs-এ 1। 10,000 হলে ডাকে, আর <code>true</code> মানে: বারবার।", "তবু একটা round 10 ms-এর চেয়ে ছোট হতে হবে, নইলে একটা তালের হিসাব বাদ পড়ে। Uno-তেও timer আছে, register দিয়ে চালাতে হয়। আর সেখানে <code>way</code> copy করতে হয় <code>noInterrupts()</code> আর <code>interrupts()</code>-এর মাঝে।"],
+      },
+      {
+        name: "কখন interrupt না",
+        title: "Interrupt কখন নেবে না?",
+        lines: [
+          "ছবির table দেখো। Menu-র button চাপা থাকে 100 ms, আর round 7 ms: তাকালেই যথেষ্ট। সেটা সহজও: volatile লাগে না, সংখ্যা ছেঁড়ে না, আর পরের দেখার আগেই bounce প্রায় সবসময় শেষ। চাকার pulse থাকে মাত্র 0.62 ms।",
+          "আর লাল emergency stop? সেটা চাপলে motor থামতেই হবে, program তখন যা-ই করুক।",
+        ],
+        ask: "Emergency stop কোথায় বসবে?",
+        options: ["loop()-এ", "একটা interrupt-এ", "Motor-এর তারে"],
+        right: 2,
+        replies: [
+          "না। Loop কোথাও আটকে গেলে কেউ আর তাকায় না। Switch নিজেই motor-এর বিদ্যুৎ কাটবে, যেমন “Fuse, তার আর protection”-এ। Interrupt শুধু program-কে খবরটা দিতে পারে।",
+          "না। Interrupt তাড়াতাড়ি, কিন্তু সেটাও program। ISR-এ ভুল থাকলে, বা noInterrupts()-এর পরে program আটকে গেলে, motor চলতেই থাকে। Switch নিজেই motor-এর বিদ্যুৎ কাটবে, যেমন “Fuse, তার আর protection”-এ। Interrupt শুধু খবরটা দিতে পারে।",
+          "ঠিক। Switch নিজেই motor-এর বিদ্যুৎ কাটে। Interrupt-ও তো program: তাতে ভুল থাকলে বা সেটা আটকে গেলে motor চলতেই থাকে। সে শুধু খবরটা দিতে পারে।",
+        ],
+        remember: "এক round-এর চেয়ে বেশিক্ষণ থাকলে তাকাও। কম হলে ডাকতে দাও। যা মানুষকে বাঁচায়, তা বিদ্যুৎ কাটে।",
+        aside: ["এখন কী পারো?", "Loop কত pulse হারায়, সেটা গুনতে পারো। ISR ছোট রাখতে পারো, আর ওর সংখ্যা আস্ত অবস্থায় loop()-কে দিতে পারো। পরে “Encoder” এভাবেই চাকার পথ গোনে।"],
+        sources: [
+          `Uno: জায়গা লেখা, লাফ আর ফেরায় 4 + 3 + 4 beat, কে আগে যায়, আর অপেক্ষার ডাক মনে রাখা: <a href="${UNO}">ATmega328P-র data sheet</a>। <code>attachInterrupt</code>-এর 82 beat: <a href="${GAMMON}">Nick Gammon</a> compiler-এর বানানো program-এ গুনেছেন, মাপেননি।`,
+          `Uno-র pin 2 আর 3, ISR-এ delay আর millis(), এক সময়ে একটা ISR: <a href="${ATTACH}">Arduino</a>। জমানোর জায়গা ভরলে print অপেক্ষা করে: <a href="${STORE}">Uno-র code</a>। Emergency stop: <a href="${FUSE}?bn#learn-10">“Fuse, তার আর protection”</a>।`,
+          `ESP32-র পাহারা: <a href="${WATCHDOG}">Espressif</a>। ওর 300 ms Arduino-র setting-এ, PSRAM থাকলে 800। RAM আর flash: <a href="${RAM}">Espressif</a>। Wokwi-তে লম্বা ISR দিয়ে আমরা ওকে আবার চালু হতে দেখেছি।`,
+          "Compiler: Uno-র জন্য gcc 7.3, ESP32-র জন্য 14.2, Compiler Explorer-এ, 2026-12-29। চার byte-এর চার ধাপও সেখানে দেখা।",
+          `এক পাকে 330: <a href="${COUNTS}">Robotics Wiki</a>-র 1,320-এর চার ভাগের এক ভাগ, কারণ এখানে একটা তারের একটা বদলই গোনা হয়।`,
+          "ধরে নেওয়া: 65 mm-এর চাকা, 0.5 m/s, 7 ms-এর round, 3 ms-এর হিসাব, অসমান round-গুলো, আর আঙুলের 100 ms। Bounce-এর রেখা বানানো। বাকি সব হিসাব করা, আসল board-এ মাপা না।",
+        ],
+      },
+    ],
+    practice: [
+      {
+        name: "দুই দেখার মাঝে",
+        ask: "প্রতি round-এ program কমপক্ষে কয়টা pulse হারায়?",
+        how: ["একটা চাকা দেয় second-এ 500টা pulse। Loop-এর এক round 20 ms। Program প্রথম screen-এর মতোই: প্রতি round-এ একবার তাকায়, আর আগেরবার নিচু, এবার উঁচু হলে 1 যোগ করে।"],
+        unit: "টা",
+        replies: {
+          right: "ঠিক। 500 × 0.020 = 10টা আসে, আর এক দেখায় সে বড়জোর 1টা গোনে। কমপক্ষে 9টা হারায়।",
+          come: "এতগুলো আসে এক round-এ। কিন্তু একবার তাকিয়ে সে বড়জোর কয়টা গুনতে পারে? সেটা বাদ দাও।",
+          seen: "এক দেখায় সে বড়জোর 1টা গোনে, সেটা ঠিক। কিন্তু এক round-এ আসে কয়টা, আর হারায় কয়টা?",
+          second: "এটা পুরো এক second-এর হিসাব। প্রশ্ন এক round নিয়ে, মানে 20 ms।",
+          wrong: "না। আগে দেখো 20 ms-এ কয়টা আসে: 500 × 0.020। এক দেখায় সে বড়জোর 1টা গোনে।",
+          empty: "একটা সংখ্যা লেখো।",
+        },
+      },
+      {
+        name: "ISR-এর ভুল",
+        ask: "কোন লাইনটা সরাতে হবে?",
+        how: ["একটা distance sensor শব্দ পাঠিয়েছে। এই ISR লিখে রাখে, তার echo কখন ফিরল: <code>micros()</code> পড়ে একটা ঘড়ি, যেটা µs গোনে। একই Uno-র চাকাও second-এ 808 বার ডাকে। Echo ফিরলেই চাকার কয়েকটা pulse হারিয়ে যায়।"],
+        options: ["লাইন 2, micros()", "লাইন 3, Serial.println", "লাইন 4, heard = true"],
+        right: 1,
+        replies: [
+          "না। এটা শুধু ঘড়িটা পড়ে, সাথে সাথে শেষ। কোন লাইন অপেক্ষা করতে পারে?",
+          "ঠিক। জমানোর জায়গা ভরা থাকলে print প্রতিটা অক্ষরের জন্য প্রায় 1 ms অপেক্ষা করে, আর ততক্ষণ চাকার ডাক ঢুকতে পারে না। ISR শুধু flag তুলুক, লিখুক loop()।",
+          "না, এটাই তো ঠিক কাজ: একটা flag তোলা, সাথে সাথে শেষ। কোন লাইন অপেক্ষা করতে পারে?",
+        ],
+      },
+      {
+        name: "আবার ছেঁড়া",
+        ask: "Loop কোন সংখ্যা পড়ে?",
+        how: ["Uno-তে <code>count</code> 1023। Loop সবচেয়ে নিচের byte-টা এনেছে, আর তখনই একটা pulse আসে: ISR লেখে 1024। তারপর loop বাকি তিনটা আনে।", "1023 = 255 + 3 × 256। 1024 = 0 + 4 × 256।"],
+        unit: "(সংখ্যা)",
+        replies: {
+          right: "ঠিক। পুরোনোটার 255, আর নতুনটার 4 × 256: 255 + 1024 = 1279। 256 বেশি। noInterrupts()-এর ভেতরে copy করলে এটা হয় না।",
+          whole: "একটা আস্ত সংখ্যা আসত, যদি চারটা byte একই সংখ্যার হতো। কিন্তু প্রথমটা পুরোনো, বাকিগুলো নতুন।",
+          part: "এটা শুধু একটা byte। দ্বিতীয়টা 256 করে গোনে, আর সেটাও যোগ হয়।",
+          wrong: "না। প্রথম byte আসে 1023 থেকে, দ্বিতীয়টা 1024 থেকে। প্রথমটা + দ্বিতীয়টা × 256।",
+          empty: "একটা সংখ্যা লেখো।",
+        },
+      },
+      {
+        name: "ছেড়ে দিলে",
+        ask: "শেষে কোন শব্দটা লিখবে?",
+        how: ["একটা button ছেড়ে দিলেই robot-এর gripper, মানে হাত, খুলবে, চাপলে কিছু হবে না। Button pin-কে 0 V-এ জোড়ে, আর pin-এর ভেতরের pull-up চালু। Bounce-এর কথা এখানে বাদ দাও।"],
+        options: ["RISING", "FALLING", "CHANGE"],
+        right: 0,
+        replies: [
+          "ঠিক। চাপা মানে 0। ছাড়লে pull-up তারটাকে আবার 1-এ তোলে: একটা ওঠা, RISING।",
+          "না, তার নামে চাপার সময়। ছাড়লে pull-up তারটাকে কোন দিকে নেয়?",
+          "না, তাহলে চাপলেও ডাকত। শুধু ছাড়াটাই চাই।",
+        ],
+      },
+    ],
+    build: [
+      {
+        name: "যা লাগবে",
+        title: "Loop ঘুমায়, button ডাকে",
+        lines: [
+          `Circuit-টা <a href="${TWO}?bn#build-0">“একসাথে দুটো কাজ”</a>-এর: তিনটা LED আর একটা button। এখনো আছে? ESP32-তে কিছু বদলায় না। Uno-তে শুধু button-এর তারটা যায় pin 7 থেকে 2-এ, কারণ 7-এর bell নেই।`,
+          `কিছু নেই? <a href="${WOKWI}">Wokwi</a> browser-এ একটা ESP32 board আঁকে আর তার program চালায়, account ছাড়াই। ওর button-ও <a href="${JUMPING}">লাফায়</a>, তবে নিজের নিয়মে, আসলটার মতো না।`,
+          `আসল board হলে আগে <a href="${FLASH}">Arduino IDE সাজাও</a>। তুমি দশবার চাপবে, আর চারটা program সেটা গুনবে। প্রতিবার আগে লিখে রাখো, কত আসবে।`,
+        ],
+        warning: "প্রতিটা LED-র নিজের 330 Ω-এর resistor লাগবেই, নইলে বেশি current যায়। বিদ্যুৎ আসে শুধু USB cable থেকে, আর জোড়া লাগানোর সময় সেটা খোলা থাকে।",
+      },
+      {
+        name: "জোড়া লাগানো",
+        title: "জোড়া লাগাও, বা মিলিয়ে দেখো",
+        lines: [`Wokwi: [parts:part-গুলো copy করো], diagram.json নামের tab-এ, আগের সব মুছে বসাও। Breadboard-এ একই নম্বরের F থেকে J <a href="${LEVEL}?bn#build-2">ভেতরে জোড়া</a>, আর লম্বা − rail পুরোটাই একটা।`],
+        ticks: [
+          "USB cable খোলো।",
+          "GND থেকে তার, ওপরের − rail-এ।",
+          "তিনটা 330 Ω: H2 থেকে H6, H10 থেকে H14, H18 থেকে H22।",
+          "তিনটা LED। লম্বা পা F6, F14, F22-তে। খাটো পা F8, F16, F24-তে।",
+          "খাটো পা থেকে − rail-এ: তার J8, J16 আর J24 থেকে।",
+          "Button, মাঝের খাঁজের ওপর: E26, E28, F26, F28। তার J28 থেকে − rail-এ।",
+          "চারটা তার: 18 থেকে J2, 19 থেকে J10, 21 থেকে J18, 23 থেকে J26।",
+          "প্রতিটা তার ছবির সাথে মেলাও। তারপর USB cable লাগাও।",
+        ],
+        aside: ["Arduino Uno হলে? আর button-এর resistor নেই কেন?", "18, 19, 21, 23-এর জায়গায় নাও 8, 9, 10, 2। Program-এর যে লাইন <code>const int A</code> দিয়ে শুরু, সেখানেও একই সংখ্যা লেখো। Button-এর জন্য চলে শুধু 2 বা 3।", `Button-এর নিজের resistor লাগে না: pin-এর ভেতরের <a href="${LEVEL}?bn#learn-8">pull-up</a> ওকে 1-এ রাখে।`],
+      },
+      {
+        name: "শুধু তাকানো",
+        title: "আগে শুধু তাকাও",
+        lines: [
+          "<code>look()</code> আগের দেখার সাথে মেলায়, প্রথম screen-এর মতো, আর গোনে। Loop আলো A আর B বদলায়, আর দুবার 600 ms ঘুমায়। তাই সে তাকায় 1.2 s-এ একবার।",
+          "আগে লেখো: ছোট ছোট দশটা চাপ, একেকটা প্রায় 0.1 s, second-এ দুটো, দেয়ালঘড়ির টিক-টকের তালে। মোট 5 s। কয়টা গুনবে সে? [copy:Program-টা copy করো]।",
+        ],
+        ticks: ["Wokwi: sketch.ino-তে আগের সব মুছে বসাও, সবুজ বোতাম চাপো। Board: ফাঁকা একটা Arduino IDE-তে বসাও, board আর port বাছো, Upload, আর Serial Monitor 115200-এ।", "প্রথম লাইন এলে দশবার চাপো, second-এ দুবার।", "আরো দুটো লাইন আসতে দাও, শেষেরটা পড়ো।"],
+        ask: "শেষে লেখা looked:",
+        unit: "(সংখ্যা)",
+        replies: {
+          right: "ঠিক, বেশিরভাগটাই বাদ। দশটা চাপে যায় 5 s, আর ততক্ষণে সে তাকায় 4 বা 5 বার। গোনা হয় শুধু যেটা ঠিক তাকানোর মুহূর্তে চাপা ছিল। Wokwi-তে চারবার চালিয়ে আমরা পেয়েছি 0 বা 1।",
+          many: "5 s-এ সে তাকায় বড়জোর 5 বার, তাই এর বেশি গুনতে পারে না। Board আবার চালু করো, আর second-এ দুবার চাপো।",
+          wrong: "এখানে আসতে পারে শুধু 0, 1, 2 … Serial Monitor কি 115200-এ?",
+          empty: "একটা সংখ্যা লেখো।",
+        },
+        aside: ["পুরো program", listing(BUILD.looks)],
+      },
+      {
+        name: "Bell সহ",
+        title: "এবার button নিজে ডাকে",
+        lines: [
+          "এবার button <code>onPress</code>-ও ডাকে, প্রতি FALLING-এ। সে গোনে, আর আলো C বদলায়: জ্বলা থেকে নেভা, বা উল্টো। এটা সাথে সাথে শেষ, তাই ISR-এ থাকতে পারে। Loop আগের মতোই ঘুমায়।",
+          "আগে লেখো: দশ চাপে <code>called</code> কত হবে? আর C-র কী হবে? [copy:Program-টা copy করো]।",
+        ],
+        ticks: ["আগেরটার জায়গায় বসাও, চালাও।", "দশবার চাপো, second-এ দুবার। প্রতি চাপে C-কে দেখো।", "আরো দুটো লাইন আসতে দাও।"],
+        ask: "শেষে লেখা called:",
+        unit: "(সংখ্যা)",
+        replies: {
+          right: "ঠিক, দশের বেশি। Loop ঘুমালেও ডাক আসে সাথে সাথে। কিন্তু প্রতিটা লাফও ডাকে, আর C প্রতিবার বদলায়: চাপের পরে কখনো জ্বলে, কখনো না। Wokwi-র button খুব বেশি লাফায়, এক চাপে 100 বার পর্যন্ত: সেখানে আমরা পেয়েছি 870 থেকে 1112। আসলটা কত ডাকে, সেটা button-এর ওপর।",
+          clean: "ঠিক দশ? তোমার button এবার লাফায়নি। আরো দশবার চাপো, বা একটু পুরোনো button নাও। Wokwi-র button সবসময় লাফায়।",
+          few: "দশের কম হওয়ার কথা না, loop ঘুমালেও। Uno-তে button কি pin 2-এ? নতুন program-টা কি সত্যিই চলছে?",
+          empty: "একটা সংখ্যা লেখো।",
+        },
+        aside: ["পুরো program", "<code>noInterrupts()</code> আর <code>interrupts()</code>-এর মাঝে loop সংখ্যাটা copy করে, যাতে সেটা না ছেঁড়ে।", listing(BUILD.many)],
+      },
+      {
+        name: "20 ms চুপ",
+        title: "20 ms চুপ থাকার পরে",
+        lines: [
+          "এবার প্রতিটা ডাক সময় লিখে রাখে, আর গোনে শুধু আগে 20 ms চুপ থাকলে।",
+          "আগে লেখো: দশ চাপে এবার কত? [copy:Program-টা copy করো]।",
+        ],
+        ticks: ["আগেরটার জায়গায় বসাও, চালাও।", "দশবার চাপো, second-এ দুবার।", "আরো দুটো লাইন আসতে দাও।"],
+        ask: "শেষে লেখা called:",
+        unit: "(সংখ্যা)",
+        replies: {
+          right: "এখনো বেশি, প্রায় দ্বিগুণ পর্যন্ত। ছাড়ার সময়ও button লাফায়, তাতে তার আবার নামে, আর তার আগে অনেকক্ষণ চুপ ছিল। Wokwi-তে আমরা পেয়েছি 19 বা 20। পরের screen-এ এটা ঠিক হবে।",
+          clean: "দশ: তোমার button ছাড়ার সময় লাফায় না। অনেক button লাফায়, Wokwi-রটাও। তাই পরের program-টা তবু চালাও।",
+          few: "দশের কম? প্রতি চাপের মাঝে কি একটু সময় ছিল? Second-এ দুবারের বেশি তাড়াতাড়ি চেপো না।",
+          many: "এক চাপে দুবারের বেশি আসার কথা না। আগের program-টাই কি চলছে? নাকি দশবারের বেশি চেপেছ?",
+          empty: "একটা সংখ্যা লেখো।",
+        },
+        aside: ["পুরো program", listing(BUILD.quiet)],
+      },
+      {
+        name: "চাপা আর ছাড়া",
+        title: "চাপা, ছাড়া, চাপা, ছাড়া",
+        lines: [
+          "এবার ডাক আসে প্রতি CHANGE-এ। চুপের পরের প্রথম ডাকে <code>down</code> উল্টে যায়: চাপলে true, ছাড়লে false। গোনে শুধু true হলে।",
+          "আগে লেখো: দশ চাপে এবার কত? আর C-র কী হবে? [copy:Program-টা copy করো]।",
+        ],
+        ticks: ["আগেরটার জায়গায় বসাও, চালাও।", "দশবার চাপো, second-এ দুবার। C-কে দেখো।", "আরো দুটো লাইন আসতে দাও।"],
+        ask: "শেষে লেখা called:",
+        unit: "(সংখ্যা)",
+        replies: {
+          right: "ঠিক, দশে দশ, যদিও loop প্রায় পুরো সময় ঘুমিয়ে ছিল। C বদলায় প্রতি চাপে একবার। এভাবেই একটা ছোট ডাক এমন জিনিস ধরে, যা loop দেখে না।",
+          near: "প্রায়। খুব ছোট চাপ, 20 ms-এর কম, পালা উল্টে দেয়। নাকি গুনতে ভুল হলো? আবার চালু করে আরেকবার চাপো।",
+          wrong: "দশের কাছে আসার কথা। CHANGE লেখা program-টাই কি চলছে, আর দশবারই কি চেপেছ?",
+          empty: "একটা সংখ্যা লেখো।",
+        },
+        aside: ["ISR কি pin-টাই একবার দেখে নিতে পারে না? আর পুরো program", "আমরা সেটা চেষ্টা করেছি: চুপের পরের প্রথম ডাকে <code>digitalRead</code>, আর LOW হলে গোনো। Wokwi-র Uno-তে দশ চাপে এলো 9। ISR পৌঁছাতে পৌঁছাতে তারটা আবার লাফিয়ে 1 হয়ে ছিল।", "loop()-এ নতুন একটা লাইন: <code>if (millis() - last >= 20) down = digitalRead(BUTTON) == LOW;</code> কোনো ডাক হারালে এটা চুপের সময় <code>down</code> ঠিক করে দেয়।", listing(BUILD.half)],
+        sources: [
+          "চারটা program আমরা Wokwi-তে চালিয়েছি, ESP32 আর Uno-তে, 2026-12-29। Script দশবার চেপেছে, second-এ দুবার। শেষ program দুই board-এই দিয়েছে 10।",
+          `Wokwi-র button লাফায় <a href="${JUMPING}">নিজের নিয়মে</a>: প্রায় 1 ms ধরে 10 থেকে 100 বার। এই সংখ্যাগুলো আসল button-এর না। আসল board-এ এখনো কেউ চালায়নি।`,
+        ],
+      },
+    ],
+  },
+  en: {
+    title: "Interrupt: when a pin calls by itself",
+    names: {
+      light: "Light", wheel: "Wheel's wire", looks: "Looks", counts: "Counts", counted17: "it counts {n} of 17", ms: "ms", us: "µs", loop: "loop()", isr: "ISR", clock: "millis()", standing: "the clock stands still",
+      processor: "Processor", place: "in line", hand: "number in hand", aside: "Put aside", nothing: "nothing", inRam: "in RAM", line: "line {n}", pulse: "pulse",
+      did: ["The loop is in line 5", "A pulse comes. The instruction that has begun is finished first", "The processor notes its place: line 5", "The ISR puts the number in hand aside", "Line 2: count is one more", "The number is in hand again", "Back in line 5, as if nothing had happened"],
+      button: "Button", sensor: "Wheel", calls: "Calls", pressed: "pressed", oneCall: "one call, magnified", wayIn: ["way in", "47 beats"], wayBack: ["back", "35 beats"], oneMs: "1 ms of the program (1000 µs)", unknown: "nobody knows how long",
+      made: "What the compiler has made", without: ["1. fetch pressed", "2. if it is 1, go on", "3. go round here"], withIt: ["1. fetch pressed", "2. if it is 1, go on", "3. back to 1"], starts: "the robot starts!", waits: "waits …",
+      ram: ["count,", "in RAM"], copy: ["copy,", "in hand"], strikes: "pulse!", low: "low byte", held: "the pulse waits", makes: "= {n}", wire: "Wire", press: "Press", letGo: "Let go", between: "held for 150 ms", counted: "Counted", down: "down",
+      timer: "onTimer()", onPulse: "onPulse()", pin: "Pin 2 calls", lost: "Lost", rounds: "Rounds", reads: "Reads count", sums: "Does the sum", always: "always 10", range: "{a} to {b}",
+      table: ["job", "lasts", "take"], rows: [["menu button", "100 ms", "look"], ["battery's volts", "always", "look"], ["wheel's pulse", "0.62 ms", "interrupt"]], battery: "battery", motors: "motors", brain: "brain", stop: "stop", tells: "the brain only hears of it", lets: "let go",
+      taps: "Finger", printed: "It prints", each: "shown for more than 2 s",
+    },
+    kit: { board: ["ESP32 board", "or an Arduino Uno"], cable: ["USB cable", "one that carries data"], bread: ["Breadboard", "where all is joined"], leds: ["3 LEDs", "of any colour"], ohms: ["3 × 330 Ω", "one for each LED"], key: ["Push button", "6 × 6 mm"], wires: ["9 wires", "of any colour"], computer: ["Computer", "enough for Wokwi"] },
+    learn: [
+      {
+        name: "Who counts the pulses?",
+        title: "Who counts the wheel's pulses?",
+        lines: [
+          "A sensor on a robot's wheel sends <b>pulses</b>: its wire goes high, then low. Each means 0.62 mm of way. So at 0.5 m/s one comes every 1.24 ms.",
+          "The program looks once in each round of 7 ms: <b>polling</b>. If the last look was low and this one is high, it adds 1 (<code>!</code> means “not”).",
+        ],
+        ask: "17 pulses come in the picture. How many does it count?",
+        options: ["All 17", "About half", "1"],
+        right: 2,
+        replies: [
+          "No, only 1. Of its looks at 0, 7, 14 and 21 ms only one found the wire high after a low one. What happens in between nobody knows. Make the round shorter: when does it count them all?",
+          "No, only 1. Of its looks at 0, 7, 14 and 21 ms only one found the wire high after a low one. What happens in between nobody knows. Make the round shorter: when does it count them all?",
+          "Right. Of its looks at 0, 7, 14 and 21 ms only one found the wire high after a low one. What happens in between nobody knows. Make the round shorter: when does it count them all?",
+        ],
+        sliders: { round: "One round" },
+        remember: "Polling does not see what is over before the next look.",
+        aside: ["How short must a round be?", "Each pulse is high for 0.62 ms, and low for as long. A look has to fall into each high and into each low, so a round has to be shorter than 0.62 ms: never a wait for an echo, never a long print. The lesson “Encoder” takes two such wires and finds out which way the wheel turns."],
+      },
+      {
+        name: "A doorbell",
+        title: "What if the wire calls by itself?",
+        lines: [
+          "Nobody stands at the door all day to see whether a guest comes. There is a bell. A pin has such a bell too: when its wire changes, it calls the processor. This call is an <b>interrupt</b>.",
+          "The processor then does a short function of yours, called an <b>ISR</b> (interrupt service routine), here <code>onPulse</code>. The loop was in the middle of line 5 just then. [step:Next step].",
+        ],
+        formula: "{did}.",
+        after: ["The number in hand is what the processor is working with. The compiler writes the lines that put it aside. At the last step place and number are as before, so the loop notices nothing."],
+        remember: "The pin calls. The processor notes its place. The ISR puts the number in hand aside, does its work, and gives it back. Then the loop goes on where it was.",
+        aside: ["Is it like an event handler?", "Almost. But the handler of a click waits until the browser has finished what it is doing. An ISR comes in the middle, even between two of the small instructions of one line. That is why some of the next screens ask for care."],
+      },
+      {
+        name: "Which change?",
+        title: "Which change rings the bell?",
+        lines: [
+          "One line in <code>setup()</code> hangs the bell on pin 23. <code>onCall</code> is your ISR, without brackets: here you only give its name. The last word says when it rings:",
+          "[rising:RISING]: from 0 to 1.<br>[falling:FALLING]: from 1 to 0.<br>[change:CHANGE]: at both.",
+          `The button has a pull-up, so <a href="${LEVEL}?en#learn-8">pressed means 0</a>. The wheel can be counted at RISING or at FALLING. CHANGE calls twice in each pulse, so each call means half as much way.`,
+        ],
+        after: ["An Arduino Uno has such a bell only on pins 2 and 3, an ESP32 on nearly all."],
+        remember: "With a pull-up, pressing is FALLING and letting go is RISING.",
+        aside: ["What else is there to know about these bells?", "They have numbers of their own. On an Uno pin 2 has bell 0, and pin 3 bell 1. <code>digitalPinToInterrupt</code> looks up the right number.", `Espressif makes the ESP32. <a href="${ERRATA}">Its list of faults</a> says that with such bells on several of the pins 0 to 31, a call may be missed now and then. If you need two, hang one of them on a pin from 32 to 39. But 34 to 39 have no pull-up inside: a button there needs a resistor of its own.`],
+      },
+      {
+        name: "What a call costs",
+        title: "How much time does one call take?",
+        lines: [
+          `On an Arduino Uno it takes 47 <a href="${INSIDE}?en#learn-2">beats</a> to the first line of the ISR, and 35 back. A beat is 62.5 ns, so 82 take 5.125 µs. What the ISR does comes on top.`,
+          "Our wheel calls every 1.24 ms, 808 times a second. 808 × 5.125 µs = 4.1 ms of 1000, 0.4%. And with more calls?",
+        ],
+        sliders: { calls: "Calls a second" },
+        sum: [["{many} × 5.125 µs = {busy} ms", "{share}% of a second"]],
+        after: ["At 1 s ÷ 5.125 µs = 195,000 calls the loop gets nothing. For an ESP32 we have found no number, and measured none."],
+        remember: "A call takes a few µs. Hundreds a second nobody notices, a hundred thousand take half of the time.",
+        aside: ["Why so many beats?", "To note the place, to jump to the ISR and to come back, the chip itself needs only 11 beats. The rest goes into putting the numbers in hand aside and fetching them back. <code>attachInterrupt</code> does not know which of them your ISR will use, so it puts aside all that a function may use."],
+      },
+      {
+        name: "What belongs in it?",
+        title: "What belongs in an ISR?",
+        lines: [
+          "While an ISR runs, all else stands still: the loop, other calls, on an Uno even the clock of <code>millis()</code>, itself an interrupt. Put something in:",
+          `[count:Only counting]: done at once.<br>[sum:A calculation of 3 ms]: meanwhile come two or three pulses. The chip remembers one.<br>[print:Serial.println]: when its <a href="${TWO}?en#learn-6">store</a> is full it waits for each letter, 5.2 ms for five letters at 9600 baud.<br>[wait:delay(10)]: waits for a clock that stands still.`,
+        ],
+        formula: "lost of 17 pulses: {lost}",
+        after: ["An ESP32 keeps watch: after 300 ms in an ISR it writes <b>Interrupt wdt timeout</b> and starts anew."],
+        remember: "In an ISR only note, count, or raise a flag, a variable that loop() looks at. The work is for loop().",
+        aside: ["Why does one write IRAM_ATTR before an ISR on an ESP32?", "<code>void IRAM_ATTR onPulse()</code> puts the function into RAM, so that the processor need not fetch it from the slower flash first. An Uno does not know this word."],
+      },
+      {
+        name: "A flag nobody sees",
+        title: "Why does the robot not start?",
+        lines: ["The ISR only raises a <b>flag</b>, a sign: <code>pressed</code> becomes true, which is 1. The robot waits until it sees that. The board is an Uno. You press."],
+        ask: "The ISR puts a 1 into pressed. What does the robot do?",
+        options: ["It starts", "It goes on waiting", "Nothing, it has a fault"],
+        right: 1,
+        replies: [
+          "No, it goes on waiting. In this loop nobody changes pressed. So the compiler has it fetched only once, and the processor goes round for ever with that 0 in hand. The 1 in RAM it never sees.",
+          "Right. In this loop nobody changes pressed. So the compiler has it fetched only once, and the processor goes round for ever with that 0 in hand. The 1 in RAM it never sees.",
+          "No, nobody reports a fault, it just goes on waiting. In this loop nobody changes pressed. So the compiler has it fetched only once, and the processor goes round for ever with that 0 in hand.",
+        ],
+        after: ["<code>volatile</code> is a word that one writes before a variable. When you have answered, compare: [plain:without it], [guarded:with it]."],
+        remember: "Without <code>volatile</code> the compiler may believe that nobody else changes it, and then more than one thing can go wrong. With it, it is fetched each time.",
+        aside: ["And on an ESP32?", "There something else happens. Our compiler left out the whole waiting loop: the robot starts at once, though nobody has pressed. One reason for both stands in the sentence to remember.", "Many programs work without volatile too, for example when another function is called inside the loop. That is luck."],
+      },
+      {
+        name: "A torn number",
+        title: "255, then 256: what is read?",
+        lines: ["An Uno fetches one byte at a time. <code>count</code> has four, so that takes four steps, the low byte first. Count is 255. Then a pulse comes, and the ISR writes 256 into RAM. After how many fetched bytes does that do harm?"],
+        sliders: { strike: "Before the pulse" },
+        sum: [["{b0} + {b1} × 256", "= {copy}"]],
+        after: ["255 and 256 would both be right. The cure: [cure:noInterrupts() before, interrupts() after]. The call waits for all four, and is not lost."],
+        remember: "Copy a number of several bytes between <code>noInterrupts()</code> and <code>interrupts()</code>, or 255 and 256 may become 511.",
+        aside: ["And on an ESP32?", "It fetches four bytes at once, so one <code>uint32_t</code> is never torn. But two numbers that belong together can be torn apart.", "And it has two processors: if you hold one back, the other goes on. There it takes a lock, <code>portENTER_CRITICAL</code>. That comes in “How an RTOS shares the time”."],
+      },
+      {
+        name: "One press, many calls",
+        title: "How often does one press count?",
+        lines: [
+          `A button <a href="${LEVEL}?en#learn-8">bounces</a>: in the first few ms its metal joins and parts several times. An ISR notices all of it: [bare:count every call].`,
+          "So each call notes the time in <code>last</code>, and counts only 20 ms or more after the one before: [quiet:20 ms of quiet].",
+        ],
+        ask: "You press, hold for 150 ms, let go. How often does this program count?",
+        options: ["Once", "Twice", "5 times"],
+        right: 1,
+        replies: [
+          "No, twice. Letting go bounces too, and in its bounces the wire falls again. It was quiet for long before that, so this counts as well.",
+          "Right. Letting go bounces too, and in its bounces the wire falls again. It was quiet for long before that, so this counts as well.",
+          "No, twice. Of the press only the first call counts. But letting go bounces too, and in its bounces the wire falls again, after a long quiet.",
+        ],
+        remember: "A button calls many times, at the press and when you let go. Take only the first call after a quiet.",
+        aside: ["Why 20 ms?", `Somebody <a href="${BOUNCING}">measured 18 switches</a>: they bounced for 1.6 ms on average, 6.2 ms at most. 20 is safely more, and no finger presses twice so quickly.`],
+      },
+      {
+        name: "Press or let go?",
+        title: "Was that a press, or a letting go?",
+        lines: [
+          "After a quiet the first call is the press. After the next quiet it is the letting go, then a press again: always in turn. So the ISR has to remember only one thing: is the button <code>down</code> now?",
+          "It is called at each CHANGE now. After a quiet, <code>down = !down</code> makes true out of false, and false out of true. It counts only when that is true.",
+          "Compare: [quiet:only 20 ms of quiet], [half:with down].",
+        ],
+        formula: "it counts {counted}",
+        after: ["If a call is ever lost, the turns are swapped, and it counts the letting go. So in a quiet moment loop() looks at the pin itself, and sets <code>down</code> right: see Build."],
+        remember: "The first call after a quiet is a press and a letting go in turn. Count every other one.",
+      },
+      {
+        name: "Two calls at once",
+        title: "And if two call at once?",
+        lines: [
+          "An Uno runs one ISR at a time. Who calls meanwhile waits, and the chip remembers it. Of two that wait, one goes first by the order in its data sheet: pin 2, pin 3, later the timers.",
+          "But it remembers only that a pin has called, not <b>how often</b>. Here a <b>timer</b> calls too, a clock in the chip. How long may its ISR last?",
+        ],
+        sliders: { lasts: "onTimer() runs for" },
+        formula: "lost of 17 pulses: {lost}",
+        after: ["A pulse comes every 1.24 ms. So up to 1.2 ms no more than one comes meanwhile, and one is remembered."],
+        remember: "A call can wait, but of several calls of one pin only one is remembered. So every ISR is short.",
+        aside: ["And on an ESP32?", `There each call has a level, <a href="${LEVELS}">from 1 to 7</a>. One of a higher level may come in the middle of a running ISR of a lower one. With equal levels it waits.`],
+      },
+      {
+        name: "An even beat",
+        title: "A timer calls in an even beat",
+        lines: [
+          `A robot that holds its speed needs the wheel's count at even times. In <a href="${TWO}?en#learn-7">“Two jobs at once”</a> the rounds were uneven, so the time had to be measured each time.`,
+          `[inLoop:Read it in the loop]: only at the start of a round does it see whether 10 ms have gone.<br>[byTimer:Read it in a timer's ISR]: a timer is <a href="${INSIDE}?en#learn-8">a machine that counts by itself</a>. <code>setup()</code> tells it to call every 10 ms. The ISR only takes the count and raises a flag.`,
+        ],
+        formula: "between two readings: {gap} ms",
+        after: ["In its next round <code>control()</code> takes the new count minus the old one, divides by 10 ms, and sets the motors. That may be a little late, but the number is from the right moment."],
+        remember: "The timer's ISR reads in an even beat, and loop() does the sum.",
+        aside: ["How is this written on an ESP32?", `Three lines in <code>setup()</code>, from <a href="${TIMER}">Espressif's library</a>:`, EVEN, "The timer counts 1,000,000 in a second, that is 1 in each µs. At 10,000 it calls, and <code>true</code> means: again and again.", "Still, a round has to be shorter than 10 ms, or one beat goes by without its sum. An Uno has timers too, set through registers. And there <code>way</code> has to be copied between <code>noInterrupts()</code> and <code>interrupts()</code>."],
+      },
+      {
+        name: "When not to",
+        title: "When do you not take an interrupt?",
+        lines: [
+          "Look at the table in the picture. A menu's button is down for 100 ms, and a round is 7 ms: looking is enough. It is simpler too: no volatile, no torn numbers, and most bounces are over by the next look. A wheel's pulse is not: it lasts 0.62 ms.",
+          "And the red emergency stop? When somebody presses it the motors have to stop, whatever the program is doing.",
+        ],
+        ask: "Where does the emergency stop belong?",
+        options: ["In loop()", "In an interrupt", "In the motors' wire"],
+        right: 2,
+        replies: [
+          "No. If the loop hangs somewhere, nobody looks any more. The switch itself has to cut the motors' power, as in “Fuse, wire and protection”. An interrupt may only tell the program about it.",
+          "No. An interrupt is quick, but it is program too. If the ISR has a fault, or the program hangs after a noInterrupts(), the motors go on. The switch itself has to cut the motors' power, as in “Fuse, wire and protection”. An interrupt may only tell about it.",
+          "Right. The switch itself cuts the motors' power. An interrupt is only program: if that has a fault or hangs, the motors go on. It may tell the program about it, no more.",
+        ],
+        remember: "If it lasts longer than a round, look. If it is shorter, let it call. What protects people cuts the power.",
+        aside: ["What can you do now?", "You can work out how many pulses a loop loses. You can keep an ISR short, and hand its number to loop() in one piece. “Encoder” will count a wheel's way like this."],
+        sources: [
+          `Uno: 4 + 3 + 4 beats to note the place, to jump and to come back, who goes first, and that a waiting call is remembered: <a href="${UNO}">data sheet of the ATmega328P</a>. The 82 beats of <code>attachInterrupt</code>: <a href="${GAMMON}">Nick Gammon</a> counted them in the program that the compiler made, he did not measure them.`,
+          `Pins 2 and 3 of the Uno, delay and millis() in an ISR, one ISR at a time: <a href="${ATTACH}">Arduino</a>. That a print waits when its store is full: <a href="${STORE}">the Uno's code</a>. The emergency stop: <a href="${FUSE}?en#learn-10">“Fuse, wire and protection”</a>.`,
+          `The ESP32's watch: <a href="${WATCHDOG}">Espressif</a>. Its 300 ms are Arduino's setting, 800 with PSRAM. RAM and flash: <a href="${RAM}">Espressif</a>. In Wokwi we saw it start again after a long ISR.`,
+          "Compilers: gcc 7.3 for the Uno, 14.2 for the ESP32, on Compiler Explorer, 2026-12-29. The four steps for four bytes were seen there too.",
+          `330 for a turn: a quarter of the 1,320 in the <a href="${COUNTS}">Robotics Wiki</a>, because only one change of one wire is counted here.`,
+          "Assumed: a wheel of 65 mm, 0.5 m/s, the round of 7 ms, the sum of 3 ms, the uneven rounds, and the finger's 100 ms. The line of the bounce is invented. All the rest is computed, and not measured on a real board.",
+        ],
+      },
+    ],
+    practice: [
+      {
+        name: "Between two looks",
+        ask: "How many pulses does the program miss in each round, at least?",
+        how: ["A wheel gives 500 pulses a second. One round of the loop takes 20 ms. The program is that of the first screen: it looks once in each round, and adds 1 if the wire was low the last time and is high now."],
+        unit: "pulses",
+        replies: {
+          right: "Right. 500 × 0.020 = 10 come, and with one look it counts 1 at most. At least 9 are missed.",
+          come: "That is how many come in one round. But how many can it count with one look, at most? Take that away.",
+          seen: "With one look it counts 1 at most, that is right. But how many come in a round, and how many are missed?",
+          second: "That is for a whole second. The question is about one round, 20 ms.",
+          wrong: "No. First find how many come in 20 ms: 500 × 0.020. With one look it counts 1 at most.",
+          empty: "Write a number.",
+        },
+      },
+      {
+        name: "A fault in an ISR",
+        ask: "Which line has to go?",
+        how: ["A distance sensor has sent a sound. This ISR notes when its echo has come back: <code>micros()</code> reads a clock that counts µs. On the same Uno a wheel calls 808 times a second too. Whenever an echo comes back, some of the wheel's pulses are lost."],
+        options: ["Line 2, micros()", "Line 3, Serial.println", "Line 4, heard = true"],
+        right: 1,
+        replies: [
+          "No. This only reads the clock, and is done at once. Which line may have to wait?",
+          "Right. When its store is full, print waits about 1 ms for each letter, and meanwhile the wheel's calls cannot get in. Let the ISR only raise the flag, and let loop() print.",
+          "No, this is just what belongs here: it raises a flag, and is done at once. Which line may have to wait?",
+        ],
+      },
+      {
+        name: "Torn again",
+        ask: "Which number does the loop read?",
+        how: ["On an Uno <code>count</code> is 1023. The loop has fetched the lowest byte, and just then a pulse comes: the ISR writes 1024. Then the loop fetches the other three.", "1023 = 255 + 3 × 256. 1024 = 0 + 4 × 256."],
+        unit: "(number)",
+        replies: {
+          right: "Right. 255 from the old number, and 4 × 256 from the new one: 255 + 1024 = 1279. That is 256 too many. Copied inside noInterrupts(), it does not happen.",
+          whole: "A whole number would come if all four bytes were from the same one. But the first is old, and the others are new.",
+          part: "That is only one byte. The second one counts 256s, and is added too.",
+          wrong: "No. The first byte comes from 1023, the second one from 1024. The first + the second × 256.",
+          empty: "Write a number.",
+        },
+      },
+      {
+        name: "Let go",
+        ask: "Which word do you write at the end?",
+        how: ["A robot's gripper, its hand, shall open when somebody lets go of a button, and nothing shall happen when it is pressed. The button joins the pin to 0 V, and the pull-up inside the pin is on. Leave the bounce aside here."],
+        options: ["RISING", "FALLING", "CHANGE"],
+        right: 0,
+        replies: [
+          "Right. Pressed means 0. When you let go the pull-up lifts the wire to 1 again: it rises, RISING.",
+          "No, the wire falls when you press. Where does the pull-up take the wire when you let go?",
+          "No, then it would call at the press too. Only the letting go is wanted.",
+        ],
+      },
+    ],
+    build: [
+      {
+        name: "What you need",
+        title: "The loop sleeps, the button calls",
+        lines: [
+          `The circuit is that of <a href="${TWO}?en#build-0">“Two jobs at once”</a>: three LEDs and a button. Is it still there? On an ESP32 nothing changes. On an Uno only the button's wire moves, from pin 7 to 2, because 7 has no bell.`,
+          `No parts? <a href="${WOKWI}">Wokwi</a> draws an ESP32 board in the browser and runs its program, without an account. Its button <a href="${JUMPING}">bounces</a> too, but by a rule of its own, not like a real one.`,
+          `For a real board <a href="${FLASH}">set up the Arduino IDE</a> first. You will tap ten times, and four programs will count it. Each time, first write down what will come.`,
+        ],
+        warning: "Each LED needs its own resistor of 330 Ω, or too much current flows. The power comes only from the USB cable, and that stays out while you join the parts.",
+      },
+      {
+        name: "Joining",
+        title: "Join the parts, or compare",
+        lines: [`Wokwi: [parts:copy the parts] into the tab diagram.json, in the place of all that is there. On a breadboard the holes F to J of a number are <a href="${LEVEL}?en#build-2">joined inside</a>, and so is the whole − rail.`],
+        ticks: [
+          "Take the USB cable out.",
+          "A wire from GND to the upper − rail.",
+          "Three 330 Ω: H2 to H6, H10 to H14, H18 to H22.",
+          "Three LEDs: long legs in F6, F14, F22, short legs in F8, F16, F24.",
+          "Wires from J8, J16, J24, the short legs, to the − rail.",
+          "The button over the groove: E26, E28, F26, F28. Wire: J28 to the − rail.",
+          "Four wires: 18 to J2, 19 to J10, 21 to J18, 23 to J26.",
+          "Compare all with the picture. Then the USB cable goes in.",
+        ],
+        aside: ["And an Arduino Uno? And why has the button no resistor?", "Take 8, 9, 10, 2 in the place of 18, 19, 21, 23, and write the same in the program's line that begins with <code>const int A</code>. For the button only 2 or 3 will do.", `The button needs no resistor of its own: the <a href="${LEVEL}?en#learn-8">pull-up</a> inside the pin holds it at 1.`],
+      },
+      {
+        name: "Only looking",
+        title: "First only look",
+        lines: [
+          "<code>look()</code> compares with the look before, as on the first screen, and counts. The loop turns the lights A and B, and sleeps twice for 600 ms. So it looks once in 1.2 s.",
+          "First write down: ten short taps of about 0.1 s, two a second, like the tick-tock of a clock. That is 5 s in all. How many will it count? [copy:Copy the program].",
+        ],
+        ticks: ["Wokwi: put it into sketch.ino in the place of all that is there, press the green button. A board: put it into an empty Arduino IDE, choose board and port, Upload, Serial Monitor at 115200.", "When the first line has come, tap ten times, twice a second.", "Let two more lines come, and read the last one."],
+        ask: "In the end it says looked:",
+        unit: "(number)",
+        replies: {
+          right: "Right, most of them are missed. Ten taps take 5 s, and in that time it looks 4 or 5 times. Only a tap that was down just at a look is counted. In four trials in Wokwi we got 0 or 1.",
+          many: "In 5 s it looks 5 times at most, so it cannot count more. Start the board again, and tap twice a second.",
+          wrong: "Only 0, 1, 2 and so on can come here. Is the Serial Monitor at 115200?",
+          empty: "Write a number.",
+        },
+        aside: ["The whole program", listing(BUILD.looks)],
+      },
+      {
+        name: "With the bell",
+        title: "Now the button calls by itself",
+        lines: [
+          "Now the button calls <code>onPress</code> too, at each FALLING. It counts, and turns light C round: from on to off, or from off to on. That is quick, so it may stand in an ISR. The loop sleeps as before.",
+          "First write down: what will <code>called</code> be after ten taps? And what will C do? [copy:Copy the program].",
+        ],
+        ticks: ["Put it in the place of the old one, and start it.", "Tap ten times, twice a second. Watch C at each tap.", "Let two more lines come."],
+        ask: "In the end it says called:",
+        unit: "(number)",
+        replies: {
+          right: "Right, more than ten. The call comes at once, though the loop sleeps. But each bounce calls too, and C turns round each time: after a tap it is sometimes on, sometimes off. Wokwi's button bounces wildly, up to 100 times at a press: there we got 870 to 1112. How often a real one calls depends on the button.",
+          clean: "Just ten? Then your button did not bounce this time. Tap ten times more, or take an older button. The one in Wokwi always bounces.",
+          few: "Fewer than ten should not happen, even while the loop sleeps. With an Uno, is the button on pin 2? And is the new program truly running?",
+          empty: "Write a number.",
+        },
+        aside: ["The whole program", "Between <code>noInterrupts()</code> and <code>interrupts()</code> the loop copies the number, so that it is not torn.", listing(BUILD.many)],
+      },
+      {
+        name: "20 ms of quiet",
+        title: "After 20 ms of quiet",
+        lines: [
+          "Now each call notes the time, and counts only if it was quiet for 20 ms before.",
+          "First write down: how many now, for ten taps? [copy:Copy the program].",
+        ],
+        ticks: ["Put it in the place of the old one, and start it.", "Tap ten times, twice a second.", "Let two more lines come."],
+        ask: "In the end it says called:",
+        unit: "(number)",
+        replies: {
+          right: "Still too many, up to about two for each tap. A button bounces when you let go too: the wire falls again, after a long quiet. In Wokwi we got 19 or 20. The next screen mends it.",
+          clean: "Ten: your button does not bounce when you let go. Many do, and the one in Wokwi too. So run the next program all the same.",
+          few: "Fewer than ten? Was there a little time between the taps? Do not tap faster than twice a second.",
+          many: "More than two for a tap should not come. Is the old program still running? Or did you tap more than ten times?",
+          empty: "Write a number.",
+        },
+        aside: ["The whole program", listing(BUILD.quiet)],
+      },
+      {
+        name: "Press and let go",
+        title: "Press, let go, press, let go",
+        lines: [
+          "Now it calls at each CHANGE. The first call after a quiet turns <code>down</code> round: true for the press, false for the letting go. It counts only when it is true.",
+          "First write down: how many now, for ten taps? And what will C do? [copy:Copy the program].",
+        ],
+        ticks: ["Put it in the place of the old one, and start it.", "Tap ten times, twice a second. Watch C.", "Let two more lines come."],
+        ask: "In the end it says called:",
+        unit: "(number)",
+        replies: {
+          right: "Right, ten of ten, though the loop slept nearly all the time. C turns round once for each tap. That is how a short call catches what the loop does not see.",
+          near: "Nearly. A very short tap, less than 20 ms, swaps the turns. Or did you miscount? Start it again, and tap once more.",
+          wrong: "It should be near ten. Is it the program with CHANGE that is running, and did you tap ten times?",
+          empty: "Write a number.",
+        },
+        aside: ["Could the ISR not simply look at the pin? And the whole program", "We tried that: a <code>digitalRead</code> at the first call after a quiet, and count if it is LOW. On Wokwi's Uno ten taps gave 9. By the time the ISR got there, the wire had bounced back to 1.", "New in loop() is one line: <code>if (millis() - last >= 20) down = digitalRead(BUTTON) == LOW;</code> If a call was lost, it sets <code>down</code> right in a quiet moment.", listing(BUILD.half)],
+        sources: [
+          "We ran the four programs in Wokwi, on an ESP32 and an Uno, on 2026-12-29. A script tapped ten times, twice a second. The last program gave 10 on both boards.",
+          `Wokwi's button bounces <a href="${JUMPING}">by a rule of its own</a>: 10 to 100 times in about 1 ms. These numbers are not those of a real button. Nobody has run the programs on a real board yet.`,
+        ],
+      },
+    ],
+  },
+};

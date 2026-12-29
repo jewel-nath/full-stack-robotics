@@ -1,0 +1,62 @@
+/* The pictures of this lesson. The lanes are in ../drawing/jobs.css, wires in ../drawing/scope.css, the lines of a program and the boxes of the memory in ../drawing/code.css. */
+
+.stack-picture .away, .bench .away { display: none; }
+
+/* boxes with a name, and the small steps of the processor */
+.value-box, .small-step { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+:is(.value-box, .small-step, .box).lit { fill: var(--lit); stroke: var(--lit-dark); }
+.picture .value-name, .picture .small-word { font-size: 24px; }
+.picture .value-number { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .holds-word { font-weight: 700; }
+
+/* the line of the time is dotted here, so that nobody takes it for one more call */
+.jobs-now { stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; }
+
+/* the program's time that calls take, the pulse that comes between two bytes, and the byte that is fetched */
+.jobs-block.call { fill: var(--lit); stroke: none; }
+.strike { fill: none; stroke: var(--lit); stroke-width: 12; stroke-linecap: round; }
+.strike.held { stroke-dasharray: 4 18; }
+.fetch { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* when not to, and the emergency stop */
+.picture .table-head { font-weight: 700; }
+.table-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.part-box { stroke-width: 4; }
+.brain-box { fill: var(--paper); stroke: var(--ink); }
+.motor-box { fill: var(--robot-pale); stroke: var(--robot-dark); }
+.stop-plate { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.stop-head { fill: var(--danger); stroke: var(--ink); stroke-width: 3; }
+.contact { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.contact-arm { fill: none; stroke: var(--ink); stroke-width: 8; stroke-linecap: round; }
+.tells-line { fill: none; stroke: var(--loose); stroke-width: 4; stroke-dasharray: 8 8; }
+.tells-line.on { stroke: var(--ink); }
+
+/* what a program prints */
+.printer { fill: var(--thing-dark); }
+.picture .printed { font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace; font-size: 32px; fill: var(--paper); }
+.text .listing { display: block; white-space: pre; overflow-x: auto; font-size: 0.72em; line-height: 1.45; }
+
+/* on the table, whose picture is that of "Two jobs at once" */
+.esp32-body { fill: var(--thing-dark); }
+.esp32-can, .esp32-usb, .usb-plug { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.esp32-antenna { fill: none; stroke: var(--metal); stroke-width: 4; }
+.board-pin { fill: var(--metal); stroke: var(--paper); stroke-width: 2; }
+.picture .esp32-name { font-size: 30px; font-weight: 700; }
+.picture .pin-print { fill: var(--paper); font-size: 16px; font-weight: 700; }
+.usb-lead { fill: none; stroke: var(--thing); stroke-width: 12; stroke-linecap: round; }
+.led-top { fill: color-mix(in srgb, var(--lit) 45%, var(--paper)); stroke: var(--lit-dark); stroke-width: 3; }
+.kit :is(.rail-sign, .esp32-name) { display: none; } /* too small there */
+.picture .led-letter { font-weight: 700; font-size: 25px; paint-order: stroke; stroke: var(--paper); stroke-width: 7px; }
+.next-spot { r: 14px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+@keyframes here { from { r: 11px; } to { r: 15px; } }
+.laptop-lid { fill: var(--paper); stroke: var(--thing); stroke-width: 7; }
+.laptop-lines { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+.laptop-base { fill: var(--thing); }
+
+@media (max-width: 940px) {
+  .picture :is(.value-name, .small-word, .lift text) { font-size: 28px; }
+  .picture .pin-print { display: none; } /* too small there, and the text names the pins */
+  .picture .kit-name { font-size: 29px; }
+  .picture .kit-job, .picture .led-letter { font-size: 28px; }
+  .picture .bench .hole-name { font-size: 21px; }
+}

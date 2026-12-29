@@ -1,0 +1,633 @@
+// Every word of this lesson, in both languages. The two say the same: whoever changes one changes the other.
+//
+//   [cut:With the slot]          a word that can be pressed: it changes the picture
+//   {extra}                      something that the picture gives back
+//
+// `right` names the reply that is right. `aside` is folded: a question that some will ask, and its answer.
+
+const NODE = "../kcl-and-kvl/";
+const WAVES = "../waves-and-frequency/";
+const COIL = "../inductor/";
+const MAGNET = "../magnet-and-current/";
+const NOISE = "../noise-and-decoupling/";
+const BOARD = "../inside-a-board/";
+const GROUND = "../ground/";
+const SHUNT = "../op-amp/";
+const SWITCH = "../mosfet/";
+const IEEE = "https://ewh.ieee.org/soc/emcs/acstrial/newsletters/fall08/tips.pdf";
+const CLEMSON = "https://cecas.clemson.edu/cvel/emc/FAQ/question-pcbdes05.html";
+const TI = "https://www.ti.com/lit/an/slyt512/slyt512.pdf";
+const METER = "https://static.rapidonline.com/pdf/90-6559.pdf";
+
+const HERTZ = ["0 Hz", "100 Hz", "1 kHz", "3 kHz", "10 kHz", "20 kHz", "100 kHz", "1 MHz"];
+
+export const WORDS = {
+  bn: {
+    title: "Return path",
+    names: {
+      battery: "battery", resistor: "resistor", source: "source", chip: "chip", motor: "motor", brain: "brain", sensor: "sensor", signal: "signal", trace: "trace", ground: "ground", hertz: HERTZ,
+      share: "{n}% ফেরে trace-এর নিচ দিয়ে", straight: "সোজা পথ", under: "trace-এর নিচ দিয়ে", costs: "1 A-এর জন্য কত mV লাগে", wins: { straight: "সোজা পথটা সস্তা", under: "trace-এর নিচেরটা সস্তা" },
+      adds: "slot যোগ করে {n} nH", amps: "current", across: "slot-এর দুই পাশে", sorts: { row: "গর্তগুলো মিলে একটা slot", apart: "মাঝে copper আছে", dive: "motor switch, নিচ থেকে" },
+      square: "square", on_top: "ওপরের পিঠে", on_under: "নিচের পিঠে", via_beside: "পাশে একটা ground-এর via", via_far: "সবচেয়ে কাছের ground-এর via অনেক দূরে", lifted: "brain-এর ground থেকে {n} mV তফাত",
+      grounds: { one: "একটাই ground", cut: "sensor-এর current ঘুরে ফেরে", bridge: "সব trace এক bridge-এর ওপর দিয়ে" }, cables: { one: "শেষ signal-এর loop: পুরো cable", each: "loop: পাশের তার পর্যন্ত", twist: "loop: তারের ফাঁকটুকু" },
+      vias: "এক সারি via, গর্তগুলো মিলে গেছে", each_square: "একটা square: 0.49 mΩ", strip: "10 square", sheet: "20 cm × 20 cm",
+    },
+    kit: { foil: ["রান্নার foil", "cardboard-এর ওপর"], cell: ["একটা AA cell", "holder-এ"], ohms: ["22 Ω, দশটা", "red, red, black"], clips: ["Clip lead, 3টা", "সব জোড়া দেয়"], tools: ["কাঁচি, ruler", "আর tape"], meter: ["Multimeter", "200 mV পর্যন্ত মাপে"] },
+    learn: [
+      {
+        name: "ফেরার পথ",
+        title: "Current ফেরে কোন পথে?",
+        lines: [
+          `এই <a href="${BOARD}?bn">board</a>-এ একটাই trace, U-এর মতো বাঁকা। তার 1.6 mm নিচে, উল্টো পিঠে, পুরো এক পাত copper: ground। তুমি দেখছ ওপর থেকে, board-এর ভেতর দিয়ে। একদম নিচে board-এর ধার।`,
+          `Battery থেকে current যায় trace ধরে, resistor দিয়ে, তারপর নামে নিচের পাতে। <a href="${NODE}?bn#learn-3">KCL</a> বলে, যতটা বের হয়, ততটাই ফিরতে হবে।`,
+        ],
+        ask: "পাতে সে ফেরে কোন পথে?",
+        options: ["সরু একটা সোজা দাগে", "Trace-এর নিচ দিয়ে", "ছড়িয়ে"],
+        right: 2,
+        replies: [
+          "না, সরু দাগে নয়। প্রতিটা রেখা current-এর দশ ভাগের এক ভাগ। Parallel-এ যেমন, সব পথই কিছু পায়: পথ যত ছোট, R তত কম, আর current তত বেশি।",
+          "না। প্রতিটা রেখা current-এর দশ ভাগের এক ভাগ। Trace-এর নিচের পথটা প্রায় চার গুণ লম্বা, তাই R বেশি, আর সে পায় অল্প। বেশির ভাগ যায় ছোট পথে।",
+          "ঠিক। প্রতিটা রেখা current-এর দশ ভাগের এক ভাগ। Parallel-এ যেমন, সব পথই কিছু পায়: পথ যত ছোট, R তত কম, আর current তত বেশি।",
+        ],
+        remember: "যা যায়, তা ফেরে। স্থির current ছড়িয়ে পড়ে, আর বেশির ভাগ নেয় ছোট পথ।",
+      },
+      {
+        name: "আরও দ্রুত",
+        title: "এবার current দুলতে শুরু করে",
+        lines: [
+          `এতক্ষণ current ছিল স্থির। এবার source তাকে এদিক-ওদিক দোলায়। এক second-এ কতবার, সেটা তার <a href="${WAVES}?bn">frequency</a>, Hz-এ।`,
+          "Copper বদলায়নি, trace-ও না। আগে নিজে বলো: পাতের ভেতর কিছু বদলাবে? তারপর slider-টা ধীরে শেষ পর্যন্ত টানো।",
+        ],
+        sliders: { quick: "Frequency" },
+        after: ["এখন {hertz}। ফোঁটাগুলো দেখায় একটা দোলার অর্ধেক, যখন current সামনে যায়।"],
+        remember: "দ্রুত current ফেরে তার trace-এর ঠিক নিচ দিয়ে।",
+        aside: ["কত Hz থেকে “দ্রুত”?", "0 Hz-এ ছবিতে 17%: ছড়ানো রেখার কয়েকটা অতদূর যায়। বদলটা এই board-এ শুরু হয় 1 kHz-এর কাছে, আর 100 kHz-এ শেষ। Board আর trace-এর মাপ বদলালে এই সংখ্যাও বদলায়। PWM-এর 20 kHz-এ এখানে 93% trace-এর নিচে।", "শেষেও একটা রেখা trace ছেড়ে ভেতর দিয়ে যায়। সেটা বাকি 4%-এর মতো, যারা কখনো পুরোপুরি trace-এর নিচে আসে না।"],
+      },
+      {
+        name: "কেন",
+        title: "লম্বা পথটা কেন নেয়?",
+        lines: [
+          `Trace-এর নিচের পথটা লম্বা আর সরু: 1.1 mΩ-এর জায়গায় 11 mΩ। কিন্তু যাওয়া আর ফেরা মিলে একটা <b>loop</b>, coil-এর এক পাকের মতো, আর তার ভেতরে থাকে current-এর <a href="${MAGNET}?bn">magnetic field</a>: সোজা পথে পুরো গাঢ় জায়গায়, trace-এর নিচে শুধু trace আর পাতের মাঝের 1.6 mm-এ।`,
+          `যত বেশি field, <a href="${COIL}?bn">তত বড় L</a>: সোজা পথে 209 nH, trace-এর নিচে 119 nH। Current বদলালে field-ও বদলায়, আর তাতে volt লাগে। যত দ্রুত, তত বেশি:`,
+        ],
+        sliders: { kilo: "Frequency" },
+        after: ["যোগ কোরো না, volt দুটো আসে আলাদা মুহূর্তে। লম্বাটাই দাম।"],
+        remember: "ধীর current নেয় কম R-এর পথ। দ্রুত current নেয় কম L-এর পথ, মানে ছোট loop।",
+        aside: ["L-এর bar কীভাবে হিসাব করা?", "V = L × current কত দ্রুত বদলায়। 1 A পর্যন্ত দুললে, সবচেয়ে দ্রুত মুহূর্তে সে বদলায় এক second-এ 6.28 × frequency হারে। 6.28 হলো 2 × π, sine থেকে আসে।", "10 kHz-এ সেটা 62,800 A প্রতি second। সোজা পথে: 0.000000209 H × 62,800 = 0.013 V, মানে 13 mV।", "দাম যে পথে বেশি, সে পায় কম current, যেমন parallel-এ। তাই current একটু একটু করে সরে।"],
+      },
+      {
+        name: "একটা slot",
+        title: "Ground-এ কাটা থাকলে?",
+        lines: [
+          "Source থেকে chip-এ যায় দ্রুত একটা signal, 1 MHz। তার current ফেরে trace-এর নিচ দিয়ে। এবার হলুদ গোলটা টেনে নামাও, ওপরের ধার থেকে।",
+          "যেখান দিয়ে টানো, সেখানে copper আর থাকে না। এমন লম্বা কাটার নাম <b>slot</b>। Current সেটা পার হতে পারে না। মাঝে একটু copper রেখে দিলে সেটা একটা <b>bridge</b>।",
+        ],
+        sliders: { slot: "Slot-এর দৈর্ঘ্য" },
+        after: ["Slot ছাড়া এই loop-এর 43.3 nH। এখন তার সাথে যোগ হয়েছে {extra} nH। কোথায় এসে সংখ্যাটা বাড়তে শুরু করে?"],
+        remember: "slot ক্ষতি করে তখনই, যখন trace তাকে পার হয়। তখন ফেরার current ঘুরে আসে, আর loop বড় হয়।",
+        aside: ["আর trace-এর নিচে একটা bridge থাকলে?", "তাহলে প্রায় কোনো ক্ষতি নেই। 60 mm slot-এর মাঝে trace-এর নিচে 10 mm copper রেখে দিলে যোগ হয় মাত্র 0.02 nH।"],
+      },
+      {
+        name: "Slot-এর দাম",
+        title: "Slot-এর দাম কত?",
+        lines: [
+          `একটা <a href="${SWITCH}?bn">MOSFET</a> 50 ns-এ চালু করে একটা motor-এর 1.5 A। আগের screen-এর slot, 60 mm লম্বা, যোগ করেছে 11.5 nH।`,
+        ],
+        formula: "V = L × current-এর বদল ÷ সময়",
+        sum: [["11.5 nH × 1.5 A ÷ 50 ns", "= 0.345 V"]],
+        after: [
+          "Slot ঘিরে বাড়তি field গড়তে এই volt লাগে, আর সেটা এসে পড়ে slot-এর দুই পাশের মাঝে। এক মুহূর্তের জন্য ground-এর ডান দিক বাঁ দিক থেকে 0.345 V সরে যায়, বন্ধ করার সময় উল্টো দিকে। এর নাম <b>ground bounce</b>।",
+          "[cut:Slot থাকলে] বাঁয়ের chip 0 V পাঠালে, ডানের chip তাকে পায় 0.345 V নিচে বা ওপরে। [whole:Slot না থাকলে] ground প্রায় স্থির।",
+        ],
+        remember: "slot-এর ওপর দিয়ে current চালু বা বন্ধ হলে, তার দুই পাশের ground আলাদা হয়ে লাফায়।",
+        aside: ["পাশের trace-টার কী হয়?", `বড় loop-এর field তার ভেতর দিয়েও যায়, <a href="${NOISE}?bn#learn-8">বাতাস দিয়ে আসা noise</a>-এর মতো। 10 mm দূরের ফ্যাকাশে trace-টা পায় 0.27 V। Slot ছাড়া পেত 0.02 V।`],
+      },
+      {
+        name: "অদেখা slot",
+        title: "যে slot কেউ আঁকেনি",
+        lines: [
+          "ইচ্ছা করে slot প্রায় কেউ আঁকে না। সে হয়ে যায়, যেমন <b>via</b> থেকে: copper-ওয়ালা গর্ত, যা এক পিঠকে আরেক পিঠের সাথে জোড়ে।",
+          "[row:এক সারি via]: ওরা signal-এর, তাই ground-কে ছোঁয়া চলবে না। 0.7 mm-এর একটা via, চারপাশে 0.3 mm ফাঁকা: ground-এ 1.3 mm গর্ত। 1 mm পরপর হলে গর্তগুলো মিলে যায়।",
+          "[apart:একই via, 2.5 mm পরপর]: এখন মাঝে মাঝে copper থাকে, আর current সোজা ফেরে।",
+          "[dive:নিচের পিঠে trace]: এই step-এর প্রথম lesson-এর motor switch। তার SIGNAL trace নেমে ground-এর ভেতর দিয়ে যায়, আর চারপাশের copper সরাতে হয়: 7 mm-এর একটা slot। সেটা যোগ করে মাত্র 0.3 nH, 60 mm-এরটা ছিল 11.5। আর motor এখানে চালু হয় শুধু মাঝে মাঝে। তাই ক্ষতি নেই।",
+        ],
+        remember: "via দূরে দূরে রাখো, ground-এর পিঠে trace ছোট রাখো, আর দ্রুত trace নাও আস্ত copper-এর ওপর দিয়ে।",
+        aside: ["Slot এড়ানো না গেলে?", "তাহলে trace-টা slot-এর পাশ দিয়ে ঘুরিয়ে নাও। অথবা slot-এর মাঝে একটা bridge রাখো, আর trace-টা নাও ঠিক তার ওপর দিয়ে।"],
+      },
+      {
+        name: "Layer বদল",
+        title: "Trace যখন অন্য পিঠে যায়",
+        lines: [
+          "এই board-এ দুই পিঠেই ground, যেখানে trace নেই সেখানে। তুমি দেখছ ওপর থেকে। বাঁয়ে trace ওপরের পিঠে, ডানে নিচের পিঠে, আর মাঝখানে একটা via তাকে নামায়।",
+          "দ্রুত current ফেরে trace-এর উল্টো দিকের copper-এ। বাঁয়ে সেটা নিচের ground, ডানে ওপরেরটা। তাই ফেরার পথেও তাকে পিঠ বদলাতে হয়।",
+          "[far:পাশে via না থাকলে] সে যায় সবচেয়ে কাছের এমন via পর্যন্ত, যেটা দুই ground-কে জোড়ে, যত দূরেই হোক, আর সেখান থেকে আবার ফিরে আসে। [beside:পাশে একটা থাকলে] সে ওখানেই নেমে যায়।",
+        ],
+        remember: "দ্রুত trace পিঠ বদলালে তার via-র পাশে, 1-2 mm-এর মধ্যে, একটা ground-এর via দাও।",
+      },
+      {
+        name: "Motor আর sensor",
+        title: "Motor আর sensor এক ground-এ",
+        lines: [
+          "স্থির current ছড়ায়, আর যেখান দিয়ে যায় সেখানে volt নামে, পাতেও। তবে খুব অল্প। 35 µm পুরু copper-এর একটা <b>square</b>, মানে সমান লম্বা আর চওড়া একটা টুকরা, 0.49 mΩ। বড়-ছোট সব square-এ একই: দ্বিগুণ লম্বা মানে দ্বিগুণ R, দ্বিগুণ চওড়া মানে অর্ধেক।",
+          "Motor-এর পুরো 1.5 A একটা square পার হলে নামে 1.5 A × 0.49 mΩ = 0.74 mV।",
+          `Light sensor দেয় 1 V-এর বেশি, সে টের পায় না। কিন্তু একটা <a href="${SHUNT}?bn">shunt</a> হয়তো দেয় মাত্র 10 mV। সেখানে 0.7 mV মানে 7% ভুল।`,
+          "এবার sensor-টা টেনে এমন জায়গায় নাও, যেখানে তার ground brain-এর থেকে 0.2 mV-এর কম তফাতে। তখন ভুল 2%-এর কম।",
+        ],
+        remember: "যার signal মাত্র কয়েক mV, তাকে রাখো motor-এর current-এর পথের বাইরে।",
+        aside: ["পাত না হয়ে সরু একটা ground-এর trace হলে?", "0.5 mm চওড়া আর 50 mm লম্বা trace মানে পরপর 100টা square। 1.5 A-তে সেখানে নামে 100 × 0.74 = 74 mV। এজন্যই আস্ত পাত এত ভালো।"],
+      },
+      {
+        name: "এক, না দুই",
+        title: "Ground একটা, না দুটো?",
+        lines: [
+          "পুরোনো অনেক লেখা বলে: motor-এর জন্য এক ground, sensor-এর জন্য আরেকটা, মিলবে শুধু battery-র কাছে। তাতে motor-এর current sensor-এর ground-এ ঢোকে না।",
+          "এই board-এ sensor-এর trace যায় brain-এ, আর motor নিচের দিকে।",
+        ],
+        ask: "তুমি কী করবে?",
+        options: ["কেটে দুই ভাগ করব", "আস্ত রাখব", "কাটব, bridge রেখে"],
+        right: 1,
+        replies: [
+          "না। Sensor-এর trace কাটাটা পার হয়, তাই তার current ফেরে পুরোটা ঘুরে, আর loop হয় বিশাল। এই উপদেশ এসেছে পুরোনো audio board থেকে, যেখানে সব noise ছিল ধীর।",
+          "ঠিক। দ্রুত current নিজে থেকেই তার trace-এর নিচে থাকে, আর motor-এর স্থির current নেয় ছোট পথ। তাই sensor-কে সেই পথের বাইরে রাখলেই হয়। আজকের সাধারণ নিয়ম এটাই।",
+          "না, নিয়ম হিসেবে নয়। সব trace bridge-এর ওপর দিয়ে গেলে এটা চলে। Texas Instruments এটা বলে এমন board-এর জন্য, যেখানে ভাগ না করে উপায় নেই, যেমন খুব সূক্ষ্ম দাঁড়িপাল্লা।",
+        ],
+        remember: "ground আস্ত রাখো। Motor আর sensor বসাও আলাদা আলাদা জায়গায়।",
+        aside: ["আর motor-এর আলাদা ground-এর তার?", `Ground-এর lesson-এ সেটা ছিল, আর <a href="${GROUND}?bn#learn-10">তারের জন্য</a> সেটা এখনো ঠিক। সরু তারে 1 m-এ 200 mΩ, আর পাতের একটা square-এ 0.49 mΩ। Board থেকে battery পর্যন্ত motor-এর তার তাই আলাদা থাকে।`],
+      },
+      {
+        name: "Cable-এ",
+        title: "আর board-এর বাইরে, cable-এ?",
+        lines: [
+          "Cable-এ কোনো পাত নেই। Current ফিরতে পারে শুধু সেই তার দিয়ে, যেটা তুমি তাকে দাও। এখানে cable-টা মাথা থেকে দেখা: S মানে signal।",
+          "[one:ধারে একটাই GND]: শেষ signal-এর loop পুরো cable-এর সমান চওড়া। [each:প্রতিটা signal-এর পাশে GND]: সব loop ছোট।",
+          `[twist:এক জোড়া, পাকানো]: loop আরও ছোট, আর <a href="${NOISE}?bn#learn-9">এক পাকে field যা করে, পরের পাক তা মুছে দেয়</a>।`,
+          "এখন তুমি board দেখে বলতে পারো, current কোথায় ফেরে, আর কোথায় তার পথ কাটা।",
+        ],
+        remember: "board হোক বা cable, প্রতিটা signal-এর ফেরার পথ রাখো ঠিক তার পাশে।",
+        aside: ["আরও অনেক দ্রুত signal হলে?", "শত শত MHz-এ একটা trace-এর সাথে তার ফেরার পথ মিলে এমন একটা জিনিস, যেটাকে মাপতে হয় আলাদা করে। তার নাম impedance, আর সেটা এই course-এর C level।"],
+        sources: [
+          "Trace-এর নিচের current, nH আর mV: এই lesson-এর নিজের program দিয়ে হিসাব করা, মাপা নয়। সে পাতটাকে ভাগ করে 2.5 mm-এর ছোট ঘরে, প্রতিটার R আর L নিয়ে। Via-র নিজের L, capacitance আর radiation তাতে নেই।",
+          `একই পরীক্ষা, আরেকজনের simulation: <a href="${IEEE}">Bruce Archambeault, IEEE EMC Society Newsletter, 2008</a>। তাঁর U 9 × 4 inch, আর তাঁর trace পাতের অনেক কাছে। তাঁর L নামে 845 থেকে 220 nH, আমাদের program-এ 768 থেকে 296। রেখার আকার মেলে, শুরুটাও, কিন্তু শেষে আমাদেরটা বেশি, কারণ আমাদের ঘরগুলো তাঁর trace-এর উচ্চতার চেয়ে অনেক বড়।`,
+          `Ground কাটা নিয়ে: <a href="${CLEMSON}">Clemson University</a> বলে, সাধারণভাবে কখনো কেটো না, আর সত্যিই দরকার মনে হলে আগে কোনো অভিজ্ঞ মানুষকে জিজ্ঞেস করো। <a href="${TI}">Texas Instruments</a> বলে, একটাই ground রাখো আর জিনিস ভাগ করে বসাও; ভাগ করতেই হলে bridge দাও।`,
+          "ধরে নেওয়া: MOSFET-এর 50 ns, shunt-এর 10 mV, আর সব জিনিস কোথায় বসে। Via-র সারি, পিঠ বদল, কাটা ground আর cable-এর ছবিতে current-এর রেখা হাতে আঁকা, হিসাব করা নয়।",
+        ],
+      },
+    ],
+    practice: [
+      {
+        name: "ফেরার পথ বেছে নাও",
+        ask: "স্থির current আর 1 MHz-এর current: কে কোন পথে ফেরে?",
+        how: ["Trace-টা S-এর মতো, নিচে আস্ত ground। A, B আর C তিনটা পথ। যে পথে বেশির ভাগ current ফেরে, সেটা বলো।"],
+        options: ["দুটোই A", "স্থির A, 1 MHz B", "স্থির B, 1 MHz A", "স্থির C, 1 MHz B"],
+        right: 1,
+        replies: [
+          "না। স্থির current-এর জন্য A ঠিক, R সেখানে সবচেয়ে কম। কিন্তু 1 MHz-এ A আর trace-এর মাঝে loop অনেক বড়, তাই L অনেক।",
+          "ঠিক। স্থির current নেয় কম R-এর ছোট পথ, একটু ছড়িয়ে। 1 MHz নেয় সবচেয়ে ছোট loop, মানে trace-এর ঠিক নিচে।",
+          "না, উল্টো। স্থির current নেয় ছোট পথ। দ্রুত current নেয় সেই পথ, যেখানে loop সবচেয়ে ছোট।",
+          "না। 1 MHz-এর জন্য B ঠিক। কিন্তু C অনেক ঘুরে যায়, সেখানে R বেশি। স্থির current-এর কাছে ছোট পথ আছে।",
+        ],
+      },
+      {
+        name: "কোন trace",
+        ask: "কোন trace-এর ফেরার পথ কাটা?",
+        how: ["তিনটা trace-এ দ্রুত signal যায়, নিচে ground। মাঝে এক সারি via, তাদের গর্তগুলো মিলে গেছে।"],
+        options: ["A", "B", "C"],
+        right: 1,
+        replies: [
+          "না। A সারিটার ওপরের মাথা ঘেঁষে যায়, কিন্তু পার হয় না। তার নিচে copper আস্ত।",
+          "ঠিক। B সারিটার ওপর দিয়ে যায়। তার current-কে ঘুরতে হয় সারির এক মাথা পর্যন্ত, তারপর আবার ফিরে।",
+          "না। C যায় সারিটার নিচ দিয়ে ঘুরে, আস্ত copper-এর ওপর। এভাবেই slot এড়াতে হয়।",
+        ],
+      },
+      {
+        name: "কত mV",
+        ask: "Ground-এ মোট কত mV নামে?",
+        how: ["একটা motor-এর 3 A ফেরে ground-এর সরু একটা ফালি দিয়ে। Motor থেকে battery পর্যন্ত পরপর 5টা square। প্রতিটা square 0.49 mΩ।", "A × mΩ = mV।"],
+        unit: "mV",
+        replies: {
+          right: "ঠিক। 3 × 0.49 × 5 = 7.35 mV। Light sensor টেরও পাবে না, কিন্তু 10 mV দেয় এমন shunt প্রায় পুরোটাই ভুল বলবে।",
+          volts: "না, এটা V-তে। উত্তর mV-এ: × 1000।",
+          ohms: "না, এটা mΩ। এখনো 3 A দিয়ে গুণ করা বাকি।",
+          one: "না, এটা একটা square-এর। এখানে পাঁচটা।",
+          wrong: "না। 3 A × 0.49 mΩ, তারপর × 5।",
+          empty: "একটা সংখ্যা লেখো।",
+        },
+      },
+      {
+        name: "কোন ওষুধ",
+        title: "Slot-টা সারাও",
+        lines: ["একটা দ্রুত signal-এর trace যায় এক সারি via-র ওপর দিয়ে। Ground-এ তাদের গর্তগুলো মিলে একটা slot হয়ে গেছে, তাই loop বড়। কাছের motor চালু হলে তার field যায় এই loop-এর ভেতর দিয়ে, আর signal-এ spike আসে।"],
+        ask: "কী করবে?",
+        options: ["Trace চওড়া করব", "Via-গুলো দূরে দূরে সরাব", "Via-র সারি বরাবর ground কেটে দেব"],
+        right: 1,
+        replies: [
+          "না। Trace চওড়া হলে তার নিজের R কমে, কিন্তু ফেরার current এখনো slot ঘুরে আসে। Loop একই বড় থাকে।",
+          "ঠিক। গর্তগুলোর মাঝে এখন copper আছে, তাই current ফেরে trace-এর ঠিক নিচ দিয়ে। Trace-টা সারির পাশ দিয়ে ঘুরিয়ে নিলেও চলত।",
+          "না, তাতে slot আরও লম্বা হয়। Current-কে আরও দূর ঘুরতে হয়।",
+        ],
+      },
+    ],
+    build: [
+      {
+        name: "কী কী লাগবে",
+        title: "রান্নার foil দিয়ে একটা ground",
+        lines: [
+          "স্থির current কোথায় ফেরে, সেটা foil আর meter দিয়েই মাপা যায়। দ্রুত current দেখতে scope লাগে।",
+          `<b>Meter-এ 200 mV লাগবে:</b> dial-এ 200m লেখা, <a href="${METER}">এক ধাপে 0.1 mV</a>। নিজে নিজে range বাছে এমন meter-এ mV থাকলেও চলে।`,
+          "সবচেয়ে ছোট range 2 V? তাহলে মাপা যাবে শুধু Build 2 আর Build 6-এ। বাকি সংখ্যা এখান থেকে পড়ো: হিসাব করা, মাপা নয়।",
+        ],
+        warning: "শুধু একটা AA cell, alkaline বা NiMH, কখনো lithium নয়। Foil কখনো সোজা + থেকে − পর্যন্ত নয়, খুব গরম হবে: resistor সব সময় মাঝে। Cell লাগাও শুধু মাপার সময়। Foil-এর ধারে আঙুল কাটে।",
+        ticks: ["Foil, 30 × 25 cm পাতলা cardboard, tape, কাঁচি, ধারালো ছুরি, ruler, কলম।", "22 Ω resistor, দশটা (red, red, black)।", "একটা AA cell, holder-সহ। তিনটা clip lead, multimeter।"],
+      },
+      {
+        name: "একটা square",
+        title: "আগে তোমার foil-এর একটা square",
+        lines: ["দশটা resistor পাশাপাশি: 22 ÷ 10 = 2.2 Ω। Cell আর clip-সহ প্রায় 2.75 Ω, তাই 1.5 ÷ 2.75 ≈ 0.5 A।"],
+        ticks: [
+          "দশটার পা দুই দিকেই একসাথে পাকাও। একটু গরম হবে, বেশি না।",
+          "2 cm × 26 cm foil, tape দিয়ে cardboard-এ। মাথা থেকে 3 cm দূরে দাগ: মাঝে 20 cm, 10 square।",
+          "পরপর clip: holder-এর লাল তার, resistor, ফিতা, holder-এর কালো তার। Foil কামড়াও cardboard-সহ, নইলে ছেঁড়ে।",
+          "কালো probe-এর তার COM-এ, লালটা VΩmA-তে, dial 200m-এ। Cell লাগাও, probe দুটো দুই দাগে, আলতো করে।",
+          "Probe অদলবদল করো, আবার মাপো, cell খোলো।",
+        ],
+        after: ["উল্টো probe-এ − আসে। সেটা বাদ দিয়ে গড় নাও: 14.3 আর −14.5 থেকে 14.4। Page তাকে 10 দিয়ে ভাগ করে।"],
+        ask: "10 square-এর গড়",
+        unit: "mV",
+        replies: {
+          right: "বেশ। একে 10 দিয়ে ভাগ করলে একটা square। এখন থেকে page তোমার foil দিয়েই হিসাব করে।",
+          volts: "এটা মনে হয় V-তে। × 1000 করে mV লেখো।",
+          low: "খুব কম। Cell নতুন তো? পাকানো পাগুলো কি শক্ত করে লেগে আছে? Clip কি foil ছুঁয়েছে?",
+          high: "অনেক বেশি। Probe কি clip-এ, না দাগে? Foil কোথাও ছিঁড়েছে?",
+          turned: "− বাদ দিয়ে লেখো। Probe উল্টো থাকলে − আসে।",
+          wrong: "এত হতে পারে না। Dial কি 200m-এ? সংখ্যাটা কি mV-এ?",
+          empty: "একটা সংখ্যা লেখো।",
+        },
+        aside: ["Copper-এর 0.49 mΩ-এর চেয়ে এত বেশি কেন?", "Foil board-এর copper-এর চেয়ে তিন গুণ পাতলা, আর aluminium-এর নিজের R-ও বেশি। তাই এক square প্রায় 2.6 mΩ। 10 square-এ প্রায় 0.55 A: 10 × 2.6 × 0.55 ≈ 14 mV। তোমার foil পুরু হলে কম।"],
+      },
+      {
+        name: "পাতটা",
+        title: "এবার চওড়া একটা পাত",
+        lines: ["20 cm × 20 cm foil, এটাই তোমার ground। দুই clip বাঁ ধারে, 12 cm দূরে, U-এর দুই মাথার মতো। তুমি তিন জায়গায় মাপবে, প্রতিবার 4 cm ওপর-নিচে।"],
+        ticks: [
+          "20 cm × 20 cm foil কেটে cardboard-এর বাঁ ধার বরাবর tape দাও।",
+          "কলম দিয়ে ছয়টা দাগ: ওপর থেকে 8 আর 12 cm-এ, বাঁ ধার থেকে 2, 10 আর 18 cm দূরে।",
+          "ফিতা খুলে ফেলো। তার দুই clip এবার বাঁ ধারে: ওপর থেকে 4 আর 16 cm-এ, foil আর cardboard একসাথে।",
+        ],
+        ask: "কোথায় সবচেয়ে বেশি mV?",
+        options: ["বাঁয়ে", "মাঝে", "ডানে", "সবখানে সমান"],
+        right: 0,
+        replies: [
+          "ঠিক, আমাদের হিসাবও তাই বলে। ছোট পথ বাঁয়ে, সেখানে current ঘন। পরের screen-এ মেপে দেখো।",
+          "না। মাঝে পৌঁছাতে current-কে ঘুরতে হয়, তাই সেখানে কম। সবচেয়ে ঘন বাঁয়ে, clip দুটোর মাঝের ছোট পথে।",
+          "না। ডান দিকে current পৌঁছায় সবচেয়ে কম, পথটা সবচেয়ে লম্বা। সবচেয়ে ঘন বাঁয়ে, clip দুটোর মাঝের ছোট পথে।",
+          "না। Current ছড়ায়, কিন্তু সমান করে নয়। সবচেয়ে ঘন বাঁয়ে, clip দুটোর মাঝের ছোট পথে।",
+        ],
+      },
+      {
+        name: "মাপো",
+        title: "Current কোথায় ঘন?",
+        lines: ["প্রতি জোড়া দুবার মাপো, দ্বিতীয়বার probe অদলবদল করে, আর গড় নাও। “0.46 square” মানে: পুরো current একটা square-এর 0.46 ভাগ পার হলে যত volt নামত।"],
+        ticks: ["Cell লাগাও। বাঁয়ের জোড়া, দুবার।", "মাঝের জোড়া, দুবার।", "ডানের জোড়া, দুবার।", "Cell খোলো।"],
+        sum: [["তোমার foil-এর একটা square", "{one} mV"], ["বাঁয়ে 0.46 square", "× {one} = {left} mV"], ["মাঝে 0.14 square", "× {one} = {middle} mV"], ["ডানে 0.06 square", "× {one} = {right} mV"]],
+        after: ["ডানে 0.0 দেখালেও ঠিক আছে: 0.1 mV meter-এর সবচেয়ে ছোট ধাপ।"],
+        remember: "যেখানে বেশি mV, সেখানে current ঘন।",
+        aside: ["0.46 square আসে কোথা থেকে?", "যে program Learn-এর board হিসাব করেছে, সে এই পাতটাও করেছে। হাতে এটা হিসাব করা যায় না, কারণ current ছড়িয়ে পড়ে।"],
+      },
+      {
+        name: "কাটো, bridge রেখে",
+        title: "একটা slot, তবে bridge রেখে",
+        lines: ["বাঁ ধার থেকে 16 cm লম্বা একটা slot কাটবে, ওপর থেকে 10 cm-এ। কিন্তু মাঝে 2 cm foil রেখে দেবে, বাঁ ধার থেকে 3 থেকে 5 cm। সেটাই bridge।"],
+        ticks: [
+          "Cell খোলা। ধার থেকে 3 cm পর্যন্ত কাটো। তারপর 5 থেকে 16 cm, ধারালো ছুরি বা কাঁচির ডগা দিয়ে, ধীরে।",
+          "কাটার দুই পাশ যেন কোথাও না ছোঁয়: 1 mm চওড়া করে foil সরাও।",
+          "Cell লাগাও, বাঁয়ের জোড়া মাপো, দুবার।",
+          "Cell খোলো।",
+        ],
+        sum: [["আগে: 0.46 square", "× {one} = {left} mV"], ["Bridge-সহ: 1.04 square", "× {one} = {bridged} mV"]],
+        after: ["দ্বিগুণের একটু বেশি, কারণ সব current এখন সরু bridge দিয়ে যায়। কিন্তু পথটা এখনো ছোট।"],
+      },
+      {
+        name: "Bridge কাটো",
+        title: "এবার bridge-টাও কাটো",
+        lines: ["আর মাত্র 2 cm foil। আগে নিচের প্রশ্নটার উত্তর দাও, তারপর কাটো।"],
+        ticks: ["Cell খোলা। Bridge-টা কাটো, দুই পাশ আলাদা করো।", "Cell লাগাও, বাঁয়ের জোড়া মাপো, দুবার।", "Cell খোলো।"],
+        ask: "আস্ত পাতের তুলনায় বাঁয়ের জোড়ায় এখন কত mV?",
+        options: ["প্রায় একই", "প্রায় দ্বিগুণ", "8 থেকে 9 গুণ"],
+        right: 2,
+        replies: [
+          "না, 8 থেকে 9 গুণ। দুই probe এখন slot-এর দুই পাশে। Current-কে 16 cm ডানে গিয়ে আবার ফিরতে হয়, আর সেই পুরো পথের mV তাদের মাঝে।",
+          "না, 8 থেকে 9 গুণ। দ্বিগুণের একটু বেশি ছিল bridge থাকতে। এখন current-কে 16 cm ডানে গিয়ে আবার ফিরতে হয়, আর সেই পুরো পথের mV দুই probe-এর মাঝে।",
+          "ঠিক। দুই probe এখন slot-এর দুই পাশে। Current-কে 16 cm ডানে গিয়ে আবার ফিরতে হয়, আর সেই পুরো পথের mV তাদের মাঝে।",
+        ],
+        after: ["হিসাব: {count} square × {one} = {after}"],
+        remember: "2 cm-এর একটা bridge-ই ঠিক করে, ফেরার পথ ছোট থাকবে, না বিশাল। ধীর, দ্রুত, দুই current-এরই।",
+        aside: ["Scope থাকলে দ্রুত current দেখা যায়?", "যায়। পাতের একটু ওপরে U-এর মতো একটা তার রেখে তাতে MHz-এর signal দাও, আর scope-এর probe-এ ছোট একটা coil লাগিয়ে পাতের ওপর ঘোরাও। Coil বেশি volt দেখাবে তারের কাছে, আর U-এর মাঝখানে প্রায় কিছু না। কত volt, সেটা আমরা হিসাব করিনি।"],
+        sources: ["সব mV হিসাব করা, 0.029 Ω-এর aluminium দিয়ে (1 m, 1 mm²)। ধরে নেওয়া: foil 11 µm, আর clip, তার আর cell মিলে 0.55 Ω। তোমার ফিতার মাপ এই অনুমানগুলোর জায়গা নেয়। কেউ এখনো হাতে করে এটা বানায়নি।"],
+      },
+    ],
+  },
+  en: {
+    title: "Return path",
+    names: {
+      battery: "battery", resistor: "resistor", source: "source", chip: "chip", motor: "motor", brain: "brain", sensor: "sensor", signal: "signal", trace: "trace", ground: "ground", hertz: HERTZ,
+      share: "{n}% returns below the trace", straight: "straight across", under: "below the trace", costs: "what 1 A costs, in mV", wins: { straight: "straight across is cheaper", under: "below the trace is cheaper" },
+      adds: "the slot adds {n} nH", amps: "current", across: "across the slot", sorts: { row: "their holes have become one slot", apart: "there is copper in between", dive: "the motor switch, from below" },
+      square: "square", on_top: "on top", on_under: "on the underside", via_beside: "a ground via beside it", via_far: "the nearest ground via is far away", lifted: "{n} mV away from the brain's ground",
+      grounds: { one: "one ground", cut: "the sensor's current goes a long way round", bridge: "all traces over one bridge" }, cables: { one: "loop of the last signal: the whole cable", each: "loop: as far as the next wire", twist: "loop: the gap between two wires" },
+      vias: "a row of vias whose holes have merged", each_square: "one square: 0.49 mΩ", strip: "10 squares", sheet: "20 cm × 20 cm",
+    },
+    kit: { foil: ["Kitchen foil", "on cardboard"], cell: ["One AA cell", "in a holder"], ohms: ["22 Ω, ten", "red, red, black"], clips: ["Clip leads, three", "join it all"], tools: ["Scissors, ruler", "and tape"], meter: ["Multimeter", "with a 200 mV range"] },
+    learn: [
+      {
+        name: "The way back",
+        title: "How does it come back?",
+        lines: [
+          `This <a href="${BOARD}?en">board</a> has one trace, bent like a U. 1.6 mm below it, on the other side, is a whole sheet of copper: ground. You look from above, through the board. At the very bottom is its edge.`,
+          `From the battery the current goes along the trace, through a resistor, and down into the sheet. <a href="${NODE}?en#learn-3">KCL</a> says: as much as goes out has to come back.`,
+        ],
+        ask: "Which way does it take in the sheet?",
+        options: ["In a thin straight line", "Below the trace", "Spread out"],
+        right: 2,
+        replies: [
+          "No, not in a thin line. Each line is a tenth of the current. As in parallel, every way gets some: the shorter it is, the less R, and the more current.",
+          "No. Each line is a tenth of the current. The way below the trace is almost four times as long, so it has more R and gets little. Most of it takes the short way.",
+          "Right. Each line is a tenth of the current. As in parallel, every way gets some: the shorter it is, the less R, and the more current.",
+        ],
+        remember: "what goes out comes back. A steady current spreads out and takes mostly the short way.",
+      },
+      {
+        name: "Faster",
+        title: "Now the current begins to swing",
+        lines: [
+          `So far the current was steady. Now the source makes it swing to and fro. How often in a second is its <a href="${WAVES}?en">frequency</a>, in Hz.`,
+          "The copper is the same, and so is the trace. Say first: will anything change in the sheet? Then pull the slider slowly to its end.",
+        ],
+        sliders: { quick: "Frequency" },
+        after: ["Now {hertz}. The beads show one half of a swing, while the current goes forwards."],
+        remember: "a quick current comes back right below its trace.",
+        aside: ["From how many Hz is it “quick”?", "The 17% at 0 Hz are those of the spread lines that run so far out. On this board the change begins near 1 kHz and is over at 100 kHz. With another board or another trace these numbers change too. At the 20 kHz of PWM, 93% is below the trace here.", "One line leaves the trace and cuts across even at the end. It stands for the last 4% or so, which never come quite below the trace."],
+      },
+      {
+        name: "Why",
+        title: "Why take the longer way?",
+        lines: [
+          `Below the trace the way is long and narrow, with 11 mΩ, not 1.1 mΩ. But there and back make a <b>loop</b>, like one turn of a coil, with the current's <a href="${MAGNET}?en">magnetic field</a> inside: in the whole dark area, or only in the 1.6 mm between trace and sheet.`,
+          `The more field, <a href="${COIL}?en">the larger L</a>: 209 nH straight across, 119 nH below the trace. When the current changes, so must the field, and that takes volts. The faster, the more:`,
+        ],
+        sliders: { kilo: "Frequency" },
+        after: ["Do not add the two bars, their volts come at different moments. The longer one is the price of a way."],
+        remember: "a slow current takes the least R. A quick one takes the least L, the smallest loop.",
+        aside: ["How is the bar of L worked out?", "V = L × how fast the current changes. When it swings up to 1 A, then in its fastest moment it changes at a rate of 6.28 × frequency in a second. 6.28 is 2 × π, and comes from the sine.", "At 10 kHz that is 62,800 A per second. Straight across: 0.000000209 H × 62,800 = 0.013 V, which is 13 mV.", "The way with the higher price gets less current, as in parallel. So the current moves over little by little."],
+      },
+      {
+        name: "A slot",
+        title: "What if the ground is cut?",
+        lines: [
+          "A quick signal of 1 MHz goes from the source to a chip. Its current comes back below the trace. Now pull the yellow ring down from the upper edge.",
+          "Where you pull, the copper is gone. Such a long cut is called a <b>slot</b>. The current cannot cross it. A bit of copper that is left across it is a <b>bridge</b>.",
+        ],
+        sliders: { slot: "Length of the slot" },
+        after: ["Without the slot this loop has 43.3 nH. Now {extra} nH come on top. Where does that number begin to grow?"],
+        remember: "a slot does harm only when a trace crosses it. Then the return has to go round, and the loop becomes large.",
+        aside: ["And with a bridge below the trace?", "Then there is hardly any harm. Leave 10 mm of copper below the trace in the middle of a slot of 60 mm, and it adds only 0.02 nH."],
+      },
+      {
+        name: "What it costs",
+        title: "What does the slot cost?",
+        lines: [
+          `A <a href="${SWITCH}?en">MOSFET</a> switches on the 1.5 A of a motor within 50 ns. The slot of the last screen, 60 mm long, has added 11.5 nH.`,
+        ],
+        formula: "V = L × change of the current ÷ time",
+        sum: [["11.5 nH × 1.5 A ÷ 50 ns", "= 0.345 V"]],
+        after: [
+          "These volts build up the extra field round the slot, and stand between its two sides. For a moment the right side of the ground is 0.345 V away from the left one. This is <b>ground bounce</b>.",
+          "[cut:With the slot], when a chip on the left sends 0 V, one on the right gets 0.345 V too little or too much. [whole:Without it], the ground is almost still.",
+        ],
+        remember: "when a current is switched on or off across a slot, the ground on its two sides bounces apart.",
+        aside: ["What happens to the trace beside it?", `The field of the large loop goes through it too, like the <a href="${NOISE}?en#learn-8">noise through the air</a>. The pale trace, 10 mm away, gets 0.27 V. Without the slot it would get 0.02 V.`],
+      },
+      {
+        name: "Hidden slots",
+        title: "Slots that nobody drew",
+        lines: [
+          "Hardly anybody draws a slot on purpose. <b>Vias</b> make some: holes lined with copper that join both sides.",
+          "[row:A row of signal vias]: the ground must not touch them. A via of 0.7 mm with 0.3 mm free all round needs a hole of 1.3 mm in it. With one every 1 mm the holes run together.",
+          "[apart:The same vias, one every 2.5 mm]: now there is copper in between, and the current comes straight back.",
+          "[dive:A trace on the underside]: the motor switch from lesson 1 of this step. Its SIGNAL trace goes down into the ground's side, and the copper round it has to go: a slot of 7 mm. It adds only 0.3 nH, against the 11.5 of 60 mm, and is switched only now and then: no harm.",
+        ],
+        remember: "keep vias apart, traces on the ground's side short, and quick traces over whole copper.",
+        aside: ["And if a slot cannot be avoided?", "Then lead the trace round its end. Or leave a bridge in the slot, and lead the trace right over it."],
+      },
+      {
+        name: "Changing sides",
+        title: "When a trace goes to the other side",
+        lines: [
+          "This board has ground on both sides, wherever there is no trace. You see it from above. On the left the trace runs on top, on the right on the underside, and in the middle a via takes it down.",
+          "A quick current comes back in the copper opposite its trace. On the left that is the ground below, on the right the one above. So on its way back it has to change sides too.",
+          "[far:Without a via beside it], it runs to the nearest via that joins both grounds, however far that is, and back again. [beside:With one beside it], it goes down right there.",
+        ],
+        remember: "where a quick trace changes sides, put a ground via beside its via, within 1 or 2 mm.",
+      },
+      {
+        name: "Motor and sensor",
+        title: "A motor and a sensor on one ground",
+        lines: [
+          "A steady current spreads out, and volts fall where it flows, in a sheet too. But only few. One <b>square</b> of copper 35 µm thick, a piece as long as it is wide, has 0.49 mΩ. It is the same for large and small squares: twice as long is twice the R, twice as wide is half of it.",
+          "When all of the motor's 1.5 A crosses one square, 1.5 A × 0.49 mΩ = 0.74 mV fall there.",
+          `A light sensor gives over 1 V and does not notice. But a <a href="${SHUNT}?en">shunt</a> may give only 10 mV. There 0.7 mV make it 7% wrong.`,
+          "Now pull the sensor to a place where its ground is less than 0.2 mV away from the brain's. Then it is less than 2% wrong.",
+        ],
+        remember: "keep a part whose signal is only a few mV out of the way of the motor's current.",
+        aside: ["And with a thin ground trace in place of the sheet?", "A trace 0.5 mm wide and 50 mm long is 100 squares in a row. At 1.5 A, 100 × 0.74 = 74 mV fall there. That is why a whole sheet is so good."],
+      },
+      {
+        name: "One or two",
+        title: "One ground, or two?",
+        lines: [
+          "Many old guides say: one ground for motors, one for sensors, and they meet only near the battery. So the motor's current stays out of the sensors' ground.",
+          "Here a sensor's trace goes to the brain, and a motor sits below.",
+        ],
+        ask: "What do you do?",
+        options: ["Cut the ground", "Leave it whole", "Cut it, with a bridge"],
+        right: 1,
+        replies: [
+          "No. The sensor's trace crosses the cut, so its current comes back all the way round. The advice comes from old audio boards, where all noise was slow.",
+          "Right, that is the usual rule today. A quick current stays below its trace by itself. The motor's steady one takes the short way, so keep the sensor out of it.",
+          "No, not as a rule. It works if every trace goes over the bridge. Texas Instruments names it for boards that need a split, such as very fine scales.",
+        ],
+        remember: "leave the ground whole, and keep motor and sensor in different places.",
+        aside: ["And the motor's own ground wire?", `The Ground lesson gave it one, and <a href="${GROUND}?en#learn-10">for wires</a> that still holds. 1 m of thin wire has 200 mΩ, one square of the sheet 0.49 mΩ. So from the board to the battery the motor keeps a wire of its own.`],
+      },
+      {
+        name: "In a cable",
+        title: "And off the board, in a cable?",
+        lines: [
+          "A cable has no sheet. The current can only come back in a wire that you give it. Here you see the cable from its end: S is a signal.",
+          "[one:One GND at the edge]: the loop of the last signal is as wide as the whole cable. [each:A GND beside each signal]: all loops are small.",
+          `[twist:One pair, twisted]: the loop is smaller still, and <a href="${NOISE}?en#learn-9">what the field does in one turn, the next one undoes</a>.`,
+          "Now you can look at a board and say where the current comes back, and where its way is cut.",
+        ],
+        remember: "on a board or in a cable, give each signal its way back right beside it.",
+        aside: ["And for much quicker signals?", "At hundreds of MHz a trace and its way back together are a thing of its own that has to be measured out. It is called impedance, and it is level C of this course."],
+        sources: [
+          "The currents below the trace, the nH and the mV: worked out by a program of this lesson, not measured. It divides the sheet into small cells of 2.5 mm, each with its R and L. The L of the vias, capacitance and radiation are left out.",
+          `The same test in somebody else's simulation: <a href="${IEEE}">Bruce Archambeault, IEEE EMC Society Newsletter, 2008</a>. His U is 9 × 4 inches, and his trace is much closer to its sheet. His L falls from 845 to 220 nH, that of our program from 768 to 296. The shape of the line is right, and so is where it begins, but at the end ours is too high, because our cells are far larger than the height of his trace.`,
+          `On cutting the ground: <a href="${CLEMSON}">Clemson University</a> says never to do it in general, and to ask an expert first if you think that you need it. <a href="${TI}">Texas Instruments</a> says to keep one ground and place the parts in sections, and to make a bridge if it has to be split.`,
+          "Assumed: the 50 ns of the MOSFET, the 10 mV of the shunt, and where all the parts sit. In the pictures of the row of vias, the change of sides, the cut ground and the cable, the lines of the current are drawn by hand and not computed.",
+        ],
+      },
+    ],
+    practice: [
+      {
+        name: "Choose the way back",
+        ask: "A steady current and one of 1 MHz: which way does each come back?",
+        how: ["The trace is bent like an S, over a whole sheet of ground. A, B and C are three ways. Say which one most of the current takes."],
+        options: ["Both A", "Steady A, 1 MHz B", "Steady B, 1 MHz A", "Steady C, 1 MHz B"],
+        right: 1,
+        replies: [
+          "No. For the steady current A is right, it has the least R. But at 1 MHz the loop between A and the trace is very large, so it has much L.",
+          "Right. The steady current takes the short way with little R, spread out a bit. 1 MHz takes the smallest loop, right below the trace.",
+          "No, the other way round. The steady current takes the short way. The quick one takes the way with the smallest loop.",
+          "No. For 1 MHz B is right. But C goes a long way round and has more R. The steady current has a shorter way.",
+        ],
+      },
+      {
+        name: "Which trace",
+        ask: "Which trace has its way back cut?",
+        how: ["Three traces carry quick signals, with ground below. In the middle is a row of vias whose holes have merged."],
+        options: ["A", "B", "C"],
+        right: 1,
+        replies: [
+          "No. A passes close to the upper end of the row, but does not cross it. The copper below it is whole.",
+          "Right. B goes across the row. Its current has to go round to one end of the row and back again.",
+          "No. C goes round below the row, over whole copper. That is how one avoids a slot.",
+        ],
+      },
+      {
+        name: "How many mV",
+        ask: "How many mV fall in the ground altogether?",
+        how: ["The 3 A of a motor come back in a narrow strip of ground. From the motor to the battery it is 5 squares in a row. Each square has 0.49 mΩ.", "A × mΩ = mV."],
+        unit: "mV",
+        replies: {
+          right: "Right. 3 × 0.49 × 5 = 7.35 mV. A light sensor would not notice, but a shunt that gives 10 mV would be almost entirely wrong.",
+          volts: "No, that is in V. The answer is in mV: × 1000.",
+          ohms: "No, that is in mΩ. It still has to be multiplied by 3 A.",
+          one: "No, that is for one square. There are five.",
+          wrong: "No. 3 A × 0.49 mΩ, and then × 5.",
+          empty: "Write a number.",
+        },
+      },
+      {
+        name: "Which cure",
+        title: "Mend the slot",
+        lines: ["The trace of a quick signal goes across a row of vias. Their holes in the ground have become one slot, so its loop is large. When a motor nearby is switched, its field goes through this loop, and the signal gets a spike."],
+        ask: "What do you do?",
+        options: ["Make the trace wider", "Set the vias further apart", "Cut the ground along the row"],
+        right: 1,
+        replies: [
+          "No. A wider trace has less R of its own, but the current still has to come back round the slot. The loop stays as large.",
+          "Right. Now there is copper between the holes, so the current comes back right below the trace. Leading the trace round the row would do as well.",
+          "No, that makes the slot even longer. The current would have to go round still further.",
+        ],
+      },
+    ],
+    build: [
+      {
+        name: "What you need",
+        title: "A ground of kitchen foil",
+        lines: [
+          "Foil and a meter show where a steady current comes back. A quick one needs a scope.",
+          `<b>Your meter needs 200 mV:</b> 200m on its dial, <a href="${METER}">with steps of 0.1 mV</a>. One that finds its range by itself is fine if it shows mV.`,
+          "Is 2 V its smallest range? Then you can measure only in Build 2 and 6. The rest you read here: computed, not measured.",
+        ],
+        warning: "Only one AA cell, alkaline or NiMH, never lithium. Never foil straight from + to −, it would get very hot: the resistors are always in between. Put the cell in only to measure. Foil can cut you.",
+        ticks: ["Foil, cardboard 30 × 25 cm, tape, scissors, knife, ruler, pen.", "Ten resistors of 22 Ω (red, red, black).", "One AA cell in a holder, three clip leads, a multimeter."],
+      },
+      {
+        name: "One square",
+        title: "First one square of your foil",
+        lines: ["Ten resistors side by side: 22 ÷ 10 = 2.2 Ω. With cell and clips about 2.75 Ω, so 1.5 ÷ 2.75 ≈ 0.5 A. They get warm, not hot."],
+        ticks: [
+          "Twist the legs of all ten together at each end.",
+          "Tape 2 cm × 26 cm of foil to cardboard, with marks 3 cm from each end: 20 cm between, 10 squares.",
+          "Clip in a row: red wire of the holder, resistors, strip, black wire. Bite foil with its cardboard, or it tears.",
+          "Black lead in COM, red in VΩmA, dial to 200m. Cell in, probes gently on the two marks.",
+          "Swap the probes, measure again, take the cell out.",
+        ],
+        after: ["Swapped probes give a −. Leave it out for the mean: 14.4 from 14.3 and −14.5. The page divides it by 10."],
+        ask: "Mean of 10 squares",
+        unit: "mV",
+        replies: {
+          right: "Well done. Divided by 10, that is one square of your foil. From now on the page computes with it.",
+          volts: "That seems to be in V. Multiply by 1000 and write mV.",
+          low: "That is very little. Is the cell new? Are the legs twisted tightly? Do the clips touch the foil?",
+          high: "That is much. Are the probes on the marks and not on the clips? Is the foil torn somewhere?",
+          turned: "Write it without the −. It appears when the probes are the other way round.",
+          wrong: "It cannot be so much. Is the dial on 200m? Is the number in mV?",
+          empty: "Write a number.",
+        },
+        aside: ["Why so much more than copper's 0.49 mΩ?", "Foil is three times as thin as the copper of a board, and aluminium has more R of its own. So one square has about 2.6 mΩ. With 10 squares and about 0.55 A: 10 × 2.6 × 0.55 ≈ 14 mV. With thicker foil it is less."],
+      },
+      {
+        name: "The sheet",
+        title: "Now a wide sheet",
+        lines: ["20 cm × 20 cm of foil: this is your ground. Both clips sit on its left edge, 12 cm apart, like the two ends of the U. You will measure in three places, each time over 4 cm from top to bottom."],
+        ticks: [
+          "Cut 20 cm × 20 cm of foil and tape it down along the left edge of the cardboard.",
+          "Make six marks with a pen: 8 and 12 cm from the top, and 2, 10 and 18 cm from the left edge.",
+          "Take the strip away. Its two clips go to the left edge, 4 and 16 cm from the top. Bite foil and cardboard together.",
+        ],
+        ask: "Where are the most mV?",
+        options: ["On the left", "In the middle", "On the right", "The same everywhere"],
+        right: 0,
+        replies: [
+          "Right, our sum says so too. The short way is on the left, and there the current is dense. Measure it on the next screen.",
+          "No. To get to the middle the current has to go a longer way, so there is less of it. It is densest on the left, on the short way between the clips.",
+          "No. On the right there is the least, for that way is the longest. It is densest on the left, on the short way between the clips.",
+          "No. The current spreads, but not evenly. It is densest on the left, on the short way between the clips.",
+        ],
+      },
+      {
+        name: "Measure",
+        title: "Where is the current dense?",
+        lines: ["Measure each pair twice, once with swapped probes, and take the mean. “0.46 square”: the volts of 0.46 of a square that all the current crosses."],
+        ticks: ["Cell in. The left pair, twice.", "The middle pair, twice.", "The right pair, twice.", "Take the cell out."],
+        sum: [["One square of your foil", "{one} mV"], ["Left: 0.46 square", "× {one} = {left} mV"], ["Middle: 0.14 square", "× {one} = {middle} mV"], ["Right: 0.06 square", "× {one} = {right} mV"]],
+        after: ["On the right 0.0 is fine too: one step is 0.1."],
+        remember: "more mV means a denser current.",
+        aside: ["Where does 0.46 square come from?", "The program that worked out the boards of Learn has worked out this sheet too. It cannot be done by hand, because the current spreads."],
+      },
+      {
+        name: "Cut, with a bridge",
+        title: "A slot, but with a bridge",
+        lines: ["You cut a slot from the left edge, 16 cm long and 10 cm from the top. But you leave 2 cm of foil in it, from 3 to 5 cm from the edge. That is the bridge."],
+        ticks: [
+          "The cell is out. Cut from the edge to 3 cm. Then from 5 to 16 cm, slowly, with a sharp knife or the tip of the scissors.",
+          "The two sides of the cut must not touch anywhere: push the foil 1 mm apart.",
+          "Put the cell in and measure the pair on the left, twice.",
+          "Take the cell out.",
+        ],
+        sum: [["Before: 0.46 square", "× {one} = {left} mV"], ["With the bridge: 1.04", "× {one} = {bridged} mV"]],
+        after: ["A little more than twice, because all of the current now goes through the narrow bridge. But its way is still short."],
+      },
+      {
+        name: "Cut the bridge",
+        title: "Now cut the bridge too",
+        lines: ["Only 2 cm more. First answer below, then cut."],
+        ticks: ["Cell out. Cut the bridge, push its sides apart.", "Put the cell in and measure the pair on the left, twice.", "Take the cell out."],
+        ask: "How many mV are there on the left now, compared with the whole sheet?",
+        options: ["About the same", "About twice as many", "8 to 9 times as many"],
+        right: 2,
+        replies: [
+          "No, 8 to 9 times as many. The two probes now stand on two sides of the slot. The current has to go 16 cm to the right and back again, and the mV of all that way lie between them.",
+          "No, 8 to 9 times as many. With the bridge it was a little more than twice. Now the current has to go 16 cm to the right and back again, and the mV of all that way lie between the probes.",
+          "Right. The two probes now stand on two sides of the slot. The current has to go 16 cm to the right and back again, and the mV of all that way lie between them.",
+        ],
+        after: ["Computed: {count} squares × {one} = {after}"],
+        remember: "a bridge of 2 cm decides whether the way back is short or huge, for slow currents and quick ones.",
+        aside: ["Can one see the quick current with a scope?", "Yes. Lay a wire like a U a little above the sheet, give it a signal of some MHz, and move a small coil on the scope's probe over the sheet. The coil shows more volts near the wire, and next to nothing in the middle of the U. How many volts, we have not computed."],
+        sources: ["All mV are computed, with aluminium of 0.029 Ω (1 m, 1 mm²). Assumed: foil of 11 µm, and 0.55 Ω for clips, leads and cell. What you measured on your strip takes the place of these. Nobody has built this by hand yet."],
+      },
+    ],
+  },
+};

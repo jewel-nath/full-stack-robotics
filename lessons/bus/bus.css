@@ -1,0 +1,64 @@
+/* The pictures of this lesson. The line of a message is in ../drawing/frames.css, wires and real parts in ../drawing/drawing.css. */
+
+.picture .bus-word { font-size: 26px; font-variant-numeric: tabular-nums; }
+.picture .bus-word.small { font-size: 24px; }
+.picture .bus-word.large { font-size: 33px; font-weight: 700; }
+.picture .bus-word.huge { font-size: 64px; font-weight: 700; }
+.picture .bus-word.bit { font-size: 31px; font-weight: 700; }
+.picture .bus-word.pale { fill: var(--quiet); font-weight: 500; }
+.picture .bus-word.on-dark { fill: var(--paper); }
+.picture .bus-word.on-paper { paint-order: stroke; stroke: var(--paper); stroke-width: 8px; stroke-linejoin: round; }
+.wire.thin { stroke-width: 9; }
+.casing.thin { stroke-width: 19; }
+
+/* parts and their pins */
+.leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.chip-body, .part-body { fill: var(--thing); }
+.part-body.meant { stroke: var(--lit); stroke-width: 9; }
+.chip-mark, .chip-plate { fill: var(--thing-dark); }
+.picture .chip-name { fill: var(--paper); font-size: 29px; font-weight: 700; }
+.picture .chip-reads { fill: var(--paper); font-size: 38px; font-weight: 700; }
+[data-feels="noticed"] .chip-plate { fill: var(--lit); }
+.picture [data-feels="noticed"] .chip-reads { fill: var(--ink); }
+.pin-dot { fill: var(--metal); stroke: var(--paper); stroke-width: 3; }
+.joint-dot { fill: var(--ink); }
+
+/* where a reader looks */
+.look-dot { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.look-stem { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 3 7; stroke-linecap: round; }
+.span-line { fill: none; stroke: var(--ink); stroke-width: 4; }
+
+/* what takes how long */
+.volts-line { fill: none; stroke-width: 6; stroke-linejoin: round; }
+.rise-bar, .race-bar { fill: var(--thing); }
+.rise-bar.over { fill: var(--danger); }
+.race-start { stroke: var(--ink); stroke-width: 4; }
+.byte-box { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.byte-box.sent { fill: var(--thing); }
+.analyzer-screen { fill: var(--stage); stroke: var(--thing); stroke-width: 10; }
+
+/* a letter by hand: a box for each beat */
+.beat-box { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.beat-box[data-level="1"] { fill: var(--lit); }
+.beat-box[data-level="0"] { fill: var(--thing-pale); }
+.beat-now { fill: var(--ink); }
+
+/* on the table */
+.bench .away { display: none; }
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench:not(.gathering) :is(.kit, .far), .gathering .hole-name { display: none; } /* the far end of the board is outside the picture */
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.picture .what-for { fill: var(--quiet); font-size: 22px; }
+.picture .leg-name { fill: var(--paper); font-size: 17px; font-weight: 700; }
+
+@media (max-width: 940px) {
+  .picture .bus-word { font-size: 28px; }
+  .picture .bus-word.small { font-size: 26px; }
+  .picture .bus-word.large { font-size: 35px; }
+  .picture .leg-name { display: none; } /* too small there, and the text names the holes */
+  .picture .kit text { font-size: 28px; }
+  .picture .kit .what-for { font-size: 25px; }
+  .picture .gathering .rail-sign { font-size: 32px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+}

@@ -1,0 +1,21 @@
+/* A corridor whose places look alike, and a robot's belief as a bar above each: corridor.js. */
+
+.hall-wall { fill: var(--paper); }
+.hall-seams { fill: none; stroke: var(--metal); stroke-width: 2; stroke-dasharray: 5 7; }
+.hall-edge { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.hall-door { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; }
+.hall-door.painted { fill: color-mix(in srgb, var(--sand) 35%, var(--paper)); stroke-dasharray: 7 5; }
+.hall-knob { fill: var(--sand-dark); }
+.hall-bar { fill: color-mix(in srgb, var(--robot) 42%, var(--stage)); stroke: var(--robot); stroke-width: 2; }
+.hall-bar.fit { fill: var(--thing-pale); stroke: var(--thing); }
+.bar-foot { fill: none; stroke: var(--ink); stroke-width: 3; }
+.picture .bar-word { font-size: 23px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--stage); stroke-width: 9px; stroke-linejoin: round; }
+.say-plate rect { fill: var(--thing); }
+.picture .say-plate text { fill: var(--paper); font-size: 25px; font-weight: 700; }
+.say-plate.on rect { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.picture .say-plate.on text { fill: var(--ink); }
+
+@media (max-width: 940px) {
+  .picture .bar-word { font-size: 27px; }
+  .picture .say-plate text { font-size: 28px; }
+}

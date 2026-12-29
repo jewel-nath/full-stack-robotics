@@ -1,0 +1,113 @@
+/* The pictures of this lesson. The open chip and its pin are in ../drawing/inside.css, rows of bits in bits.css, lines of a program in code.css, the strip of volts in bands.css. */
+
+.text code:not(.listing) { white-space: nowrap; }
+.text .listing { display: block; padding: 10px 14px; overflow-x: auto; background: var(--stage); border-radius: 8px; font-size: 15px; line-height: 1.5; white-space: pre; }
+.stack-picture .away, .bench .away { display: none; }
+
+.picture .micro-word { font-size: 26px; font-variant-numeric: tabular-nums; }
+.picture .micro-word.small { font-size: 23px; }
+.picture .micro-word.strong { font-weight: 700; }
+.picture .micro-word.large { font-size: 34px; font-weight: 700; }
+.picture .micro-word.huge { font-size: 54px; font-weight: 700; }
+.picture .micro-word.quiet { fill: var(--quiet); }
+.picture .micro-word.on-dark { fill: var(--paper); }
+.picture .micro-word.danger { fill: var(--danger); }
+.picture .micro-word.code { font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace; }
+.micro-wire { fill: none; stroke: var(--loose); stroke-width: 11; stroke-linejoin: round; stroke-linecap: round; }
+
+/* one line in four steps */
+.step-face, .count-face, .slot-face { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.slot-face { stroke: var(--thing); }
+.count-face { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+:is(.step-row.lit .step-face, .count-face.lit) { fill: var(--lit); stroke: var(--ink); }
+.chip-face { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+
+/* one beat, and the way of light */
+.beat-line { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.beat-span, .beat-hand { fill: none; stroke: var(--ink); stroke-width: 3; }
+.beat-hand { stroke-dasharray: 7 7; }
+.beat-light { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.beat-trace { fill: none; stroke: var(--lit); stroke-width: 9; stroke-linecap: round; }
+.tables path { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; stroke-linejoin: round; }
+
+/* a register and what it reaches */
+.bit-reach { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 8 7; }
+.pin-inside.too-much .pin-box { stroke: var(--danger); stroke-width: 9; }
+.load-bar { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.load-bar.over { stroke: var(--danger); stroke-width: 5; }
+.load-bar.far { fill: var(--danger); stroke: var(--danger); }
+.limit-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 9 7; }
+.job-face { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.act-lit { fill: var(--lit); }
+.job-line { fill: none; stroke: var(--line); stroke-width: 5; }
+.job-line.lit { stroke: var(--ink); stroke-width: 8; }
+
+/* machines beside the program */
+.work-face { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.work-row.lit .work-face { fill: var(--power); stroke: var(--ink); stroke-width: 3; }
+.work-bar { fill: var(--stage); stroke: var(--line); stroke-width: 2; }
+.work-done { fill: var(--loose); }
+.work-cell { fill: var(--paper); stroke: var(--thing); stroke-width: 2.5; }
+.work-cell.full, .work-byte { fill: var(--thing); }
+.work-cell.on { fill: var(--lit); }
+.work-byte { stroke: var(--paper); stroke-width: 2; }
+
+/* the switchboard, and the way from power-on */
+.matrix-face { fill: var(--thing); }
+.matrix-dot { fill: var(--loose); }
+.signal-face, .start-face { fill: var(--paper); stroke: var(--thing); stroke-width: 3; }
+.route { fill: none; stroke: var(--robot); stroke-width: 12; stroke-linejoin: round; stroke-linecap: round; }
+.route.stops { stroke: var(--loose); stroke-dasharray: 4 18; }
+.leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.leg.used { fill: var(--lit); stroke: var(--ink); }
+.start-way { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.start-box.lit .start-face { fill: var(--lit); stroke: var(--ink); }
+
+/* a wire that only resistors hold */
+.side-face { fill: var(--thing); }
+.side-pull { fill: none; stroke: var(--sand); stroke-width: 6; stroke-linejoin: round; }
+.side-pull.outside { stroke: var(--ink); }
+.level-tip { fill: var(--ink); }
+.time-bar { fill: none; stroke: var(--loose); stroke-width: 6; stroke-linecap: round; }
+.time-mark { fill: none; stroke: var(--ink); stroke-width: 4; }
+.time-dot { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.robot-floor { fill: none; stroke: var(--sand-dark); stroke-width: 7; }
+.flash-face { fill: var(--thing); }
+.flash-face.hurt { fill: var(--danger); }
+
+
+/* what a board writes */
+.monitor-face { fill: var(--thing-dark); }
+.picture .monitor-line { fill: var(--paper); font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace; font-size: 29px; }
+.picture .monitor-name { fill: var(--metal); font-size: 23px; }
+
+/* on the table */
+.bench .kit :is(.meter-mark, .rail-sign), .bench .thing-far .far { display: none; }
+.own-board { fill: var(--thing); }
+.own-chip { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.usb-plug { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.usb-cable { fill: none; stroke: var(--thing-dark); stroke-width: 15; }
+.usb { transition: transform 0.4s; }
+.can-leg.thin { stroke-width: 4; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 15px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+@keyframes here { from { r: 12px; } to { r: 16px; } }
+.sign-wire { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.ground-sign path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.sign-meter { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.beat-cell { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.beat-cell.odd { fill: var(--power); }
+.kit-wire { fill: none; stroke: var(--loose); stroke-width: 7; stroke-linecap: round; }
+.picture .kit-word { font-size: 25px; font-weight: 700; }
+.picture .kit-for { fill: var(--quiet); font-size: 22px; }
+
+@media (max-width: 940px) {
+  .picture .micro-word { font-size: 28px; }
+  .picture .micro-word.small, .picture .band-name { font-size: 28px; }
+  .picture .micro-word.large { font-size: 35px; }
+  .picture .micro-word.huge { font-size: 54px; }
+  .picture .monitor-name, .picture .kit-word { font-size: 27px; }
+  .picture .kit-for { font-size: 28px; }
+  .picture .bench .hole-name { font-size: 21px; }
+  .picture .bench .digits.unit { font-size: 29px; }
+}

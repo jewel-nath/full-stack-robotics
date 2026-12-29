@@ -1,0 +1,56 @@
+/* The pictures of this lesson. Wires, strips, real parts and papers are in ../drawing/. */
+
+.picture .level-word { font-size: 27px; }
+.picture .level-word.small { font-size: 24px; font-weight: 600; }
+.picture .level-word.large { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .level-word.on-dark { fill: var(--paper); }
+.picture .level-word.danger { fill: var(--danger); }
+.room-mark { fill: none; stroke: var(--ink); stroke-width: 9; }
+.way-mark { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.leak-way { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; }
+.wall-cable path { fill: none; stroke: var(--thing); stroke-width: 26; stroke-linecap: round; }
+.speaker-box { fill: var(--thing); }
+.speaker .lever { stroke: var(--metal); }
+.meter-ring { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.sign-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.sign-joint { fill: var(--ink); }
+.sign-wire { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.small-brain { fill: var(--thing); }
+
+/* the brain on the first screen */
+.leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.chip-body { fill: var(--thing); }
+.chip-mark, .chip-plate { fill: var(--thing-dark); }
+.picture .chip-name { fill: var(--paper); font-size: 30px; font-weight: 700; }
+.picture .chip-reads { fill: var(--paper); font-size: 27px; font-weight: 700; }
+[data-feels="noticed"] .chip-plate { fill: var(--lit); }
+.picture [data-feels="noticed"] .chip-reads { fill: var(--ink); }
+
+/* on the table */
+.bench .away { display: none; }
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench:not(.gathering) .kit, .gathering .built, .bench:not(.gathering) .far, .gathering .hole-name { display: none; } /* the far end of the board is outside the picture */
+.one-out .cell:first-of-type { opacity: 0.12; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.knob-cap { fill: var(--thing); }
+.knob-mark { fill: none; stroke: var(--paper); stroke-width: 7; stroke-linecap: round; }
+.knob-can { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.knob-neck { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.knob-legs { fill: none; stroke: var(--metal-dark); stroke-width: 6; stroke-linecap: round; }
+.picture .what-for { fill: var(--quiet); font-size: 22px; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+.picture .leg-name { fill: var(--paper); font-size: 17px; font-weight: 700; }
+
+@media (max-width: 940px) {
+  .picture .level-word.small { font-size: 27px; }
+  .picture .leg-name { display: none; } /* too small there, and the text names the holes */
+  .picture .kit text { font-size: 29px; }
+  .picture .kit .what-for { font-size: 26px; }
+  .picture .gathering .rail-sign { font-size: 32px; }
+  .gathering .meter-mark { font-size: 28.5px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+  .picture .table text { font-size: 28px; }
+}

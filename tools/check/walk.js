@@ -57,7 +57,8 @@ function look({ win, doc, width, height }) {
   const faults = [];
   const text = doc.querySelector(".text");
   if (doc.documentElement.scrollWidth > width) faults.push(`the page is ${doc.documentElement.scrollWidth} px wide`);
-  if (/undefined|NaN|[{}[\]]/.test(text.innerText)) faults.push("broken words");
+  const words = [...text.querySelectorAll("code")].reduce((all, one) => all.replace(one.innerText, ""), text.innerText); // a program may have brackets
+  if (/undefined(?! behaviour)|NaN|[{}[\]]/.test(words)) faults.push("broken words");
   const [pane, next] = [doc.querySelector(".words"), doc.querySelector(".next").getBoundingClientRect()];
   if (next.top < 0 || next.bottom > height + 1) faults.push("the button to go on is out of sight");
   const teaches = doc.querySelector(".parts .open").dataset.part === "learn"; // its text has to fit on a laptop too, the others may go on below its edge
@@ -72,13 +73,13 @@ function look({ win, doc, width, height }) {
   if (row.scrollWidth > row.clientWidth + 1) faults.push(`the row of buttons is ${row.scrollWidth - row.clientWidth} px too wide`);
   if (/\[object/.test(doc.querySelector(".picture").textContent)) faults.push("a part of the picture is missing");
   const stage = doc.querySelector(".picture").getBoundingClientRect();
-  const words = [...doc.querySelectorAll(".layer.shown text")].filter((one) => one.textContent && seen(one) && !one.closest("[aria-hidden]:not(.names)"))
+  const written = [...doc.querySelectorAll(".layer.shown text")].filter((one) => one.textContent && seen(one) && !one.closest("[aria-hidden]:not(.names)"))
     .map((one) => ({ one, name: `"${one.textContent}"`, box: one.getBoundingClientRect() })).filter(({ box }) => box.width);
-  words.forEach(({ one, name, box }, n) => {
+  written.forEach(({ one, name, box }, n) => {
     if (box.left < stage.left - 1 || box.right > stage.right + 1 || box.top < stage.top - 8 || box.bottom > stage.bottom + 8) faults.push(`${name} leaves the picture`);
     const size = parseFloat(win.getComputedStyle(one).fontSize) * (one.getScreenCTM()?.a || 1);
     if (Math.abs(size) < (height < 700 ? 8 : 11)) faults.push(`${name} is only ${Math.abs(size).toFixed(1)} px high`);
-    for (const { one: other, name: its, box: next } of words.slice(n + 1)) {
+    for (const { one: other, name: its, box: next } of written.slice(n + 1)) {
       const across = Math.min(box.right, next.right) - Math.max(box.left, next.left);
       const down = Math.min(box.bottom, next.bottom) - Math.max(box.top, next.top) - Math.min(box.height, next.height) * 0.3;
       const printed = [one, other].every((word) => word.matches(".rail-sign, .hole-name")); // on a breadboard they stand as close as on a real one

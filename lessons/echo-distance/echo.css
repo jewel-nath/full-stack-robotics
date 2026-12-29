@@ -1,0 +1,88 @@
+/* The pictures of this lesson. What leaves is full ink, what comes back is hollow. What only seems to be there is dashed. */
+
+.call { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.echo-edge { fill: none; stroke: var(--ink); stroke-width: 9; stroke-linecap: round; }
+.echo { fill: none; stroke: var(--paper); stroke-width: 4; stroke-linecap: round; }
+.way-out { fill: var(--ink); }
+.way-back { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.drowned, .blind { fill: var(--loose); stroke: var(--ink); stroke-width: 3; }
+.blind { opacity: 0.35; stroke: none; }
+.ghost { fill: var(--stage); stroke: var(--ink); stroke-width: 3; stroke-dasharray: 9 7; }
+.time-lane, .chart-line-thin { fill: none; stroke: var(--ink); stroke-width: 3; }
+.sweep { fill: none; stroke: var(--quiet); stroke-width: 2.5; }
+.link { fill: none; stroke: var(--quiet); stroke-width: 3; stroke-dasharray: 3 8; stroke-linecap: round; }
+.by-robot .distance path { stroke: var(--robot); stroke-width: 9; }
+.picture .riddle { font-size: 90px; font-weight: 700; }
+
+/* those who ask, and what answers */
+.bat-wing { fill: var(--thing); }
+.bat-body { fill: var(--thing-dark); }
+.bat-eye { fill: var(--paper); }
+.moth-wing { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.moth-body { fill: var(--metal-dark); }
+.moth-feeler { fill: none; stroke: var(--metal-dark); stroke-width: 2.5; stroke-linecap: round; }
+.module-board { fill: var(--thing); }
+.module-eye { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.puck-head { fill: var(--thing-dark); }
+.puck-slit { fill: var(--metal); }
+
+/* a thunderstorm */
+.cloud { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.bolt { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.bolt.over { fill: none; stroke-dasharray: 5 6; }
+.flash { fill: var(--paper); }
+.house { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.house-door { fill: var(--thing); }
+
+/* one ruler for what is and for what the sensor says */
+.bar-true { fill: var(--ink); }
+.bar-read { fill: var(--robot); }
+.cone { fill: var(--thing-pale); }
+.curtain { fill: none; stroke: var(--sand-dark); stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+
+/* light */
+.glow { fill: color-mix(in srgb, var(--lit) var(--bright, 0%), var(--thing-dark)); stroke: var(--ink); stroke-width: 4; }
+.pointer { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.dial { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.hand-out, .hand-back { fill: none; stroke: var(--ink); stroke-width: 10; stroke-linecap: round; }
+.hand-back { stroke-width: 6; stroke-dasharray: 11 10; }
+.lag { fill: var(--robot-pale); stroke: var(--robot); stroke-width: 3; }
+.wave-out, .wave-in { fill: none; stroke: var(--ink); stroke-width: 6; }
+.wave-in { stroke-width: 4; stroke-dasharray: 11 9; }
+.beam { fill: none; stroke: var(--ink); stroke-width: 4; }
+.sight { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 10 8; }
+.triangle { fill: var(--robot-pale); }
+.film { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.spot-now { fill: var(--ink); }
+.behind { fill: var(--robot); }
+.cell { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.cell.lit { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.triangle.outside { fill: var(--thing-pale); }
+.shift { fill: none; stroke: var(--robot); stroke-width: 10; }
+.lens { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.map-dots { fill: none; stroke: var(--robot); stroke-width: 8; stroke-linecap: round; }
+.map-box { fill: var(--thing-pale); stroke: var(--line); stroke-width: 2; }
+
+/* the two pairs of sides with one ratio, in the colours of their triangles */
+.pair-in, .pair-out { padding: 0 0.3em; border-radius: 6px; background: var(--robot-pale); }
+.pair-out { background: var(--thing-pale); }
+
+.tells { stroke: none; }
+.tells.pair-in { fill: var(--robot-pale); }
+.tells.pair-out { fill: var(--thing-pale); }
+.picture .on-pair { stroke: none; }
+
+/* the tray, and thumb and eyes */
+.tray-water { fill: var(--thing-pale); stroke: var(--line); stroke-width: 3; }
+.tray-rim { fill: none; stroke: var(--metal-dark); stroke-width: 10; stroke-linejoin: round; stroke-linecap: round; }
+.jug { fill: var(--paper); stroke: var(--line); stroke-width: 4; stroke-linejoin: round; }
+.towel { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.towel-lines { fill: none; stroke: var(--metal); stroke-width: 6; }
+.lift { fill: none; stroke: var(--ink); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.own-eye { stroke: var(--quiet); stroke-width: 3; }
+.thumb-top { fill: var(--paper); stroke: var(--quiet); stroke-width: 5; }
+.sight.shut { opacity: 0.35; }
+
+@media (max-width: 940px) {
+  .picture .kit-job { font-size: 29px; }
+}

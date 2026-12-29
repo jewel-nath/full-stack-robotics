@@ -1,0 +1,52 @@
+/* The pictures of this lesson. The screw itself, bars and weights are in ../drawing/drawing.css. */
+
+/* a joint that is cut open */
+.plate { fill: color-mix(in srgb, var(--metal) 40%, var(--paper)); stroke: var(--metal-dark); stroke-width: 2.5; }
+.split-washer { fill: var(--metal); stroke: var(--thing-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.nylon-ring { fill: var(--paper); stroke: var(--thing-dark); stroke-width: 2; }
+.glue { fill: var(--robot); }
+.sleeve { fill: var(--metal); stroke: var(--thing-dark); stroke-width: 2.5; }
+.crushed { fill: var(--danger); opacity: 0.55; }
+.cover { fill: var(--stage); }
+.brass { fill: var(--power); stroke: var(--sand-dark); stroke-width: 2.5; }
+.knurls { fill: none; stroke: var(--sand-dark); stroke-width: 2.5; }
+.insert-hole { fill: var(--stage); stroke: var(--sand-dark); stroke-width: 2; }
+.slot-open { fill: var(--stage); stroke: var(--line); stroke-width: 2; }
+
+/* a slope of paper round a rod */
+.paper-slope { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.slope-edge { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the hand on its key, and where its work goes */
+.hex-key { fill: none; stroke: var(--thing-dark); stroke-width: 26; stroke-linecap: round; }
+.hex-end { fill: var(--thing-dark); }
+.work-part { stroke: var(--sand-dark); stroke-width: 3; fill: var(--sand); }
+.work-part.thread { fill: color-mix(in srgb, var(--sand) 55%, var(--paper)); }
+.work-part.pull { fill: var(--thing); stroke: var(--thing-dark); }
+.work-lead { fill: none; stroke: var(--ink); stroke-width: 3; }
+.work-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.picture .part-percent { font-size: 34px; font-weight: 700; }
+.picture .part-percent.light { fill: var(--paper); }
+
+/* what is left after so many shakes */
+.drawn.bare { stroke: var(--loose); stroke-dasharray: 14 10; stroke-linecap: butt; }
+.drawn.helped { stroke: var(--thing); }
+
+/* the label on a bag */
+.bag-label { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.label-box { fill: transparent; }
+.label-box.taken { fill: var(--lit); }
+.picture .label-word { font-size: 58px; font-weight: 700; }
+.picture .chart-word.quiet { fill: var(--quiet); font-size: 23px; }
+
+/* the table */
+.card { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.card.back { fill: color-mix(in srgb, var(--sand) 78%, var(--ink)); }
+.cushion { fill: var(--thing-pale); stroke: var(--line); stroke-width: 3; }
+.bag-string { fill: none; stroke: var(--loose); stroke-width: 5; }
+.turn-mark { fill: none; stroke: var(--paper); stroke-width: 6; stroke-linecap: round; }
+.iron-tip { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; stroke-linejoin: round; }
+
+@media (max-width: 760px) {
+  .picture .chart-word.quiet { font-size: 27px; }
+}

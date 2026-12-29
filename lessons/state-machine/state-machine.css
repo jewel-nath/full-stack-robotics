@@ -1,0 +1,42 @@
+/* The pictures of this lesson. States, plates of numbers, the board and what it prints are in ../two-jobs/two-jobs.css, the lanes in ../drawing/jobs.css. */
+
+.guessing .later { display: none; } /* what would tell the answer */
+.text:has(.options):has(.later) { display: flex; flex-direction: column; align-items: flex-start; } /* and then it stands below the reply */
+.text:has(.options) p:has(> .later) { order: 1; align-self: stretch; }
+.text:has(.options):has(.later) :is(.remember, .fold) { order: 2; }
+
+/* flags */
+.value-box.lit { fill: var(--lit); }
+.picture .code-name { font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace; font-size: 26px; }
+.picture .flag-value { font-size: 30px; font-weight: 700; }
+.picture .small-word { font-size: 25px; paint-order: stroke; stroke: var(--stage); stroke-width: 8px; stroke-linejoin: round; }
+.combination { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.combination.nonsense { fill: var(--stage); stroke: var(--loose); stroke-dasharray: 7 7; }
+.combination.here { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.flag-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.flag-dot.on { fill: var(--ink); }
+
+/* the table */
+.cell { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.cell.open { stroke: var(--ink); stroke-width: 4; }
+.cell.open.lit { fill: var(--lit); }
+.picture .cell-word { font-size: 25px; }
+.picture .row-name { font-size: 27px; font-weight: 700; }
+.open-cell:focus-visible .cell { stroke-width: 7; }
+
+/* ways */
+.knows-area { fill: var(--robot); }
+.slows-area { fill: var(--robot-pale); stroke: var(--robot); stroke-width: 2; }
+.room-line, .crash-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 12 9; }
+.crash-line { stroke: var(--danger); }
+.picture .group-name { font-size: 28px; font-weight: 700; }
+
+/* the restart, and the gripper */
+.step-box { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.step-box.lit { fill: var(--lit); stroke: var(--ink); }
+.jaw { fill: var(--robot); }
+.jaw-rail { fill: var(--thing); }
+
+@media (max-width: 940px) {
+  .picture :is(.small-word, .code-name, .cell-word, .step-word) { font-size: 28px; }
+}

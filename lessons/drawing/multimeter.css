@@ -57,6 +57,7 @@
   .picture .multimeter:not(.large) .meter-mark { font-size: 26px; }
   .picture .multimeter:not(.large) .meter-mark.small { display: none; }
   .picture .multimeter:not(.large) .on > .meter-mark.small { display: inline; font-size: 26px; }
+  .picture .multimeter.milli .meter-mark.number { transform: translateX(12px); } /* else its first digit is off the meter */
   .picture .inside-word { font-size: 27px; }
   .picture .inside-title { font-size: 28px; }
   .picture .inside-lead { font-size: 25px; }

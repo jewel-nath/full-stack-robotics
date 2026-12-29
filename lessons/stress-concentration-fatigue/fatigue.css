@@ -1,0 +1,41 @@
+/* The pictures of this lesson. Bars, weights and arrows are in ../drawing/drawing.css. */
+
+.hole { fill: var(--stage); stroke: var(--line); stroke-width: 3; }
+.way { fill: none; stroke: var(--thing); stroke-width: 4; stroke-linecap: round; }
+.look-here { fill: none; stroke: var(--ink); stroke-width: 4; }
+.crack { fill: var(--danger); fill-opacity: 0; stroke: var(--danger); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* the broken face: smooth where the crack crept, grains where the rest snapped */
+.crept { fill: var(--paper); }
+.rings { fill: none; stroke: var(--loose); stroke-width: 3; }
+.snapped { fill: var(--metal); }
+.grains { fill: var(--loose); }
+.face-edge { fill: none; stroke: var(--ink); stroke-width: 4; }
+
+.picture .half-word { paint-order: stroke; stroke: var(--paper); stroke-width: 7px; font-size: 22px; fill: var(--quiet); } /* the line between two steps */
+
+/* two rulers, one even and one that goes by tens */
+.ruled { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.ruled-marks { fill: none; stroke: var(--ink); stroke-width: 4; }
+.chart-dot.first { fill: var(--ink); stroke: none; }
+
+.day { fill: var(--robot); stroke: var(--line); stroke-width: 2; }
+
+.bears-once { fill: var(--thing); }
+.bears-often { fill: var(--robot); }
+.picture .row-value { fill: var(--paper); font-size: 26px; font-weight: 700; }
+
+/* the table with strip and clips */
+.strip-paper { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.pencil-marks { fill: none; stroke: var(--ink); stroke-width: 4; }
+.tape { fill: var(--sand); fill-opacity: 0.75; stroke: var(--sand-dark); stroke-width: 2; }
+.clip-wire { fill: none; stroke: var(--metal-dark); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.clip-wire.inner { stroke: var(--ink); }
+.lens { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.frame-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.count-bar { fill: var(--thing); }
+@media (max-width: 940px) {
+  .picture .row-value { font-size: 31px; }
+  .picture .kit-job { font-size: 28px; }
+  .picture .half-word { paint-order: stroke; stroke: var(--paper); stroke-width: 7px; font-size: 27.5px; }
+}

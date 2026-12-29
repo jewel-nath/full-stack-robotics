@@ -1,0 +1,13 @@
+/* A blade fuse, whole or blown: blade.js. */
+
+.blade-metal { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.blade-body { fill: color-mix(in srgb, var(--paper) 82%, transparent); stroke: var(--line); stroke-width: 3; }
+.blade-spot { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 1.5; }
+.blade-strip { fill: none; stroke: var(--metal-dark); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.blade-strip.thin-place { stroke: color-mix(in srgb, var(--danger) calc(var(--melting, 0) * 100%), var(--metal-dark)); stroke-width: 5; }
+.blade-strip.broken-strip, .blade-soot { opacity: 0; }
+.blade-soot { fill: var(--ink); }
+.blown > .blade-strip { opacity: 0; }
+.blown > .blade-strip.broken-strip { opacity: 1; }
+.blown > .blade-soot { opacity: 0.35; }
+.picture .blade-number { font-size: 32px; font-weight: 700; }

@@ -1,0 +1,77 @@
+/* The pictures of this lesson. What a sensor says is teal, what is truly there keeps its own colour. A cone has no edge: it only gets paler to its sides. */
+
+.guessing .later { display: none; } /* what would tell the answer */
+.text .listing { display: block; padding: 10px 14px; overflow-x: auto; background: var(--stage); border-radius: 8px; font-size: 14px; line-height: 1.5; white-space: pre; }
+.text p > code { font-size: 0.9em; white-space: nowrap; }
+.picture .on-stage { stroke: var(--stage); }
+
+/* a room from above, and what its things are made of */
+.room-floor { fill: var(--paper); }
+.room-wall, .room-wall-edge, .room-black, .room-mirror, .room-mirror-edge, .room-glass, .room-glass-edge, .room-cloth { fill: none; stroke-linecap: square; stroke-linejoin: round; }
+.room-wall-edge { stroke: var(--sand-dark); stroke-width: 17; }
+.room-wall { stroke: var(--sand); stroke-width: 12; }
+.room-black { stroke: var(--ink); stroke-width: 15; }
+.room-glass-edge, .room-mirror-edge { stroke: var(--ink); stroke-width: 14; stroke-linecap: butt; }
+.room-glass { stroke: var(--paper); stroke-width: 9; stroke-linecap: butt; }
+.room-mirror { stroke: var(--metal); stroke-width: 9; stroke-linecap: butt; }
+.room-cloth { stroke: var(--sand-dark); stroke-width: 13; stroke-linecap: round; }
+
+/* where a sensor looks, and what it says */
+.looks-at { fill: var(--thing); opacity: 0.12; }
+.thin-ray { fill: none; stroke: var(--ink); stroke-width: 3.5; }
+.thin-ray.faint { stroke: var(--quiet); stroke-width: 1.8; }
+.lidar-dots { fill: none; stroke: var(--robot); stroke-width: 8; stroke-linecap: round; }
+.true-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.post { fill: var(--ink); }
+.says-bar { fill: var(--robot); }
+.lane { fill: none; stroke: var(--line); stroke-width: 2.5; }
+.wave-out, .wave-edge, .wave-back { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.wave-edge { stroke-width: 9; }
+.wave-back { stroke: var(--paper); stroke-width: 4; }
+.module-board { fill: var(--thing); }
+.module-eye { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.sonar-board { fill: var(--thing); }
+.eye-rim { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.eye-inside { fill: var(--thing-dark); }
+.eye-middle { fill: var(--metal); }
+.grey-card { fill: var(--thing); }
+.puck-head { fill: var(--thing-dark); }
+.puck-slit { fill: var(--metal); }
+
+/* boxes with readings, and what a program does */
+.reading-box { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.reading-box.chosen { fill: var(--lit); stroke: var(--ink); }
+.reading-box.empty { fill: none; stroke: var(--loose); stroke-dasharray: 8 7; }
+.picture .reading { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .code-word { font-size: 25px; font-weight: 600; }
+.shoe-body { fill: var(--thing); }
+.mast { fill: none; stroke: var(--robot); stroke-width: 12; stroke-linecap: round; }
+.leg { stroke: var(--sand-dark); stroke-width: 2; fill: var(--sand); }
+
+/* which pair */
+.can { fill: var(--ink); }
+.can-not { fill: none; stroke: var(--loose); stroke-width: 3; }
+.pair-lit { fill: var(--lit); }
+.row-line { fill: none; stroke: var(--metal); stroke-width: 2; }
+.picture .small-word { font-size: 23px; }
+
+/* building */
+.picture .hole-name { font-size: 14.5px; }
+.brain-plate { fill: var(--thing); }
+.picture .pin-name { font-size: 20px; font-weight: 700; fill: var(--paper); }
+.kit-item { transition: opacity 0.3s; }
+.kit-item.not-now { opacity: 0.22; }
+.kit-item .rail-sign { display: none; } /* too small to be read there */
+.next-spot { r: 15px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; }
+.window-pane { fill: var(--paper); stroke: var(--line); stroke-width: 4; }
+.cushion { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.torch-body { fill: var(--thing); }
+.torch-light { fill: var(--lit); opacity: 0.4; }
+.mirror-face { fill: var(--metal); stroke: var(--ink); stroke-width: 3; }
+
+@media (max-width: 940px) {
+  .picture .small-word { font-size: 27px; }
+  .picture .code-word { font-size: 27px; }
+  .picture .hole-name { font-size: 22px; }
+  .picture .pin-name { font-size: 29px; }
+}

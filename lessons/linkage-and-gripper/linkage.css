@@ -1,0 +1,28 @@
+/* The pictures of this lesson. Strips and pins are in ../drawing/bars.css, arrows, areas and the hand in ../drawing/drawing.css. */
+
+.robot-frame, .grip-tip { fill: var(--robot); }
+.robot-frame { opacity: 0.45; }
+.cover-paper { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.picture .cover-mark { font-size: 90px; font-weight: 700; }
+.picture .total-word { font-size: 64px; font-weight: 700; font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--stage); stroke-width: 10px; stroke-linejoin: round; }
+.arrow.sum { --own: var(--ink); }
+.card-piece { fill: color-mix(in srgb, var(--sand) 35%, var(--paper)); stroke: var(--sand-dark); stroke-width: 3; }
+.scissor-half { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; stroke-linejoin: round; }
+.scissor-ring { fill: none; stroke: var(--thing); stroke-width: 17; }
+.lamp-shade { fill: var(--thing); }
+.arm-hand { fill: var(--thing-dark); }
+.gap-mark { fill: none; stroke: var(--danger); stroke-width: 7; stroke-dasharray: 10 8; }
+.twig { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 4; }
+.own-work { --own: var(--ink); --pale: var(--paper); }
+.treadle-wheel { fill: none; stroke: var(--thing); stroke-width: 22; }
+.treadle-spokes { fill: none; stroke: var(--thing); stroke-width: 8; }
+.measure-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+
+/* the table */
+.eraser { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.card-box { fill: color-mix(in srgb, var(--sand) 60%, var(--paper)); stroke: var(--sand-dark); stroke-width: 3; }
+.bag-body { fill: var(--thing); }
+.bag-thread { fill: none; stroke: var(--ink); stroke-width: 3; }
+.picture .beside-word.on-wood { stroke: var(--sand); }
+.picture .beside-word.on-card { stroke: none; }
+.dot { fill: var(--ink); }

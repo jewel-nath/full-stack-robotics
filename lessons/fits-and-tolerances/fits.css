@@ -1,0 +1,69 @@
+/* The pictures of this lesson: the hole is slate, the shaft teal, and the zone in which something is good pale yellow. */
+
+.guessing :is(.later, .fold:has(.later)) { display: none; } /* what would tell the answer, or needs it */
+.text:has(.options):has(.later) { display: flex; flex-direction: column; align-items: flex-start; } /* and then it stands below the reply */
+.text:has(.options) p:has(> .later) { order: 1; align-self: stretch; }
+.text:has(.options):has(.later) :is(.remember, .fold) { order: 2; }
+.text .sign { stroke-width: 2; }
+
+/* two zones on their scale */
+.zone-box { stroke-width: 2.5; }
+.of-hole, .fit-hole { fill: var(--thing); stroke: var(--thing-dark); }
+.of-shaft, .fit-shaft { fill: var(--robot); stroke: var(--robot-dark); }
+.fit-hole, .fit-shaft { stroke-width: 2.5; }
+.zone-box.pale { fill: var(--robot-pale); stroke: var(--robot); }
+.zone-box.a-hair { fill: var(--loose); stroke: var(--loose); }
+.picture :is(.zone-word, .on-part) { fill: var(--paper); font-weight: 700; }
+.picture .on-block { font-size: 21px; }
+.zone-lit { fill: none; stroke: var(--lit); stroke-width: 9; stroke-linecap: round; }
+.pair-hole { fill: none; stroke: var(--thing); stroke-width: 6; }
+.pair-shaft { fill: var(--robot); }
+.pair-shaft.tight { stroke: var(--robot-dark); stroke-width: 4; }
+.code-lit { fill: none; }
+.code-sign.lit .code-lit { fill: var(--lit); }
+.picture .code-sign text { font-size: 62px; font-weight: 700; }
+.picture .big-code { font-size: 46px; font-weight: 700; }
+.picture .big-question { font-size: 90px; font-weight: 700; }
+
+/* where something is good, and where it is too much */
+.zone-good { fill: var(--power); }
+.zone-edge { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 12 8; }
+.face-line { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.too-much { fill: var(--danger); }
+.empty { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 6 7; }
+.picture .beyond { fill: var(--danger); }
+
+/* things that go into each other */
+.shaft-stripes, .pushes { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.pushes { stroke: var(--ink); stroke-width: 8; }
+
+/* holes, their datum, and the signs of a drawing */
+.strip-hole { fill: var(--stage); stroke: var(--robot-dark); stroke-width: 3; }
+.hole-dot { fill: var(--ink); }
+.datum-edge { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.datum-flag rect, .sign-frame rect { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.sign-frame path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.picture .datum-flag text { font-size: 28px; font-weight: 700; }
+.picture .sign-frame text { font-size: 27px; }
+.place-zone { fill: var(--power); stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.chosen-hole { fill: none; stroke: var(--lit); stroke-width: 6; }
+.part-lead, .scale-bar { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.scale-bar { stroke-width: 4; }
+.picture .small-size { font-size: 23px; }
+@media (max-width: 940px) {
+  .picture .small-size { font-size: 29px; }
+  .picture .on-block { font-size: 30px; }
+}
+
+/* the table */
+.pencil-line { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; }
+.pencil-dot { fill: var(--ink); }
+.card { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.card-under { fill: color-mix(in srgb, var(--sand) 45%, var(--paper)); stroke: var(--sand-dark); stroke-width: 2.5; }
+.card-stop { fill: var(--thing); stroke: var(--thing-dark); stroke-width: 2.5; }
+.coin { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.coin-edge { fill: none; stroke: var(--metal-dark); stroke-width: 2.5; }
+.push-button { cursor: pointer; }
+.push-button .hit { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.push-button:hover .hit { fill: var(--stage); }
+.picture .push-button text { font-size: 26px; }

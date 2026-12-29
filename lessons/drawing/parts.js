@@ -64,7 +64,7 @@ export function breadboard({ named = false, press = null } = {}) {
 }
 
 /**
- * AA cells in a holder, four in 190 × 220, or two in 190 × 118. Its + lead leaves at `plus`, its − lead at `minus`. The cells are those of the ladder, laid
+ * AA cells in a holder, four in 190 × 220, two in 190 × 118, or one in 190 × 67. Its + lead leaves at `plus`, its − lead at `minus`. The cells are those of the ladder, laid
  * down: the lowest one begins at 0 V, and each lifts the voltage a step further. `full` is how many cells make the full voltage of the picture.
  * `fill(false)` takes them out: then one sees the signs in the holder that say how each cell goes in. `middles` are the places of the cells.
  */
@@ -81,7 +81,7 @@ export function cells({ count = 4, full = count } = {}) {
   };
   const high = 16 + count * 51;
   const node = svg("g", { class: "cells" }, svg("rect", { class: "holder", width: 190, height: high, rx: 14 }), middles.map(slot), middles.map(cell));
-  return { node, plus: [190, 38], minus: [190, high - 38], middles, fill: (on) => node.classList.toggle("empty", !on) };
+  return { node, plus: [190, count > 1 ? 38 : 33], minus: count > 1 ? [190, high - 38] : [0, 33], middles, fill: (on) => node.classList.toggle("empty", !on) };
 }
 
 /** The yellow gear motor with its wheel, 402 × 212. Its two ends are at `ends`. */
@@ -103,14 +103,14 @@ export function gearMotor() {
 const RINGS = ["--ring-black", "--ring-brown", "--ring-red", "--ring-orange", "--ring-yellow", "--ring-green", "--ring-blue", "--ring-violet", "--ring-grey", "--ring-white"]; // 0 to 9
 const GOLD = "--ring-gold"; // 5 % more or less
 
-/** What the first three rings of a resistor say: two digits, and how many zeros follow. */
+/** What the first three rings of a resistor say: two digits, and how many zeros follow. Below 10 Ω that is −1, a ring of gold. */
 export function digits(ohms) {
   const zeros = Math.floor(Math.log10(ohms) + 1e-9) - 1;
   const both = Math.round(ohms / 10 ** zeros);
   return [Math.floor(both / 10), both % 10, zeros];
 }
 /** The names of the colours of all four. */
-export const rings = (ohms) => [...digits(ohms).map((one) => RINGS[one]), GOLD];
+export const rings = (ohms) => [...digits(ohms).map((one) => RINGS[one] ?? GOLD), GOLD];
 
 /** A resistor lying on y = 0, its body `long` units long, with a wire at each end. `spots` are the middles of its four rings. */
 export function resistor(ohms, long, lead) {

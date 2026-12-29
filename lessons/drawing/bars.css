@@ -1,0 +1,9 @@
+/* Strips that pins join. */
+
+.linked path { fill: none; stroke-linecap: round; }
+.linked-edge { stroke: var(--edge); }
+.linked-body { stroke: var(--body); }
+.linked.robot { --body: var(--robot); --edge: var(--robot-dark); }
+.linked.wood { --body: var(--sand); --edge: var(--sand-dark); }
+.linked.card { --body: color-mix(in srgb, var(--sand) 35%, var(--paper)); --edge: var(--sand-dark); }
+.linked-pin { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }

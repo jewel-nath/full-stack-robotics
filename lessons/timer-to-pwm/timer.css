@@ -1,0 +1,88 @@
+/* The pictures of this lesson. The open chip is in ../drawing/inside.css, lanes over the time in jobs.css, the pin's line in scope.css, lines of a program in code.css, the servo in motors.css. */
+
+.text code:not(.listing) { white-space: nowrap; }
+.text .listing { display: block; padding: 10px 14px; overflow-x: auto; background: var(--stage); border-radius: 8px; font-size: 15px; line-height: 1.5; white-space: pre; }
+.text output:is([data-show="why"], [data-show="boardNote"], [data-show="scale"]) { font-weight: 400; } /* a whole sentence */
+.stack-picture .away, .bench .away { display: none; }
+
+.picture .timer-word { font-size: 26px; font-variant-numeric: tabular-nums; }
+.picture .timer-word.tiny { font-size: 21px; }
+.picture .timer-word.small { font-size: 23px; }
+.picture .timer-word.strong { font-weight: 700; }
+.picture .timer-word.large { font-size: 36px; font-weight: 700; }
+.picture .timer-word.huge { font-size: 64px; font-weight: 700; }
+.picture .timer-word.on-dark { fill: var(--paper); }
+.picture .timer-word.danger { fill: var(--danger); }
+
+/* who switches */
+.timer-wire { fill: none; stroke: var(--warm); stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+.timer-wire.low { stroke: var(--cool); }
+
+/* the counter, the compare value, and the pin: yellow is on */
+.beat-on, .on-area { fill: color-mix(in srgb, var(--lit) 55%, var(--stage)); }
+.beat-now { fill: none; stroke: var(--ink); stroke-width: 3; }
+.stairs-line { fill: none; stroke: var(--thing); stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+.stairs-floor { fill: none; stroke: var(--line); stroke-width: 3; }
+.compare-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 11 8; }
+.span-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.slope-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.counter-face, .value-face, .chain-face { fill: var(--paper); stroke: var(--thing); stroke-width: 4; }
+.lit .value-face { fill: var(--lit); stroke: var(--ink); }
+.write-arrow { fill: var(--ink); stroke: var(--ink); stroke-width: 4; }
+
+/* how fine */
+.bits-bar { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 2.5; }
+.bits-row.lit .bits-bar { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.bits-row.over .bits-bar { fill: var(--stage); stroke: var(--loose); stroke-dasharray: 8 7; }
+.picture .bits-row.over .timer-word { fill: var(--quiet); }
+
+/* a servo's millisecond */
+.round-strip, .rule-face { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.round-used { fill: var(--lit); stroke: var(--ink); stroke-width: 2.5; }
+.reach-line { fill: none; stroke: var(--line); stroke-width: 3; }
+.rule-face.filled { fill: var(--metal); }
+.rule-marks { fill: none; stroke: var(--thing); stroke-width: 3; }
+.rule-tip { fill: none; stroke: var(--ink); stroke-width: 8; stroke-linecap: round; }
+.wish-line { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 9 8; stroke-linecap: round; }
+
+/* a driver, and two pins on one timer */
+.driver-line { fill: none; stroke: var(--thing); stroke-width: 6; stroke-linejoin: round; }
+.driver-line.over { stroke: var(--danger); }
+.hand-line { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-dasharray: 4 7; }
+.clock-face-box { fill: var(--thing); }
+.clock-saw { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linejoin: round; }
+.clock-way, .chain-way { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.too-quick { fill: none; stroke: var(--ink); stroke-width: 3; }
+.one-out .slot + .cell { opacity: 0.12; } /* the uppermost of the four */
+.servo.lost { opacity: 0.55; }
+
+/* on the table */
+.monitor-face { fill: var(--thing-dark); }
+.picture .monitor-line { fill: var(--paper); font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace; }
+.picture .monitor-name { fill: var(--metal); font-size: 23px; }
+.bench .kit :is(.meter-mark, .rail-sign, .on-dark, .cells text), .bench .thing-far .far { display: none; }
+.own-board { fill: var(--thing); }
+.own-chip, .own-leg, .usb-plug { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.usb-cable { fill: none; stroke: var(--thing-dark); stroke-width: 15; }
+.usb { transition: transform 0.4s; }
+.can-leg.thin { stroke-width: 4; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 15px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+@keyframes here { from { r: 12px; } to { r: 16px; } }
+.sign-wire { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.ground-sign path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.sign-meter { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.kit-wire { fill: none; stroke: var(--loose); stroke-width: 7; stroke-linecap: round; }
+.kit-card { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.picture .kit-word { font-size: 25px; font-weight: 700; }
+.picture .kit-for { fill: var(--quiet); font-size: 22px; }
+
+@media (max-width: 940px) {
+  .picture .timer-word, .picture .timer-word.small { font-size: 28px; }
+  .picture .timer-word.tiny { font-size: 26px; }
+  .picture .timer-word.large { font-size: 37px; }
+  .picture .timer-word.huge { font-size: 64px; }
+  .picture .monitor-name, .picture .kit-word, .picture .kit-for { font-size: 27px; }
+  .picture .bench .hole-name { font-size: 21px; }
+  .picture .bench .digits.unit { font-size: 29px; }
+}

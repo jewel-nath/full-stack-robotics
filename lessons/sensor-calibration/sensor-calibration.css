@@ -1,0 +1,62 @@
+/* The pictures of this lesson. Papers, dots and parts are in ../drawing/drawing.css, the load cell in ../drawing/loadcell.css, the board in ../drawing/motion.css. Dashed ink is the truth, teal what the sensor says. */
+
+.guessing :is(.later, .fold:has(.later), .sum:has(~ p > .later)) { display: none; } /* what would tell the answer */
+.guessing.text p:has(> .later:only-child) { display: none; }
+.text:has(.options):has(.later) { display: flex; flex-direction: column; align-items: flex-start; } /* and then it stands below the reply */
+.text:has(.options) p:has(> .later) { order: 1; align-self: stretch; }
+.text:has(.options):has(.later) :is(.remember, .fold) { order: 2; }
+.text:has(.sum):has(.later):not(:has(.options, .field)) { display: flex; flex-direction: column; align-items: stretch; } /* turning the chip: the sum comes after what it is about */
+.text:has(.sum):has(.later):not(:has(.options, .field)) :is(.sum, .remember, .fold) { order: 2; }
+.text:has(.field):has(.later) { display: flex; flex-direction: column; align-items: stretch; } /* what is told after the right number stands below its reply */
+.text:has(.field) p:has(> .later) { order: 1; }
+.text:has(.field):has(.later) :is(.remember, .fold) { order: 2; }
+.unread :is(.told, .fold:has(.told)) { display: none; }
+.code-lit.second { fill: var(--lit); stroke: none; } /* here both lines are equally to be measured anew */
+.text .listing { display: block; padding: 10px 14px; overflow-x: auto; background: var(--stage); border-radius: 8px; font-size: 14px; line-height: 1.5; white-space: pre; }
+
+.heap-dot.fresh { fill: var(--thing); }
+.heap-dot.used { fill: var(--lit); }
+.fit-line.slim { stroke-width: 4; }
+.fit-line.thin { stroke-width: 4; opacity: 0.45; }
+.fit-line.pale-line { opacity: 0.35; }
+.possible { fill: none; stroke: var(--loose); stroke-width: 3; opacity: 0.7; }
+.guide-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 9 8; }
+.eye-band { fill: var(--loose); opacity: 0.3; }
+.picture .on-stage { stroke: var(--stage); }
+
+/* the gripper, and how two errors add up */
+.grip-stem { fill: none; stroke: var(--robot); stroke-width: 20; }
+.side-own, .side-its, .side-both { fill: none; stroke-width: 9; stroke-linecap: round; }
+.side-own { stroke: var(--robot); }
+.side-its { stroke: var(--thing); }
+.side-both { stroke: var(--ink); }
+.bar-own { fill: var(--robot); }
+.bar-both { fill: var(--ink); }
+
+/* what one has at home */
+.coin-edge { fill: none; stroke: var(--metal-dark); stroke-width: 2.5; }
+.coin-wide { fill: none; stroke: var(--ink); stroke-width: 4; }
+.melt-water { fill: var(--thing-pale); }
+.ice { fill: var(--paper); stroke: var(--loose); stroke-width: 3; }
+.glass-line { fill: none; stroke: var(--line); stroke-width: 5; stroke-linejoin: round; }
+.pot-handle { fill: none; stroke: var(--ink); stroke-width: 14; stroke-linecap: round; }
+
+/* the chip turned over: what turns with it is sand, as every push, and what does not is ink */
+.turns { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.stays { fill: var(--ink); }
+
+/* Build */
+.glass-foot { fill: var(--metal); stroke: var(--line); stroke-width: 3; }
+.foretold { fill: none; stroke: var(--ink); stroke-width: 5; }
+.towel { fill: var(--paper); stroke: var(--loose); stroke-width: 3; }
+.towel-fold { fill: none; stroke: var(--loose); stroke-width: 3; }
+.brain-plate { fill: var(--thing); }
+.usb-line { fill: none; stroke: var(--thing); stroke-width: 7; stroke-linecap: round; }
+.kit-item { transition: opacity 0.3s; }
+.kit-item.not-now { opacity: 0.22; }
+.six-lit { fill: none; stroke: var(--lit); stroke-width: 9; opacity: 0; }
+.six-tile.on .six-lit { opacity: 1; }
+.picture .jar-graph .chart-word { paint-order: stroke; stroke: var(--stage); stroke-width: 10px; stroke-linejoin: round; } /* the level of the water runs behind them */
+.picture .six-says { font-size: 25px; }
+@media (max-width: 940px) { .picture .six-says { font-size: 27px; } }
+@media (max-width: 940px) { .picture .kit-job { font-size: 29px; } }

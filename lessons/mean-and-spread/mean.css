@@ -1,0 +1,53 @@
+/* The pictures of this lesson. The dots of a heap are in ../drawing/drawing.css. */
+
+.guessing :is(.later, .fold:has(.later), .sliders:has(~ .options)) { display: none; } /* what would tell the answer, or needs it */
+.text:has(.options):has(.later, .sliders) { display: flex; flex-direction: column; align-items: flex-start; } /* and then it stands below the reply */
+.text:has(.options) :is(p:has(> .later), .sliders) { order: 1; align-self: stretch; }
+.text:has(.options):has(.later, .sliders) :is(.remember, .fold) { order: 2; }
+
+/* a mean, a median, a tape, and the band of a spread */
+.marker { fill: none; stroke: var(--ink); stroke-width: 5; }
+.of-median { stroke-dasharray: 12 8; }
+.of-tape { stroke: var(--sand-dark); stroke-width: 8; }
+.of-goal { stroke-width: 4; stroke-dasharray: 3 9; stroke-linecap: round; }
+.band { fill: var(--thing-pale); }
+.bell-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.bell-line.wide-one { stroke: var(--loose); }
+.shift { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+
+/* a robot, its light, and the number that it says */
+.light { fill: none; stroke: var(--lit-dark); stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+.picture .reads-word { font-size: 58px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tape-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.tape-marks { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+
+/* a beam that balances */
+.pivot { fill: var(--thing); }
+.heap-dot.chosen { fill: var(--lit); }
+
+/* the spread by hand: sticks, their squares, and the square of their mean */
+.stick { fill: none; stroke: var(--ink); stroke-width: 6; }
+.square-of { fill: var(--thing-pale); stroke: var(--ink); stroke-width: 3; }
+.side { fill: none; stroke: var(--ink); stroke-width: 12; }
+
+/* rings to shoot at */
+.ring { fill: var(--paper); stroke: var(--loose); stroke-width: 3; }
+.bull { fill: var(--ink); }
+.ring ~ .heap-dot { fill: var(--thing); }
+
+/* Build: the watch and the things that one needs */
+.watch-button { touch-action: manipulation; user-select: none; }
+.watch-face { fill: var(--paper); stroke: var(--ink); stroke-width: 10; }
+.watch-button.on .watch-face { fill: var(--lit); }
+.watch-button.full .watch-face { fill: var(--stage); stroke: var(--loose); }
+.picture .watch-word { font-size: 48px; font-weight: 700; }
+.watch-button:focus-visible .watch-face { stroke-width: 16; }
+.slot { fill: var(--stage); stroke: var(--loose); stroke-width: 4; }
+.slot.in { fill: var(--thing); stroke: var(--thing); }
+.anew text { text-decoration: underline; }
+.device { fill: var(--thing); }
+.keys { fill: none; stroke: var(--paper); stroke-width: 13; stroke-linecap: round; }
+.picture .phone-word { font-size: 27px; }
+@media (max-width: 940px) { .picture .phone-word { font-size: 31px; } }
+.pen { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; stroke-linejoin: round; }
+.chair { fill: none; stroke: var(--sand-dark); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }

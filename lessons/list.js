@@ -80,17 +80,20 @@ export const STEPS = [
      {
       "n": 9,
       "bn": "Inductor",
-      "en": "Inductor"
+      "en": "Inductor",
+      "folder": "inductor"
      },
      {
       "n": 10,
       "bn": "Filter",
-      "en": "Filter"
+      "en": "Filter",
+      "folder": "filter"
      },
      {
       "n": 11,
       "bn": "Oscilloscope আর logic analyzer",
-      "en": "Oscilloscope and logic analyzer"
+      "en": "Oscilloscope and logic analyzer",
+      "folder": "oscilloscope"
      }
     ]
    },
@@ -101,22 +104,26 @@ export const STEPS = [
      {
       "n": 12,
       "bn": "Diode আর LED",
-      "en": "Diode and LED"
+      "en": "Diode and LED",
+      "folder": "diode-and-led"
      },
      {
       "n": 13,
       "bn": "MOSFET",
-      "en": "MOSFET"
+      "en": "MOSFET",
+      "folder": "mosfet"
      },
      {
       "n": 14,
       "bn": "Flyback diode",
-      "en": "Flyback diode"
+      "en": "Flyback diode",
+      "folder": "flyback-diode"
      },
      {
       "n": 15,
       "bn": "Op-amp",
-      "en": "Op-amp"
+      "en": "Op-amp",
+      "folder": "op-amp"
      }
     ]
    },
@@ -127,27 +134,32 @@ export const STEPS = [
      {
       "n": 16,
       "bn": "Logic level আর pull-up",
-      "en": "Logic level and pull-up"
+      "en": "Logic level and pull-up",
+      "folder": "logic-level"
      },
      {
       "n": 17,
       "bn": "PWM",
-      "en": "PWM"
+      "en": "PWM",
+      "folder": "pwm"
      },
      {
       "n": 18,
       "bn": "ADC",
-      "en": "ADC"
+      "en": "ADC",
+      "folder": "adc"
      },
      {
       "n": 19,
       "bn": "UART, I2C, SPI",
-      "en": "UART, I2C, SPI"
+      "en": "UART, I2C, SPI",
+      "folder": "bus"
      },
      {
       "n": 20,
       "bn": "CAN",
-      "en": "CAN"
+      "en": "CAN",
+      "folder": "can"
      }
     ]
    },
@@ -170,27 +182,32 @@ export const STEPS = [
      {
       "n": 23,
       "bn": "Stepper, servo, BLDC",
-      "en": "Stepper, servo, BLDC"
+      "en": "Stepper, servo, BLDC",
+      "folder": "stepper-servo-bldc"
      },
      {
       "n": 24,
       "bn": "LDO আর buck converter",
-      "en": "LDO and buck converter"
+      "en": "LDO and buck converter",
+      "folder": "ldo-and-buck"
      },
      {
       "n": 25,
       "bn": "Battery",
-      "en": "Battery"
+      "en": "Battery",
+      "folder": "battery"
      },
      {
       "n": 26,
       "bn": "Fuse, তার আর protection",
-      "en": "Fuse, wire and protection"
+      "en": "Fuse, wire and protection",
+      "folder": "fuse-and-wire"
      },
      {
       "n": 27,
       "bn": "Noise আর decoupling",
-      "en": "Noise and decoupling"
+      "en": "Noise and decoupling",
+      "folder": "noise-and-decoupling"
      }
     ]
    },
@@ -201,7 +218,8 @@ export const STEPS = [
      {
       "n": 28,
       "bn": "Datasheet পড়া",
-      "en": "Reading a datasheet"
+      "en": "Reading a datasheet",
+      "folder": "datasheet"
      }
     ]
    }
@@ -322,17 +340,20 @@ export const STEPS = [
      {
       "n": 14,
       "bn": "Stress concentration আর fatigue",
-      "en": "Stress concentration and fatigue"
+      "en": "Stress concentration and fatigue",
+      "folder": "stress-concentration-fatigue"
      },
      {
       "n": 15,
       "bn": "Safety factor",
-      "en": "Safety factor"
+      "en": "Safety factor",
+      "folder": "safety-factor"
      },
      {
       "n": 16,
       "bn": "Material বাছা",
-      "en": "Choosing a material"
+      "en": "Choosing a material",
+      "folder": "choosing-a-material"
      }
     ]
    },
@@ -358,17 +379,20 @@ export const STEPS = [
      {
       "n": 20,
       "bn": "Shaft আর bearing",
-      "en": "Shaft and bearing"
+      "en": "Shaft and bearing",
+      "folder": "shaft-and-bearing"
      },
      {
       "n": 21,
       "bn": "Screw আর insert",
-      "en": "Screws and inserts"
+      "en": "Screws and inserts",
+      "folder": "screws-and-inserts"
      },
      {
       "n": 22,
       "bn": "Linkage আর gripper",
-      "en": "Linkage and gripper"
+      "en": "Linkage and gripper",
+      "folder": "linkage-and-gripper"
      }
     ]
    },
@@ -379,27 +403,32 @@ export const STEPS = [
      {
       "n": 23,
       "bn": "CAD",
-      "en": "CAD"
+      "en": "CAD",
+      "folder": "cad"
      },
      {
       "n": 24,
       "bn": "Fit, tolerance আর GD&T",
-      "en": "Fits, tolerances and GD&T"
+      "en": "Fits, tolerances and GD&T",
+      "folder": "fits-and-tolerances"
      },
      {
       "n": 25,
       "bn": "3D print-এর জন্য design",
-      "en": "Design for 3D printing"
+      "en": "Design for 3D printing",
+      "folder": "design-for-printing"
      },
      {
       "n": 26,
       "bn": "CNC, laser, sheet metal, injection moulding",
-      "en": "CNC, laser, sheet metal, injection moulding"
+      "en": "CNC, laser, sheet metal, injection moulding",
+      "folder": "ways-of-making"
      },
      {
       "n": 27,
       "bn": "FEA",
-      "en": "FEA"
+      "en": "FEA",
+      "folder": "fea"
      }
     ]
    }
@@ -514,12 +543,14 @@ export const STEPS = [
      {
       "n": 12,
       "bn": "Magnet আর current: motor ঘোরে কেন",
-      "en": "Magnet and current: why a motor turns"
+      "en": "Magnet and current: why a motor turns",
+      "folder": "magnet-and-current"
      },
      {
       "n": 13,
       "bn": "Sound আর light দিয়ে distance",
-      "en": "Distance from sound and light"
+      "en": "Distance from sound and light",
+      "folder": "echo-distance"
      }
     ]
    },
@@ -530,17 +561,20 @@ export const STEPS = [
      {
       "n": 14,
       "bn": "Mean আর spread",
-      "en": "Mean and spread"
+      "en": "Mean and spread",
+      "folder": "mean-and-spread"
      },
      {
       "n": 15,
       "bn": "Probability: নতুন মাপে ধারণা বদলানো",
-      "en": "Probability: a new measurement changes a belief"
+      "en": "Probability: a new measurement changes a belief",
+      "folder": "probability"
      },
      {
       "n": 16,
       "bn": "অনেক মাপ থেকে একটা রেখা",
-      "en": "One line out of many measurements"
+      "en": "One line out of many measurements",
+      "folder": "one-line"
      }
     ]
    }
@@ -571,17 +605,20 @@ export const STEPS = [
      {
       "n": 1,
       "bn": "Variable, memory আর pointer",
-      "en": "Variables, memory and pointers"
+      "en": "Variables, memory and pointers",
+      "folder": "memory-and-pointers"
      },
      {
       "n": 2,
       "bn": "Bit, byte আর hex",
-      "en": "Bits, bytes and hex"
+      "en": "Bits, bytes and hex",
+      "folder": "bits-and-hex"
      },
      {
       "n": 3,
       "bn": "একসাথে দুটো কাজ: loop আর সময়",
-      "en": "Two jobs at once: loops and time"
+      "en": "Two jobs at once: loops and time",
+      "folder": "two-jobs"
      }
     ]
    }
@@ -663,17 +700,20 @@ export const STEPS = [
      {
       "n": 1,
       "bn": "Microcontroller-এর ভেতর",
-      "en": "The inside of a microcontroller"
+      "en": "The inside of a microcontroller",
+      "folder": "inside-a-microcontroller"
      },
      {
       "n": 2,
       "bn": "Timer থেকে PWM",
-      "en": "From timer to PWM"
+      "en": "From timer to PWM",
+      "folder": "timer-to-pwm"
      },
      {
       "n": 3,
       "bn": "Interrupt",
-      "en": "Interrupt"
+      "en": "Interrupt",
+      "folder": "interrupt"
      },
      {
       "n": 4,
@@ -683,17 +723,20 @@ export const STEPS = [
      {
       "n": 5,
       "bn": "IMU: angle, drift আর noise",
-      "en": "IMU: angle, drift and noise"
+      "en": "IMU: angle, drift and noise",
+      "folder": "imu"
      },
      {
       "n": 6,
       "bn": "Distance sensor: ultrasonic থেকে lidar",
-      "en": "Distance sensors: from ultrasonic to lidar"
+      "en": "Distance sensors: from ultrasonic to lidar",
+      "folder": "distance-sensors"
      },
      {
       "n": 7,
       "bn": "Sensor calibration: zero আর scale",
-      "en": "Sensor calibration: zero and scale"
+      "en": "Sensor calibration: zero and scale",
+      "folder": "sensor-calibration"
      },
      {
       "n": 8,
@@ -703,7 +746,8 @@ export const STEPS = [
      {
       "n": 9,
       "bn": "State machine আর watchdog",
-      "en": "State machine and watchdog"
+      "en": "State machine and watchdog",
+      "folder": "state-machine"
      }
     ]
    }
@@ -867,32 +911,38 @@ export const STEPS = [
      {
       "n": 1,
       "bn": "Board-এর ভেতর: layer, via আর pad খুলে দেখা",
-      "en": "The inside of a board: open its layers, vias and pads"
+      "en": "The inside of a board: open its layers, vias and pads",
+      "folder": "inside-a-board"
      },
      {
       "n": 2,
       "bn": "Symbol থেকে footprint থেকে তার",
-      "en": "From symbol to footprint to track"
+      "en": "From symbol to footprint to track",
+      "folder": "symbol-to-track"
      },
      {
       "n": 3,
       "bn": "Placement: part টেনে বসিয়ে loop ছোট করো",
-      "en": "Placement: drag the parts and make the loop small"
+      "en": "Placement: drag the parts and make the loop small",
+      "folder": "placement"
      },
      {
       "n": 4,
       "bn": "Return path: current নিচের ground-এ কোন পথে ফেরে",
-      "en": "Return path: which way the current comes back in the ground below"
+      "en": "Return path: which way the current comes back in the ground below",
+      "folder": "return-path"
      },
      {
       "n": 5,
       "bn": "Trace কত চওড়া: current আর heat",
-      "en": "How wide a trace: current and heat"
+      "en": "How wide a trace: current and heat",
+      "folder": "trace-width"
      },
      {
       "n": 6,
       "bn": "Thermal via",
-      "en": "Thermal vias"
+      "en": "Thermal vias",
+      "folder": "thermal-vias"
      },
      {
       "n": 7,

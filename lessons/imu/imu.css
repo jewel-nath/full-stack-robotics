@@ -1,0 +1,41 @@
+/* The pictures of this lesson. Papers, wires and parts are in ../drawing/drawing.css, the sensor's board in ../drawing/motion.css. Grey is what the accelerometer says, slate the gyro added up, ink what the program believes, and dotted teal the truth. */
+
+.guessing :is(.later, .fold:has(.later)) { display: none; } /* what would tell the answer */
+.text .listing { display: block; padding: 10px 14px; overflow-x: auto; background: var(--stage); border-radius: 8px; font-size: 14px; line-height: 1.5; white-space: pre; }
+.text p > code { font-size: 0.9em; white-space: nowrap; }
+
+.signal-in, .signal-out, .truly, .stroll { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.signal-in { stroke: var(--loose); stroke-width: 4; }
+.signal-in.thin { stroke-width: 2; opacity: 0.6; }
+.signal-out { stroke: var(--ink); stroke-width: 6; }
+.signal-out.slim { stroke-width: 4; }
+.truly { stroke: var(--robot); stroke-width: 5; stroke-dasharray: 1 11; }
+.stroll { stroke: var(--thing); stroke-width: 2.5; opacity: 0.75; }
+.chart-dot.lit { fill: var(--lit); }
+.picture .on-stage { stroke: var(--stage); }
+
+.lens-paper { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.lens-lines, .lean-arc { fill: none; stroke: var(--ink); stroke-width: 3; }
+.sensor-case { fill: var(--paper); stroke: var(--thing); stroke-width: 7; }
+.rail-marks { fill: none; stroke: var(--loose); stroke-width: 5; stroke-linecap: round; }
+.shadow-bar { fill: none; stroke: var(--ink); stroke-width: 11; stroke-linecap: round; }
+.arrow.sum { --own: var(--ink); }
+.believed rect { fill: var(--stage); stroke: var(--thing); stroke-width: 3; stroke-dasharray: 9 6; }
+
+/* a compass, and a push that comes towards us */
+.field-ring { fill: var(--paper); stroke: var(--sand-dark); stroke-width: 4; }
+.field-dot { fill: var(--sand-dark); }
+.compass-case { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.compass-north, .compass-pin { fill: var(--ink); }
+.compass-south { fill: var(--metal); }
+
+.wire.carries { stroke-width: 19px; }
+
+.cover-line { fill: none; stroke: var(--thing); stroke-width: 10; stroke-linecap: round; }
+.book-cover { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.brain-plate { fill: var(--thing); }
+.phone-case { fill: var(--thing); }
+.phone-glass { fill: none; stroke: var(--metal); stroke-width: 4; }
+.kit-item { transition: opacity 0.3s; }
+.kit-item.not-now { opacity: 0.22; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; }

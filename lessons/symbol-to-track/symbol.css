@@ -1,0 +1,91 @@
+/* The pictures of this lesson. The board is in ../drawing/board.css, the schematic in ../drawing/schematic.css: on a board a colour is a material, and a schematic is ink. */
+
+.text p > output:only-child { font-weight: inherit; } /* a whole sentence, and no number */
+.route-picture { touch-action: pinch-zoom; } /* so that the ring keeps the finger. It works only on the whole picture, not on a shape in it */
+
+/* what stands beside or below a board */
+.picture .panel-head { font-size: 44px; font-weight: 700; }
+.picture .panel-row { font-size: 27px; font-weight: 600; }
+.picture .panel-row.now { font-weight: 700; paint-order: stroke; stroke: var(--lit); stroke-width: 12px; stroke-linejoin: round; }
+.picture .panel-mark { font-size: 32px; font-weight: 700; }
+.picture .panel-small { font-size: 24px; font-weight: 600; }
+.picture .legend-word { font-size: 24px; font-weight: 600; }
+.legend-line { fill: none; stroke: var(--line); stroke-width: 2.5; }
+.picture .on-mask { fill: var(--paper); font-size: 26px; font-weight: 700; pointer-events: none; }
+.fault-lit { fill: var(--lit); }
+.fault-ring { fill: none; stroke: var(--danger); stroke-width: 7; }
+
+/* on the board: what is meant, and what is still to be joined */
+.pad-lit { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 0.12; }
+.part-spot { pointer-events: none; }
+.part-frame { fill: none; stroke: var(--lit); stroke-width: 0.45; }
+.thin-lines { pointer-events: none; }
+.thin-line { fill: none; stroke: var(--paper); stroke-width: 0.14; stroke-linecap: round; }
+.route-picture .thin-line { stroke-width: 0.2; }
+.drawn-trace { fill: var(--lit); }
+.drawn-trace.bottom { fill: color-mix(in srgb, var(--lit) 62%, var(--mask)); }
+.too-near { fill: none; stroke: var(--paper); stroke-width: 0.14; stroke-dasharray: 0.5 0.35; }
+
+/* four faces of a part */
+.tile { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.picture .tile-head { font-size: 27px; font-weight: 700; }
+.picture .face-name { font-size: 78px; font-weight: 700; }
+.picture .face-value { font-size: 42px; font-weight: 500; }
+.picture .pad-number { font-size: 30px; font-weight: 700; pointer-events: none; }
+.solid-face { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; fill: var(--own); }
+.solid-face.front { fill: color-mix(in srgb, var(--own) 84%, var(--ink)); }
+.solid-face.side { fill: color-mix(in srgb, var(--own) 68%, var(--ink)); }
+.solid .metal { --own: var(--metal); }
+.solid .dark { --own: var(--thing); }
+.solid .thing { --own: var(--thing); }
+.solid .white { --own: var(--paper); }
+.solid .lit { --own: var(--lit); }
+.large-sign .sign-line, .large-sign .mosfet-sign path, .large-sign .diode-arrow, .large-sign .diode-bar { stroke-width: 2.6; }
+.large-sign .diode-rays { stroke-width: 2; }
+.picture .large-sign .sign-word.number { font-size: 17px; }
+
+/* a part on its pads */
+.part-leg, .part-foot { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 0.03; }
+.part-foot { fill: color-mix(in srgb, var(--metal) 55%, var(--paper)); }
+.part-mark { fill: var(--paper); }
+.seen-through { opacity: 0.86; }
+.picture .leg-letter { font-size: 32px; font-weight: 700; }
+.picture .leg-letter.on-dark { fill: var(--paper); }
+.picture .net-word { font-size: 24px; font-weight: 700; }
+.wrong-ring { fill: none; stroke: var(--ink); stroke-width: 5; }
+.wrong-ring.pale { stroke: var(--paper); }
+.sign-line.pale, .on-board .diode-bar { stroke: var(--paper); }
+.size-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.size-line.pale { stroke: var(--paper); }
+.lead-wire { fill: none; stroke: var(--loose); stroke-width: 14; stroke-linecap: round; }
+
+/* the motor with the wrong symbol */
+.with-diode .diode-arrow { stroke-width: 4; }
+.with-diode .diode-bar { stroke-width: 5; }
+.ink-way { fill: none; stroke: var(--ink); stroke-width: 15; stroke-linejoin: round; stroke-linecap: round; }
+.motor-sign { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.picture .motor-letter { font-size: 32px; font-weight: 700; }
+.closed-box { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.picture .large-question { font-size: 56px; font-weight: 700; }
+
+/* the table */
+.bench .far { display: none; } /* the far end of the board is outside the picture */
+.bench .loud .beep-sign path { stroke: var(--ink); }
+.bench .loud .beep-sign circle { fill: var(--ink); }
+.paper-squares { fill: none; stroke: var(--metal); stroke-width: 1.5; }
+.print-body { fill: none; stroke: var(--loose); stroke-width: 3; }
+.print-line { fill: none; stroke: var(--loose); stroke-width: 3; }
+.leg-end { fill: var(--ink); }
+.card { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.kit :is(.rail-sign, .meter-mark, .cells text) { display: none; } /* too small there */
+
+@media (max-width: 940px) {
+  .picture .panel-row { font-size: 28px; }
+  .picture :is(.panel-small, .legend-word, .on-mask, .net-word, .goal-word, .pin-small) { font-size: 28px; }
+  .picture .kit :is(.kit-name, .kit-job) { font-size: 28px; }
+  .picture .leaf-word { font-size: 28px; }
+  .picture .bench .multimeter .meter-mark, .picture .bench .cells text:not(.cell-volts) { font-size: 28px; }
+  .picture .bench .multimeter:not(.large) .on > .meter-mark.small { font-size: 28px; }
+  .picture .bench .hole-name { font-size: 21px; }
+  .picture .bench .rail-sign { font-size: 28px; }
+}

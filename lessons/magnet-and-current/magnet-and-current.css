@@ -1,0 +1,71 @@
+/* The pictures of this lesson. Coil, arrows, meter and lamp are in ../drawing/drawing.css. */
+
+/* a magnet from above, its field, a compass, and the clock with the rule */
+.magnet-top { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.magnet-half { fill: none; stroke: var(--paper); stroke-width: 3; }
+.picture .face-letter { fill: var(--thing); font-size: 44px; font-weight: 700; }
+.field-ring { fill: var(--paper); stroke: var(--thing); stroke-width: 3; }
+.field-dot { fill: var(--thing); }
+.field-cross { fill: none; stroke: var(--thing); stroke-width: 3.5; }
+.field-line { fill: none; stroke: var(--loose); stroke-width: 3.5; }
+.field-tip { fill: var(--loose); }
+.compass-case { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.compass-north, .compass-pin { fill: var(--ink); }
+.compass-south { fill: var(--metal); }
+.eye { fill: var(--paper); stroke: var(--ink); stroke-width: 4; stroke-linejoin: round; }
+.eye-ball { fill: var(--ink); }
+.sight { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 3 9; stroke-linecap: round; }
+.quarter-face { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.quarter-mark { stroke: var(--ink); stroke-width: 3; }
+.quarter-round { fill: none; stroke: var(--ink); stroke-width: 6; }
+.quarter-tip { fill: var(--ink); }
+
+/* the foil between two glasses, and a wire that a hand moves */
+.foil { fill: none; stroke: var(--metal); stroke-width: 42; }
+.foil-line { fill: none; stroke-width: 15; }
+.glass-rim { fill: var(--paper); fill-opacity: 0.6; stroke: var(--line); stroke-width: 3; }
+.tape-piece { fill: var(--paper); fill-opacity: 0.85; stroke: var(--line); stroke-width: 2.5; }
+.peg-line { fill: none; stroke: var(--sand-dark); stroke-width: 3; }
+.sliding-edge { fill: none; stroke: var(--ink); stroke-width: 30; stroke-linecap: round; }
+.sliding-colour { fill: none; stroke-width: 22; stroke-linecap: round; }
+.sliding-edge.bundle { stroke-width: 7; }
+.sliding-colour.bundle { stroke-width: 3; }
+.end-face { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.picture .end-sign { font-size: 34px; font-weight: 700; }
+
+/* the loop that turns, and its view from the end */
+.loop-edge, .loop-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.loop-edge { stroke: var(--ink); stroke-width: 20; }
+.loop-line { stroke-width: 14; }
+.loop-axle { fill: none; stroke: var(--metal-dark); stroke-width: 8; stroke-linecap: round; }
+.end-loop { fill: none; stroke: var(--loose); stroke-width: 7; stroke-dasharray: 2 11; stroke-linecap: round; }
+.end-joint { fill: none; stroke-width: 9; }
+.end-mark { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linecap: round; }
+.end-wire { stroke: var(--ink); stroke-width: 4; }
+.ring-half { stroke: var(--ink); stroke-width: 2.5; }
+.brush { fill: none; stroke-width: 11; stroke-linejoin: round; }
+
+/* the coil of a motor, once with the pushes on its wires and once as a magnet */
+.whole-coil.by-wires .coil > g ~ * { display: none; } /* its own letters and arrows, which are drawn after what turns */
+.casing { --own: var(--paper); }
+.casing .arrow-line { stroke-width: 19; }
+.casing .arrow-tip { stroke: var(--paper); stroke-width: 10; stroke-linejoin: round; }
+.small-coil :is(.pole, .arrow, .coil > text) { display: none; }
+.shaft-line { fill: none; stroke: var(--metal-dark); stroke-width: 14; }
+
+/* on the table of Build */
+.cup-side { fill: var(--paper); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.pin-wire { fill: none; stroke: var(--metal-dark); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.copper-edge { fill: none; stroke: var(--ink); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.copper-line { fill: none; stroke: var(--thing); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.copper-bare { fill: none; stroke: var(--metal); stroke-width: 6; stroke-linecap: round; }
+.section-skin { fill: none; stroke: var(--thing); stroke-width: 12; }
+.section-copper { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.foil-lead { fill: none; stroke: var(--metal); stroke-width: 15; stroke-linejoin: round; }
+.foil-edge { fill: none; stroke: var(--metal-dark); stroke-width: 20; stroke-linejoin: round; }
+.paper-grit { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.grit-dots { fill: none; stroke: var(--sand-dark); stroke-width: 4; stroke-dasharray: 1 11; stroke-linecap: round; }
+
+@media (max-width: 940px) {
+  .picture .face-letter { font-size: 48px; }
+}

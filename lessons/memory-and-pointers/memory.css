@@ -1,0 +1,37 @@
+/* The pictures of this lesson. A program and its boxes are in ../drawing/code.css. */
+
+.flight .away, .stack-picture .away { display: none; }
+.chip-face { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.picture .chip-value { font-size: 29px; font-weight: 700; }
+.picture .whose { font-size: 24px; fill: var(--quiet); }
+
+/* what a board or a program writes */
+.monitor-face { fill: var(--thing-dark); }
+.picture .monitor-line { fill: var(--paper); font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace; font-weight: 500; }
+.picture .monitor-name { fill: var(--metal); font-size: 23px; }
+
+.count-dot { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+
+/* how much room there is */
+.room-there { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.room-asked { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+.room-asked.open { fill: none; stroke-dasharray: 9 9; }
+.room-over { fill: var(--danger-pale); stroke: var(--danger); stroke-width: 4; }
+.picture .room-word { font-weight: 700; }
+
+/* the page on which Build runs its programs */
+.window-frame { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.address-bar { fill: var(--stage); }
+.pane { fill: var(--stage); stroke: var(--line); stroke-width: 2.5; }
+.options-field { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.pane-disc { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.pane-disc.lit { fill: var(--lit); stroke: var(--ink); }
+.picture .pane-word { font-size: 24px; }
+.picture .pane-number, .picture .pane-out { font-size: 36px; font-weight: 700; }
+.text code:not(.listing) { white-space: nowrap; } /* or a line ends after the - of -O2 */
+.text .listing { display: block; padding: 10px 14px; overflow-x: auto; background: var(--stage); border-radius: 8px; font-size: 15px; line-height: 1.5; white-space: pre; }
+
+@media (max-width: 940px) {
+  .picture .monitor-name, .picture .pane-word, .picture .whose { font-size: 28px; }
+}
+@media (max-width: 380px) { .text code:not(.listing) { white-space: normal; } }

@@ -1,0 +1,69 @@
+/* The pictures of this lesson. The lanes are in ../drawing/jobs.css, the lines of a program in ../drawing/code.css. */
+
+.stack-picture .away, .bench .away { display: none; }
+.crash { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.picture .rider-words { paint-order: stroke; stroke: var(--stage); stroke-width: 8px; }
+
+/* the clock */
+.value-box { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.picture .value-name { font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace; font-size: 25px; }
+.picture .value-number { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.since-bed { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.since-bar { fill: var(--thing); }
+.since-bar.lit { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 2; }
+.face-rest { fill: var(--paper); stroke: var(--loose); stroke-width: 6; stroke-dasharray: 3 13; stroke-linecap: round; }
+.face-ring, .face-ticks, .face-last, .face-hand { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.face-ticks { stroke-width: 4; }
+.face-hand { stroke: var(--lit-dark); stroke-width: 12; }
+.face-gone { fill: none; stroke: var(--lit); stroke-width: 18; }
+.picture .face-word { font-size: 25px; font-variant-numeric: tabular-nums; }
+.picture .face-zero { font-size: 32px; font-weight: 700; }
+.picture .face-rest-word { font-size: 23px; fill: var(--quiet); }
+.due-line { fill: none; stroke: var(--lit-dark); stroke-width: 6; }
+
+/* states, and two that change one number */
+.state { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.state.lit, .small-step.lit { fill: var(--lit); }
+.state-arrow { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.picture .state-word { font-size: 27px; font-weight: 700; }
+.picture .state-label, .picture .small-word { font-size: 24px; }
+.small-step { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.small-step.done:not(.lit) { fill: var(--power); }
+.picture .holds-word { font-weight: 700; }
+.picture .count-number { font-size: 62px; font-weight: 700; }
+.sonar-board { fill: var(--thing); }
+.eye-rim { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.eye-inside { fill: var(--thing-dark); }
+.eye-middle { fill: var(--metal); }
+.loose-wire { fill: none; stroke: var(--loose); stroke-width: 8; stroke-linecap: round; }
+
+/* what a program prints */
+.printer { fill: var(--thing-dark); }
+.picture .printed { font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace; font-size: 32px; fill: var(--paper); }
+.picture .printed.quiet { font-family: var(--font); font-size: 24px; }
+.text .listing { display: block; white-space: pre; overflow-x: auto; font-size: 0.72em; line-height: 1.45; }
+
+/* on the table */
+.esp32-body { fill: var(--thing-dark); }
+.esp32-can, .esp32-usb, .usb-plug { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.esp32-antenna { fill: none; stroke: var(--metal); stroke-width: 4; }
+.board-pin { fill: var(--metal); stroke: var(--paper); stroke-width: 2; }
+.picture .esp32-name { font-size: 30px; font-weight: 700; }
+.picture .pin-print { fill: var(--paper); font-size: 16px; font-weight: 700; }
+.usb-lead { fill: none; stroke: var(--thing); stroke-width: 12; stroke-linecap: round; }
+.led-top { fill: color-mix(in srgb, var(--lit) 45%, var(--paper)); stroke: var(--lit-dark); stroke-width: 3; }
+.kit :is(.rail-sign, .esp32-name) { display: none; } /* too small there */
+.picture .led-letter { font-weight: 700; font-size: 25px; paint-order: stroke; stroke: var(--paper); stroke-width: 7px; }
+.next-spot { r: 14px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+@keyframes here { from { r: 11px; } to { r: 15px; } }
+.laptop-lid { fill: var(--paper); stroke: var(--thing); stroke-width: 7; }
+.laptop-lines { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+.laptop-base { fill: var(--thing); }
+
+@media (max-width: 940px) {
+  .picture :is(.value-name, .face-word, .face-rest-word, .state-label, .small-word, .printed.quiet) { font-size: 28px; }
+  .picture .pin-print { display: none; } /* too small there, and the text names the pins */
+  .picture .kit-name { font-size: 29px; }
+  .picture .kit-job, .picture .led-letter { font-size: 28px; }
+  .picture .bench .hole-name { font-size: 21px; }
+}

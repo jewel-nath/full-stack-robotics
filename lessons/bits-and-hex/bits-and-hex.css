@@ -1,0 +1,72 @@
+/* The pictures of this lesson. Rows of bits are in ../drawing/bits.css, lines of a program in ../drawing/code.css. */
+
+.text code { padding: 0.1em 0.4em; border-radius: 6px; background: var(--stage); font: 600 0.92em/1.5 ui-monospace, Consolas, monospace; white-space: nowrap; }
+.text code.long { white-space: normal; }
+.stack-picture .away { display: none; }
+
+.picture .bits-say { font-size: 26px; font-variant-numeric: tabular-nums; }
+.picture .bits-say.small { font-size: 24px; }
+.picture .bits-say.strong { font-weight: 700; }
+.picture .bits-say.large { font-size: 35px; font-weight: 700; }
+.picture .bits-say.huge { font-size: 68px; font-weight: 700; }
+.picture .bits-say:is(.pale, .quiet) { fill: var(--quiet); }
+.picture .bits-say.code { font: 600 29px/1 ui-monospace, Consolas, "SF Mono", Menlo, monospace; }
+.pointer { fill: none; stroke: var(--ink); stroke-width: 3; }
+
+/* the sixteen signs of hex */
+.sign-cell rect { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.sign-cell.lit rect { fill: var(--lit); stroke: var(--ink); }
+.picture .sign-letter { font-size: 42px; font-weight: 700; }
+.picture .sign-number { font-size: 24px; }
+
+/* the circle of all numbers */
+.circle-band { fill: none; stroke: var(--paper); stroke-width: 44; }
+.circle-band.minus { stroke: color-mix(in srgb, var(--thing) 34%, var(--stage)); }
+.circle-ticks { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.circle-hand { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.circle-grip { fill: none; stroke: transparent; stroke-width: 78; pointer-events: stroke; }
+
+/* a register and its mask */
+.beam { fill: none; stroke: var(--ink); stroke-width: 4; stroke-dasharray: 8 7; }
+
+/* two bytes on their way, and what a robot makes of two others */
+.data-way { fill: none; stroke: var(--loose); stroke-width: 6; }
+.byte-card rect { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.chip-body { fill: var(--thing); }
+.chip-mark { fill: var(--thing-dark); }
+.chip-plate { display: none; }
+.picture .chip-name { fill: var(--paper); font-size: 38px; font-weight: 700; }
+.floor { fill: none; stroke: var(--sand-dark); stroke-width: 7; }
+.parting { fill: none; stroke: var(--line); stroke-width: 2; }
+
+/* the numbers that a computer can hit */
+.ruler-line { fill: none; stroke: var(--ink); stroke-width: 4; }
+.jump { fill: none; stroke: var(--robot); stroke-width: 6; }
+.lens { fill: var(--paper); stroke: var(--thing); stroke-width: 5; }
+.lens-edge { fill: none; stroke: var(--thing); stroke-width: 2.5; }
+.hit-dot { fill: var(--ink); }
+.true-line { fill: none; stroke: var(--robot); stroke-width: 6; }
+
+/* a hand on the table */
+.hand-edge { fill: var(--quiet); stroke: var(--quiet); stroke-width: 5; }
+.hand-skin { fill: var(--paper); }
+.tip-ring { fill: var(--metal); stroke: var(--ink); stroke-width: 3; }
+.finger-tip.on .tip-ring { fill: var(--lit); }
+
+/* Python, and the frame of a sensor */
+.shell { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.picture .shell-line { font-size: 29px; fill: var(--quiet); }
+.picture .shell-line.lit { fill: var(--ink); font-weight: 700; }
+.picture .shell-answer { font-size: 29px; font-weight: 700; }
+.frame-box { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.frame-box.broken { stroke: var(--danger); stroke-width: 6; }
+.picture .frame-byte { font-size: 30px; font-weight: 700; }
+.frame-lit { fill: transparent; }
+.frame-part.lit .frame-lit { fill: var(--lit); }
+
+@media (max-width: 940px) {
+  .picture .bits-say { font-size: 28px; }
+  .picture .bits-say.small { font-size: 26px; }
+  .picture .sign-number { font-size: 27px; }
+}

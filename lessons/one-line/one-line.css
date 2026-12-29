@@ -1,0 +1,41 @@
+/* The pictures of this lesson. Dots, line, sticks, squares and handles are in ../drawing/drawing.css. */
+
+.guessing :is(.later, .fold:has(.later), .sliders:has(~ .options)) { display: none; } /* what would tell the answer, or needs it */
+.text:has(.options):has(.later, .sliders) { display: flex; flex-direction: column; align-items: flex-start; } /* and then it stands below the reply */
+.text:has(.options) :is(p:has(> .later), .sliders) { order: 1; align-self: stretch; }
+.text:has(.options):has(.later, .sliders) :is(.remember, .fold) { order: 2; }
+
+/* the robot's five drives, and its line */
+.floor-marks { fill: none; stroke: var(--ink); stroke-width: 3; }
+.zigzag { fill: none; stroke: var(--loose); stroke-width: 5; stroke-linejoin: round; }
+.heap-dot.fresh { fill: var(--thing); }
+.heap-dot.now { stroke: var(--ink); stroke-width: 7; }
+.steps-under { fill: none; stroke: var(--thing); stroke-width: 3.5; }
+.guide-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 9 8; }
+.start-ring { fill: none; stroke: var(--ink); stroke-width: 5; }
+.sum-bar { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 2.5; }
+.bowl { fill: none; stroke: var(--thing); stroke-width: 5; stroke-linejoin: round; }
+
+/* by hand: the middle point, and how far each dot is from it */
+.middle-cross { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 10 8; }
+.middle-point { fill: var(--ink); }
+.way-right { fill: none; stroke: var(--thing); stroke-width: 5; }
+.way-right.strong { stroke-width: 10; }
+
+/* a wild dot, the stretch that was measured, a hundred tries, a bow */
+.falls { fill: none; stroke: var(--loose); stroke-width: 4; stroke-dasharray: 8 7; }
+.known { fill: var(--thing-pale); opacity: 0.7; }
+.one-try { fill: none; stroke-width: 2; stroke: var(--robot); opacity: 0.3; }
+.bow { fill: none; stroke: var(--loose); stroke-width: 12; opacity: 0.5; stroke-linecap: round; }
+
+/* Build: a bottle on a rubber band at a door */
+.rubber { fill: none; stroke: var(--sand-dark); stroke-width: 6; }
+.string { fill: none; stroke: var(--loose); stroke-width: 4; }
+.paper-clip { fill: none; stroke: var(--metal-dark); stroke-width: 4; stroke-linecap: round; }
+.door-side { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; }
+.handle-bar { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.towel { fill: var(--paper); stroke: var(--loose); stroke-width: 3; }
+.towel-fold { fill: none; stroke: var(--loose); stroke-width: 3; }
+.glasses { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.asked-for { fill: none; stroke: var(--lit-dark); stroke-width: 4; stroke-dasharray: 9 8; }
+@media (max-width: 940px) { .picture .kit-job { font-size: 29px; } }

@@ -1,0 +1,20 @@
+/* A pin as a strip as high as its volts, and what a program reads there: bands.js. */
+
+.band-back { fill: var(--stage); }
+.band-sure { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.band-grey { fill: color-mix(in srgb, var(--loose) 40%, var(--stage)); }
+.band-over { fill: var(--danger-pale); }
+.band-edge { fill: none; stroke: var(--ink); stroke-width: 4; }
+.picture .band-sign { font-size: 34px; font-weight: 700; }
+.picture .band-name { font-size: 26px; font-weight: 700; }
+.picture .band-note { font-size: 25px; font-variant-numeric: tabular-nums; }
+.reading-plate rect { fill: var(--thing); }
+.reading-plate[data-reads="1"] rect { fill: var(--lit); stroke: var(--ink); stroke-width: 3; }
+.picture .reading-name { fill: var(--paper); font-size: 23px; }
+.picture .reading-value { fill: var(--paper); font-size: 52px; font-weight: 700; }
+.picture .reading-plate[data-reads="1"] text { fill: var(--ink); }
+
+@media (max-width: 940px) {
+  .picture .band-note { font-size: 27px; }
+  .picture .reading-name { font-size: 27px; }
+}

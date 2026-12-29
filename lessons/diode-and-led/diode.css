@@ -1,0 +1,85 @@
+/* The pictures of this lesson. Wires, batteries, parts, papers and the diode itself are in ../drawing/drawing.css, the rolled-out loop in ../drawing/walk.css. */
+@import "../drawing/walk.css";
+
+.bench .away { display: none; }
+.picture .loop-word { font-weight: 700; }
+.picture .loop-volts { font-size: 44px; font-weight: 700; }
+
+/* the robot and the chip that feeds its motors */
+.leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.chip-body { fill: var(--thing); }
+.chip-mark, .chip-plate { fill: var(--thing-dark); }
+.picture .chip-name { fill: var(--paper); font-size: 28px; font-weight: 700; }
+.picture .chip-reads { fill: var(--paper); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+[data-feels="over"] .chip-plate { fill: var(--danger); }
+.chip-smoke circle { fill: var(--loose); opacity: 0; }
+.chip-smoke.on circle { opacity: 0.55; }
+.picture .loop-says { font-weight: 700; }
+.picture .loop-says.danger { fill: var(--danger); }
+
+/* one way only, and the same in water: a flap that a weak spring holds shut */
+.sign-wire, .sign-zigzag { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.valve-case { fill: var(--thing); }
+.valve-room { fill: var(--stage); }
+.valve-stop, .flap { fill: none; stroke: var(--thing-dark); stroke-width: 11; stroke-linecap: round; }
+.valve-stop { stroke-width: 8; }
+.spring { stroke: var(--metal-dark); stroke-width: 6; }
+
+/* four small circuits in signs */
+.picture .small-battery text { font-size: 28px; }
+.picture .small-name { font-size: 44px; font-weight: 700; }
+.small-glow { fill: var(--lit); opacity: 0; }
+.small-lamp.on .small-glow { opacity: 0.85; }
+.small-lamp.on .diode-arrow { fill: var(--lit); }
+
+/* steps in the colour of their light, for here one has to know them by it */
+.of-red { --light: var(--ring-red); }
+.of-green { --light: var(--ring-green); }
+.of-blue { --light: var(--ring-blue); }
+.step-colour { fill: var(--light); }
+.lamp-dome { fill: color-mix(in srgb, var(--light) 25%, var(--paper)); stroke: var(--light); stroke-width: 4; }
+.lamp-rim { fill: none; stroke: var(--metal-dark); stroke-width: 8; stroke-linecap: round; }
+.lamp-glow { fill: var(--light); opacity: 0; }
+.lamp.on .lamp-glow { opacity: 0.25; }
+.lamp.on .lamp-dome { fill: var(--light); }
+.aside { opacity: 0.25; }
+.picture .step-volts { fill: var(--paper); font-size: 36px; font-weight: 700; }
+.picture .beside-volts { font-size: 38px; font-weight: 700; }
+.sold rect { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.sold.lit rect { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.picture .on-stage { stroke: var(--stage); }
+
+/* lines on paper */
+.limit-line { fill: none; stroke: var(--danger); stroke-width: 4; stroke-dasharray: 14 9; }
+.picture .limit-words { fill: var(--danger); }
+.share-led, .share-rest { fill: none; stroke: var(--lit); stroke-width: 13; }
+.share-rest { stroke: var(--sand-dark); }
+.tens-thin, .tens-thick { fill: none; stroke: var(--metal); stroke-width: 1.5; }
+.tens-thick { stroke: var(--loose); stroke-width: 3; }
+.tens-axes { fill: none; }
+.picture :is(.tens-mark, .tens-small) { font-size: 26px; font-variant-numeric: tabular-nums; }
+.picture .tens-mark { font-weight: 700; }
+.picture .watts-word { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* on the table */
+.thing { transition: transform 0.6s, opacity 0.4s, visibility 0.4s; }
+.bench:not(.gathering) .kit, .gathering .built, .bench:not(.gathering) .far, .gathering .hole-name { display: none; } /* the far end of the board is outside the picture */
+.one-out .cell:first-of-type { opacity: 0.12; }
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+.picture .what-for { fill: var(--quiet); font-size: 22px; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+.picture .sign-ohms { font-size: 24px; }
+
+@media (max-width: 940px) {
+  .picture .loop-word { font-size: 32px; }
+  .picture :is(.tens-mark, .tens-small) { font-size: 30px; }
+  .picture .kit text { font-size: 29px; }
+  .picture .kit .what-for { font-size: 26px; }
+  .picture .gathering .rail-sign { font-size: 32px; }
+  .gathering .meter-mark { font-size: 28.5px; }
+  .picture .bench .hole-name { font-size: 19.5px; }
+  .picture .sign-ohms { font-size: 30px; }
+}

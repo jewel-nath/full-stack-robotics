@@ -1,0 +1,653 @@
+// Every word of this lesson, in both languages. The two say the same: whoever changes one changes the other.
+//
+//   [cell:Turn the cell round]   a word that can be pressed: it changes the picture
+//   {newtons}                    a number that the picture gives back
+//
+// `right` names the reply that is right. `aside` is folded: a question that some will ask, and its answer.
+
+const TORQUE = "../torque/";
+const MOTOR = "../dc-motor/";
+const VOLTAGE = "../voltage-current-resistance/";
+const ARNOLD = "https://www.arnoldmagnetics.com/wp-content/uploads/2017/11/N42-151021.pdf";
+const FERRITE = "https://www.magnethandel.de/docs/datasheet_hf.pdf";
+const CELL = "http://www.batteryspace.com/prod-specs/GEV-E91.pdf";
+const FIELDS = "https://en.wikipedia.org/wiki/Orders_of_magnitude_(magnetic_field)";
+const FOIL = "https://en.wikipedia.org/wiki/Aluminium_foil";
+const JUMPS = "https://www.sfu.ca/phys/demos/demoindex/eandm/em5h/force_on_foil_strip.html";
+const TURNS = "https://www.exploratorium.edu/snacks/stripped-down-motor";
+const SWALLOWED = "https://www.poison.org/articles/toy-magnets-are-dangerous-for-children";
+
+export const WORDS = {
+  bn: {
+    title: "Magnet and current",
+    names: {
+      glass: "গ্লাস", magnet: "magnet", foil: "foil", goes: "charge চলে", pushes: "magnet ঠেলে", beside: "পাশ থেকে", above: ["ওপর থেকে", "যা দেখো"], same: ["একই loop,", "বাঁ মাথা থেকে"], brushes: "brush", down: "হাত নিচে টানে", up: "হাত ওপরে টানে", still: "থেমে আছে",
+      back: "পেছনে", front: "সামনে", strip: "foil-এর ফালি", copper: "copper", coat: "আবরণ", edge: "table", tied: "দুই মাথাই সব পাকের চারদিকে দুবার",
+      uses: [["cell", "LED"], ["একই coil", "একই coil"], ["ঘোরে", "হাতে ঘোরাও"]], bare: "চারপাশে খালি", half: "শুধু ওপরটা খালি", turns: "15 পাক", end: "তারের মাথা, কেটে দেখা",
+    },
+    kit: { foil: "রান্নাঘরের foil", cell: "alkaline AA", magnet: "magnet", glasses: "দুটো গ্লাস, tape", peg: "কাঠের clip", wire: "enamel তার, 1 m", grit: "sandpaper", pins: "দুটো safety pin", cup: "কাগজের cup" },
+    learn: [
+      {
+        name: "Foil লাফায়",
+        title: "Magnet কি foil নড়াতে পারে?",
+        lines: [
+          "Robot-এর motor মানে তার আর magnet। এখানে তার সবচেয়ে সহজ রূপ, ওপর থেকে, আর তুমি বসে আছো ছবির নিচের দিকে। দুটো গ্লাসের মাঝে আলগা করে ঝোলানো রান্নাঘরের foil, তলায় magnet। Magnet aluminium টানে না। এবার কাঠের clip circuit জোড়া দেবে।",
+        ],
+        ask: "Foil কী করবে?",
+        options: ["কিছুই না, aluminium তো", "Magnet-এর গায়ে লেগে যাবে", "এক পাশে লাফ দেবে"],
+        right: 2,
+        replies: [
+          "না, সে এক পাশে লাফ দেয়, এখানে তোমার দিকে। Magnet ঠেলে ভেতরে চলা charge-কে, aluminium-কে নয়। Charge foil ছেড়ে বেরোতে পারে না, তাই foil-কে নিয়েই যায়।",
+          "না, সে লাফ দেয় এক পাশে, এখানে তোমার দিকে। Magnet ঠেলে ভেতরে চলা charge-কে। Charge foil ছেড়ে বেরোতে পারে না, তাই foil-কে নিয়েই যায়।",
+          "ঠিক, এখানে তোমার দিকে। Magnet ঠেলে ভেতরে চলা charge-কে। Charge foil ছেড়ে বেরোতে পারে না, তাই foil-কে নিয়েই যায়।",
+        ],
+        remember: "তারে current চললে magnet তাকে এক পাশে ঠেলে। এই ঠেলাতেই motor ঘোরে। দুটোই তুমি নিজে বানাবে।",
+      },
+      {
+        name: "Magnet-এর চারপাশ",
+        title: "Magnet-এর চারপাশে কী আছে?",
+        lines: ["Magnet-এর দুই মাথা, N (north) আর S (south)। তার চারপাশে এমন কিছু আছে যা compass-এর কাঁটা ঘোরায়: তার <b>field</b>। কাঁটাটা magnet-এর চারদিকে ঘুরিয়ে আনো:"],
+        sliders: { needle: "কাঁটার জায়গা" },
+        after: [
+          "Field-এর একটা দিক আছে, ছবির রেখাগুলো যেমন দেখায়: magnet-এর বাইরে N থেকে S-এ। আর আছে জোর, মাপা হয় <b>tesla</b>-য়, T। পৃথিবীর field প্রায় 0.00005 T। ছোট শক্ত magnet-এর একদম কাছে 0.1 T, তার 2000 গুণ।",
+          "এখন থেকে দেখবো ওপর থেকে, ছবির চোখটার মতো। N-এর ওপরে field সোজা তোমার দিকে আসে: আঁকি গোলের ভেতর ফোঁটা, তীরের আগা। S-এর ওপরে সে দূরে যায়: গোলের ভেতর ক্রস, তীরের পালক। [over:Magnet উল্টে দাও]।",
+        ],
+        remember: "N তোমার দিকে: গোলের ভেতর ফোঁটা। S হলে ক্রস।",
+      },
+      {
+        name: "কোন পাশে",
+        title: "কোন পাশে ঠেলে?",
+        lines: [
+          "একটা ঘড়ি ভাবো। কাঁটা দেখায় charge কোন দিকে যায়। N তোমার দিকে থাকলে ঠেলাটা তার থেকে <b>সিকি পাক এগিয়ে, ঘড়ির কাঁটার দিকে</b>। S তোমার দিকে থাকলে সিকি পাক পিছিয়ে।",
+          "Charge cell থেকে বেরোয় + দিয়ে, তাই এখানে যায় ডানে। N তোমার চোখের দিকে। তাই ঠেলা ছবির নিচের দিকে, মানে তুমি যেখানে বসে আছো। [cell:Cell ঘোরাও], নয়তো [over:magnet উল্টে দাও]: শুধু একটা করলে foil লাফায় ছবির ওপরের দিকে।",
+        ],
+        ask: "আর যদি দুটোই ঘোরাও?",
+        options: ["নিচে, প্রথমবারের মতো", "ওপরে", "নড়বে না"],
+        right: 0,
+        replies: [
+          "ঠিক। Charge যায় বাঁয়ে, S তোমার দিকে। বাঁ থেকে সিকি পাক পিছিয়ে গেলে নিচে। দুবার উল্টালে আবার আগের মতো।",
+          "না, নিচে। একটা ঘোরালে ঠেলা উল্টে যায়, অন্যটা ঘোরালে আবার উল্টায়। দুবার উল্টালে আগের মতো। ছবির ঘড়িতে দেখো।",
+          "না, ঠেলাটা থাকেই, কারণ current আর field দুটোই আছে। দুবার উল্টে সে আবার নিচে। ছবির ঘড়িতে দেখো।",
+        ],
+        remember: "charge থেকে সিকি পাক: N-এ ঘড়ির কাঁটার দিকে, S-এ উল্টো দিকে।",
+        aside: ["স্কুলের বাঁ হাতের নিয়মটা কী?", "Fleming-এর নিয়ম: বাঁ হাতের তর্জনী field-এর দিকে, মধ্যমা current-এর দিকে, তাহলে বুড়ো আঙুল দেখায় ঠেলার দিক। ঘড়ির নিয়ম ঠিক একই কথা বলে।", "কেন পাশে, সেটা এর চেয়ে সহজ করে কেউ বলতে পারে না। এটা প্রকৃতির একটা নিয়ম, পরীক্ষা করে পাওয়া।"],
+      },
+      {
+        name: "কত জোরে",
+        title: "কত জোরে ঠেলে?",
+        lines: ["তিনটা জিনিসে ঠেলা বাড়ে: জোরের field (গোলগুলো ঘন), বেশি current, আর magnet-এর ওপরে লম্বা তার।"],
+        sliders: { tesla: "Field, B", amps: "Current, I", long: "লম্বা, L" },
+        sum: [["F = B × I × L", "ঠেলা = field × current × কত লম্বা"], ["{tesla} T × {amps} A × {metres} m", "= {newtons} N"]],
+        after: [
+          "L লেখা হয় metre-এ: {long} cm মানে {metres} m। {newtons} N, এখানে N মানে newton, হলো {grams} g জিনিসের ওজন। একটা তারে ঠেলা খুব কম, তাই motor-এ তার থাকে অনেক।",
+        ],
+        remember: "field, current বা তার, যেকোনো একটা দ্বিগুণ হলে ঠেলাও দ্বিগুণ।",
+        aside: ["1 T ঠিক কতটা?", "1 T field-এ 1 m তারে 1 A চললে ঠেলা 1 N। এভাবেই tesla ঠিক করা হয়েছে।", "নিয়মটা খাটে যখন তার field-কে আড়াআড়ি কাটে, এখানকার সব ছবিতে যেমন। Field বরাবর থাকা তারে কোনো ঠেলা লাগে না।"],
+      },
+      {
+        name: "ঠেলা থেকে ঘোরা",
+        title: "ঠেলা থেকে ঘোরা হয় কীভাবে?",
+        lines: [
+          "তারটা বাঁকিয়ে একটা loop বানাও, আর বসাও একটা axle-এ, মানে এমন একটা দণ্ডে যেটা ঘুরতে পারে। বাঁয়ের দুই মাথা যায় cell-এ। এবার দেখছো সামনে থেকে, তাই নিচে মানে সত্যিই নিচে। Magnet দাঁড়িয়ে আছে পেছনে, তার N তোমার দিকে।",
+          "পেছনের তারে charge যায় ডানে, তাই ঠেলা নিচে। সামনের তারে সে ফেরে বাঁয়ে, তাই ঠেলা ওপরে। Loop-টা ঘোরাও:",
+        ],
+        sliders: { start: "কতটা ঘুরেছে" },
+        after: [`একটা নিচে, একটা ওপরে, axle-এর দুই পাশে। দুটোই একই দিকে <a href="${TORQUE}?bn">torque</a> দেয়, তাই loop ঘোরে।`],
+        remember: "loop-এর দুই পাশে ঠেলা দুটো উল্টো দিকে, তাই সে ঘোরে।",
+      },
+      {
+        name: "কোথায় থামে",
+        title: "কতদূর ঘোরে?",
+        lines: [
+          "এবার হেঁটে loop-এর বাঁ মাথায় যাও, আর তাকাও axle বরাবর: সেটাই নিচের ছবি। যা পেছনে ছিল, তা এখন তোমার বাঁয়ে: N, আর পেছনের তারটা, এখানে একটা গোল।",
+          "ডানে সামনের তারটা, আর আরেকটা magnet, তার S loop-এর দিকে। ওপরের ছবিতে সেটা আঁকা হয়নি, কারণ loop ঢাকা পড়তো। Field যায় N থেকে S-এ।",
+        ],
+        sliders: { angle: "কতটা ঘুরেছে" },
+        after: ["90°-তে loop খাড়া। তখন দুই ঠেলাই axle থেকে সোজা বাইরের দিকে। পাশে কোনো distance নেই, তাই torque-ও নেই। আরও ঘোরালে তারা ওকে ফিরিয়ে আনে।"],
+        remember: "ঠেলা দুটো loop-কে ঘোরায় শুধু খাড়া হওয়া পর্যন্ত।",
+      },
+      {
+        name: "থামে না কেন",
+        title: "Motor তাহলে থামে না কেন?",
+        lines: ["Loop খাড়া হয়ে একটু পেরিয়ে যায়, আবার ফেরে। কয়েকবার দোলে, তারপর খাড়া হয়ে থেমে যায়। কিন্তু motor তো ঘুরতেই থাকে।"],
+        ask: "Loop খাড়া হওয়ার মুহূর্তে কী হতে হবে?",
+        options: ["Current আরও বাড়তে হবে", "Loop-এর current উল্টে যেতে হবে", "Magnet আরও জোরের হতে হবে"],
+        right: 1,
+        replies: [
+          "না। দুই ঠেলাই বাড়বে, কিন্তু তবু শুধু ওপরে আর নিচে টানবে। Current উল্টে দিলে ঠেলাও উল্টে যায়, আর loop সামনে এগোয়। সেটা বেছে ছবিতে দেখো।",
+          "ঠিক। তখন ঠেলাও উল্টে যায়, তাই ফেরার বদলে loop সামনে এগোয়। ছবিতে কাজটা করে মাঝখানের ছোট আংটিটা। কীভাবে, সেটা পরের screen-এ।",
+          "না। দুই ঠেলাই বাড়বে, কিন্তু তবু শুধু ওপরে আর নিচে টানবে। Current উল্টে দিলে ঠেলাও উল্টে যায়, আর loop সামনে এগোয়। সেটা বেছে ছবিতে দেখো।",
+        ],
+        remember: "প্রতি আধা পাকে current উল্টে গেলে loop ঘুরতেই থাকে।",
+      },
+      {
+        name: "Commutator",
+        title: "Current উল্টায় কে?",
+        lines: [
+          "মাঝখানের আংটিটা: <b>commutator</b>। সে দুই ভাগে কাটা। প্রতিটা ভাগ loop-এর একটা তারের সাথে জোড়া, আর তার সাথেই ঘোরে।",
+          "Cell-এর তার দুটো ঘোরে না। তারা শুধু আংটির গায়ে চেপে থাকে, আর সে ওদের গায়ে ঘষে ঘোরে: এরা <b>brush</b>। বাঁয়েরটা সব সময় +, ডানেরটা সব সময় −। Loop-টা ধীরে 90° পার করো, আর সাদা দাগওয়ালা তারটা দেখো:",
+        ],
+        sliders: { round: "কতটা ঘুরেছে" },
+        after: ["প্রথমে ওই তারের ভাগটা ছোঁয় +। 90° পার হলে ছোঁয় −, তাই ওই তারে current চলে উল্টো দিকে। তাই যে তার বাঁয়ে, সে সব সময় ঠেলা খায় নিচে, আর যে ডানে, সে ওপরে।"],
+        remember: "প্রতি আধা পাকে দুই ভাগ brush বদলায়, আর তাতেই current উল্টে যায়।",
+        aside: ["Brush ঠিক ফাঁকটার ওপর পড়লে?", "তখন এক মুহূর্ত current চলে না, তাই ঠেলাও নেই। কিন্তু loop চলছেই, তাই নিজের গতিতে পেরিয়ে যায়।"],
+      },
+      {
+        name: "Coil",
+        title: "একটা loop-এর জোর কম। অনেকগুলো হলে?",
+        lines: [
+          "Motor-এ তার অনেক পাকে জড়ানো থাকে লোহার গায়ে: একটা <b>coil</b>। প্রতিটা পাক axle-এর দুই পাশ দিয়েই যায়, তাই 50 পাকে 100টা তার: একটা তারের 100 গুণ ঠেলা। এখানেও দেখছো axle বরাবর।",
+          "[wires:তারের ওপর ঠেলা]: আগের মতোই, বাঁয়ে নিচে, ডানে ওপরে।",
+          "[poles:Coil নিজেই magnet]: current নিজেও field বানায়। Magnet-এর পাশে compass-এর কাঁটা যেমন ঘোরে, coil-এর পাশেও তেমনই। তাই coil-এর এক মাথা N, অন্যটা S। N আর S একে অন্যকে টানে, তাই তার S যায় বাঁয়ের N-এর দিকে।",
+          "খেয়াল করো কোন দিকে ঘোরে: দুবারই একই দিকে। ঠেলা একটাই, দেখা দুভাবে। [flip:Current উল্টে দাও]।",
+        ],
+        remember: "current চললে coil একটা magnet। Current উল্টালে motor ঘোরে উল্টো দিকে।",
+        aside: ["লোহা কেন, আর commutator কোথায়?", "লোহা field অনেক জোরের করে। Commutator বসে axle-এ, coil-এর পাশে। এখানে আঁকা হয়নি।"],
+      },
+      {
+        name: "উল্টো পথে",
+        title: "Cell নেই। Meter কী দেখাবে?",
+        lines: ["এতক্ষণ current দিয়েছি, নড়া পেয়েছি। এবার উল্টো: cell নেই, তার জায়গায় meter। তারটা অন্য দুটো তারের ওপর শোয়ানো, ওদের ওপর দিয়ে সরতে পারে। একটা হাত তাকে magnet-এর ওপর দিয়ে নিচের দিকে টানবে।"],
+        ask: "Meter কী দেখাবে?",
+        options: ["কিছু না, battery তো নেই", "Voltage, কিন্তু শুধু তার চলার সময়", "Voltage, আর তার থামলেও সেটা থাকবে"],
+        right: 1,
+        replies: [
+          "না, voltage হয়! তারের সাথে charge-ও নিচে যায়, আর চলা charge-কে magnet পাশে ঠেলে: এখানে বাঁয়ে, তার ধরে। সেখানে সে জমে, তাই বাঁ মাথা +। তার থামলে 0।",
+          "ঠিক। তারের সাথে charge-ও নিচে যায়, আর চলা charge-কে magnet পাশে ঠেলে: এখানে বাঁয়ে, তার ধরে। সেখানে সে জমে, তাই বাঁ মাথা +। ওপরে টানলে + ডানে, আর meter দেখায় minus।",
+          "না, থামলেই 0। Magnet শুধু চলা charge-কে ঠেলে। তার নিচে গেলে charge-ও যায়, আর ঠেলা খায় বাঁয়ে, তার ধরে। সেখানে সে জমে, তাই বাঁ মাথা +।",
+        ],
+        remember: "magnet-এর সামনে তার নাড়ালে voltage হয়। থামলে কিছু নেই, magnet যত শক্তই হোক।",
+      },
+      {
+        name: "কত volt",
+        title: "তাতে কত volt হয়?",
+        lines: ["এখানেও তিনটা জিনিস: field, তার কত লম্বা, আর তার speed, m/s-এ, মানে এক second-এ কত metre। Field 0.1 T, তার 10 cm, মানে 0.1 m। [one:একটা তার], নাকি coil-এর মতো [many:একটার পর একটা 100টা]?"],
+        sliders: { speed: "Speed, v" },
+        sum: [["V = B × L × v", "voltage = field × কত লম্বা × speed"], ["0.1 T × 0.1 m × {speed} m/s", "= {volts} V, মানে {milli} mV"], ["100টা তার", "100 × {volts} V = {sum} V"]],
+        after: ["Coil-এ তারগুলো একটার পর একটা, তাই voltage যোগ হয়, পরপর বসানো cell-এর মতো। 2 V-তেই একটা লাল LED জ্বলে।"],
+        remember: "দ্বিগুণ speed, দ্বিগুণ voltage। Speed 0 হলে voltage-ও 0।",
+        aside: ["Coil-এর অর্ধেক তার তো ওপরে যায়। কাটাকাটি হয় না?", "না, যোগ হয়। যে তার ওপরে যায়, তাতে charge ঠেলা খায় উল্টো দিকে। কিন্তু coil-এর তার এক পাশ দিয়ে যায়, অন্য পাশ দিয়ে ফেরে। তাই তার ধরে গেলে সব ঠেলা একই দিকে।"],
+      },
+      {
+        name: "এক যন্ত্র, দুই কাজ",
+        title: "Motor আর generator একই জিনিস",
+        lines: [
+          "[motor:Current দাও, সে ঘোরে]: motor। [generator:ঘোরাও, সে voltage দেয়]: <b>generator</b>, যেমন সাইকেলের dynamo। হাতে coil ঘোরালে তার তারগুলো magnet-এর পাশ দিয়ে চলে, একটু আগের একা তারটার মতোই। তাই ওদের মধ্যে voltage হয়।",
+          `তাই battery দিয়ে চালানো motor-ও ঘোরার সময় নিজে voltage বানায়। তাতে তার current-এর কী হয়, সেটা আছে <a href="${MOTOR}?bn">“DC motor” lesson-এ</a>।`,
+          "Foil কেন লাফায়, কোন দিকে, আর motor কেন ঘুরতেই থাকে: এখন তুমি সব বলতে পারো।",
+        ],
+        remember: "magnet আর current থেকে নড়া। Magnet আর নড়া থেকে voltage।",
+        sources: [
+          `পৃথিবীর field (0.00003 থেকে 0.00006 T) <a href="${FIELDS}">Wikipedia</a> থেকে। 0.1 T আমাদের হিসাব: 15 × 3 mm neodymium magnet-এর 5 mm ওপরে 0.11 T, maker-এর <a href="${ARNOLD}">data sheet</a> থেকে।`,
+          "এই পাতার বাকি সব সংখ্যা হিসাব করা, মাপা নয়। তার, current আর speed উদাহরণ হিসেবে ধরা। Loop কত দ্রুত ঘোরে, সেটা চোখে দেখার মতো করে আঁকা।",
+        ],
+      },
+    ],
+    practice: [
+      {
+        name: "কত newton",
+        ask: "0.3 T field-এ 5 cm তার, current 2 A। Magnet তাকে কত N-এ ঠেলে?",
+        how: "F = B × I × L, আর L metre-এ।",
+        unit: "N",
+        replies: {
+          right: "ঠিক। 5 cm মানে 0.05 m, তাই 0.3 × 2 × 0.05 = 0.03 N, প্রায় 3 g জিনিসের ওজন।",
+          cm: "সংখ্যাটা 100 গুণ বড়, কারণ 5 cm বসিয়েছো। Metre-এ সেটা 0.05।",
+          short: "না, লম্বাটা বাদ পড়েছে। 0.05 m দিয়েও গুণ করো।",
+          wrong: "না। আগে 5 cm-কে metre করো: 0.05 m। তারপর তিনটা সংখ্যা গুণ করো।",
+          empty: "একটা সংখ্যা লেখো।",
+        },
+      },
+      {
+        name: "কোন দিকে",
+        ask: "Charge যায় নিচে, আর N তোমার দিকে। Magnet তারটাকে কোন দিকে ঠেলে?",
+        how: "ঘড়ির কাঁটাটা charge-এর দিকে ধরো, তারপর সিকি পাক এগোও।",
+        options: ["ডানে", "বাঁয়ে", "নিচে, charge যেদিকে যায়"],
+        right: 1,
+        replies: [
+          "না, সেটা হতো S তোমার দিকে থাকলে। N-এ যেতে হয় ঘড়ির কাঁটার দিকে: 6-টা থেকে সিকি পাক এগোলে 9-টা, মানে বাঁয়ে।",
+          "ঠিক। কাঁটা 6-টায়, সিকি পাক এগোলে 9-টা: বাঁয়ে।",
+          "না। Magnet কখনো চলার দিকেই ঠেলে না, সবসময় পাশে। কাঁটা 6-টায়, সিকি পাক এগোলে 9-টা: বাঁয়ে।",
+        ],
+      },
+      {
+        name: "শুধু দোলে",
+        ask: "একটা motor-এর coil শুধু দোলে, তারপর খাড়া হয়ে থামে। Current চলছেই। ভুলটা কোথায়?",
+        how: "Coil খাড়া হলে কী হওয়ার কথা?",
+        options: ["Current উল্টাচ্ছে না", "Magnet-টা উল্টো বসানো", "Cell উল্টো লাগানো"],
+        right: 0,
+        replies: [
+          "ঠিক। খাড়া হওয়ার পর একই current coil-কে ফিরিয়ে আনে। সেই মুহূর্তে current উল্টাতে হবে। বা আধা পাক বন্ধ থাকতে হবে: তাহলে coil নিজের গতিতে পেরিয়ে যায়।",
+          "না। Magnet উল্টালে coil অন্য দিকে ঘুরতে চাইবে, কিন্তু সেখানেও খাড়া হয়ে থামবে। Current-কে খাড়া হওয়ার মুহূর্তে উল্টাতে হবে, অন্তত বন্ধ হতে হবে।",
+          "না। তাহলে coil অন্য দিকে ঘুরতে চাইবে, আর সেখানেও খাড়া হয়ে থামবে। Current-কে খাড়া হওয়ার মুহূর্তে উল্টাতে হবে, অন্তত বন্ধ হতে হবে।",
+        ],
+      },
+      {
+        name: "দ্রুত, কিন্তু দুর্বল",
+        ask: "নিচের তার দ্বিগুণ দ্রুত চলে, কিন্তু তার magnet-এর field অর্ধেক। ওপরের তার দেয় 20 mV। নিচেরটা কত দেয়?",
+        how: "V = B × L × v। দুটো তার সমান লম্বা।",
+        options: ["10 mV", "20 mV", "40 mV"],
+        right: 1,
+        replies: [
+          "না, এটা শুধু field অর্ধেক হলে। কিন্তু speed দ্বিগুণ, তাই আবার 20 mV।",
+          "ঠিক। অর্ধেক × দ্বিগুণ = আগের মতোই।",
+          "না, এটা শুধু speed দ্বিগুণ হলে। কিন্তু field অর্ধেক, তাই আবার 20 mV।",
+        ],
+      },
+    ],
+    build: [
+      {
+        name: "যা যা লাগবে",
+        title: "একটা foil লাফাবে, আর একটা coil ঘুরবে",
+        lines: ["মাপগুলো হিসাব করা। হাতে কেউ এখনো বানিয়ে দেখেনি, তাই না চললে কী বদলাবে সেটা প্রতিটা screen-এ আছে।"],
+        warning: "শক্ত magnet একে অন্যের দিকে ছুটে আসে আর আঙুলে চিমটি কাটে। দুটো গিলে ফেললে তারা পেটের ভেতরে নাড়ি চেপে ধরে, তাতে প্রাণ যেতে পারে। শিশু, pacemaker আর bank card থেকে দূরে রাখো, আর শেষে গুনে তোলো।",
+        ticks: [
+          "একটা গোল neodymium magnet (ছোট, কিন্তু খুব শক্ত), প্রায় 15 mm চওড়া আর 3 mm উঁচু। না থাকলে কালো ferrite magnet, তার ঠেলা প্রায় অর্ধেক। Fridge-এর নরম magnet নয়।",
+          "একটা alkaline AA cell। Rechargeable বা lithium cell নয়।",
+          "রান্নাঘরের foil, tape, কাঁচি, দুটো গ্লাস, কয়েকটা বই, কাপড় শুকানোর একটা কাঠের clip। শেষ screen-এর জন্য, থাকলে: gear motor।",
+          "1 m enamel তার, 0.4 mm (copper, গায়ে lacquer-এর আবরণ), sandpaper, দুটো safety pin, একটা কাগজের cup।",
+        ],
+      },
+      {
+        name: "Foil লাফায়",
+        title: "প্রথমে foil",
+        warning: "Cell-এ সোজা foil লাগানো প্রায় একটা short: প্রায় 6 A, আর foil প্রতি second-এ প্রায় 4 °C গরম হয়। ছোঁয়াও বড়জোর 2 second, তারপর 10 second থামো। ধরবে কাঠের clip, foil নয়।",
+        ticks: [
+          "Foil থেকে 2 cm চওড়া আর 80 cm লম্বা একটা ফালি কাটো।",
+          "গ্লাস দুটো রাখো 15 cm দূরে। ফালিটা দুটোর ওপর দিয়ে শোয়াও, যেন মাঝে একটু ঝোলে, আর দুই কিনারায় tape দাও। লম্বা দুই মাথা নেমে যাবে table-এ।",
+          "বইয়ের ওপর magnet রাখো, যেকোনো পিঠ ওপরে, foil-এর মাঝখানের প্রায় 5 mm নিচে। Foil-কে সে টানে না।",
+          "Cell রাখো তোমার সামনে, + বাঁয়ে। ফালির বাঁ মাথা + এ tape দিয়ে আটকাও, আর ডান মাথা ধরো clip দিয়ে।",
+          "Clip দিয়ে − এ ছোঁয়াও, এক second।",
+        ],
+        after: ["সে লাফ দেয়, তোমার দিকে বা উল্টো দিকে। না নড়লে magnet আরও কাছে আনো, আর মাথা দুটো cell-এ শক্ত করে চাপো।"],
+      },
+      {
+        name: "কোনটা N",
+        title: "তোমার magnet-এর কোন মাথা N?",
+        lines: ["Foil-ই সেটা বলে দেয়। + তোমার বাঁয়ে, তাই charge foil দিয়ে যায় বাঁ থেকে ডানে। এবার ঘড়ির নিয়মটা লাগাও। ছবির নিচের দিকটা তোমার দিক।"],
+        ask: "Foil কোন দিকে লাফ দিলো?",
+        options: ["আমার দিকে", "আমার উল্টো দিকে", "নড়েনি"],
+        right: 0,
+        replies: [
+          "তাহলে ওপরের পিঠটা N: ডান থেকে সিকি পাক এগোলে তোমার দিক। এবার আগে বলো, তারপর করে দেখো: শুধু magnet উল্টালে কোন দিকে? তারপর cell-ও ঘোরালে?",
+          "তাহলে ওপরের পিঠটা S: ডান থেকে সিকি পাক পিছিয়ে গেলে তোমার উল্টো দিক। এবার আগে বলো, তারপর করে দেখো: শুধু magnet উল্টালে কোন দিকে? তারপর cell-ও ঘোরালে?",
+          "Magnet আরও কাছে আনো, বা দুটো একসাথে বসাও। Foil-এর মাথা cell-এ শক্ত করে চাপো। Foil কোথাও টানটান থাকলে একটু ঢিলা করো। তারপর আবার।",
+        ],
+      },
+      {
+        name: "Coil বানাও",
+        title: "এবার একটা coil",
+        lines: ["একটা ঘোরালে foil লাফায় অন্য পাশে, দুটোই ঘোরালে আগের মতো। মিলে থাকলে নিয়মটা তোমার হাতে।"],
+        warning: "চশমা পরো: তারের মাথা ছিটকে চোখে লাগতে পারে।",
+        ticks: [
+          "তারটা AA cell-এর গায়ে 15 পাক জড়াও। দুই মাথায় প্রায় 7 cm ছেড়ে রাখো।",
+          "Coil-টা খুলে নাও। এক মাথা বাঁ পাশে সব পাকের চারদিকে দুবার পেঁচাও, অন্যটা ডান পাশে, যেন পাক খুলে না যায়। বাকিটা সোজা বাইরে থাকবে, axle-এর মতো।",
+          "এক মাথা sandpaper দিয়ে চারপাশে ঘষো, যেন copper দেখা যায়।",
+          "অন্য মাথাটা table-এ শোয়াও, coil থাকবে পাশে, খাড়া, ছবির মতো। ওই মাথার শুধু ওপরের দিকটা ঘষো।",
+        ],
+        after: ["এই আধা খালি মাথাটা একটা সহজ commutator। সে current উল্টায় না, আবরণ দিয়ে শুধু আধা পাক বন্ধ রাখে। তখন ফেরানোর ঠেলাটা নেই, আর coil নিজের গতিতে পেরিয়ে যায়।"],
+        aside: ["ছবিতে loop তো খাড়া হয়ে থেমে যেত?", "হ্যাঁ, কারণ সেখানে magnet ছিল তার বাঁয়ে আর ডানে। এখানে magnet থাকবে coil-এর নিচে। তাই coil খাড়া থাকলেই ঠেলা সবচেয়ে ভালো ঘোরায়, আর commutator না থাকলে সে থামতো শোয়া অবস্থায়। এ জন্যই মাথাটা ঘষেছো coil খাড়া রেখে।"],
+      },
+      {
+        name: "ঘোরে",
+        title: "এটাই একটা motor",
+        warning: "এটাও প্রায় short: প্রায় 4 A। থেমে থাকলে coil প্রতি second-এ প্রায় 6 °C গরম হয়। তাই না ঘুরলে 3 second, ঘুরলে 10 second, তারপর এক minute বিরতি। Coil আর foil ঠান্ডা না হলে ছুঁয়ো না।",
+        ticks: [
+          "Cup উপুড় করো। দুই পাশে একটা করে safety pin খাড়া করে tape দাও, তার ছোট গোল ছিদ্রটা cup-এর ওপরে।",
+          "Magnet রাখো দুই pin-এর মাঝে।",
+          "Coil-এর দুই মাথা ছিদ্রে ঢোকাও। সে যেন সহজে ঘোরে, magnet-এর 2 থেকে 3 mm ওপরে।",
+          "প্রতিটা pin-এ একটা foil-এর ফালি, 2 × 20 cm, tape দিয়ে আটকাও। একটা যাবে cell-এর − এ, অন্যটা ধরো clip দিয়ে।",
+          "Clip দিয়ে + ছোঁও, আর আঙুল দিয়ে coil-টা একটু ঘুরিয়ে দাও।",
+        ],
+        after: ["ঘুরলে আগে বলো, তারপর করে দেখো: magnet উল্টে দিলে কী হবে?"],
+        aside: [
+          "ঘুরছে না?",
+          "অন্য দিকে ঘুরিয়ে দাও: এই coil ঘোরে শুধু এক দিকে।",
+          "মাথা দুটো আবার ঘষো, যেখানে pin-এ লাগে। বেশিরভাগ সময় দোষটা এখানেই। আধা মাথাটা ঠিক আধা খালি তো, আর coil খাড়া থাকার সময় ওপরের দিকটা?",
+          "Magnet আরও কাছে আনো, বা আরেকটা বসাও। মাথা দুটো সোজা এক লাইনে আনো, যেন coil এক পাশে না ঝোলে।",
+          "10 বা 20 পাক দিয়ে দেখো: কম পাক হালকা, বেশি পাকে ঠেলা বেশি।",
+        ],
+      },
+      {
+        name: "উল্টো পথে",
+        title: "Gear motor থাকলে: এবার উল্টো পথে",
+        lines: ["Magnet উল্টালে তোমার coil ঘোরে উল্টো দিকে: সব ঠেলা উল্টে যায়। হলুদ gear motor-ও আছে? তাহলে এগোও। না থাকলে তোমার কাজ শেষ।"],
+        ticks: [
+          "Motor-এ কোনো cell নয়। কালো lead COM-এ, লাল lead VΩmA-তে, dial V-তে, 20 থাকলে সেখানে।",
+          "দুই probe motor-এর দুই তারে tape দিয়ে আটকাও।",
+          "চাকাটা হাতে ঘোরাও, second-এ এক পাক: প্রায় 1.3 V। তারপর থামাও।",
+        ],
+        after: [`Meter নেই? একটা লাল <a href="${VOLTAGE}?bn">LED</a> লাগাও, আর চাকা ঘোরাও second-এ দুই পাক। না জ্বললে উল্টো দিকে ঘোরাও: সে জ্বলে শুধু এক দিকে।`],
+        ask: "আগে বলো: চাকা উল্টো দিকে ঘোরালে?",
+        options: ["চিহ্ন উল্টো", "আগের মতো", "0"],
+        right: 0,
+        replies: [
+          "ঠিক। তারগুলো উল্টো দিকে চলে, তাই charge ঠেলা খায় উল্টো দিকে, আর + ও − জায়গা বদলায়। করে দেখো।",
+          "না। তারগুলো উল্টো দিকে চলে, তাই charge ঠেলা খায় উল্টো দিকে, আর + ও − জায়গা বদলায়। করে দেখো।",
+          "না, 0 শুধু থেমে থাকলে। উল্টো দিকে চললে charge ঠেলা খায় উল্টো দিকে, তাই চিহ্ন বদলায়। করে দেখো।",
+        ],
+        sources: [
+          `Current আর heat হিসাব করা: AA cell-এর ভেতরের resistance 0.146 Ω, <a href="${CELL}">Energizer-এর data sheet</a> থেকে, foil 0.016 mm পুরু, <a href="${FOIL}">Wikipedia</a> থেকে। জোড়ার resistance (0.05 থেকে 0.1 Ω) ধরে নেওয়া, আর ঠান্ডা হওয়া ধরা হয়নি।`,
+          `Ferrite-এর field তার <a href="${FERRITE}">data sheet</a> থেকে হিসাব করা।`,
+          `দুটো পরীক্ষাই অন্যরা করেছে, অন্য মাপে: <a href="${JUMPS}">foil</a> Simon Fraser University-তে, <a href="${TURNS}">coil</a> Exploratorium-এ।`,
+          `গিলে ফেলা magnet-এর বিপদ: <a href="${SWALLOWED}">Poison Control</a>।`,
+        ],
+      },
+    ],
+  },
+  en: {
+    title: "Magnet and current",
+    names: {
+      glass: "glass", magnet: "magnet", foil: "foil", goes: "charge moves", pushes: "magnet pushes", beside: "from the side", above: ["what you see", "from above"], same: ["the same loop", "from its left end"], brushes: "brushes", down: "a hand pulls it down", up: "a hand pulls it up", still: "at rest",
+      back: "back", front: "front", strip: "the strip of foil", copper: "copper", coat: "coat", edge: "table", tied: "each end twice round all the turns",
+      uses: [["cell", "LED"], ["the same coil", "the same coil"], ["it turns", "a hand turns it"]], bare: "bare all round", half: "bare on top only", turns: "15 turns", end: "the ends of the wire, cut through",
+    },
+    kit: { foil: "kitchen foil", cell: "alkaline AA", magnet: "magnet", glasses: "two glasses, tape", peg: "wooden peg", wire: "enamelled wire, 1 m", grit: "sandpaper", pins: "two safety pins", cup: "paper cup" },
+    learn: [
+      {
+        name: "The foil jumps",
+        title: "Can a magnet move foil?",
+        lines: [
+          "A robot's motor is wire and magnets. Here is its simplest form, from above. You sit at the lower edge. Between two glasses hangs kitchen foil, over a magnet, which does not pull aluminium. Now the wooden peg closes the circuit.",
+        ],
+        ask: "What will the foil do?",
+        options: ["Nothing, it is aluminium", "It will stick to the magnet", "It will swing to one side"],
+        right: 2,
+        replies: [
+          "No, it swings to one side, here towards you. The magnet pushes the charge that moves in it, and the charge takes the foil along.",
+          "No, it swings to one side, here towards you. The magnet pushes the charge that moves in it, and the charge takes the foil along.",
+          "Right, here towards you. The magnet pushes the charge that moves in it, and the charge takes the foil along.",
+        ],
+        remember: "a magnet pushes a wire with a current in it to one side. So a motor turns. You will build one.",
+      },
+      {
+        name: "Around a magnet",
+        title: "What is around a magnet?",
+        lines: ["A magnet has two ends, N (north) and S (south). Something around it turns a compass needle: its <b>field</b>. Lead the needle round it:"],
+        sliders: { needle: "Place of the needle" },
+        after: [
+          "The field has a direction, as the lines show: outside the magnet from N to S. And a strength, in <b>tesla</b>, T. The earth's is about 0.00005 T. Very near a small strong magnet it is 0.1 T, 2000 times as much.",
+          "From now on we look from above, like the eye. Over N the field comes straight at you: we draw a ring with a dot, the tip of an arrow. Over S it goes away: a ring with a cross, its feathers. [over:Turn the magnet over].",
+        ],
+        remember: "N faces you: a dot in the ring. S: a cross.",
+      },
+      {
+        name: "To which side",
+        title: "To which side does it push?",
+        lines: [
+          "Think of a clock. Its hand shows which way the charge goes. When N faces you, the push is <b>a quarter turn on, clockwise</b>. When S faces you, it is a quarter turn back.",
+          "Charge leaves a cell at its +, so here it goes right. N faces you. So the push is down in the picture, towards you. [cell:Turn the cell round], or else [over:turn the magnet over]: each alone makes it jump up, away from you.",
+        ],
+        ask: "And if you turn both?",
+        options: ["Down, as at first", "Up", "It does not move"],
+        right: 0,
+        replies: [
+          "Right. The charge goes left, and S faces you. From left, a quarter turn back is down. Turned round twice, it is as before.",
+          "No, down. Turning one turns the push round, and turning the other turns it round again. Twice is as before. See the clock in the picture.",
+          "No, there is a push, for there is a current and a field. Turned round twice, it is down again. See the clock in the picture.",
+        ],
+        remember: "a quarter turn from the charge: clockwise for N, the other way for S.",
+        aside: ["What about the left-hand rule from school?", "That is Fleming's: the first finger of the left hand along the field, the second along the current, and the thumb shows the push. The clock says exactly the same.", "Why to the side? Nobody can say it more simply. It is a law of nature, found by trying."],
+      },
+      {
+        name: "How hard",
+        title: "How hard does it push?",
+        lines: ["A stronger field (closer rings), more current, or more wire above the magnet: each makes the push harder."],
+        sliders: { tesla: "Field, B", amps: "Current, I", long: "Length, L" },
+        sum: [["F = B × I × L", "push = field × current × length"], ["{tesla} T × {amps} A × {metres} m", "= {newtons} N"]],
+        after: [
+          "L is in metres: {long} cm is {metres} m. {newtons} N (here N is newton) is the weight of {grams} g. One wire is pushed little, so a motor has many.",
+        ],
+        remember: "twice the field, the current or the wire: twice the push.",
+        aside: ["How much is 1 T exactly?", "In a field of 1 T, 1 m of wire with 1 A is pushed with 1 N. That is how the tesla was fixed.", "The rule holds when the wire lies across the field, as in all the pictures here. A wire that lies along the field is not pushed at all."],
+      },
+      {
+        name: "From push to turn",
+        title: "How does a push make it turn?",
+        lines: [
+          "Bend the wire into a loop, and put it on an axle, a rod that can turn. Its two ends on the left lead to a cell. We look from the front now, so down is really down. The magnet stands behind the loop, its N facing you.",
+          "In the back wire the charge goes right, so it is pushed down. In the front wire it comes back, to the left, so it is pushed up. Turn the loop:",
+        ],
+        sliders: { start: "Turned by" },
+        after: [`One down, one up, on both sides of the axle. Both give a <a href="${TORQUE}?en">torque</a> the same way round, so the loop turns.`],
+        remember: "the two sides of a loop are pushed opposite ways, and that turns it.",
+      },
+      {
+        name: "Where it stops",
+        title: "How far does it turn?",
+        lines: [
+          "Now walk round to the left end of the loop, and look along its axle: that is the lower picture. What was behind is on your left now: the N, and the back wire, a circle here.",
+          "On your right is the front wire, and a second magnet, its S facing the loop. The upper picture leaves it out, because it would hide the loop. The field goes from the N to the S.",
+        ],
+        sliders: { angle: "Turned by" },
+        after: ["At 90° the loop is upright. Then both pushes point straight away from the axle: no distance to the side, so no torque. Farther on, they turn it back."],
+        remember: "the pushes turn the loop only until it is upright.",
+      },
+      {
+        name: "Why it goes on",
+        title: "Then why does a motor not stop?",
+        lines: ["The loop goes a little past upright, comes back, rocks, and stops upright. But a motor goes on turning."],
+        ask: "What has to happen when the loop is upright?",
+        options: ["The current has to grow", "The current in the loop has to turn round", "The magnet has to get stronger"],
+        right: 1,
+        replies: [
+          "No. Both pushes would grow, but they would still only pull up and down. If the current turns round, the pushes do too, and the loop goes on. Choose that, and see the picture.",
+          "Right. Then the pushes turn round too, and the loop goes on. In the picture a small ring in the middle does it. The next screen shows how.",
+          "No. Both pushes would grow, but they would still only pull up and down. If the current turns round, the pushes do too, and the loop goes on. Choose that, and see the picture.",
+        ],
+        remember: "a loop goes on turning when its current turns round at every half turn.",
+      },
+      {
+        name: "The commutator",
+        title: "Who turns the current round?",
+        lines: [
+          "The ring in the middle: the <b>commutator</b>. It is cut in two, and each half turns with the wire of the loop that it is joined to.",
+          "The two wires from the cell stand still. They only press on the ring and slide on it: the <b>brushes</b>. The left one is always +, the right one always −. Turn the loop slowly past 90°, and watch the wire with the white stripe:",
+        ],
+        sliders: { round: "Turned by" },
+        after: ["At first its half touches +. Past 90° it touches −, so the current in that wire runs the other way. So the wire on the left is always pushed down, and the one on the right up."],
+        remember: "at every half turn the two halves change brushes, and that turns the current round.",
+        aside: ["And when a brush stands on the gap?", "Then no current flows for a moment, and nothing pushes. But the loop is moving, so it coasts past by itself."],
+      },
+      {
+        name: "The coil",
+        title: "One loop is weak. And many of them?",
+        lines: [
+          "In a motor the wire goes round a piece of iron many times: a <b>coil</b>. Each turn passes the axle on both sides, so 50 turns are 100 wires: 100 times the push on one wire.",
+          "[wires:The push on the wires]: as before, down on the left, up on the right.",
+          "[poles:The coil as a magnet]: a current makes a field too. A compass needle turns beside a coil as it does beside a magnet. So one end of the coil is N and the other S. N and S pull each other, so its S goes to the N on the left.",
+          "It turns the same way both times: it is one push, seen in two ways. [flip:Turn the current round].",
+        ],
+        remember: "with a current in it, a coil is a magnet. Turn the current round, and the motor turns the other way.",
+        aside: ["Why iron, and where is the commutator?", "Iron makes the field much stronger. The commutator sits on the axle beside the coil. It is left out here."],
+      },
+      {
+        name: "The other way",
+        title: "No cell. What does the meter show?",
+        lines: ["Now the other way round: no cell, and a meter in its place. The wire lies across two others and can slide on them. A hand will pull it down across the magnet."],
+        ask: "What will the meter show?",
+        options: ["Nothing, there is no battery", "A voltage, but only while the wire moves", "A voltage that stays when the wire has stopped"],
+        right: 1,
+        replies: [
+          "No, there is a voltage! The charge goes down with the wire, and a magnet pushes charge that moves to the side: here to the left, along the wire. It gathers there, and that end is +. When the wire stops, it is 0.",
+          "Right. The charge goes down with the wire, and a magnet pushes charge that moves to the side: here to the left, along the wire. It gathers there, and that end is +. Pulled up, + is on the right, and the meter shows a minus.",
+          "No, it is 0 as soon as the wire stops. A magnet only pushes charge that moves. When the wire goes down, its charge does too, and is pushed left, along the wire. It gathers there, and that end is +.",
+        ],
+        remember: "move a wire in front of a magnet, and there is a voltage. At rest there is none, however strong the magnet.",
+      },
+      {
+        name: "How many volts",
+        title: "How many volts does that make?",
+        lines: ["Three things again: the field, the length of the wire, and its speed in m/s, metres in a second. The field is 0.1 T, and the wire is 10 cm long, that is 0.1 m. [one:One wire], or [many:100 of them, one after another], as in a coil?"],
+        sliders: { speed: "Speed, v" },
+        sum: [["V = B × L × v", "voltage = field × length × speed"], ["0.1 T × 0.1 m × {speed} m/s", "= {volts} V, that is {milli} mV"], ["100 wires", "100 × {volts} V = {sum} V"]],
+        after: ["In a coil the wires come one after another, so their voltages add up, like cells in a row. 2 V already light a red LED."],
+        remember: "twice the speed, twice the voltage. At speed 0 the voltage is 0 too.",
+        aside: ["Half of a coil's wires go up. Do they not cancel the others?", "No, they add up. In the wires that go up, the charge is pushed the other way. But the wire of the coil goes there on one side and comes back on the other. So along the wire all push the same way."],
+      },
+      {
+        name: "One machine, two uses",
+        title: "A motor and a generator are the same thing",
+        lines: [
+          "[motor:Give a current, and it turns]: a motor. [generator:Turn it, and it gives a voltage]: a <b>generator</b>, such as the dynamo of a bicycle. When a hand turns the coil, its wires move past the magnets, as the single wire did, and so there is a voltage in them.",
+          `So a motor that runs on a battery makes a voltage of its own too while it turns. What that does to its current is in <a href="${MOTOR}?en">the lesson “DC motor”</a>.`,
+          "Why the foil jumps, which way, and why a motor goes on turning: now you can say all of it.",
+        ],
+        remember: "from magnet and current comes movement. From magnet and movement comes voltage.",
+        sources: [
+          `The earth's field (0.00003 to 0.00006 T) is from <a href="${FIELDS}">Wikipedia</a>. The 0.1 T are our sum: 0.11 T, 5 mm above a neodymium magnet of 15 × 3 mm, from a maker's <a href="${ARNOLD}">data sheet</a>.`,
+          "All other numbers on this page are computed, not measured. Wires, currents and speeds are taken as examples. How fast the loop turns is drawn so that one can follow it.",
+        ],
+      },
+    ],
+    practice: [
+      {
+        name: "How many newtons",
+        ask: "In a field of 0.3 T lie 5 cm of wire with a current of 2 A. With how many N does the magnet push it?",
+        how: "F = B × I × L, and L is in metres.",
+        unit: "N",
+        replies: {
+          right: "Right. 5 cm are 0.05 m, so 0.3 × 2 × 0.05 = 0.03 N, about the weight of 3 g.",
+          cm: "That is 100 times too much, because you took the 5 cm as they are. In metres they are 0.05.",
+          short: "No, the length is missing. Multiply by 0.05 m too.",
+          wrong: "No. First turn the 5 cm into metres: 0.05 m. Then multiply the three numbers.",
+          empty: "Write a number.",
+        },
+      },
+      {
+        name: "Which way",
+        ask: "The charge goes down, and N faces you. Which way does the magnet push the wire?",
+        how: "Point the hand of the clock where the charge goes, then go a quarter turn on.",
+        options: ["To the right", "To the left", "Down, the way it goes"],
+        right: 1,
+        replies: [
+          "No, that would be so if S faced you. For N one goes clockwise: from 6 a quarter turn on is 9, that is to the left.",
+          "Right. The hand is at 6, and a quarter turn on is 9: to the left.",
+          "No. A magnet never pushes the way the charge goes, always to the side. The hand is at 6, and a quarter turn on is 9: to the left.",
+        ],
+      },
+      {
+        name: "It only rocks",
+        ask: "The coil of a motor only rocks, then stops upright. The current still flows. What is wrong?",
+        how: "What has to happen when the coil is upright?",
+        options: ["The current does not turn round", "The magnet lies the wrong way up", "The cell is in the wrong way round"],
+        right: 0,
+        replies: [
+          "Right. Past upright, the same current brings the coil back. At that moment it has to turn round. Or it has to be off for half a turn: then the coil coasts past by itself.",
+          "No. With the magnet turned over, the coil wants to turn the other way, but there it stops upright too. The current has to turn round when the coil is upright, or at least go off.",
+          "No. Then the coil wants to turn the other way, and there it stops upright too. The current has to turn round when the coil is upright, or at least go off.",
+        ],
+      },
+      {
+        name: "Fast but weak",
+        ask: "The lower wire moves twice as fast, but the field of its magnet is half as strong. The upper wire gives 20 mV. How much does the lower one give?",
+        how: "V = B × L × v. Both wires are equally long.",
+        options: ["10 mV", "20 mV", "40 mV"],
+        right: 1,
+        replies: [
+          "No, that is what half the field alone would give. But the speed is doubled, so it is 20 mV again.",
+          "Right. Half × twice = the same as before.",
+          "No, that is what twice the speed alone would give. But the field is halved, so it is 20 mV again.",
+        ],
+      },
+    ],
+    build: [
+      {
+        name: "What you need",
+        title: "A foil that jumps, and a coil that turns",
+        lines: ["The sizes are computed, and not tried by hand yet. So each screen says what to change if it does not work."],
+        warning: "Strong magnets fly at each other and pinch fingers. Swallowed, two of them clamp the gut between them, and that can kill. Keep them away from children, pacemakers and bank cards, and count them at the end.",
+        ticks: [
+          "A neodymium magnet (small and very strong), a disc about 15 mm wide and 3 mm high. Or a black ferrite one, which pushes half as hard. No soft fridge magnet.",
+          "One alkaline AA cell, not rechargeable, not lithium.",
+          "Foil, tape, scissors, two glasses, books, a wooden clothes peg. For the last screen, only if you have one: a gear motor.",
+          "1 m of enamelled wire, 0.4 mm (copper with a coat of lacquer), sandpaper, two safety pins, a paper cup.",
+        ],
+      },
+      {
+        name: "The foil jumps",
+        title: "First the foil",
+        warning: "Foil straight on a cell is nearly a short: about 6 A, and it gets about 4 °C warmer every second. Touch for 2 seconds at most, then wait 10. Hold the wooden peg, not the foil.",
+        ticks: [
+          "Cut a strip of foil, 2 cm wide and 80 cm long.",
+          "Put the glasses 15 cm apart. Lay the strip across both, so that it sags a little between them, and tape it to each rim. Its two long ends hang down to the table.",
+          "Lay the magnet on books, either side up, about 5 mm under the middle of the foil. It does not pull it.",
+          "Lay the cell in front of you, + on the left. Tape the left end of the strip to the +, and grip the right end with the peg.",
+          "With the peg, touch the − for one second.",
+        ],
+        after: ["It jumps, towards you or away. If not, bring the magnet closer, and press the ends firmly on the cell."],
+      },
+      {
+        name: "Which end is N",
+        title: "Which end of your magnet is N?",
+        lines: ["The foil tells you. The + is on your left, so the charge goes through the foil from left to right. Now use the rule of the clock. You sit at the lower edge of the picture."],
+        ask: "Which way did the foil jump?",
+        options: ["Towards me", "Away from me", "It did not move"],
+        right: 0,
+        replies: [
+          "Then N is on top: from right, a quarter turn on is towards you. Now say first, then try: which way does it jump with only the magnet turned over? And with the cell turned round too?",
+          "Then S is on top: from right, a quarter turn back is away from you. Now say first, then try: which way does it jump with only the magnet turned over? And with the cell turned round too?",
+          "Bring the magnet closer, or lay two on each other. Press the ends of the foil firmly on the cell. If the foil is tight anywhere, loosen it a little. Then try again.",
+        ],
+      },
+      {
+        name: "Make the coil",
+        title: "Now a coil",
+        lines: ["One turned: the other side. Both turned: as at first. Was it so? Then you have the rule."],
+        warning: "Wear safety glasses: the wire can spring into an eye.",
+        ticks: [
+          "Wind the wire 15 times round the AA cell. Leave about 7 cm free at both ends.",
+          "Slide the coil off. Wind one end twice round all its turns at the left, the other at the right, to hold them. The rest sticks out as an axle.",
+          "Rub one end bare all round with the sandpaper, until the copper shines.",
+          "Lay the other end on the table, the coil upright beside it, as in the picture. Rub only its upper side.",
+        ],
+        after: ["This half-bare end is a simple commutator. It only switches the current off for half a turn. Then nothing pushes the coil back, and it coasts past."],
+        aside: ["Did the loop not stop upright in the pictures?", "Yes, because the magnets stood on its left and right there. Here the magnet lies under the coil. So the coil is pushed best while it is upright, and without a commutator it would stop lying flat. That is why you rubbed the end while the coil stood upright."],
+      },
+      {
+        name: "It turns",
+        title: "This is a motor",
+        warning: "Nearly a short too: about 4 A. Standing still, the coil gets about 6 °C warmer every second. So 3 seconds if it does not turn, 10 if it does, then a minute's rest. Do not touch coil or foil until they are cool.",
+        ticks: [
+          "Turn the cup upside down. Tape a safety pin upright to each side, its small round eye above the cup.",
+          "Lay the magnet between the pins.",
+          "Put the ends of the coil through the eyes. It has to turn easily, 2 to 3 mm above the magnet.",
+          "Tape a strip of foil, 2 × 20 cm, to each pin. Tape one to the − of the cell, and grip the other with the peg.",
+          "Touch the + with the peg, and push the coil round a little with a finger.",
+        ],
+        after: ["When it turns, say first, then try: what happens if you turn the magnet over?"],
+        aside: [
+          "It does not turn?",
+          "Push it the other way: this coil only turns one way.",
+          "Sand the ends again where they lie in the pins. Most of the time that is the fault. Is the half-bare end bare on exactly one half, the one that is on top while the coil is upright?",
+          "Bring the magnet closer, or add a second one. Bend the two ends into one straight line, so that the coil does not hang to one side.",
+          "Try 10 or 20 turns: fewer are lighter, more are pushed harder.",
+        ],
+      },
+      {
+        name: "The other way",
+        title: "If you have a gear motor: now the other way",
+        lines: ["The magnet turned over, your coil turns the other way: every push turned round. Have you a yellow gear motor too? Then go on. If not, you are done."],
+        ticks: [
+          "No cell on the motor. Black lead into COM, red into VΩmA, the dial to V, 20 if there is one.",
+          "Tape the probes to the motor's two wires.",
+          "Turn the wheel by hand, once round in a second: about 1.3 V. Then stop.",
+        ],
+        after: [`No meter? Join a red <a href="${VOLTAGE}?en">LED</a>, and turn the wheel twice round in a second. If it stays dark, turn the other way: it lights only one way round.`],
+        ask: "Say first: and if you turn the wheel the other way?",
+        options: ["The other sign", "The same", "0"],
+        right: 0,
+        replies: [
+          "Right. The wires move the other way, so the charge is pushed the other way, and + and − change places. Try it.",
+          "No. The wires move the other way, so the charge is pushed the other way, and + and − change places. Try it.",
+          "No, it is 0 only at rest. When the wires move the other way, the charge is pushed the other way, so the sign changes. Try it.",
+        ],
+        sources: [
+          `Currents and heat are computed: with 0.146 Ω inside the AA cell, from <a href="${CELL}">Energizer's data sheet</a>, and foil 0.016 mm thick, from <a href="${FOIL}">Wikipedia</a>. The resistance of the contacts (0.05 to 0.1 Ω) is assumed, and cooling is left out.`,
+          `The field of ferrite is computed from its <a href="${FERRITE}">data sheet</a>.`,
+          `Others have done both experiments, in other sizes: <a href="${JUMPS}">the foil</a> at Simon Fraser University, <a href="${TURNS}">the coil</a> at the Exploratorium.`,
+          `The danger of swallowed magnets: <a href="${SWALLOWED}">Poison Control</a>.`,
+        ],
+      },
+    ],
+  },
+};

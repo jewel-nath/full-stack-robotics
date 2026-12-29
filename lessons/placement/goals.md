@@ -1,0 +1,16 @@
+# What somebody can do after this lesson
+
+The [test reader](../../docs/test-reader.md) is asked these eight. The numbers in b) and c) stand nowhere in the lesson. Before this lesson the reader has done those on [the inside of a board](../inside-a-board/goals.md), [noise and decoupling](../noise-and-decoupling/goals.md), the [flyback diode](../flyback-diode/goals.md), [LDO and buck converter](../ldo-and-buck/goals.md), the [MOSFET](../mosfet/goals.md), [PWM](../pwm/goals.md) and the [capacitor](../capacitor/goals.md).
+
+- a) put the eight parts of an unknown board into the order in which one places them, and say why;
+- b) find by how much the volts dip when a chip takes 80 mA more within 4 ns and its capacitor sits 14 mm away;
+- c) count the crossings when five lines between a plug and a chip are in reverse order, and say how one gets rid of them;
+- d) name the parts of the quick loop on a board that switches a motor with PWM, say why it has to be small, and which part of our board one would move;
+- e) say why a board with the shortest lines can still be a wrong board;
+- f) say where an ESP32 module, a temperature sensor and an electrolytic capacitor go on a board with a hot regulator, and why;
+- g) find faults of room on a board: for the screwdriver, for a plug, and at the edge;
+- h) lay a board of paper with cards and thread, foretell its crossings, say whether all can be drawn on one side and why, and draw it.
+
+**Tried so far:** three readings by test readers on 2026-12-29, two in Bangla and one in English, each by a new one, and the lesson was mended after each. b), c), e), f) and g) were "yes" in all three. a) was "partly" twice and "yes" in the third, since each step of the order says why it comes when it does. d) was "partly" in the first and "yes" after that, but all three found the screen where current comes and goes the hardest: that a loop takes volts is told there and shown only in the lesson on noise. h) was "partly" in all three: the reader can lay, count and draw this board, but why one side is not enough was shown for this board alone. The lists of words and questions were never empty. After the third the parts are named on the first screen, the threads have two shorter steps, and the rules of the pencil say that nothing gets round behind the plugs. A program moved parts by touch, on a phone's size, and by keys. A router in the test draws the paper board on one side with the plug below, and finds no way in any order of the nets with the plug above.
+
+**Still to be tried:** nobody has read the lesson since the last changes. No person has read it at all, on a computer or on a real phone, and nobody has dragged a part with a real finger. Nobody has cut the cards or laid the threads: that 17.9 cm and 3 crossings come out, and that a plug and a screwdriver have room, is computed or expected. The motor switch itself was never made, so what its quick loop does with PWM is not measured. The 1.5 mm between two traces, their 0.5 mm, and the 20 mm of the handle are assumed. The placements that a program found come from a random search of 120,000 and 150,000 tries, which is not in the project, and better ones may exist. KiCad is named from its manual and was not tried.

@@ -1,0 +1,41 @@
+/* The pictures of this lesson. Bars, walls and weights are in ../drawing/drawing.css. */
+
+/* five materials: two metals, carbon that is nearly black, and two plastics that are white */
+.bar-body.steel, .face.steel { fill: color-mix(in srgb, var(--metal) 60%, var(--thing)); stroke: var(--thing-dark); }
+.bar-body.alu, .face.alu { fill: var(--metal); stroke: var(--metal-dark); }
+.bar-body.carbon, .face.carbon { fill: var(--thing-dark); stroke: var(--ink); }
+.face { fill: var(--paper); stroke: var(--line); stroke-width: 3.5; stroke-linejoin: round; }
+.face.wood { fill: var(--sand); stroke: var(--sand-dark); }
+.face-cuts { fill: none; stroke: var(--stage); stroke-width: 3; opacity: 0.75; }
+:is(.pla, .nylon) + .face-cuts { stroke: var(--line); }
+.fibres { fill: none; stroke: var(--paper); stroke-width: 3; opacity: 0.55; }
+
+/* what is asked and what is paid, as bars */
+.asked-once, .worth { fill: var(--thing); }
+.asked-daily { fill: color-mix(in srgb, var(--thing) 48%, var(--stage)); }
+.beyond { fill: var(--danger); }
+.unsure { fill: none; stroke: var(--loose); stroke-width: 3; stroke-dasharray: 5 7; }
+
+/* what gets soft at how many °C */
+.degree-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.degree-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+.degree-dot.around { fill: var(--ink); }
+.motor-box { fill: var(--lit); stroke: var(--lit-dark); stroke-width: 4; }
+
+/* four questions strike materials out */
+.choice { fill: var(--paper); stroke: var(--ink); stroke-width: 3.5; }
+.choice.taken { fill: var(--lit); }
+.strike { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; }
+.choice-row { fill: none; stroke: var(--metal); stroke-width: 2.5; }
+.gone { opacity: 0.35; }
+.picture .choice-name { font-size: 23px; font-weight: 700; }
+
+/* the table with rulers and strips of card */
+.bag-water { fill: var(--thing-pale); stroke: var(--line); stroke-width: 4; }
+.bag-string, .bag-tie { fill: none; stroke: var(--loose); stroke-width: 5; }
+.card { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; stroke-linejoin: round; }
+.card-cut { fill: var(--paper); stroke: var(--ink); stroke-width: 4; stroke-dasharray: 12 8; }
+
+@media (max-width: 760px) {
+  .picture .choice-name { font-size: 26px; }
+}

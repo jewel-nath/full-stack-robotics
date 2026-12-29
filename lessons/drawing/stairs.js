@@ -9,7 +9,8 @@ const FAST = 5; // places in a second that the point hops
 
 /** How wide so many steps are, and a row of digits under them. */
 export const width = (steps) => steps.length * (WIDE + GAP) - GAP;
-const left = (step, steps) => (STEPS.indexOf(step) - STEPS.indexOf(steps[0])) * (WIDE + GAP);
+const LOWER = [...STEPS, "n", "p"]; // two more below micro, nano and pico, for the stairs alone: a row of digits ends at micro
+const left = (step, steps) => (LOWER.indexOf(step) - LOWER.indexOf(steps[0])) * (WIDE + GAP);
 
 /**
  * The steps, from (0, 0) at the top of the first one down to `foot`. Each is `rise` lower than the one before. `press(step)` is called when one is pressed.

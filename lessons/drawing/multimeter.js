@@ -13,6 +13,7 @@ const PLAIN = [["OFF", null, "OFF", 0], ["10A", null, "10A", 60], ["mA", null, "
  * What stands round the dial: the question, its range where there are several, what is printed there, and where the knob points then, in degrees.
  *   letters  only the questions, for whoever meets a meter for the first time
  *   ranges   the same with three limits each for V and Ω
+ *   milli    the letters again, and 200 mV beside the V
  *   shop     nearly as on a DT-830D, with both kinds of V
  *   auto     a meter that finds the range by itself: two signs in one place, a button, a hole for mA alone, and OL where the others show a 1
  */
@@ -22,6 +23,7 @@ const FACES = {
     marks: [...PLAIN, ["Ω", 200, "200", 203], ["Ω", 2000, "2000", 230], ["Ω", 20000, "20k", 257], ["V", 2, "2", 283], ["V", 20, "20", 308], ["V", 200, "200", 333]],
     titles: [["V", 18, 124], ["Ω", 18, 262]],
   },
+  milli: { marks: [...PLAIN, ["Ω", null, "Ω", 216], ["V", 0.2, "200m", 264], ["V", null, "V", 316]] },
   shop: {
     marks: [["OFF", null, "OFF", 0], ["AC", 200, "200", 36], ["mA", 20, "20m", 66], ["mA", 200, "200m", 92], ["10A", null, "10A", 118], ["beep", null, "", 152], ["Ω", 200, "200", 186], ["Ω", 2000, "2000", 217], ["Ω", 20000, "20k", 239], ["Ω", 200000, "200k", 261], ["V", 2, "2000m", 283], ["V", 20, "20", 306], ["V", 200, "200", 331]],
     titles: [["V", 14, 112, "dc"], ["V", 158, 112, "ac"], ["A", 182, 242], ["Ω", 18, 262]],

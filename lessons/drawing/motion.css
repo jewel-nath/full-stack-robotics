@@ -1,0 +1,11 @@
+/* The board of a motion sensor and the robot on two wheels: motion.js */
+
+.motion-plate { fill: var(--thing); }
+.motion-hole { fill: var(--stage); }
+.motion-chip { fill: var(--ink); stroke: var(--metal); stroke-width: 2; }
+.motion-dot { fill: var(--paper); }
+.mark { --own: var(--paper); }
+.mark .arrow-line { stroke-width: 6; }
+.picture .motion-mark { fill: var(--paper); font-size: 26px; font-weight: 700; }
+.picture .motion-pin { fill: var(--paper); font-size: 20px; font-weight: 700; }
+.picture .motion-pin.of-brain { font-size: 26px; }

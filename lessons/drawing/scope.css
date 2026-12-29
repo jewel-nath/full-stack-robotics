@@ -1,0 +1,42 @@
+/* The oscilloscope that can be worked: scope.js. Its line has the colour of its voltage, orange at the full one and blue at 0 V. */
+
+.scope-body { fill: var(--thing); }
+.scope-screen { fill: var(--paper); }
+.scope-squares { fill: none; stroke: var(--metal); stroke-width: 1.5; }
+.scope-zero { fill: none; stroke: var(--loose); stroke-width: 2.5; }
+.scope-line { fill: none; stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.scope-line.no-volts { stroke: var(--ink); stroke-width: 4; }
+.scope-level { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 10 8; }
+.scope-flag { fill: var(--lit); }
+.scope-fired { fill: var(--ink); }
+.scope-round { fill: var(--paper); }
+.scope-hand { stroke: var(--ink); stroke-width: 7; stroke-linecap: round; transition: transform 0.25s; }
+.scope-arrow path { fill: var(--paper); }
+.scope-key { fill: var(--thing-dark); stroke: var(--paper); stroke-width: 2.5; }
+.scope-step { fill: none; stroke: var(--paper); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; transition: transform 0.25s; }
+.picture .scope-label { fill: var(--paper); font-size: 22px; pointer-events: none; }
+.picture .scope-bar { fill: var(--paper); font-size: 24px; font-variant-numeric: tabular-nums; }
+.picture .scope-state { fill: var(--lit); font-weight: 700; }
+.picture .scope-note { fill: var(--quiet); font-size: 21px; }
+.scope-button.on .scope-key { fill: var(--lit); }
+.picture .scope-button.on .scope-label { fill: var(--ink); }
+.picture .spoken > .scope-label { fill: var(--lit); }
+.spoken .scope-round { stroke: var(--lit); stroke-width: 6; }
+.scope-button.spoken .scope-key { stroke: var(--lit); stroke-width: 5; }
+.scope [tabindex]:focus-visible .hit-key { stroke: var(--lit); stroke-width: 5; }
+.scope.bare :is(.scope-level, .scope-flag, .scope-fired) { display: none; }
+
+@media (max-width: 940px) {
+  .picture .scope-label { font-size: 26px; }
+  .picture .scope-bar { font-size: 29px; }
+  .picture .scope-note { font-size: 27px; }
+}
+
+/* ---- the lanes of a logic analyzer: lanes.js ---- */
+
+.lane-line { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.lane-low { fill: none; stroke: var(--metal); stroke-width: 2; }
+.picture .lane-name { font-size: 23px; }
+@media (max-width: 940px) {
+  .picture .lane-name { font-size: 28px; }
+}

@@ -1,0 +1,18 @@
+# What somebody can do after this lesson
+
+The [test reader](../../docs/test-reader.md) is asked these eight. The numbers in d) and g) stand nowhere in the lesson. Before this lesson the reader has done those on [KCL and KVL](../kcl-and-kvl/goals.md), [ground](../ground/goals.md), [the inductor](../inductor/goals.md), [waves and frequency](../waves-and-frequency/goals.md), [noise and decoupling](../noise-and-decoupling/goals.md), [the op-amp](../op-amp/goals.md), [the MOSFET](../mosfet/goals.md), [the multimeter](../multimeter/goals.md) and [the inside of a board](../inside-a-board/goals.md).
+
+- a) draw the way back of a battery's current and of a fast signal below one L-shaped trace, and say why they differ;
+- b) say why a narrow loop has little L, and what frequency has to do with the way that a current takes;
+- c) find on a board the trace that crosses a slot, and draw its return;
+- d) find how far the ground on the two sides of a slot bounces apart when 0.8 A changes within 40 ns and the slot adds 6 nH;
+- e) name slots that nobody meant to make, and a cure for each;
+- f) say what a quick trace needs beside its via when it changes to the other side, and why;
+- g) find the mV that fall in the ground when 2.5 A cross 4 squares of 0.49 mΩ, and say whether that harms a light sensor or a shunt of a few mV;
+- h) say why one keeps one whole ground today, and say beforehand and measure what a slot does to the mV on a sheet of foil.
+
+**How it is computed:** the lines, the nH and the mV of the pictures come from [plane.js](plane.js), a small solver of this lesson. A phone would need some seconds for them, so [make.js](make.js) has worked them out beforehand and written them into [returns.js](returns.js). The [test](return.test.js) works out a part of them again with the same cells and compares, and holds the solver against three things from outside: the squares of a strip, the formula for two traces over a sheet, and the U of Bruce Archambeault, published in 2008. There the shape of the line is right and so is where it begins to fall. At the end ours is too high, 296 nH in place of 220, because our cells of 3 mm are far coarser than the 0.25 mm that his trace is above its sheet.
+
+**Tried so far:** four readings by test readers on 2026-12-29, two in Bangla and two in English, each by a new one, and the lesson was mended after each. The first reader did not see the sliders moved, and was not told of the lesson on the inside of a board, which came in later. In the order of the readings: c), d), f) and g) were "yes" in all four. a) was "partly" once and "yes" after that. b) was "partly", "yes, by rule", "partly" and "partly": that a small loop has little L is kept as a rule, but what a field is stayed empty, and all four named the screen "Why take the longer way?" among the hardest. e) was "partly", "yes", "yes" and "partly", because nothing said why a trace on the underside is itself a slot. h) was "partly" in all four: the mV that one foretells are a table's figure times one square of one's own foil, and no way is shown to work out that figure by hand, because there is none.
+
+**Still to be tried:** nobody has read the lesson since the last changes: the word "field" now leads to the lesson on magnets, the price of a way is said without adding the two bars, the text says why the trace on the underside makes a slot and what 0.46 of a square means. No person has read it at all, on a computer or on a real phone. Nobody has done the Build part by hand. Its mV are computed for foil of 11 µm; the 0.1 mV on the right is the smallest step of the meter, so there one sees only that it is little. The quick current is computed and has not been measured by us.

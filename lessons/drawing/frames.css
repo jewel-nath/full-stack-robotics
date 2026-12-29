@@ -1,0 +1,16 @@
+/* A message on a wire, bit after bit: frames.js. White cells hold the number, pale slate ones the frame round it. */
+
+.frame-line { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.frame-cell { fill: var(--paper); stroke: var(--line); stroke-width: 1.5; }
+.of-frame > .frame-cell { fill: var(--thing-pale); }
+.lit > .frame-cell { fill: var(--lit); }
+.frames .away { display: none; }
+.picture .frame-bit { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.picture .frame-place { font-size: 24px; font-variant-numeric: tabular-nums; }
+.picture .frame-name { font-size: 26px; font-weight: 700; }
+
+@media (max-width: 940px) {
+  .picture .frame-bit { font-size: 32px; }
+  .picture .frame-place { font-size: 26px; }
+  .picture .frame-name { font-size: 28px; }
+}

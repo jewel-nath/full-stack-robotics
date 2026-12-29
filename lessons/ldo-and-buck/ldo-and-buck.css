@@ -1,0 +1,71 @@
+/* The pictures of this lesson. Wires, the MOSFET, the scope, papers and parts are in ../drawing/. */
+
+.stack-picture .away:not(.lift, .rung), .bench .away { display: none; }
+.picture :is(.level-volts, .big-volts, .plain-word) { font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--stage); stroke-width: 9px; stroke-linejoin: round; }
+.picture .level-volts { font-size: 31px; font-weight: 700; }
+.picture .big-volts { font-size: 42px; font-weight: 700; }
+.picture .plain-word { font-size: 25px; }
+.picture .verdict { font-size: 29px; font-weight: 700; }
+.picture .on-paper { font-size: 38px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 10px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+
+.text [data-show="why"] { font-weight: 400; } /* a sentence, no number */
+
+/* what stands between battery and brain, and the brain with what it bears */
+.amp-box { fill: var(--thing-dark); }
+.chip-body { fill: var(--thing); }
+.too-much { fill: var(--danger); }
+.picture .amp-name { fill: var(--paper); font-size: 25px; font-weight: 700; }
+.bears-line { fill: none; stroke: var(--paper); stroke-width: 4; stroke-dasharray: 10 8; }
+.op-amp-sign .amp-sign { fill: var(--paper); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.picture .amp-letter { font-size: 38px; font-weight: 700; }
+.keeps-plate { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.heights .mosfet-letter { display: none; } /* it is turned over there */
+
+/* the buck converter as a loop */
+.buck .mosfet-letter { transform: rotate(90deg); }
+.buck { --wire: 12px; }
+.picture .brain-volts { fill: var(--paper); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.volts-line { fill: none; stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+.drawn.of-current { stroke: var(--ink); }
+.half-band { fill: transparent; }
+.lit > .half-band { fill: color-mix(in srgb, var(--lit) 34%, transparent); }
+
+/* papers, areas and the scope */
+.chart-axes { fill: none; }
+.volt-block { stroke: var(--ink); stroke-width: 2.5; }
+.span-line { fill: none; stroke: var(--ink); stroke-width: 4; }
+.picture .share-word { fill: var(--paper); font-size: 30px; font-weight: 700; }
+.picture .area-word { font-size: 28px; font-weight: 700; }
+.drawn.too-low { stroke: var(--danger); }
+
+/* on the table */
+.one-out .slot + .cell { opacity: 0.12; } /* the uppermost of the four */
+.lead { fill: none; stroke: var(--own); stroke-width: 7; stroke-linecap: round; }
+.next-spot { r: 12px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 9px; } to { r: 13px; } }
+.picture .leg-word { font-size: 21px; font-weight: 700; }
+.bench .to220-name { font-size: 22px; }
+.plan-line { fill: none; stroke: var(--loose); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.plan-line.laid { stroke: var(--ink); }
+.legend .to220-name { font-size: 20px; }
+.picture .kit text { font-size: 26px; font-weight: 700; }
+.picture .kit .what-for { fill: var(--quiet); font-size: 22px; font-weight: 600; }
+.kit :is(.rail-sign, .meter-mark, .cells text) { display: none; } /* too small there */
+.picture .kit .ceramic-word { font-size: 30px; }
+.kit-new { fill: color-mix(in srgb, var(--lit) 45%, transparent); }
+
+@media (max-width: 940px) {
+  .picture .plain-word { font-size: 29px; }
+  .picture .level-volts { font-size: 34px; }
+  .picture .amp-name { font-size: 28px; }
+  .picture .leg-word { font-size: 27px; }
+  .picture .scope-label { font-size: 28px; }
+  .picture :is(.meter-mark, .rail-sign):not(.small) { font-size: 28.5px; }
+  .picture .bench .to220-name { font-size: 29px; }
+  .picture .bench .digits.unit { font-size: 29px; }
+  .picture .bench :is(.cell, .slot) text:not(.cell-volts) { font-size: 29px; }
+  .picture .kit text { font-size: 30px; }
+  .picture .kit .what-for { font-size: 26px; }
+  .picture .bench .hole-name { font-size: 23px; }
+}

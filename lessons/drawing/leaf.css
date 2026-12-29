@@ -1,0 +1,16 @@
+/* A page of a data sheet, drawn by us: leaf.js. */
+
+.leaf-paper { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.leaf-edge { fill: none; stroke: var(--ink); stroke-width: 3; }
+.leaf-line { fill: none; stroke: var(--metal); stroke-width: 1.5; }
+.leaf-lit { fill: transparent; }
+.leaf-row.lit .leaf-lit { fill: var(--lit); }
+.picture .leaf-word { font-size: 25px; font-variant-numeric: tabular-nums; }
+.picture .leaf-name { font-size: 29px; font-weight: 700; }
+.picture .leaf-title { font-weight: 700; }
+.picture :is(.leaf-small, .leaf-head) { fill: var(--quiet); font-weight: 500; }
+
+@media (max-width: 940px) {
+  .picture .leaf-word { font-size: 26.5px; }
+  .picture .leaf-name { font-size: 30px; }
+}

@@ -1,0 +1,35 @@
+/* Coils that stand still round a magnet (stator.js), and motors as one buys them (motors.js). */
+
+.stator-dial { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
+.stator-rim { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.stator-iron { fill: var(--metal-dark); }
+.stator-hub { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.stator-turn { fill: none; stroke-width: 10; stroke-linecap: round; }
+.stator-bell { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.picture .stator-name { font-size: 25px; font-weight: 700; }
+.picture .stator-face { fill: var(--paper); font-size: 30px; font-weight: 700; }
+.rotor-north { fill: var(--thing); stroke: var(--thing-dark); stroke-width: 2.5; }
+.rotor-south { fill: var(--thing-pale); stroke: var(--thing-dark); stroke-width: 2.5; }
+.picture .rotor-letter { font-size: 38px; font-weight: 700; }
+.picture .rotor-letter.of-north { fill: var(--paper); }
+.rotor-dot { fill: var(--robot); stroke: var(--paper); stroke-width: 3; }
+.field-mark { fill: var(--ink); }
+.picture .field-name { font-size: 27px; font-weight: 700; }
+
+.servo-box, .servo-ear { fill: var(--thing); }
+.servo-case .outline { stroke: var(--thing-dark); stroke-width: 3; }
+.servo-tower { fill: var(--thing-dark); }
+.servo-horn { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.servo-hub { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; }
+.servo-hole { fill: var(--stage); stroke: var(--metal-dark); stroke-width: 1.5; }
+.stepper-body { fill: var(--thing-dark); stroke: var(--ink); stroke-width: 2; }
+.stepper-boss { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.stepper-screw { fill: var(--metal); stroke: var(--ink); stroke-width: 2; }
+.stepper-flat { fill: none; stroke: var(--ink); stroke-width: 3; }
+
+@media (max-width: 940px) {
+  .picture .stator-name { font-size: 36px; }
+  .picture .stator-face { font-size: 36px; }
+  .picture .rotor-letter { font-size: 42px; }
+  .picture .field-name { font-size: 37px; }
+}

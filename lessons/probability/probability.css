@@ -1,0 +1,57 @@
+/* The pictures of this lesson. The corridor, its bars and the plates are in ../drawing/corridor.css. */
+
+.guessing :is(.later, .fold:has(.later), .sliders:has(~ .options)) { display: none; } /* what would tell the answer, or needs it */
+.text:has(.options):has(.later, .sliders) { display: flex; flex-direction: column; align-items: flex-start; } /* and then it stands below the reply */
+.text:has(.options) :is(p:has(> .later), .sliders) { order: 1; align-self: stretch; }
+.text:has(.options):has(.later, .sliders) :is(.remember, .fold) { order: 2; }
+.fold code { display: block; font-size: 0.86em; line-height: 1.6; overflow-wrap: anywhere; }
+
+/* robots that we only imagine, and those that are struck out */
+.imagined { fill: var(--robot); }
+.struck-line { display: none; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.struck .struck-line { display: inline; }
+.struck .imagined { fill: var(--metal); }
+.struck .bean { opacity: 0.4; }
+.picture .guess-word { font-size: 46px; font-weight: 700; }
+.picture .sign-word { font-size: 48px; font-weight: 700; }
+.say-stem { fill: none; stroke: var(--thing); stroke-width: 4; }
+
+/* a hundred readings, sand where they said “door” */
+.try { fill: var(--paper); stroke: var(--loose); stroke-width: 1.5; }
+.try.is-door { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2; }
+
+/* many robots that are tested: yellow where it rings, black inside where one is broken */
+.tested { fill: var(--metal); }
+.tested.calm { fill: var(--stage); stroke: var(--loose); stroke-width: 2; }
+.tested.rings { fill: var(--lit); stroke: var(--ink); stroke-width: 2; }
+.tested.is-broken { fill: var(--ink); stroke: var(--ink); stroke-width: 2; }
+.tested.is-broken.rings { fill: var(--ink); stroke: var(--lit); stroke-width: 5; }
+
+/* three ways to one battery */
+.way { fill: none; stroke: var(--loose); stroke-width: 6; stroke-linejoin: round; }
+.way.on { stroke: var(--lit); stroke-width: 12; }
+.plug-body { fill: var(--metal); stroke: var(--ink); stroke-width: 4; }
+.plain-box { fill: var(--thing); }
+.slip-box { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.picture .box-word { fill: var(--paper); font-weight: 700; }
+
+/* Build: bags, beans and games */
+.bag-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 3; stroke-linejoin: round; }
+.bag:not(.closed *) .bag-body { fill: color-mix(in srgb, var(--sand) 45%, var(--paper)); }
+.bag-string { fill: none; stroke: var(--sand-dark); stroke-width: 5; stroke-linecap: round; }
+.bean { fill: var(--paper); stroke: var(--sand-dark); stroke-width: 2.5; }
+.bean.dark { fill: var(--ink); stroke: var(--ink); }
+.pen-body { fill: var(--ink); }
+.pen-tip { fill: var(--metal); stroke: var(--ink); stroke-width: 3; }
+.device { fill: var(--thing); }
+.draw-button { user-select: none; touch-action: manipulation; }
+.draw-button .hit { fill: var(--thing); }
+.draw-button .bean { stroke: var(--paper); }
+.picture .draw-button:focus-visible .hit { stroke: var(--lit); stroke-width: 6; }
+.undo text { text-decoration: underline; }
+.picture .stop-word { font-size: 29px; font-weight: 700; }
+.game-slot { fill: var(--stage); stroke: var(--loose); stroke-width: 3; }
+.game-sign { fill: none; stroke: var(--paper); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.went-right .game-slot { fill: var(--good); stroke: var(--good); }
+.went-wrong .game-slot { fill: var(--paper); stroke: var(--ink); }
+.went-wrong .game-sign { stroke: var(--ink); }

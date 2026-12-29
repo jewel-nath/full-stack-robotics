@@ -1,0 +1,51 @@
+/* The pictures of this lesson. The circuit board is in ../drawing/board.css; beads, papers, heat, meter and parts are in ../drawing/drawing.css. */
+
+/* copper from above or from its end, and the board under it */
+:is(.copper-cut, .neck-piece) { fill: var(--copper); }
+.copper-cut { stroke: var(--copper-dark); stroke-width: 1.5; }
+.copper-lead { fill: color-mix(in srgb, var(--copper) 45%, var(--stage)); }
+.copper-below { fill: var(--dull); stroke: var(--mask-dark); stroke-width: 1.5; }
+.board-cut { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.board-above { fill: var(--mask); stroke: var(--mask-dark); stroke-width: 2.5; }
+.lit-edge { fill: none; stroke: var(--lit); stroke-width: 7; }
+.square-cuts { fill: none; stroke: var(--ink); stroke-width: 3; }
+.square-cuts.slim { stroke-width: 1.5; }
+.size-line { fill: none; stroke: var(--ink); stroke-width: 3; }
+.part-line { fill: none; stroke: var(--line); stroke-width: 2; }
+.via-wall { fill: none; stroke: var(--copper); }
+.via-ring { fill: var(--copper); stroke: var(--copper-dark); stroke-width: 1.5; }
+.via-hole { fill: var(--stage); stroke: var(--copper-dark); stroke-width: 1.5; }
+.picture .too-much { fill: var(--danger); }
+.picture .beside-word.on-part { fill: var(--paper); stroke: none; }
+.picture :is(.beside-word, .sum-word).on-board { fill: var(--paper); stroke: var(--mask); }
+
+/* on paper */
+.here-dot { fill: var(--lit); stroke: var(--ink); stroke-width: 4; }
+.drawn.too-few { stroke: var(--danger); }
+.drawn.slim { stroke-width: 4; }
+
+/* on the table */
+.cardboard { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.foil { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 1.5; }
+.foil-fold { fill: none; stroke: var(--metal-dark); stroke-width: 1; }
+.foil-mark { fill: none; stroke: var(--ink); stroke-width: 3; }
+.peg { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.roll-core { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
+.bench .away { display: none; }
+.thing { transition: transform 0.6s; }
+.bench:not(.gathering) .kit { display: none; }
+.gathering .hole-name { display: none; }
+.next-spot { r: 17px; fill: color-mix(in srgb, var(--lit) 38%, transparent); stroke: var(--ink); stroke-width: 4; animation: here 0.8s ease-in-out infinite alternate; }
+.next-spot.on-dark { fill: none; stroke: var(--lit); stroke-width: 6; }
+@keyframes here { from { r: 13px; } to { r: 18px; } }
+
+@media (max-width: 940px) {
+  .picture .bench .cells text { font-size: 31px; }
+  .picture .bench .digits { font-size: 41px; }
+  .picture .bench .digits.unit { font-size: 32px; }
+  .picture .bench .meter-mark:not(.small) { font-size: 30px; }
+  .picture .bench .digits:not(.unit) { transform: translateX(-12px); }
+  .picture .bench .digits.unit { transform: translateX(3px); }
+  .picture .gathering .rail-sign { font-size: 37px; }
+  .picture .bench .hole-name { font-size: 21px; }
+}

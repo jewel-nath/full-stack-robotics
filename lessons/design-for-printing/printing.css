@@ -1,0 +1,62 @@
+/* The pictures of this lesson. Arrows, screws, bars and the scissors are in ../drawing/drawing.css. */
+
+/* a print, with its layers as lines. --light is how much light its face gets */
+.print-face { fill: color-mix(in srgb, var(--robot) var(--light, 78%), var(--paper)); stroke: color-mix(in srgb, var(--robot) var(--light, 78%), var(--paper)); stroke-width: 1; stroke-linejoin: round; }
+.print-edge { fill: none; stroke: var(--robot-dark); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.torn-face { fill: color-mix(in srgb, var(--danger) 45%, var(--paper)); }
+.print-face.fresh { fill: color-mix(in srgb, var(--robot) 45%, var(--paper)); stroke: var(--robot-dark); }
+.print-hole { fill: var(--robot-dark); }
+.layer-lines { fill: none; stroke: var(--robot-dark); stroke-width: 1.6; opacity: 0.75; }
+.crack { fill: none; stroke: var(--danger); stroke-width: 6; stroke-linecap: round; }
+
+/* the printer: its bed, its nozzle, and the robot's floor on which the part is set up */
+.bed { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; }
+.bed-edge, .bed-side { fill: var(--metal-dark); }
+.bed.robot { fill: var(--thing-pale); stroke: var(--thing); }
+.bed-edge.robot { fill: var(--thing); }
+.nozzle-tip { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.nozzle-body { fill: var(--thing); }
+
+/* one line of plastic, seen from its end, and one that spans a gap */
+.thread { fill: color-mix(in srgb, var(--robot) 70%, var(--paper)); stroke: var(--robot-dark); stroke-width: 2; }
+.lap { fill: none; stroke: var(--ink); stroke-width: 9; }
+.span { fill: none; stroke: var(--robot); stroke-width: 22; stroke-linejoin: round; }
+
+/* support, which is broken off again, and the scars that it leaves */
+.props-body { fill: color-mix(in srgb, var(--loose) 40%, var(--stage)); }
+.props-edge { fill: none; stroke: var(--loose); stroke-width: 3; stroke-dasharray: 6 6; }
+.scars { fill: none; stroke: var(--danger); stroke-width: 4; stroke-linejoin: round; }
+.height-mark { fill: none; stroke: var(--ink); stroke-width: 3; }
+.hangs-area { fill: none; stroke: var(--danger); stroke-width: 8; stroke-linecap: round; }
+
+/* walls and infill, seen from the end of an arm, and in the preview */
+.inside { fill: var(--paper); }
+.wall-line { fill: none; stroke: var(--robot); stroke-width: 5.6; }
+.infill { fill: none; stroke: color-mix(in srgb, var(--robot) 55%, var(--paper)); stroke-width: 7.2; }
+.worth-all { fill: var(--paper); stroke: var(--line); stroke-width: 2.5; }
+.worth { fill: var(--robot); }
+.layer-edge { fill: none; stroke: var(--ink); stroke-width: 3; stroke-dasharray: 12 8; }
+.open-hole { fill: var(--paper); }
+.key-wall { fill: var(--robot); }
+.key-props { fill: color-mix(in srgb, var(--loose) 40%, var(--stage)); stroke: var(--loose); stroke-width: 2.5; }
+.brim { fill: color-mix(in srgb, var(--robot) 45%, var(--paper)); stroke: var(--robot); stroke-width: 1.5; }
+
+/* a post, a bolt and an insert */
+.steel { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 3; }
+.seat { fill: none; stroke: var(--robot-dark); stroke-width: 3; }
+.insert { fill: var(--power); stroke: var(--sand-dark); stroke-width: 3; }
+
+/* a hook */
+.hook-body, .hook-edge, .hook-mask { fill: none; }
+.hook-body { stroke: color-mix(in srgb, var(--robot) 78%, var(--paper)); }
+.hook-edge { stroke: var(--robot-dark); }
+.hook-mask { stroke: var(--paper); }
+
+/* the table */
+.carton { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2; }
+.carton-waves { fill: none; stroke: var(--sand-dark); stroke-width: 1.4; opacity: 0.6; }
+.glue-dab { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.glue-stick { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.glue-cap { fill: var(--thing); }
+.bag-water { fill: var(--thing-pale); stroke: var(--line); stroke-width: 4; }
+.bag-string, .bag-tie { fill: none; stroke: var(--loose); stroke-width: 5; }

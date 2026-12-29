@@ -412,6 +412,16 @@
 .ceramic-body { fill: var(--sand); stroke: var(--sand-dark); stroke-width: 2.5; }
 .picture .ceramic-word { font-size: 26px; font-weight: 700; }
 
+.drum-rim { fill: var(--thing-dark); stroke: var(--ink); stroke-width: 1.5; }
+.drum-wire { fill: var(--thing); }
+.drum-turns { fill: none; stroke: var(--thing-pale); stroke-width: 2.5; }
+
+.diode-body { fill: var(--thing-dark); stroke: var(--ink); stroke-width: 1.5; }
+.diode-stripe { fill: var(--metal); }
+.diode-arrow { fill: var(--paper); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.diode-bar, .diode-rays { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.diode-rays { stroke-width: 4; }
+
 /* an LED: --shine goes from 0 to 1. Dark it is clear and has no yellow, because yellow is what is on */
 .led { --shine: 0; --yellow: calc(min(1, var(--shine) * 1.6) * 100%); --edge: color-mix(in srgb, var(--lit-dark) var(--yellow), var(--metal-dark)); }
 .led-glow { opacity: calc(var(--shine) * 0.8); }
@@ -504,3 +514,70 @@
   .picture .beside-word { font-size: 32px; }
   .picture .note-word { font-size: 28px; }
 }
+
+/* ---- a small lamp: --shine goes from 0 to 1. And a MOSFET: looked into, the real part, and its sign ---- */
+
+.lamp-6v { --shine: 0; --yellow: calc(min(1, var(--shine) * 1.6) * 100%); }
+.lamp-6v .lamp-light { opacity: calc(var(--shine) * 0.8); }
+.lamp-6v .lamp-glass { fill: color-mix(in srgb, var(--lit) var(--yellow), var(--paper)); stroke: var(--ink); stroke-width: 4; }
+.lamp-6v .lamp-wire { fill: none; stroke: color-mix(in srgb, var(--lit-dark) var(--yellow), var(--metal-dark)); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.lamp-6v .lamp-base { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.lamp-6v .lamp-ridges { fill: none; stroke: var(--metal-dark); stroke-width: 4; }
+
+.mosfet-body { fill: var(--thing); }
+.mosfet-glass { fill: var(--paper); }
+.mosfet-charge { fill: var(--paper); }
+.picture .mosfet-letter { fill: var(--paper); font-size: 25px; font-weight: 700; }
+.mosfet-diode > path { fill: none; stroke: var(--metal); stroke-width: 5; stroke-linejoin: round; }
+.mosfet-diode .diode-arrow { stroke: var(--metal); }
+.mosfet-diode .diode-bar { stroke: var(--metal); }
+.to220-leg, .to220-tab { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2; }
+.to220-hole { fill: var(--stage); stroke: var(--metal-dark); stroke-width: 2; }
+.to220-body { fill: var(--thing-dark); stroke: var(--ink); stroke-width: 1.5; }
+.picture .to220-name { fill: var(--paper); font-size: 24px; font-weight: 700; }
+.mosfet-sign path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.mosfet-sign .mosfet-arrow { fill: var(--ink); stroke-width: 2; }
+@media (max-width: 940px) {
+  .picture .mosfet-letter { font-size: 27px; }
+  .picture .to220-name { font-size: 26px; }
+}
+
+.button-leg { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 1.5; }
+.button-body { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.button-cap { fill: var(--ink); transition: transform 0.1s; }
+.pressed .button-cap { transform: scale(0.8); stroke: var(--lit); stroke-width: 5; }
+
+/* ---- a ball bearing, and a wheel on its edge ---- */
+
+.bearing-ring { fill: var(--metal); stroke: var(--metal-dark); stroke-width: 2.5; }
+.bearing-gap, .bearing-hole { fill: var(--stage); stroke: var(--metal-dark); stroke-width: 2; }
+.bearing-shaft { fill: color-mix(in srgb, var(--metal) 65%, var(--paper)); stroke: var(--metal-dark); stroke-width: 2.5; }
+.bearing-ball { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.bearing-mark { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.squeezed .bearing-ball { fill: var(--danger-pale); stroke: var(--danger); stroke-width: 5; }
+.edge-treads { fill: none; stroke: var(--loose); stroke-width: 4; stroke-linecap: round; }
+/* ---- a screw with its thread, its head and its nut ---- */
+
+.screw-body { fill: color-mix(in srgb, var(--metal) 62%, var(--thing)); stroke: var(--thing-dark); stroke-width: 2.5; stroke-linejoin: round; }
+.screw-lines { fill: none; stroke: var(--thing-dark); stroke-width: 2; opacity: 0.6; }
+.screw-mark { fill: var(--paper); stroke: var(--thing-dark); stroke-width: 1.5; }
+
+/* ---- a heap of readings: one dot for each. Grey is a wild one, or one that was left out ---- */
+
+.heap-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.heap-dot.wild { fill: var(--loose); }
+.heap-dot.outside { opacity: 0.35; }
+.heap-dot.far { fill: var(--danger); }
+.heap-dot[tabindex]:focus-visible { stroke: var(--lit-dark); stroke-width: 6; }
+.heap-bars { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 3; }
+
+/* ---- a line among scattered dots: a stick from it to each dot, the square on it, and two handles with which a hand lays the line ---- */
+
+.fit-line { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; }
+.fit-line.of-motor { stroke: var(--robot); }
+.fit-line.of-thing { stroke: var(--thing); }
+.fit-line.beyond { stroke-dasharray: 2 14; }
+.fit-stick { fill: none; stroke: var(--ink); stroke-width: 5; }
+.fit-square { fill: var(--thing-pale); stroke: var(--thing); stroke-width: 2.5; opacity: 0.75; }
+.fit-handle { fill: var(--lit); stroke: var(--ink); stroke-width: 4; pointer-events: none; }
+.fit-grip:focus-visible { stroke: var(--ink); stroke-width: 4; }
