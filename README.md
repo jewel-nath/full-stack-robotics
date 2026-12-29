@@ -30,7 +30,7 @@ What you learn in each step, how deep, and what you build: **the whole course in
 
 | Folder | Holds |
 |---|---|
-| [lessons/](lessons/README.md) | the website: the first page and the lessons |
+| [lessons/](lessons/README.md) | the website: the first page, the list of lessons, the guide, and the lessons |
 | [docs/](docs/make-a-lesson.md) | the course in [English](docs/course.en.md) and [Bangla](docs/course.bn.md), [how a lesson is made](docs/make-a-lesson.md), [how it looks](docs/look.md), [how it is written](docs/words.md), and [why](docs/evidence.md) |
 | [tools/](tools/check.js), [tests/](tests/words.test.js) | a server for your own computer, and what checks every screen, every number and both languages |
 

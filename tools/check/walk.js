@@ -1,14 +1,14 @@
 // Walks through every finished lesson the way learners do, faster than real time, and lists what is wrong: words that are cut off, stand on
 // each other or are too small, a page that is wider than the screen, a text that is longer than a computer's screen, a button to go on that is
-// out of sight, buttons without an effect, errors in a script. On the first page it looks for a step, a lesson or a project that is missing and
-// for links that lead nowhere.
+// out of sight, buttons without an effect, errors in a script. On the pages round the lessons it looks for a step, a lesson or a project that is missing
+// and for links that lead nowhere.
 // Without a window: npm run check. With npm start it is at http://localhost:8771/check/, where ?lesson=h-bridge, ?lesson=first-page or ?size=390x844
 // takes a part of it. Keep its tab in front, because a browser stops the clock of a hidden one.
 
-import { PROJECTS, STEPS, WAY } from "/list.js"; // the server has the lessons at / and this page at /check/
+import { PROJECTS, STEPS } from "/list.js"; // the server has the lessons at / and this page at /check/
 
 const asked = new URLSearchParams(location.search);
-const SIZES = asked.has("size") ? [asked.get("size").split("x").map(Number)] : [[360, 640], [390, 844], [820, 1180], [1024, 700], [1366, 650], [1366, 768], [1360, 820], [1920, 1000]];
+const SIZES = asked.has("size") ? [asked.get("size").split("x").map(Number)] : [[360, 640], [390, 844], [844, 390], [820, 1180], [1024, 700], [1366, 650], [1366, 768], [1360, 820], [1920, 1000]];
 const PLANNED = STEPS.flatMap((step) => step.groups.flatMap((group) => group.lessons));
 const wanted = (name) => name === (asked.get("lesson") ?? name);
 const LESSONS = PLANNED.map((one) => one.folder).filter((one) => one && wanted(one));
@@ -31,7 +31,7 @@ async function open(lesson, tongue, [width, height]) {
   win.addEventListener("error", (event) => errors.push(event.message));
   win.addEventListener("unhandledrejection", (event) => errors.push(String(event.reason)));
   win.requestAnimationFrame = (next) => due.push(next);
-  for (let i = 0; i < 200 && !due.length; i++) await wait(50);
+  for (let i = 0; i < 200 && !due.length && !doc.querySelector("footer"); i++) await wait(50); // a page without a clock is ready when it has its footer
   doc.head.append(Object.assign(doc.createElement("style"), { textContent: "*, ::before, ::after { transition: none !important; animation: none !important; }" }));
   await doc.fonts.ready;
   let now = win.performance.now();
@@ -165,38 +165,104 @@ async function visit(lesson, tongue, size) {
   page.frame.remove();
 }
 
-/** The first page holds the whole course. */
-async function visitFirst(tongue, size) {
-  const page = await open(".", tongue, size);
-  const { doc, errors } = page;
+// ---- the pages round the lessons ----
+
+const some = (step) => step.groups.flatMap((group) => group.lessons);
+const PAGES = { // what each of them has to hold, and what else has to be right there
+  "first-page": { at: ".", holds: [[".track li", STEPS.length], [".road-lit", STEPS.length - 1], [".family svg", PROJECTS.length], [".part[role=button]", 9], [".tabs button", 3]], more: stands },
+  syllabus: { at: "syllabus", holds: [[".steps-list a", STEPS.length]], more: listed },
+  guide: { at: "guide", holds: [[".starts button", 3], [".first-six img", 6], [".tools li", 6]], more: started },
+};
+
+/** The projects stand on their floor. */
+function stands({ doc }) {
+  return [...doc.querySelectorAll(".stand")].flatMap((one) => {
+    const [box, floor] = [one.querySelector("svg").getBBox(), one.getBoundingClientRect()];
+    return box.width < 150 || box.width > 236 || box.y < -172 || Math.abs(box.y + box.height) > 2.5 || floor.height < 60 ? [`the picture of ${one.nextSibling.textContent} does not stand on its floor`] : [];
+  });
+}
+/** Every step shows its lessons and topics, every lesson unfolds, and the search finds what is there and says what is not. */
+async function listed(page) {
+  const { win, doc } = page;
   const all = (what) => [...doc.querySelectorAll(what)];
   const faults = [];
-  page.run(9); // until the robot has driven its way
-  if (doc.documentElement.scrollWidth > page.width) faults.push(`the page is ${doc.documentElement.scrollWidth} px wide`);
-  if (/undefined|NaN|[{}[\]]|\*\*/.test(doc.body.innerText)) faults.push("broken words");
-  for (const [what, count] of [[".way li", STEPS.length], [".index details", STEPS.length], [".shelf img", PLANNED.filter((one) => one.folder).length], [".index li", PLANNED.length], [".index li a", PLANNED.filter((one) => one.folder).length], [".index dt", STEPS.flatMap((step) => step.topics).length], [".family svg", PROJECTS.length], [".places .reached", WAY.length]]) {
-    if (all(what).length !== count) faults.push(`${all(what).length} of ${what} instead of ${count}`);
+  for (const step of STEPS) {
+    all(`[data-step="${step.n}"]`)[0].click();
+    await wait(0);
+    if (doc.querySelector(".board-of h2").textContent !== step[doc.documentElement.lang].name) faults.push(`step ${step.n} does not open`);
+    const planned = some(step);
+    if (all(".rows li").length !== planned.length) faults.push(`step ${step.n} has ${all(".rows li").length} lessons instead of ${planned.length}`);
+    if (all(".topics dt").length !== step.topics.length) faults.push(`step ${step.n} has ${all(".topics dt").length} topics instead of ${step.topics.length}`);
+    for (const one of all(".topics")) one.open = true;
+    const [first] = all(".row[aria-expanded=false]");
+    first?.click();
+    if (!all(".more-of").length) faults.push(`no lesson of step ${step.n} unfolds`);
+    faults.push(...sticks(page));
   }
-  for (const one of all(".index details")) one.open = true; // what is folded has to fit too
-  for (const one of all("header *, h2, h3, h4, p, li, dt, dd, .stop")) {
+  const field = doc.querySelector("input[type=search]");
+  for (const [words, there] of [["motor", true], ["zzz", false]]) {
+    field.value = words;
+    field.dispatchEvent(new win.Event("input", { bubbles: true }));
+    if (Boolean(all(".rows li").length) !== there) faults.push(`the search for ${words} finds ${all(".rows li").length} lessons`);
+  }
+  field.value = "";
+  field.dispatchEvent(new win.Event("input", { bubbles: true }));
+  doc.querySelector('[data-only="ready"]').click();
+  if (all(".later").length) faults.push("a lesson that is not ready stands among the ready ones");
+  return faults;
+}
+/** Each beginning has its own first lessons. */
+function started({ doc }) {
+  const firsts = [...doc.querySelectorAll("[data-start]")].map((one) => {
+    one.click();
+    return doc.querySelector(".first-six").textContent;
+  });
+  return new Set(firsts).size === firsts.length ? [] : ["two beginnings have the same first lessons"];
+}
+/** Whatever is wider than the window. */
+function sticks({ doc, width: wide }) {
+  const faults = doc.documentElement.scrollWidth > wide ? [`the page is ${doc.documentElement.scrollWidth} px wide`] : [];
+  for (const one of doc.querySelectorAll("header *, footer *, h1, h2, h3, p, li, dt, dd, main button, .stop")) {
     const { left, right, width } = one.getBoundingClientRect();
-    if (width && (left < -1 || right > page.width + 1)) faults.push(`"${one.textContent.trim().slice(0, 24)}" sticks out`);
+    if (width && seen(one) && !one.closest(".steps-list") && (left < -1 || right > wide + 1)) faults.push(`"${one.textContent.trim().slice(0, 24)}" sticks out`);
   }
-  for (const one of all(".stand")) {
-    const [box, floor] = [one.querySelector("svg").getBBox(), one.getBoundingClientRect()];
-    if (box.width < 150 || box.width > 236 || box.y < -172 || Math.abs(box.y + box.height) > 2.5 || floor.height < 60) faults.push(`the picture of ${one.nextSibling.textContent} does not stand on its floor`);
+  return faults;
+}
+
+async function visitPage(name, tongue, size) {
+  const { at, holds, more } = PAGES[name];
+  const page = await open(at, tongue, size);
+  const { doc, errors } = page;
+  const all = (what) => [...doc.querySelectorAll(what)];
+  page.run(9); // until the robot has opened
+  await frame().then(frame);
+  const faults = sticks(page);
+  if (/undefined|NaN|[{}[\]]|\*\*/.test(doc.body.innerText)) faults.push("broken words");
+  for (const [what, count] of holds) if (all(what).length !== count) faults.push(`${all(what).length} of ${what} instead of ${count}`);
+  if (all(".tongue").length !== 1 || !seen(all(".tongue")[0])) faults.push("the button to the other language is not in sight");
+  faults.push(...(await more(page)));
+  const here = new URL(doc.baseURI);
+  if (size === SIZES.at(-1)) for (const href of new Set(all("a[href], img[src]").map((one) => one.href ?? one.src))) {
+    const { origin, pathname, hash } = new URL(href);
+    if (origin !== here.origin) continue;
+    if (!(await fetch(origin + pathname)).ok) faults.push(`${pathname} leads nowhere`);
+    if (hash === "#projects" && name === "first-page" && !doc.querySelector(hash)) faults.push(`${hash} leads nowhere`);
   }
-  for (const one of all('a[href^="#"]')) if (!doc.querySelector(one.getAttribute("href"))) faults.push(`${one.getAttribute("href")} leads nowhere`);
-  if (size === SIZES.at(-1)) for (const one of all(".go, .index li a, .shelf img")) if (!(await fetch(one.href ?? one.src)).ok) faults.push(`${one.getAttribute("href") ?? one.getAttribute("src")} leads nowhere`);
+  doc.querySelector("[data-wish]").click();
+  const box = doc.querySelector(".wish").getBoundingClientRect();
+  if (!doc.querySelector(".wish").open || box.left < 0 || box.right > page.width || box.top < 0 || box.bottom > page.height) faults.push("the box for another language does not open inside the window");
+  doc.querySelector(".wish .plain").click();
+  if (doc.querySelector(".wish").open) faults.push("the box for another language does not close");
+  doc.documentElement.style.scrollBehavior = "auto";
   doc.defaultView.scrollTo(0, doc.documentElement.scrollHeight);
   faults.push(...told(page));
   screens += 1;
-  for (const fault of new Set([...faults, ...errors])) report.push(`first page ${tongue} ${page.size}: ${fault}`);
+  for (const fault of new Set([...faults, ...errors])) report.push(`${name} ${tongue} ${page.size}: ${fault}`);
   page.frame.remove();
 }
 
 const visits = LESSONS.flatMap((lesson) => ["bn", "en"].flatMap((tongue) => SIZES.map((size) => () => visit(lesson, tongue, size))));
-if (wanted("first-page")) visits.push(...["bn", "en"].flatMap((tongue) => SIZES.map((size) => () => visitFirst(tongue, size))));
+for (const name of Object.keys(PAGES).filter(wanted)) visits.push(...["bn", "en"].flatMap((tongue) => SIZES.map((size) => () => visitPage(name, tongue, size))));
 const from = performance.now();
 await Promise.all(Array.from({ length: SIDE_BY_SIDE }, async () => {
   while (visits.length) await visits.shift()().catch((error) => report.push(`the check itself failed: ${error.stack}`));

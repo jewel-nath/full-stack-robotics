@@ -2,7 +2,7 @@
 // and nobody's own name. It takes them from the published lessons only: from a copy elsewhere the box leads to the form on GitHub.
 
 const SERVER = "https://jewelnath.dev/api/feedback";
-const FORM = "https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml";
+export const FORM = "https://github.com/jewel-nath/full-stack-robotics/issues/new?template=stuck.yml";
 const THANKS = 3000; // ms that the thanks stay
 
 /** Sends the words from the screen that is open, and tells whether they have arrived. `more` is a field that people do not see: a program fills it in. */

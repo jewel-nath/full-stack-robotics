@@ -10,6 +10,8 @@
 - **Flat pictures,** also of real parts. 3D only where a flat picture cannot teach the thing, such as a motor that is taken apart, with the same colours and lines.
 - **Hind Siliguri** in one size for reading: 21 px on a large screen, 19.5 px on a laptop, 19 px on a phone. Digits are Latin, as in formulas and data sheets.
 - **A screen of Learn fits at 1366 × 768 without scrolling.** Where a text does go on below the edge, it fades there, and a button says so.
+- **On a phone the picture stands above the words,** and beside them when the phone lies on its side. A button opens it over the whole window, where two fingers make it larger, for the words in it are small there. Whatever is pressed or dragged in it goes on working.
+- **The way to the other language is one yellow button** at the top right of every page, with the name of that language only, so that whoever cannot read the page finds it.
 - **The picture moves even where the system asks for less motion,** because it is the lesson. A button holds it still.
 
 ## The colours

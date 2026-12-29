@@ -22,9 +22,9 @@ You need [Git](https://git-scm.com), [Node 22 or newer](https://nodejs.org), and
 |---|---|
 | `npm start` | shows the lessons on your computer |
 | `npm test` | tests the numbers, the words, the colours and the order of the lessons, in a second |
-| `npm run check torque` | opens every screen of a lesson in both languages and at eight sizes, and works every button. Without a name it takes all of them, in about a minute |
+| `npm run check torque` | opens every screen of a lesson in both languages and at nine sizes, and works every button. Without a name it takes all of them, in about a minute |
 | `npm run pictures <folder> torque en` | takes a picture of every screen, for whoever looks it over |
-| `npm run list` | writes the index of the first page anew, after a title or the order changed |
+| `npm run list` | writes the index of the lessons anew, after a title or the order changed |
 
 This folder is all you need. The facts of a lesson come from the [Robotics Wiki](https://robotics-wiki.jewelnath.dev/), a project of its own: read it on the web, or keep a copy beside this folder as `../robotics-wiki`.
 

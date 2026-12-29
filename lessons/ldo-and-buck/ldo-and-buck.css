@@ -69,3 +69,7 @@
   .picture .kit .what-for { font-size: 26px; }
   .picture .bench .hole-name { font-size: 23px; }
 }
+@media (max-width: 940px) and (max-height: 500px) and (orientation: landscape) { /* a phone on its side: the picture is larger there, so the words need less */
+  .picture .kit text { font-size: 27px; }
+  .picture .kit .what-for { font-size: 23px; }
+}

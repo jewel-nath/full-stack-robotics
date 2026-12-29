@@ -7,7 +7,8 @@ import { existsSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 
 const HOME = new URL("../lessons/", import.meta.url);
-const lessons = readdirSync(HOME).filter((one) => existsSync(new URL(`${one}/words.js`, HOME)) && one !== "player");
+const all = readdirSync(HOME).filter((one) => existsSync(new URL(`${one}/words.js`, HOME)) && one !== "player");
+const lessons = all.filter((one) => one !== "site"); // that is the first page, the list of lessons and the guide
 
 /** What has to be the same in both: the names of what can be pressed, of the numbers that the picture gives, and where links lead. */
 const marks = (words) => [...words.matchAll(/\[(\w+):[^\]]+\]|\{(\w+)\}|href="([^"]+)"/g)].map(([, press, number, link]) => press ?? number ?? link.replace(/\?(bn|en)\b/, "")).sort();
@@ -21,7 +22,7 @@ function compare(bn, en, where) {
   } else assert.equal(bn, en, where);
 }
 
-for (const lesson of lessons) test(`${lesson}: Bangla and English have the same parts`, async () => {
+for (const lesson of all) test(`${lesson}: Bangla and English have the same parts`, async () => {
   const { WORDS } = await import(new URL(`${lesson}/words.js`, HOME));
   compare(WORDS.bn, WORDS.en, lesson);
 });

@@ -31,8 +31,7 @@ const TERMS = {
 const SAID = /বাংলা|স্কুল|বই/;
 const strings = (one) => (typeof one === "string" ? [one] : one && typeof one === "object" ? Object.values(one).flatMap(strings) : []);
 const lessons = readdirSync(new URL("lessons/", HOME)).filter((one) => one !== "player" && existsSync(new URL(`lessons/${one}/words.js`, HOME)));
-const [, first] = /\n {2}bn: \{([\s\S]*?)\n {2}en: \{/.exec(read("lessons/index.js")); // the sentences of the first page
-const parts = { course: [read(COURSE)], "first page": [first], page: strings(COMMON.bn) };
+const parts = { course: [read(COURSE)], page: strings(COMMON.bn) };
 for (const one of lessons) parts[one] = strings((await import(new URL(`lessons/${one}/words.js`, HOME))).WORDS.bn);
 
 for (const [part, words] of Object.entries(parts)) test(`${part}: terms stay English in Bangla`, () => {

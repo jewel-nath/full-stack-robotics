@@ -6,15 +6,18 @@ const asked = new URLSearchParams(location.search);
 export const tongue = asked.has("en") ? "en" : asked.has("bn") ? "bn" : (language() ?? "bn");
 document.documentElement.lang = tongue;
 
-/** Makes a link lead to the same place in the other language. */
-export function translate(link, words) {
-  const other = tongue === "bn" ? "en" : "bn";
-  Object.assign(link, { textContent: words, lang: other, href: `?${other}` });
+const OTHER = { bn: { to: "en", name: "English" }, en: { to: "bn", name: "বাংলা" } }[tongue];
+const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M3 12H21M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>';
+
+/** The button that leads to the same place in the other language. It names only that language, so that whoever cannot read this page finds it at once. */
+export function switcher() {
+  const link = Object.assign(document.createElement("a"), { className: "tongue", lang: OTHER.to, href: `?${OTHER.to}`, innerHTML: `${GLOBE}<span>${OTHER.name}</span>` });
   link.addEventListener("click", (event) => {
     event.preventDefault();
-    speak(other);
-    location.assign(`${location.pathname}?${other}${location.hash}`);
+    speak(OTHER.to);
+    location.assign(`${location.pathname}?${OTHER.to}${location.hash}`);
   });
+  return link;
 }
 
 /**

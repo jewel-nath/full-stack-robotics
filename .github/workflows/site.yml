@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Look for faults on every screen, in both languages and at eight sizes
+      - name: Look for faults on every screen, in both languages and at nine sizes
         run: npm run check
 
   # A job of its own, as GitHub advises: a step right after the upload can ask for the site before GitHub lists it.

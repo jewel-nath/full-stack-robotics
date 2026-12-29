@@ -1,4 +1,4 @@
-// Looks for faults on every screen of the lessons, in both languages and at eight sizes: npm run check
+// Looks for faults on every screen of the lessons, in both languages and at nine sizes: npm run check
 // For some of them only: npm run check torque first-page. It needs Chrome or Edge, see browser.js.
 // With npm start, http://localhost:8771/check/ does the same where one can watch it.
 
@@ -9,7 +9,7 @@ const SIDE_BY_SIDE = 3; // browsers at a time
 const PATIENCE = 180; // s, for each lesson
 const DONE = "document.documentElement.dataset.done === 'yes'";
 
-const all = ["first-page", ...STEPS.flatMap((step) => step.groups).flatMap((group) => group.lessons).map((one) => one.folder).filter(Boolean)];
+const all = ["first-page", "syllabus", "guide", ...STEPS.flatMap((step) => step.groups).flatMap((group) => group.lessons).map((one) => one.folder).filter(Boolean)];
 const asked = process.argv.slice(2);
 const strange = asked.filter((one) => !all.includes(one));
 if (strange.length) throw new Error(`There is no ${strange.join(", ")}. There are: ${all.join(", ")}`);

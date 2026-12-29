@@ -115,12 +115,12 @@ export const WAY = ${show(both(bn.way, en.way).map(([a, b]) => ({ bn: a, en: b }
 /** What one can build with it, each after one of the steps. */
 export const PROJECTS = ${show(projects)};
 
-/** Where a lesson stands: its course, its number and how many the course has. */
+/** Where a lesson stands: its course and its step, its number and how many the course has. */
 export function find(folder) {
-  for (const { short, groups } of STEPS) {
+  for (const { n: step, short, groups } of STEPS) {
     const all = groups.flatMap((group) => group.lessons);
     const one = all.find((lesson) => lesson.folder === folder);
-    if (one) return { course: short, n: one.n, count: all.length };
+    if (one) return { course: short, step, n: one.n, count: all.length };
   }
   throw new Error(\`\${folder} is not in READY of tools/list.js\`);
 }

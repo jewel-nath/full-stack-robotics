@@ -19,10 +19,11 @@
 
 import { find } from "../list.js";
 import { looked, visited } from "./count.js";
-import { together, tongue, translate } from "./language.js";
+import { switcher, together, tongue } from "./language.js";
 import { opened } from "./memory.js";
 import { number } from "./number.js";
 import { tell } from "./tell.js";
+import { whole } from "./whole.js";
 import { COMMON } from "./words.js";
 
 const PARTS = ["learn", "practice", "build"];
@@ -65,10 +66,11 @@ class Page {
   frame() {
     const { words } = this;
     const folder = location.pathname.split("/").at(-2);
-    const { course, n, count } = find(folder);
+    const { course, step, n, count } = find(folder);
+    this.list = `../syllabus/?${tongue}#step-${step}`;
     document.title = words.title;
     document.body.innerHTML = `
-      <header><h1>${words.title}</h1><a class="place" href="../?${tongue}"><span>${fill(words.place, { course: course[tongue], n, count })}</span><span>${words.all}</span></a><nav class="parts"></nav><a class="other"></a></header>
+      <header><h1>${words.title}</h1><a class="place" href="${this.list}"><span>${fill(words.place, { course: course[tongue], n, count })}</span><span>${words.all}</span></a><nav class="parts"></nav></header>
       <main><div class="picture"></div><section class="words"><div class="text"></div><div class="steps"><button type="button" class="before">${words.before}</button><button type="button" class="more" aria-label="${words.more}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V19M5.5 12.5L12 19L18.5 12.5"/></svg><span>${words.more}</span></button><button type="button" class="next"></button></div></section></main>`;
     this.folder = folder;
     this.picture = document.querySelector(".picture");
@@ -79,9 +81,11 @@ class Page {
     this.tell = tell(words.tell, () => `${this.english.title}, ${COMMON.en.parts[this.part]} ${this.index + 1}: ${this.english[this.part][this.index].name}`);
     document.querySelector(".before").after(this.tell.button, this.tell.box);
     document.querySelector(".before").addEventListener("click", () => this.step(-1));
-    document.querySelector(".next").addEventListener("click", () => (this.neighbour(1) ? this.step(1) : location.assign(`../?${tongue}`)));
-    translate(document.querySelector(".other"), words.other);
-    this.picture.append(this.rest());
+    document.querySelector(".next").addEventListener("click", () => (this.neighbour(1) ? this.step(1) : location.assign(this.list)));
+    this.nav.after(switcher());
+    const tools = Object.assign(document.createElement("div"), { className: "rest" });
+    tools.append(this.hold(), whole(this.picture, words.whole));
+    this.picture.append(tools);
     this.goesOn();
   }
 
@@ -100,8 +104,8 @@ class Page {
   }
 
   /** The moving picture is the lesson, so it also moves where the system asks for less motion. This button holds it still. */
-  rest() {
-    const button = Object.assign(document.createElement("button"), { type: "button", className: "rest", innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5V19L19 12Z"/><path class="wait" d="M7 5H10.5V19H7ZM13.5 5H17V19H13.5Z"/></svg>' });
+  hold() {
+    const button = Object.assign(document.createElement("button"), { type: "button", className: "hold", innerHTML: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M8 5V19L19 12Z"/><path class="wait" d="M7 5H10.5V19H7ZM13.5 5H17V19H13.5Z"/></svg>' });
     const name = () => {
       button.classList.toggle("on", this.resting);
       button.title = this.resting ? this.words.play : this.words.pause;

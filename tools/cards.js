@@ -1,4 +1,4 @@
-// Takes the picture that each lesson has on the first page, lessons/<name>/card.webp, from the lesson itself: npm run cards [lesson ...]
+// Takes the picture that each lesson has on the list of lessons, lessons/<name>/card.webp, from the lesson itself: npm run cards [lesson ...]
 // Run it again when the picture of that screen has changed. Its words are English in both languages, as in every picture that is a file.
 
 import { writeFile } from "node:fs/promises";

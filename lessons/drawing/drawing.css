@@ -230,6 +230,10 @@
   .picture .kit-name { font-size: 31px; }
   .picture .kit-job { font-size: 26px; }
 }
+@media (max-width: 940px) and (max-height: 500px) and (orientation: landscape) { /* a phone on its side: the picture is larger there, so the words need less */
+  .picture .kit-name { font-size: 28px; }
+  .picture .kit-job { font-size: 23px; }
+}
 
 /* ---- a floor from above, and the axes of a frame: ink for those of the room, teal for those of the robot ---- */
 
